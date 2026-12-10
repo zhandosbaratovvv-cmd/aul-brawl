@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аул-Бравл: Пацаны против Жадыбека</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23140c1c'/><rect x='3' y='5' width='10' height='7' fill='%23fff'/><rect x='10' y='3' width='4' height='4' fill='%23222'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="game"></div>
+
+  <!-- ГЛАВНОЕ МЕНЮ -->
+  <div id="menu" class="screen">
+    <div class="logo">АУЛ-БРАВЛ</div>
+    <div class="sublogo">Пацаны против Жадыбека</div>
+    <div class="panel">
+      <label>Твоё имя <input id="name" maxlength="14" placeholder="Например, Ержан"></label>
+      <button id="btn-create" class="btn big">Создать игру</button>
+      <button id="btn-continue" class="btn alt hidden">Продолжить</button>
+      <div class="row"><input id="code" maxlength="4" placeholder="КОД" autocomplete="off"><button id="btn-join" class="btn">Войти</button></div>
+      <div id="menu-status" class="status"></div>
+    </div>
+    <div class="controls">WASD — ходить • H / ЛКМ — бить • J K L — умения • U — ульта • Пробел — уклон • I — инвентарь • E — надеть подобранное • M — звук<br>Геймпад: стик — ходить, X — бить, A — уклон, Y/B/RB — умения, RT — ульта, LB — надеть, Back — инвентарь</div>
+  </div>
+
+  <!-- ЛОББИ -->
+  <div id="lobby" class="screen hidden">
+    <div class="lobby-top">
+      <div>Код комнаты: <span id="room-code" class="code">----</span></div>
+      <div class="row"><input id="link" readonly><button id="btn-copy" class="btn small">Копировать</button></div>
+      <div class="muted">Отправьте ссылку друзьям — они откроют её и сразу попадут сюда.</div>
+    </div>
+    <div id="players"></div>
+    <div id="classes"></div>
+    <div class="row center"><button id="btn-ready" class="btn big">ГОТОВ!</button><button id="btn-start" class="btn alt hidden">Начать</button></div>
+    <div id="lobby-hint" class="muted center"></div>
+    <div id="lobby-status" class="status center"></div>
+  </div>
+
+  <!-- ВЫБОР СЛОТА ПРИ ПЕРЕПОДКЛЮЧЕНИИ -->
+  <div id="pick" class="screen hidden">
+    <h2>Игра уже идёт</h2>
+    <p class="muted">Кто-то из вашей тройки отключился. Это вы?</p>
+    <div id="pick-list"></div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="team"></div>
+    <div id="bossbar" class="hidden"><div class="bn"></div><div class="bar"><i></i></div></div>
+    <div id="combo" class="hidden"></div>
+    <div id="teamtag" class="hidden"></div>
+    <div id="rage" class="hidden"></div>
+    <div id="bottom"><div id="skills"></div><div id="xp" class="bar"><i></i><span></span></div></div>
+  </div>
+  <div id="banner" class="hidden"></div>
+  <div id="hint" class="hidden"></div>
+  <div id="toasts"></div>
+  <div id="connmsg" class="hidden"></div>
+
+  <!-- ИНВЕНТАРЬ (игра не на паузе) -->
+  <div id="inv" class="hidden">
+    <div class="inv-head"><span class="tab on" data-tab="gear">Шмот</span><span class="tab" data-tab="tal">Таланты</span><span id="inv-close">✕</span></div>
+    <div id="inv-body"></div>
+  </div>
+  <div id="tip" class="hidden"></div>
+
+  <!-- КАТСЦЕНА -->
+  <div id="cut" class="hidden">
+    <img id="cut-img" alt="">
+    <div class="cut-b"><div id="cut-name"></div><div id="cut-text"></div><div id="cut-foot"></div></div>
+    <button id="btn-skip" class="btn small">Пропустить ⏭</button>
+  </div>
+
+  <!-- ТИТРЫ -->
+  <div id="credits" class="screen hidden">
+    <div class="logo small">БАРАНЫ СПАСЕНЫ!</div>
+    <div id="cr-stats"></div>
+    <div class="cr-roll">
+      <p>«Аул-Бравл: Пацаны против Жадыбека»</p>
+      <p>Все персонажи вымышлены, любые совпадения случайны.<br>Ни один баран не пострадал. Жадыбек — немного.</p>
+      <p>Рахмет за игру, бауырлар!</p>
+    </div>
+    <button id="btn-again" class="btn big">Ещё раз</button>
+  </div>
+
+  <button id="btn-mute" title="Звук (M)">🔊</button>
+</div>
+
+<script src="lib/phaser.min.js"></script>
+<script src="lib/peerjs.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/loot.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/world.js"></script>
+<script src="js/net.js"></script>
+<script src="js/input.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
