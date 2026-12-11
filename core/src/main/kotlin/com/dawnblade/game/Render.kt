@@ -312,7 +312,7 @@ class WorldRenderer(val world: World, val view: PixelView) {
         val f = frames[p.frameIndex().coerceIn(0, frames.size - 1)]
         val blink = p.iframes > 0f && p.state != Player.State.DEAD && ((p.iframes * 20).toInt() % 2 == 0)
         b.setColor(1f, 1f, 1f, if (blink) 0.35f else 1f)
-        Draw.frame(b, f, p.x, p.y, p.facing < 0)
+        Draw.frame(b, f, p.x, p.y, p.facing < 0, p.sx, p.sy)
         b.color = Color.WHITE
         if (p.state == Player.State.SPECIAL) Draw.additive(b) {
             b.setColor(0.4f, 0.9f, 1f, 0.6f)

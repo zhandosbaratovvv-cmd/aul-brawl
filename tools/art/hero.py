@@ -167,4 +167,20 @@ def frames():
         sh.paste(r, 0, dy)
         death.append(sh)
     out['hero_death'] = death
+    # roll: tucked ball spinning forward (clockwise for a rightward roll)
+    tuck = hero(Pose(by=8, ff=(4, -7), bf=(-1, -6), arm=-10, sword=175, barm=-30, scarf=1, scarf_lift=1.2, lean=2, head_dy=2))
+    roll = []
+    for k in range(6):
+        r = tuck.rotate(-60 * k, 22, 37)
+        sh = Spr(FW, FH)
+        sh.paste(r, 0, 0)
+        roll.append(sh)
+    out['hero_roll'] = roll
+    # wall slide: back against the wall (wall behind = left when facing right), hand dragging on it
+    out['hero_wall'] = [hero(Pose(lean=-1, bx=-1, ff=(3, -4), bf=(-3, -2), arm=-75, sword=-95, barm=175, scarf=k * 2.0, scarf_lift=-0.8, by=-1))
+                        for k in range(2)]
+    # skid: leaning back hard against the momentum
+    out['hero_skid'] = [hero(Pose(lean=-3, bx=1, by=2, ff=(6, 0), bf=(-3, 0), arm=-130, sword=-150, barm=150, scarf=2, scarf_lift=1.5))]
+    # crouch/land
+    out['hero_land'] = [hero(Pose(by=4, ff=(4, 0), bf=(-4, 0), arm=-70, sword=-80, barm=-120, scarf=1))]
     return out

@@ -284,6 +284,7 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
         items.onChanged = { world.refreshStats() }
         perks.onChanged = { world.refreshStats() }
         if (game.dbgBot) touch.bot = { c -> bot(c) }
+        if (System.getenv("DB_MOVE") != null) touch.bot = { c -> moveTest(c) }
     }
 
     override fun show() {
@@ -488,6 +489,42 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
     }
 
     // ------------------------------------------------------------------ test bot (desktop only)
+    private var mt = 0f
+    private var mLog = 0f
+    private var wallHold = 0f
+    private var prevJump = false
+    private fun moveTest(c: Controls) {
+        val dt = 1f / 60f
+        mt += dt
+        val p = world.player
+        c.moveX = 0f; c.jump = false; c.jumpHeld = false; c.dash = false; c.attack = false; c.down = false
+        when {
+            mt < 1.0f -> c.moveX = 1f
+            mt < 1.3f -> c.moveX = -1f                       // skid
+            mt < 1.5f -> c.moveX = 1f
+            mt < 1.52f -> { c.moveX = 1f; c.dash = true }     // roll
+            mt < 1.7f -> c.moveX = 1f
+            mt < 1.72f -> { c.moveX = 1f; c.jump = true; c.jumpHeld = true }   // roll-jump
+            mt < 2.1f -> { c.moveX = 1f; c.jumpHeld = true }
+            else -> {
+                // free run with wall slides / wall jumps
+                c.moveX = 1f
+                if (p.wallDir != 0 && !p.onGround) {
+                    wallHold += dt
+                    c.moveX = p.wallDir.toFloat()
+                    if (wallHold > 0.25f) { c.jump = !prevJump; c.jumpHeld = true; wallHold = 0f }
+                } else wallHold = 0f
+                val wall = world.solidAt(p.x + 10f * p.facing, p.y + 8f)
+                if (wall && p.onGround) { c.jump = !prevJump; c.jumpHeld = true }
+                if (p.vy > 0) c.jumpHeld = true
+                if (mt % 3f < dt) c.dash = true
+            }
+        }
+        prevJump = c.jump
+        mLog += dt
+        if (mLog >= 0.1f) { mLog = 0f; DebugLog.log(String.format("t=%.1f st=%s anim=%s x=%.0f vx=%.0f vy=%.0f g=%s wall=%d slide=%s h=%.0f s=%.2f/%.2f", mt, p.state, p.anim, p.x, p.vx, p.vy, p.onGround, p.wallDir, p.wallSliding, p.h, p.sx, p.sy)) }
+    }
+
     private var botJumpT = 0f
     private var botLogT = 0f
     private fun bot(c: Controls) {

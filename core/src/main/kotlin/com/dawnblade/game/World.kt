@@ -22,6 +22,7 @@ open class Body(var x: Float, var y: Float, var w: Float, var h: Float) {
     var useGravity = true
     var collides = true
     var dropThrough = false
+    var maxFall = MAX_FALL
     var facing = 1
     val left get() = x - w / 2
     val right get() = x + w / 2
@@ -107,7 +108,7 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
 
     // ------------------------------------------------------------------ physics
     fun move(b: Body, dt: Float) {
-        if (b.useGravity) b.vy = max(b.vy - GRAVITY * b.gravScale * dt, -MAX_FALL)
+        if (b.useGravity) b.vy = max(b.vy - GRAVITY * b.gravScale * dt, -b.maxFall)
         b.hitWallX = false
         // X axis (sub-stepped for fast movers)
         val dx = b.vx * dt
@@ -263,12 +264,14 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
         }
     }
 
+    private var lookAhead = 0f
     private fun updateCamera(dt: Float) {
-        val lookX = player.facing * 36f + player.vx * 0.15f
+        lookAhead += (player.facing * 28f + player.vx * 0.28f - lookAhead) * min(1f, dt * 3f)
+        val lookX = lookAhead
         val tx = player.x + lookX
         val ty = player.y + 24f
-        camX += (tx - camX) * min(1f, dt * 5f)
-        camY += (ty - camY) * min(1f, dt * 4f)
+        camX += (tx - camX) * min(1f, dt * 6f)
+        camY += (ty - camY) * min(1f, dt * (if (player.vy < -300f) 8f else 4f))
         val halfW = viewW / 2
         val halfH = viewH / 2
         if (arenaLocked) {
