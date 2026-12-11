@@ -1,0 +1,10 @@
+.gradle/
+build/
+*/build/
+local.properties
+android/libs/
+.idea/
+*.iml
+tools/__pycache__/
+tools/**/__pycache__/
+assets/save*.json
