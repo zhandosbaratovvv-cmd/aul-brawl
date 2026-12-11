@@ -588,10 +588,10 @@ def bg_cave():
         sp.px(x, y, hx('5fe0e8', r.randint(60, 160)))
     L0 = np.array(sp.img)
     L1 = silhouette(41, 170, 80, hx('5e4c86'), spikes=0.5, top_col=hx('7a68a6'))
-    ceil = silhouette(42, 60, 50, hx('5e4c86'), spikes=0.7)
+    ceil = silhouette(42, BH - 45, 55, hx('5e4c86'), spikes=0.7)
     put(L1, ceil[::-1])
     L2 = silhouette(51, 185, 60, hx('3c2f5c'), spikes=0.6, top_col=hx('54467e'))
-    c2 = silhouette(52, 50, 40, hx('3c2f5c'), spikes=0.8)
+    c2 = silhouette(52, BH - 30, 45, hx('3c2f5c'), spikes=0.8)
     put(L2, c2[::-1])
     sp2 = Spr.of(Image.fromarray(L2))
     for _ in range(14):
@@ -600,7 +600,7 @@ def bg_cave():
             sp2.poly([(x - 2, y + 2), (x, y - 5), (x + 2, y + 2)], hx('5fe0e8', 200))
     L2 = np.array(sp2.img)
     L3 = np.zeros((BH, BW, 4), np.uint8)
-    c3 = silhouette(61, 30, 40, hx('140f24'), spikes=0.9)
+    c3 = silhouette(61, BH - 14, 40, hx('140f24'), spikes=0.9)
     put(L3, c3[::-1])
     put(L3, silhouette(62, 214, 20, hx('140f24'), spikes=0.8))
     return [L0, L1, L2, L3]

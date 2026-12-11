@@ -156,8 +156,8 @@ object SaveSystem {
         try {
             val sw = StringWriter()
             val w = com.badlogic.gdx.utils.Json()
-            w.setWriter(JsonWriter(sw))
             w.setOutputType(JsonWriter.OutputType.json)
+            w.setWriter(sw)
             w.writeObjectStart()
             w.writeValue("v", 1)
             w.writeValue("stage", d.stage); w.writeValue("maxStage", d.maxStage); w.writeValue("level", d.level); w.writeValue("xp", d.xp)

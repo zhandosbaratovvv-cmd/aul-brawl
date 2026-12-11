@@ -56,14 +56,20 @@ object Backdrop {
             val tw = tex.width.toFloat()
             val th = tex.height.toFloat()
             if (i == 0) {
-                b.draw(tex, 0f, 0f, vw, vh, 0f, 1f, vw / tw, 0f)
+                b.draw(tex, 0f, 0f, vw, vh)
                 continue
             }
             val f = factors[i]
-            val u = (camX * f) / tw
             // vertical parallax: layers sink slightly as the camera rises
-            val y = -((camY - minY) * f * 0.25f).coerceIn(0f, th * 0.3f)
-            b.draw(tex, 0f, y, vw, th, u, 1f, u + vw / tw, 0f)
+            val baseY = if (biome == "cave" || biome == "castle") ((vh - th) / 2).coerceAtMost(0f) else 0f
+            val y = baseY - ((camY - minY) * f * 0.25f).coerceIn(0f, th * 0.15f)
+            // manual horizontal tiling (NPOT textures can't use GL_REPEAT on every GLES2 device)
+            val off = ((camX * f) % tw + tw) % tw
+            var x = -Math.round(off).toFloat()
+            while (x < vw) {
+                b.draw(tex, x, y, tw, th)
+                x += tw
+            }
         }
     }
 }

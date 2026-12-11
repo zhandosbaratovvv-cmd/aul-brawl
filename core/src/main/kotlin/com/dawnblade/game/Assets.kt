@@ -44,7 +44,7 @@ object Assets {
             bg[b] = (0..3).map { i ->
                 Texture(Gdx.files.internal("gfx/bg_${b}_$i.png")).apply {
                     setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest)
-                    setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.ClampToEdge)
+                    setWrap(Texture.TextureWrap.ClampToEdge, Texture.TextureWrap.ClampToEdge)
                 }
             }
         }
