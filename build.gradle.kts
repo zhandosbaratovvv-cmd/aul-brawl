@@ -13,8 +13,9 @@ allprojects {
 val generateAssets by tasks.registering(Exec::class) {
     group = "build"
     description = "Generate sprites, tiles, backgrounds, font, music and sound effects"
-    inputs.dir("tools")
-    outputs.dir("assets")
+    inputs.files(fileTree("tools") { exclude("**/__pycache__/**") })
+    outputs.dirs("assets/gfx", "assets/fonts", "assets/music", "assets/sfx", "android/res/drawable")
+    environment("PYTHONDONTWRITEBYTECODE", "1")
     workingDir = rootDir
     commandLine("python3", "tools/build_assets.py")
     onlyIf {

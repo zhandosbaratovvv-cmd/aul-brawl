@@ -1,0 +1,474 @@
+package com.dawnblade.game
+
+import com.badlogic.gdx.graphics.Color
+import com.badlogic.gdx.math.MathUtils
+import com.badlogic.gdx.math.Rectangle
+import kotlin.math.abs
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sign
+import kotlin.math.sin
+import kotlin.math.sqrt
+
+enum class Ai { SLIME, MELEE, ARCHER, BAT, SPIDER, KNIGHT, MAGE, GHOST }
+
+enum class EnemyType(val key: String, val anim: String, val ai: Ai, val hp: Float, val dmg: Float, val speed: Float, val w: Float, val h: Float,
+                     val xp: Int, val gold: Int, val blood: Color, val flying: Boolean = false, val heavy: Boolean = false) {
+    SLIME_F("slime_forest", "slime_forest", Ai.SLIME, 22f, 8f, 70f, 16f, 12f, 6, 4, Pal.slimeG),
+    SLIME_C("slime_cave", "slime_cave", Ai.SLIME, 24f, 9f, 75f, 16f, 12f, 7, 4, Pal.slimeB),
+    SLIME_K("slime_castle", "slime_castle", Ai.SLIME, 26f, 10f, 80f, 16f, 12f, 8, 5, Pal.slimeP),
+    GOBLIN("goblin", "goblin", Ai.MELEE, 34f, 11f, 52f, 11f, 18f, 9, 6, Pal.green),
+    ARCHER("archer", "archer", Ai.ARCHER, 26f, 9f, 40f, 10f, 20f, 10, 6, Pal.bone),
+    BAT_F("bat_forest", "bat_forest", Ai.BAT, 16f, 8f, 60f, 14f, 10f, 8, 4, Pal.blood, flying = true),
+    BAT_C("bat_cave", "bat_cave", Ai.BAT, 18f, 9f, 65f, 14f, 10f, 8, 4, Pal.blood, flying = true),
+    BAT_K("bat_castle", "bat_castle", Ai.BAT, 20f, 10f, 70f, 14f, 10f, 9, 5, Pal.blood, flying = true),
+    SPIDER("spider", "spider", Ai.SPIDER, 28f, 10f, 75f, 18f, 11f, 9, 6, Pal.magic),
+    KNIGHT("knight", "knight", Ai.KNIGHT, 72f, 14f, 34f, 13f, 24f, 18, 12, Pal.blood, heavy = true),
+    MAGE("mage", "mage", Ai.MAGE, 30f, 12f, 0f, 11f, 24f, 14, 10, Pal.magic),
+    GHOST("ghost", "ghost", Ai.GHOST, 32f, 11f, 42f, 14f, 16f, 12, 8, Pal.ghost, flying = true);
+
+    companion object {
+        fun byKey(k: String) = values().firstOrNull { it.key == k }
+    }
+}
+
+private var nextHitId = 1
+
+class Enemy(val world: World, val type: EnemyType, x: Float, y: Float) : Body(x, y, type.w, type.h), Damageable {
+    enum class S { IDLE, MOVE, WINDUP, ATTACK, RECOVER, HURT, DEAD, TELEPORT_OUT, TELEPORT_IN }
+
+    override val hitId = nextHitId++
+    var maxHp = type.hp * world.hpScale
+    var hp = maxHp
+    var s = S.IDLE
+    var st = 0f
+    var animT = 0f
+    var anim = "idle"
+    var flash = 0f
+    var hpShow = 0f
+    var removed = false
+    var cd = MathUtils.random(0.5f, 1.5f)
+    val homeX = x
+    val homeY = y
+    var phase = MathUtils.random(10f)
+    var casts = 0
+    var alpha = 1f
+    private var attackHit = false
+    private var aimX = 0f
+    private var aimY = 0f
+    private var deathFade = 0f
+    private var stuck = 0f
+
+    override val alive get() = s != S.DEAD
+    val player get() = world.player
+    val dxp get() = player.x - x
+    val dyp get() = player.cy - cy
+    val distP get() = sqrt(dxp * dxp + dyp * dyp)
+
+    init {
+        if (type.flying) { useGravity = false }
+        if (type.ai == Ai.GHOST) collides = false
+        facing = if (MathUtils.randomBoolean()) 1 else -1
+    }
+
+    fun goS(n: S) {
+        s = n; st = 0f; animT = 0f
+    }
+
+    override fun hitX(fromX: Float) = x - sign(x - fromX) * w * 0.3f
+    override fun hitY() = cy
+    override fun bloodColor() = type.blood
+    override fun isBlocking(fromX: Float): Boolean {
+        if (type.ai != Ai.KNIGHT || s == S.ATTACK || s == S.RECOVER || s == S.DEAD) return false
+        val fromFront = (fromX - x) * facing > 0
+        return fromFront
+    }
+
+    override fun takeHit(dmg: Float, knock: Float, fromX: Float) {
+        if (!alive) return
+        hp -= dmg
+        flash = 0.12f
+        hpShow = 3f
+        val dir = if (fromX < x) 1f else -1f
+        val k = if (type.heavy) knock * 0.35f else knock
+        if (!isBlocking(fromX)) {
+            vx = dir * k
+            if (!type.flying && onGround) vy = 60f
+            if (type.flying) vy = 30f
+        } else {
+            vx = dir * k
+            anim = "block"
+        }
+        if (hp <= 0f) { die(); return }
+        // stagger light enemies, interrupting windups
+        if (!type.heavy && s != S.TELEPORT_OUT && s != S.TELEPORT_IN && !isBlocking(fromX)) goS(S.HURT)
+        else if (type.ai == Ai.KNIGHT && s == S.RECOVER) st = max(0f, st - 0.1f)
+        facing = -dir.toInt()
+    }
+
+    private fun die() {
+        goS(S.DEAD)
+        Audio.play("enemy_die", 0.9f)
+        world.particles.burst(cx(), cy, 18, type.blood, 150f, 0.7f, 3f)
+        world.particles.burst(cx(), cy, 8, Pal.spark, 120f, 0.3f, 2f, 0f, true)
+        world.enemyKilled(this, x, y + h / 2, type.xp, type.gold, 0.17f + (if (type.heavy) 0.12f else 0f))
+        useGravity = !type.flying || type.ai == Ai.BAT
+        if (type.ai == Ai.BAT) { useGravity = true; collides = true }
+        vx *= 0.5f
+    }
+
+    private fun cx() = x
+
+    fun update(dt: Float) {
+        st += dt
+        animT += dt
+        flash = max(0f, flash - dt)
+        hpShow = max(0f, hpShow - dt)
+        cd -= dt
+        phase += dt
+        if (s == S.DEAD) {
+            vx *= 0.9f
+            if (useGravity || collides) world.move(this, dt)
+            val n = Assets.anim(animName("death")).size
+            if (animT * 10f >= n) {
+                deathFade += dt
+                if (deathFade > 0.6f) removed = true
+            }
+            return
+        }
+        // only think when near the camera to save work
+        val near = abs(dxp) < world.viewW * 0.75f + 80f
+        if (!near && s != S.HURT) {
+            if (!type.flying) { vx = 0f; world.move(this, dt) }
+            return
+        }
+        when (type.ai) {
+            Ai.SLIME -> slime(dt)
+            Ai.MELEE -> melee(dt)
+            Ai.ARCHER -> archer(dt)
+            Ai.BAT -> bat(dt)
+            Ai.SPIDER -> spider(dt)
+            Ai.KNIGHT -> knight(dt)
+            Ai.MAGE -> mage(dt)
+            Ai.GHOST -> ghost(dt)
+        }
+        if (s == S.HURT) {
+            vx *= 0.88f
+            anim = "hurt"
+            if (st > 0.22f) goS(S.MOVE)
+        }
+        world.move(this, dt)
+        // contact damage
+        if (s != S.HURT && contactDamage() && overlaps(player)) world.hurtPlayer(type.dmg * 0.8f, x)
+    }
+
+    private fun contactDamage() = when (type.ai) {
+        Ai.SLIME, Ai.BAT, Ai.SPIDER, Ai.GHOST -> true
+        else -> false
+    }
+
+    private fun groundAhead(dir: Int) = world.standable(x + dir * (w / 2 + 3f), y - 2f)
+    private fun wallAhead(dir: Int) = world.solidAt(x + dir * (w / 2 + 2f), y + 4f) || world.solidAt(x + dir * (w / 2 + 2f), y + h - 2f)
+    private fun sameLevel() = abs(player.y - y) < 40f
+
+    private fun patrol(speed: Float) {
+        if (!groundAhead(facing) || wallAhead(facing) || abs(x - homeX) > 64f && (x - homeX) * facing > 0) facing = -facing
+        vx = facing * speed
+        anim = "move"
+    }
+
+    private fun walkToward(dir: Int, speed: Float): Boolean {
+        facing = dir
+        if (onGround && (!groundAhead(dir) || wallAhead(dir))) { vx = 0f; anim = "idle"; return false }
+        vx = dir * speed
+        anim = "move"
+        return true
+    }
+
+    // -------------------------------------------------------------- behaviours
+    private fun slime(dt: Float) {
+        when (s) {
+            S.IDLE, S.MOVE -> {
+                if (onGround) {
+                    vx *= 0.8f
+                    anim = "idle"
+                    if (cd <= 0f) {
+                        facing = if (distP < 150f) sign(dxp).toInt().let { if (it == 0) 1 else it } else -facing
+                        goS(S.WINDUP)
+                    }
+                } else anim = "move"
+            }
+            S.WINDUP -> {
+                anim = "attack"
+                vx = 0f
+                if (st > 0.3f) {
+                    val chase = distP < 150f
+                    if (!groundAhead(facing) && !chase) facing = -facing
+                    vy = if (chase) 250f else 190f
+                    vx = facing * type.speed * (if (chase) 1.3f else 0.8f)
+                    goS(S.ATTACK)
+                }
+            }
+            S.ATTACK -> {
+                anim = "move"
+                if (onGround && st > 0.1f) {
+                    world.particles.burst(x, y, 5, type.blood, 50f, 0.3f, 2f, 200f, spread = 140f)
+                    cd = MathUtils.random(0.6f, 1.4f)
+                    goS(S.IDLE)
+                }
+            }
+            else -> {}
+        }
+    }
+
+    private fun melee(dt: Float) {
+        val range = 26f
+        when (s) {
+            S.IDLE, S.MOVE -> {
+                if (distP < 170f && sameLevel()) {
+                    val dir = sign(dxp).toInt().let { if (it == 0) facing else it }
+                    if (abs(dxp) < range && cd <= 0f) { facing = dir; vx = 0f; goS(S.WINDUP); Audio.play("swing", 0.4f, pitch = 0.7f) }
+                    else if (abs(dxp) > range - 6f) walkToward(dir, type.speed * 1.35f) else { vx = 0f; anim = "idle"; facing = dir }
+                } else patrol(type.speed * 0.6f)
+            }
+            S.WINDUP -> {
+                vx = 0f
+                anim = "attack"
+                animT = min(st, 0.4f) / 0.4f * 0.15f
+                if (st > 0.42f) { goS(S.ATTACK); attackHit = false; vx = facing * 70f }
+            }
+            S.ATTACK -> {
+                anim = "attack"
+                animT = 0.2f + st
+                vx *= 0.85f
+                if (!attackHit && st < 0.15f) {
+                    val hb = Rectangle(if (facing > 0) x else x - 26f, y, 26f, 22f)
+                    if (player.overlaps(hb)) { attackHit = true; world.hurtPlayer(type.dmg, x) }
+                }
+                if (st > 0.3f) { goS(S.RECOVER) }
+            }
+            S.RECOVER -> { vx = 0f; anim = "idle"; if (st > 0.55f) { cd = MathUtils.random(0.6f, 1.2f); goS(S.MOVE) } }
+            else -> {}
+        }
+    }
+
+    private fun archer(dt: Float) {
+        when (s) {
+            S.IDLE, S.MOVE -> {
+                val dir = sign(dxp).toInt().let { if (it == 0) facing else it }
+                val visible = distP < 240f && world.los(x, y + 15f, player.x, player.cy)
+                if (visible) {
+                    facing = dir
+                    when {
+                        abs(dxp) < 70f && cd > 0.3f -> { if (!walkToward(-dir, type.speed)) { vx = 0f; anim = "idle" }; facing = dir }
+                        cd <= 0f -> { vx = 0f; goS(S.WINDUP) }
+                        else -> { vx = 0f; anim = "idle" }
+                    }
+                } else patrol(type.speed * 0.5f)
+            }
+            S.WINDUP -> {
+                vx = 0f
+                anim = "attack"
+                facing = sign(dxp).toInt().let { if (it == 0) facing else it }
+                animT = min(st / 0.65f, 1f) * 0.35f
+                if (st > 0.65f) {
+                    val sx = x + facing * 8f
+                    val sy = y + 14f
+                    val t = (abs(player.x - sx) / 230f).coerceIn(0.2f, 1.2f)
+                    val vxA = (player.x - sx) / t
+                    val vyA = (player.cy - sy) / t + 0.5f * 260f * t
+                    val sp = sqrt(vxA * vxA + vyA * vyA)
+                    val scale = min(1f, 300f / sp)
+                    world.projectiles.add(Projectile.arrow(world, sx, sy, vxA * scale, vyA * scale, type.dmg))
+                    Audio.play("shoot", 0.7f)
+                    goS(S.RECOVER)
+                }
+            }
+            S.RECOVER -> { anim = "attack"; animT = 0.4f + st; if (st > 0.35f) { cd = MathUtils.random(1.6f, 2.4f); goS(S.MOVE) } }
+            else -> {}
+        }
+    }
+
+    private fun bat(dt: Float) {
+        when (s) {
+            S.IDLE, S.MOVE -> {
+                anim = "idle"
+                val engage = distP < 170f
+                val tx = if (engage) player.x - sign(dxp) * 40f else homeX + sin(phase * 0.8f) * 40f
+                val ty = if (engage) player.y + 50f else homeY + sin(phase * 1.7f) * 12f
+                vx += ((tx - x) * 2.2f - vx) * min(1f, dt * 3f)
+                vy += ((ty - y) * 2.2f + sin(phase * 6f) * 30f - vy) * min(1f, dt * 3f)
+                facing = if (abs(dxp) > 4) sign(dxp).toInt() else facing
+                if (engage && cd <= 0f && abs(dyp) < 90f) { goS(S.WINDUP); aimX = player.x; aimY = player.cy }
+            }
+            S.WINDUP -> {
+                anim = "attack"
+                vx *= 0.9f; vy = 20f
+                if (st > 0.35f) {
+                    val ang = atan2(aimY - cy, aimX - x)
+                    vx = cos(ang) * 190f; vy = sin(ang) * 190f
+                    goS(S.ATTACK)
+                    Audio.play("dash", 0.35f, pitch = 1.6f)
+                }
+            }
+            S.ATTACK -> {
+                anim = "attack"
+                if (st > 0.55f || hitWallX) { goS(S.RECOVER); vy = 120f }
+            }
+            S.RECOVER -> { anim = "idle"; vx *= 0.95f; vy *= 0.95f; if (st > 0.6f) { cd = MathUtils.random(1.8f, 2.8f); goS(S.MOVE) } }
+            else -> {}
+        }
+        if (s != S.DEAD) {
+            // keep bats out of solid tiles
+            if (world.solidAt(x, cy)) { vy = 80f; vx = -vx }
+        }
+    }
+
+    private fun spider(dt: Float) {
+        when (s) {
+            S.IDLE, S.MOVE -> {
+                if (distP < 190f && sameLevel()) {
+                    val dir = sign(dxp).toInt().let { if (it == 0) facing else it }
+                    if (abs(dxp) < 95f && cd <= 0f && onGround) { facing = dir; vx = 0f; goS(S.WINDUP) }
+                    else walkToward(dir, type.speed)
+                } else patrol(type.speed * 0.5f)
+            }
+            S.WINDUP -> {
+                anim = "attack"; animT = min(st, 0.3f) / 0.3f * 0.15f; vx = 0f
+                if (st > 0.32f) { vy = 230f; vx = facing * 165f; goS(S.ATTACK) }
+            }
+            S.ATTACK -> {
+                anim = "attack"; animT = 0.25f
+                if (onGround && st > 0.1f) { cd = MathUtils.random(1.2f, 2f); goS(S.RECOVER) }
+            }
+            S.RECOVER -> { vx *= 0.8f; anim = "idle"; if (st > 0.35f) goS(S.MOVE) }
+            else -> {}
+        }
+    }
+
+    private fun knight(dt: Float) {
+        when (s) {
+            S.IDLE, S.MOVE -> {
+                if (distP < 190f && sameLevel()) {
+                    val dir = sign(dxp).toInt().let { if (it == 0) facing else it }
+                    facing = dir
+                    if (abs(dxp) < 40f && cd <= 0f) { vx = 0f; goS(S.WINDUP) }
+                    else if (abs(dxp) > 30f) walkToward(dir, type.speed) else { vx = 0f; anim = "idle" }
+                } else patrol(type.speed * 0.6f)
+                if (anim == "block" && st < 0.2f) {} // keep block pose briefly
+            }
+            S.WINDUP -> {
+                vx = 0f; anim = "attack"; animT = min(st / 0.5f, 1f) * 0.15f
+                if (st > 0.5f) { goS(S.ATTACK); attackHit = false; vx = facing * 160f; Audio.play("swing_heavy", 0.6f, pitch = 0.8f) }
+            }
+            S.ATTACK -> {
+                anim = "attack"; animT = 0.2f + st * 1.2f
+                vx *= 0.9f
+                if (!attackHit) {
+                    val hb = Rectangle(if (facing > 0) x else x - 32f, y, 32f, 26f)
+                    if (player.overlaps(hb)) { attackHit = true; world.hurtPlayer(type.dmg, x, 200f) }
+                }
+                if (st > 0.3f) goS(S.RECOVER)
+            }
+            S.RECOVER -> { vx = 0f; anim = "idle"; if (st > 0.8f) { cd = MathUtils.random(0.8f, 1.5f); goS(S.MOVE) } }
+            else -> {}
+        }
+    }
+
+    private fun mage(dt: Float) {
+        vx = 0f
+        when (s) {
+            S.IDLE, S.MOVE -> {
+                anim = "idle"
+                facing = sign(dxp).toInt().let { if (it == 0) facing else it }
+                if (distP < 55f && cd < 1f) { goS(S.TELEPORT_OUT); Audio.play("teleport", 0.6f) }
+                else if (distP < 250f && cd <= 0f && world.los(x, y + 18f, player.x, player.cy)) goS(S.WINDUP)
+            }
+            S.WINDUP -> {
+                anim = "attack"; animT = min(st / 0.6f, 1f) * 0.3f
+                if (MathUtils.randomBoolean(0.5f)) world.particles.spawn(x + facing * 4f + MathUtils.random(-3f, 3f), y + 32f, 0f, 20f, 0.4f, 2f, Pal.magic, 0f, true)
+                if (st > 0.6f) {
+                    val ang = atan2(player.cy - (y + 26f), player.x - x)
+                    world.projectiles.add(Projectile.orb(world, x + facing * 6f, y + 26f, cos(ang) * 95f, sin(ang) * 95f, type.dmg))
+                    Audio.play("magic", 0.7f)
+                    casts++
+                    goS(S.RECOVER)
+                }
+            }
+            S.RECOVER -> {
+                anim = "attack"; animT = 0.3f + st
+                if (st > 0.4f) {
+                    cd = MathUtils.random(1.8f, 2.6f)
+                    if (casts >= 2) { casts = 0; goS(S.TELEPORT_OUT); Audio.play("teleport", 0.6f) } else goS(S.MOVE)
+                }
+            }
+            S.TELEPORT_OUT -> {
+                anim = "teleport"
+                if (st > 0.4f) {
+                    // pick a new standable spot near the player
+                    for (i in 0 until 12) {
+                        val nx = player.x + MathUtils.random(70f, 140f) * (if (MathUtils.randomBoolean()) 1 else -1)
+                        val ty = ((player.y + 40f) / Tile.SIZE).toInt()
+                        var found = -1
+                        for (yy in ty downTo max(0, ty - 8)) {
+                            if (world.standable(nx, yy * Tile.SIZE + 1f) && !world.solidAt(nx, (yy + 1) * Tile.SIZE + 2f) && !world.solidAt(nx, (yy + 2) * Tile.SIZE + 2f)) { found = yy; break }
+                        }
+                        if (found >= 0) { x = nx; y = (found + 1) * Tile.SIZE; break }
+                    }
+                    world.particles.burst(x, y + 16f, 14, Pal.magic, 90f, 0.5f, 2f, 0f, true)
+                    goS(S.TELEPORT_IN)
+                }
+            }
+            S.TELEPORT_IN -> { anim = "teleport"; if (st > 0.35f) { cd = 0.8f; goS(S.MOVE) } }
+            else -> {}
+        }
+    }
+
+    private fun ghost(dt: Float) {
+        alpha = 0.75f + 0.2f * sin(phase * 3f)
+        when (s) {
+            S.IDLE, S.MOVE -> {
+                anim = "idle"
+                if (distP < 220f) {
+                    val ang = atan2(dyp, dxp)
+                    vx += (cos(ang) * type.speed - vx) * min(1f, dt * 2f)
+                    vy += (sin(ang) * type.speed + sin(phase * 2.5f) * 20f - vy) * min(1f, dt * 2f)
+                    facing = sign(dxp).toInt().let { if (it == 0) facing else it }
+                    if (distP < 60f && cd <= 0f) { goS(S.WINDUP); aimX = player.x; aimY = player.cy }
+                } else {
+                    vx = sin(phase) * 15f; vy = sin(phase * 1.3f) * 10f
+                }
+            }
+            S.WINDUP -> { anim = "attack"; animT = min(st / 0.35f, 1f) * 0.15f; vx *= 0.85f; vy *= 0.85f; if (st > 0.35f) {
+                val ang = atan2(aimY - cy, aimX - x); vx = cos(ang) * 150f; vy = sin(ang) * 150f; goS(S.ATTACK) } }
+            S.ATTACK -> { anim = "attack"; animT = 0.2f + st; if (st > 0.4f) { cd = MathUtils.random(1.5f, 2.5f); goS(S.RECOVER) } }
+            S.RECOVER -> { anim = "idle"; vx *= 0.93f; vy *= 0.93f; if (st > 0.5f) goS(S.MOVE) }
+            else -> {}
+        }
+    }
+
+    fun animName(a: String): String {
+        val n = "${type.anim}_$a"
+        return if (Assets.has(n)) n else "${type.anim}_idle"
+    }
+
+    fun currentFrame(): Frame {
+        val name = animName(if (s == S.DEAD) "death" else anim)
+        val frames = Assets.anim(name)
+        val fps = when {
+            s == S.DEAD -> 10f
+            anim == "move" -> 9f
+            anim == "attack" -> 14f
+            else -> 7f
+        }
+        val loop = s != S.DEAD && anim != "attack" && anim != "teleport"
+        var i = (animT * fps).toInt()
+        if (anim == "teleport" && s == S.TELEPORT_IN) i = frames.size - 1 - min(i, frames.size - 1)
+        i = if (loop) i % frames.size else min(i, frames.size - 1)
+        return frames[i]
+    }
+
+    val drawAlpha get() = if (s == S.DEAD) (1f - deathFade / 0.6f).coerceIn(0f, 1f) * alpha else alpha
+}

@@ -1,0 +1,514 @@
+package com.dawnblade.game
+
+import com.badlogic.gdx.Gdx
+import com.badlogic.gdx.graphics.Color
+import com.badlogic.gdx.math.MathUtils
+import com.badlogic.gdx.utils.Align
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.math.sin
+
+private val TITLE_C = Color.valueOf("ffe9b0")
+private val DIM_C = Color.valueOf("a898b8")
+private val GOLD_C = Color.valueOf("ffd84a")
+
+/** Draws a strip of ground tiles + optional props in a static "diorama" (menu & camp). */
+private fun drawGroundStrip(game: DawnbladeGame, biome: String, scroll: Float, rows: Int = 2) {
+    val b = game.batch
+    val v = game.view
+    val top = Assets.anim("tile_${biome}_top")
+    val mid = Assets.anim("tile_${biome}_mid")
+    val off = -(scroll % Tile.SIZE)
+    val first = (scroll / Tile.SIZE).toInt()
+    var i = 0
+    var x = off
+    while (x < v.w + 16) {
+        val h = ((first + i) * 7349) and 0x7fffffff
+        for (r in 0 until rows) {
+            val reg = if (r == rows - 1) top[h % top.size] else mid[(h + r) % mid.size]
+            b.draw(reg.region, Math.round(x).toFloat(), r * Tile.SIZE)
+        }
+        x += Tile.SIZE; i++
+    }
+}
+
+// =====================================================================================================================
+class MenuScene(game: DawnbladeGame) : Scene(game) {
+    private var t = 0f
+    private val particles = Particles(200)
+    private val settings = SettingsPanel()
+    private var confirmNew = false
+    private val hasSave = SaveSystem.hasSave()
+
+    override fun show() {
+        Audio.playMusic("menu", 2f)
+        Audio.playAmbience(null)
+    }
+
+    override fun render(dt: Float) {
+        t += dt
+        val v = game.view
+        val scroll = t * 32f
+        batch.begin()
+        Backdrop.draw(batch, v, "camp", scroll, v.h / 2)
+        batch.projectionMatrix = v.screenCam.combined
+        drawGroundStrip(game, "forest", scroll)
+        // the hero runs towards adventure
+        val hf = Assets.anim("hero_run")
+        Draw.frame(batch, hf[((t * 12).toInt()) % hf.size], v.w * 0.28f, 32f)
+        if (MathUtils.randomBoolean(0.25f)) particles.spawn(v.w * 0.28f - 6, 33f, -40f, 20f, 0.4f, 2f, Pal.dust, 60f)
+        if (MathUtils.randomBoolean(0.08f)) particles.spawn(MathUtils.random(v.w), MathUtils.random(30f, v.h * 0.7f), MathUtils.random(-8f, 8f), MathUtils.random(4f, 12f), 4f, 2f, Color.valueOf("ffe68a"), 0f, true)
+        particles.update(dt)
+        Draw.additive(batch) { particles.draw(batch, true) }
+        particles.draw(batch, false)
+        batch.end()
+
+        batch.projectionMatrix = ui.cam.combined
+        batch.begin()
+        val logo = Assets.frame("logo")
+        val ls = if (ui.w > 520) 2f else 1.5f
+        val lw = logo.w * ls
+        val ly = ui.h - 30f - logo.h * ls + sin(t * 1.6f) * 3f
+        Draw.additive(batch) {
+            batch.setColor(1f, 0.7f, 0.3f, 0.35f + 0.1f * sin(t * 2f))
+            batch.draw(Assets.frame("fx_glow").region, ui.w / 2 - lw * 0.65f, ly - 30f, lw * 1.3f, logo.h * ls + 60f)
+            batch.color = Color.WHITE
+        }
+        batch.draw(logo.region, ui.w / 2 - lw / 2, ly, lw, logo.h * ls)
+        ui.text("Пиксельная action-RPG", 0f, ly - 6f, TITLE_C, align = Align.center, width = ui.w)
+
+        val bw = 190f
+        val bx = ui.w / 2 - bw / 2
+        var by = ly - 56f
+        val interactive = !settings.open && !confirmNew
+        if (interactive) {
+            if (hasSave) {
+                val d = game.data
+                if (ui.button("continue", bx, by, bw, 30f, "Продолжить", "ui_button_green", "ui_play", big = true)) {
+                    game.data = SaveSystem.load() ?: game.data
+                    game.go { CampScene(game) }
+                }
+                ui.text("Этап ${d.stage} · Ур. героя ${d.level} · ${d.gold} зол.", 0f, by - 6f, DIM_C, align = Align.center, width = ui.w)
+                by -= 50f
+            }
+            if (ui.button("new", bx, by, bw, 28f, "Новая игра", if (hasSave) "ui_button" else "ui_button_green", big = !hasSave)) {
+                if (hasSave) confirmNew = true else startNew()
+            }
+            by -= 36f
+            if (ui.button("settings", bx, by, bw, 26f, "Настройки", "ui_button_blue", "ui_gear")) settings.open = true
+            if (ui.back) Gdx.app.exit()
+        }
+        ui.text("v1.0 · вся графика и музыка сгенерированы кодом", 6f, 12f, Color(1f, 1f, 1f, 0.45f))
+        if (confirmNew) {
+            ui.dim(0.6f)
+            val w = 320f; val h = 130f; val x = (ui.w - w) / 2; val y = (ui.h - h) / 2
+            ui.panel(x, y, w, h)
+            ui.text("Начать заново?", x, y + h - 14, TITLE_C, big = true, align = Align.center, width = w)
+            ui.text("Текущий прогресс будет удалён.", x, y + h - 44, Color.WHITE, align = Align.center, width = w)
+            if (ui.button("yes", x + 16, y + 14, w / 2 - 24, 28f, "Да", "ui_button_red")) { confirmNew = false; startNew() }
+            if (ui.button("no", x + w / 2 + 8, y + 14, w / 2 - 24, 28f, "Нет", "ui_button_green") || ui.back) confirmNew = false
+        }
+        settings.draw(ui)
+        batch.end()
+    }
+
+    private fun startNew() {
+        game.data = PlayerData().also { it.newGame() }
+        SaveSystem.save(game.data)
+        game.go { GameScene(game, 1) }
+    }
+}
+
+// =====================================================================================================================
+class CampScene(game: DawnbladeGame, private val debugOpen: String? = null) : Scene(game) {
+    private var t = 0f
+    private val particles = Particles(300)
+    private val items = ItemPanel(game)
+    private val shop = ShopPanel(game)
+    private val perks = PerkPanel(game)
+    private val settings = SettingsPanel()
+    private var toast = ""
+    private var toastT = 0f
+
+    override fun show() {
+        shop.restock()
+        Audio.playMusic("camp", 2f)
+        Audio.playAmbience("forest")
+        SaveSystem.save(data)
+        perks.openIfPending()
+        when (debugOpen) {
+            "shop" -> shop.open = true
+            "inv" -> items.show(ItemPanel.Mode.INVENTORY)
+            "sell" -> items.show(ItemPanel.Mode.SELL)
+            "smith" -> items.show(ItemPanel.Mode.SMITH)
+        }
+        if (debugOpen != null && debugOpen != "perk") {
+            data.inventory.firstOrNull()?.let { if (debugOpen == "shop") shop.sel = data.shop.firstOrNull() else items.sel = it }
+        }
+        val save = { SaveSystem.save(data) }
+        items.onChanged = save
+        shop.onChanged = save
+        perks.onChanged = save
+    }
+
+    private val overlayOpen get() = items.open || shop.open || perks.open || settings.open
+
+    override fun render(dt: Float) {
+        t += dt
+        val v = game.view
+        val cx = v.w / 2
+        batch.begin()
+        Backdrop.draw(batch, v, "camp", 40f + t * 2f, v.h / 2)
+        batch.projectionMatrix = v.screenCam.combined
+        drawGroundStrip(game, "forest", 0f)
+        val gy = 32f
+        Draw.frame(batch, Assets.frame("camp_tent"), cx - 125f, gy)
+        Draw.frame(batch, Assets.frame("camp_cart"), cx + 92f, gy)
+        Draw.frame(batch, Assets.frame("camp_anvil"), cx + 150f, gy)
+        val fire = Assets.anim("camp_fire")
+        Draw.frame(batch, fire[((t * 10).toInt()) % fire.size], cx - 30f, gy - 2f)
+        val mf = Assets.anim("camp_merchant")
+        Draw.frame(batch, mf[((t * 3).toInt()) % mf.size], cx + 55f, gy, flip = true)
+        val hf = Assets.anim("hero_idle")
+        Draw.frame(batch, hf[((t * 5).toInt()) % hf.size], cx - 62f, gy)
+        Draw.frame(batch, Assets.frame("chest"), cx - 165f, gy)
+        if (MathUtils.randomBoolean(0.35f)) particles.spawn(cx - 30f + MathUtils.random(-5f, 5f), gy + 12f, MathUtils.random(-10f, 10f), MathUtils.random(30f, 60f), 1.2f, 2f, Pal.ember, -10f, true)
+        if (MathUtils.randomBoolean(0.05f)) particles.spawn(MathUtils.random(v.w), MathUtils.random(40f, v.h * 0.8f), MathUtils.random(-6f, 6f), MathUtils.random(3f, 9f), 4f, 2f, Color.valueOf("ffe68a"), 0f, true)
+        particles.update(dt)
+        Draw.additive(batch) {
+            val fl = 0.85f + 0.15f * sin(t * 11f) * sin(t * 7.3f)
+            batch.setColor(1f, 0.55f, 0.2f, 0.55f * fl)
+            batch.draw(Assets.frame("fx_glow").region, cx - 30f - 70f, gy - 50f, 140f, 120f)
+            particles.draw(batch, true)
+            batch.color = Color.WHITE
+        }
+        batch.end()
+
+        // ------------------------------------------------------------- UI
+        batch.projectionMatrix = ui.cam.combined
+        batch.begin()
+        val d = data
+        val st = d.stats()
+        // top bar
+        ui.panel(6f, ui.h - 46f, 250f, 40f, dark = true)
+        ui.text("Ур. ${d.level}", 14f, ui.h - 13f, TITLE_C, big = true)
+        ui.bar(70f, ui.h - 22f, 176f, 5f, d.xp / d.xpToNext().toFloat(), Color.valueOf("7fc8ff"))
+        ui.text("Опыт ${d.xp}/${d.xpToNext()}", 70f, ui.h - 30f, DIM_C)
+        ui.icon("ui_gold", 260f + 4f, ui.h - 26f, 16f)
+        ui.text("${d.gold}", 282f, ui.h - 14f, GOLD_C, big = true)
+        ui.icon("icon_potion", 350f, ui.h - 28f, 16f)
+        ui.text("${d.potions}/${d.maxPotions()}", 368f, ui.h - 14f, Color.WHITE, big = true)
+        ui.text("Лагерь путника", 0f, ui.h - 54f, TITLE_C, big = true, align = Align.center, width = ui.w)
+        // next stage card
+        val lvTitle = LevelPreview.title(d.stage)
+        val boss = d.stage % 5 == 0
+        ui.panel(ui.w / 2 - 140f, ui.h - 122f, 280f, 44f, dark = true)
+        ui.text("Следующий этап ${d.stage}", ui.w / 2 - 140f, ui.h - 86f, DIM_C, align = Align.center, width = 280f)
+        ui.text(lvTitle, ui.w / 2 - 140f, ui.h - 100f, if (boss) Color.valueOf("ff7a6e") else Color.WHITE, align = Align.center, width = 280f)
+        if (boss) ui.text("Впереди босс! Запаситесь зельями.", ui.w / 2 - 140f, ui.h - 112f, Color.valueOf("ffb02e"), align = Align.center, width = 280f)
+        ui.text("Урон в сек.: ~${st.avgDps.roundToInt()}   Здоровье: ${st.maxHp.roundToInt()}", 0f, ui.h - 134f, DIM_C, align = Align.center, width = ui.w)
+
+        if (!overlayOpen) {
+            if (ui.button("menu", ui.w - 30f, ui.h - 30f, 24f, 24f, icon = "ui_home", style = "ui_button_gray")) { SaveSystem.save(d); game.go { MenuScene(game) } }
+            if (ui.button("cset", ui.w - 58f, ui.h - 30f, 24f, 24f, icon = "ui_gear", style = "ui_button_gray")) settings.open = true
+            val bw = min(130f, (ui.w - 40f) / 5f)
+            val by = 8f
+            var bx = (ui.w - (bw * 5 + 4 * 6)) / 2
+            if (ui.button("buy", bx, by, bw, 30f, "Купить", "ui_button_blue", "ui_gold")) { shop.open = true; shop.sel = null }
+            bx += bw + 6
+            if (ui.button("sellb", bx, by, bw, 30f, "Продать", "ui_button_blue", "ui_bag")) items.show(ItemPanel.Mode.SELL)
+            bx += bw + 6
+            if (ui.button("smith", bx, by, bw, 30f, "Кузнец", "ui_button_blue", "ui_anvil")) items.show(ItemPanel.Mode.SMITH)
+            bx += bw + 6
+            if (ui.button("gear", bx, by, bw, 30f, "Снаряжение", "ui_button_blue", "ui_shield")) items.show(ItemPanel.Mode.INVENTORY)
+            bx += bw + 6
+            val pulse = 0.85f + 0.15f * sin(t * 4f)
+            if (ui.button("go", bx, by, bw, 30f, "В путь!", "ui_button_green", "ui_play", textColor = Color(1f, 1f, pulse, 1f), big = true)) {
+                SaveSystem.save(d)
+                game.go { GameScene(game, d.stage) }
+            }
+            // tap the merchant / anvil in the scene
+            val scale = game.view.scale / ui.scale
+            if (ui.zone("merchant_zone", (cx + 35f) * scale, 32f * scale, 70f * scale, 50f * scale)) { shop.open = true }
+            if (ui.zone("anvil_zone", (cx + 135f) * scale, 32f * scale, 30f * scale, 30f * scale)) items.show(ItemPanel.Mode.SMITH)
+            val newCount = d.inventory.count { it.isNew }
+            if (newCount > 0) ui.text("Новых предметов: $newCount", 0f, 52f, GOLD_C, align = Align.center, width = ui.w)
+            if (ui.back) { SaveSystem.save(d); game.go { MenuScene(game) } }
+        }
+        items.draw(ui)
+        shop.draw(ui)
+        perks.draw(ui)
+        settings.draw(ui)
+        if (toastT > 0f) { toastT -= dt; ui.text(toast, 0f, 70f, GOLD_C, align = Align.center, width = ui.w) }
+        batch.end()
+    }
+}
+
+object DebugLog {
+    fun log(s: String) = Gdx.app.log("DB", s)
+}
+
+object LevelPreview {
+    fun title(stage: Int): String {
+        val b = Biome.of(stage)
+        val loop = (stage - 1) / 15
+        val base = if (stage % 5 == 0) "${b.title}: логово босса" else "${b.title} — ${(stage - 1) % 5 + 1}"
+        return if (loop > 0) "$base  (НГ+$loop)" else base
+    }
+}
+
+// =====================================================================================================================
+class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents {
+    val world = World(game.data, stage, this)
+    private val renderer = WorldRenderer(world, game.view)
+    private val controls = Controls()
+    private val touch = TouchControls(game.ui)
+    private val items = ItemPanel(game).apply { inField = true }
+    private val perks = PerkPanel(game)
+    private val settings = SettingsPanel()
+    private var paused = false
+    private var completeT = -1f
+    private var deathT = -1f
+    private var goldLost = 0
+    private var bannerT = 3.5f
+    private var bossBanner = ""
+    private var bossBannerT = 0f
+    private val msgs = ArrayList<Triple<String, Color, Float>>()
+    private val tmp = FloatArray(2)
+    private var t = 0f
+    private var autoPerkT = 0f
+
+    init {
+        items.onChanged = { world.refreshStats() }
+        perks.onChanged = { world.refreshStats() }
+        if (game.dbgBot) touch.bot = { c -> bot(c) }
+    }
+
+    override fun show() {
+        Audio.playMusic(world.level.biome.key, 2f)
+        Audio.playAmbience(world.level.biome.key)
+        touch.reset()
+    }
+
+    override fun pause() {
+        if (completeT < 0 && deathT < 0) paused = true
+    }
+
+    private val overlay get() = paused || items.open || perks.open || settings.open || completeT >= 0f || deathT >= 0f
+
+    override fun render(dt: Float) {
+        t += dt
+        if (!overlay) {
+            touch.poll(controls)
+            world.update(dt, controls)
+            controls.clearEdges()
+            if (game.dbgGod) world.player.hp = world.stats.maxHp
+            if (game.data.pendingLevelUps > 0 && !world.player.dead) {
+                autoPerkT += dt
+                if (autoPerkT > 0.7f) { perks.openIfPending(); autoPerkT = 0f }
+            }
+        } else {
+            touch.reset()
+            // keep particles & juice alive behind overlays
+            world.particles.update(dt * 0.3f)
+        }
+        if (completeT >= 0f) completeT += dt
+        if (deathT >= 0f) deathT += dt
+        if (game.dbgBot && perks.open && t % 1f < dt) perks.pick(0)
+        if (game.dbgBot && completeT > 2f) { DebugLog.log("COMPLETE stage=$stage t=$t kills=${world.kills} lvl=${game.data.level} gold=${game.data.gold}"); completeT = -100f }
+        if (game.dbgBot && deathT > 1f) { DebugLog.log("DIED stage=$stage t=$t x=${world.player.x}"); deathT = -100f }
+        renderer.render(batch)
+        drawUi(dt)
+    }
+
+    private fun drawUi(dt: Float) {
+        batch.projectionMatrix = ui.cam.combined
+        batch.begin()
+        // floating damage numbers
+        for (ft in world.texts) {
+            game.view.worldToUi(ft.x, ft.y, ui, tmp)
+            val c = ft.color
+            ui.text(ft.text, tmp[0] - 40f, tmp[1], Color(c.r, c.g, c.b, ft.alpha), big = ft.big, scl = if (ft.big) ft.pop else 1f, align = Align.center, width = 80f)
+        }
+        hud(dt)
+        if (!overlay && !world.player.dead) touch.draw()
+        if (paused && !items.open && !settings.open) pauseMenu()
+        items.draw(ui)
+        perks.draw(ui)
+        settings.draw(ui)
+        if (completeT >= 0.8f) completePanel()
+        if (deathT >= 0.3f) deathPanel()
+        if (ui.back && !items.open && !settings.open && !perks.open && completeT < 0 && deathT < 0) paused = !paused
+        batch.end()
+    }
+
+    private fun hud(dt: Float) {
+        val p = world.player
+        val st = world.stats
+        val d = game.data
+        // health & xp
+        ui.icon("ui_heart", 8f, ui.h - 24f, 16f)
+        ui.bar(28f, ui.h - 21f, 130f, 9f, p.hp / st.maxHp, if (p.hp / st.maxHp < 0.3f) Color.valueOf("ff3a4a") else Color.valueOf("e8434f"))
+        ui.text("${p.hp.roundToInt()}/${st.maxHp.roundToInt()}", 28f, ui.h - 12f, Color.WHITE, width = 130f, align = Align.center)
+        ui.bar(28f, ui.h - 29f, 130f, 3f, d.xp / d.xpToNext().toFloat(), Color.valueOf("7fc8ff"))
+        ui.text("Ур.${d.level}", 162f, ui.h - 12f, TITLE_C)
+        ui.icon("ui_gold", 8f, ui.h - 46f, 12f)
+        ui.text("${d.gold}", 24f, ui.h - 36f, GOLD_C)
+        // pause / bag / potion
+        if (!overlay) {
+            if (ui.button("pause", ui.w - 32f, ui.h - 32f, 26f, 26f, icon = "ui_pause", style = "ui_button_gray")) paused = true
+            if (ui.button("bag", ui.w - 64f, ui.h - 32f, 26f, 26f, icon = "ui_bag", style = "ui_button_gray")) items.show(ItemPanel.Mode.INVENTORY)
+            if (ui.button("potion", ui.w - 108f, ui.h - 32f, 38f, 26f, "${d.potions}", "ui_button_red", "icon_potion", enabled = d.potions > 0)) world.usePotion()
+            if (d.inventory.any { it.isNew }) ui.rect(ui.w - 42f, ui.h - 12f, 4f, 4f, Color.valueOf("ffe14d"))
+        }
+        touch.specialFrac = 1f - p.specialCd / max(0.1f, p.specialMax)
+        // stage banner
+        if (bannerT > 0f) {
+            bannerT -= dt
+            val a = min(1f, bannerT)
+            ui.text(world.level.title.let { if (world.loop > 0) "$it (НГ+${world.loop})" else it }, 0f, ui.h - 60f, Color(1f, 0.92f, 0.7f, a), big = true, align = Align.center, width = ui.w)
+            ui.text("Этап $stage", 0f, ui.h - 80f, Color(0.8f, 0.75f, 0.9f, a), align = Align.center, width = ui.w)
+        }
+        // boss bar
+        world.boss?.let { b ->
+            if (world.bossStarted && !b.dead) {
+                val bw = min(300f, ui.w - 300f)
+                val bx = (ui.w - bw) / 2
+                ui.text(b.title + if (b.phase > 1) "  · фаза ${b.phase}" else "", bx, ui.h - 40f, Color.valueOf("ffb0a0"), width = bw, align = Align.center)
+                ui.bar(bx, ui.h - 62f, bw, 8f, b.hp / b.maxHp, Color.valueOf("c8283c"))
+                for (ph in listOf(0.66f, 0.33f)) ui.rect(bx + bw * ph, ui.h - 62f, 1f, 8f, Color(0f, 0f, 0f, 0.7f))
+            }
+        }
+        if (bossBannerT > 0f) {
+            bossBannerT -= dt
+            val a = min(1f, bossBannerT)
+            val s = 1f + max(0f, bossBannerT - 2.2f) * 0.6f
+            ui.text(bossBanner, 0f, ui.h / 2 + 40f, Color(1f, 0.4f, 0.35f, a), big = true, scl = s.coerceAtMost(2f), align = Align.center, width = ui.w)
+        }
+        // pickup messages
+        var my = ui.h - 64f
+        val it = msgs.listIterator()
+        while (it.hasNext()) {
+            val (txt, c, tt) = it.next()
+            val nt = tt - dt
+            if (nt <= 0f) { it.remove(); continue }
+            it.set(Triple(txt, c, nt))
+            ui.text(txt, 8f, my, Color(c.r, c.g, c.b, min(1f, nt)))
+            my -= 12f
+        }
+        if (d.pendingLevelUps > 0 && !perks.open) ui.text("Новый уровень!", 0f, ui.h - 100f, GOLD_C, big = true, align = Align.center, width = ui.w)
+    }
+
+    private fun pauseMenu() {
+        ui.dim(0.6f)
+        val w = 240f; val h = 232f; val x = (ui.w - w) / 2; val y = (ui.h - h) / 2
+        ui.panel(x, y, w, h)
+        ui.text("Пауза", x, y + h - 12, TITLE_C, big = true, align = Align.center, width = w)
+        var by = y + h - 64f
+        if (ui.button("resume", x + 20, by, w - 40, 28f, "Продолжить", "ui_button_green", "ui_play")) { paused = false; touch.reset() }
+        by -= 36f
+        if (ui.button("p_gear", x + 20, by, w - 40, 26f, "Снаряжение", "ui_button_blue", "ui_bag")) items.show(ItemPanel.Mode.INVENTORY)
+        by -= 34f
+        if (ui.button("p_set", x + 20, by, w - 40, 26f, "Настройки", "ui_button_blue", "ui_gear")) settings.open = true
+        by -= 34f
+        if (ui.button("p_camp", x + 20, by, w - 40, 26f, "Вернуться в лагерь", "ui_button", "ui_home")) {
+            SaveSystem.save(game.data); game.go { CampScene(game) }
+        }
+        by -= 34f
+        if (ui.button("p_menu", x + 20, by, w - 40, 26f, "Главное меню", "ui_button_gray")) {
+            SaveSystem.save(game.data); game.go { MenuScene(game) }
+        }
+    }
+
+    private fun completePanel() {
+        ui.dim(min(0.6f, (completeT - 0.8f) * 2f))
+        val w = 320f; val h = 200f; val x = (ui.w - w) / 2; val y = (ui.h - h) / 2
+        ui.panel(x, y, w, h)
+        val finalWin = stage % 15 == 0
+        ui.text(if (finalWin) "Король-Лич повержен!" else if (world.level.isBoss) "Босс повержен!" else "Этап пройден!", x, y + h - 12, TITLE_C, big = true, align = Align.center, width = w)
+        var ly = y + h - 44f
+        ui.text("Врагов побеждено: ${world.kills}", x + 30, ly, Color.WHITE); ly -= 14f
+        ui.text("Золота собрано: ${world.goldEarned}", x + 30, ly, GOLD_C); ly -= 14f
+        ui.text("Предметов найдено: ${world.itemsFound}", x + 30, ly, Color.valueOf("9fd8ff")); ly -= 14f
+        if (finalWin) ui.text("Мир спасён... но тьма возвращается сильнее. Впереди Новая игра+ с лучшей добычей!", x + 20, ly - 2, Color.valueOf("ffb02e"), width = w - 40, wrap = true)
+        if (completeT > 1.3f && ui.button("to_camp", x + 40, y + 14, w - 80, 30f, "В лагерь", "ui_button_green", "ui_play", big = true)) game.go { CampScene(game) }
+    }
+
+    private fun deathPanel() {
+        ui.dim(min(0.65f, deathT))
+        val w = 300f; val h = 160f; val x = (ui.w - w) / 2; val y = (ui.h - h) / 2
+        ui.panel(x, y, w, h)
+        ui.text("Вы пали...", x, y + h - 12, Color.valueOf("ff7a6e"), big = true, align = Align.center, width = w)
+        ui.text("Вы потеряли $goldLost золота, но сохранили\nвсё снаряжение и опыт.", x + 14, y + h - 46, Color.WHITE, width = w - 28, align = Align.center, wrap = true)
+        if (deathT > 0.9f && ui.button("death_camp", x + 30, y + 16, w - 60, 30f, "Вернуться в лагерь", "ui_button_green", "ui_home", big = true)) game.go { CampScene(game) }
+    }
+
+    // ------------------------------------------------------------------ events
+    override fun onLevelComplete() {
+        completeT = 0f
+        val d = game.data
+        d.stage = stage + 1
+        d.maxStage = max(d.maxStage, d.stage)
+        SaveSystem.save(d)
+    }
+
+    override fun onPlayerDied() {
+        deathT = 0f
+        val d = game.data
+        goldLost = (d.gold * 0.2f).roundToInt()
+        d.gold -= goldLost
+        d.deaths++
+        SaveSystem.save(d)
+        Audio.playMusic("camp", 3f)
+    }
+
+    override fun onLevelUp() {
+        msgs.add(0, Triple("Уровень повышен! Ур. ${game.data.level}", GOLD_C, 3f))
+        world.refreshStats()
+    }
+
+    override fun onBossStart(name: String) {
+        Audio.playMusic("boss", 1.2f)
+        bossBanner = name
+        bossBannerT = 3f
+    }
+
+    override fun onBossDefeated() {
+        Audio.playMusic(world.level.biome.key, 3f)
+        msgs.add(0, Triple("Портал открыт! Соберите добычу.", Color.valueOf("7ff0ff"), 5f))
+    }
+
+    override fun onMessage(text: String, color: Color) {
+        val i = msgs.indexOfFirst { it.first == text }
+        if (i >= 0) { msgs[i] = Triple(text, color, 3f); return }
+        msgs.add(0, Triple(text, color, 3f))
+        while (msgs.size > 6) msgs.removeAt(msgs.size - 1)
+    }
+
+    // ------------------------------------------------------------------ test bot (desktop only)
+    private var botJumpT = 0f
+    private var botLogT = 0f
+    private fun bot(c: Controls) {
+        val p = world.player
+        botLogT += 1f / 60f
+        if (botLogT > 5f) { botLogT = 0f; DebugLog.log("t=${t.toInt()} x=${p.x.toInt()}/${world.level.pixelW.toInt()} y=${p.y.toInt()} hp=${p.hp.toInt()} enemies=${world.enemies.size} fps=${Gdx.graphics.framesPerSecond}") }
+        c.moveX = 1f
+        botJumpT -= 1f / 60f
+        val near = world.enemies.firstOrNull { it.alive && abs(it.x - p.x) < 45f && abs(it.cy - p.cy) < 40f }
+        val bossNear = world.boss?.let { world.bossStarted && !it.dead && abs(it.x - p.x) < 60f } ?: false
+        if (near != null || bossNear) {
+            c.moveX = if (near != null) Math.signum(near.x - p.x) * 0.2f else Math.signum(world.boss!!.x - p.x) * 0.2f
+            c.attack = true
+        }
+        val wall = world.solidAt(p.x + 10f, p.y + 8f) || world.solidAt(p.x + 10f, p.y + 20f)
+        val gap = !world.standable(p.x + 14f, p.y - 4f) && p.onGround
+        if ((wall || gap) && botJumpT <= 0f) { c.jump = true; c.jumpHeld = true; botJumpT = 0.25f }
+        if (!p.onGround && p.vy < 0f && (wall || !world.standable(p.x + 20f, p.y - 30f)) && botJumpT <= 0f) { c.jump = true; botJumpT = 0.4f }
+        if (p.vy > 0) c.jumpHeld = true
+        if (MathUtils.randomBoolean(0.004f)) c.dash = true
+        if (p.specialCd <= 0f && (near != null || bossNear)) c.special = true
+        if (p.hp < world.stats.maxHp * 0.35f) c.potion = true
+    }
+}

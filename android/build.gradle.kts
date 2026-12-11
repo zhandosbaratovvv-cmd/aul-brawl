@@ -30,6 +30,8 @@ android {
         getByName("release") { isMinifyEnabled = false }
     }
     packaging { resources.excludes += setOf("META-INF/*.kotlin_module") }
+    // never ship desktop test saves that may sit in assets/
+    androidResources { ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~:!dawnblade_*" }
 }
 
 val natives: Configuration by configurations.creating
