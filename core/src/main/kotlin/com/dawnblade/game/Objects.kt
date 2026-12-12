@@ -22,7 +22,13 @@ class Projectile(val world: World, val anim: String, x: Float, y: Float, w: Floa
     var glow: Color? = null
     var groundWave = false
     var hitPlayerKnock = 150f
+    var spin = 0f            // degrees/second for spinning sprites
+    var bounce = false       // physical bomb: bounces, rolls, explodes when the fuse runs out
+    var fuse = -1f
+    var slow = 0f            // seconds of slow applied to the hero on hit (webs)
+    var pierceLeft = 0       // player projectiles: extra enemies they can pass through
     private val hitIds = HashSet<Int>()
+    var onHitEnemy: ((Damageable) -> Unit)? = null
 
     init {
         useGravity = false
@@ -32,10 +38,43 @@ class Projectile(val world: World, val anim: String, x: Float, y: Float, w: Floa
     fun update(dt: Float) {
         t += dt
         life -= dt
+        if (bounce) {
+            val pvy = vy
+            collides = true
+            world.move(this, dt)
+            if (onGround) {
+                if (pvy < -70f) { vy = -pvy * 0.35f; Audio.play("land", 0.25f, pitch = 1.8f, minGapMs = 80) }
+                vx *= 0.88f
+            }
+            if (hitWallX) vx = 0f
+            if (MathUtils.randomBoolean(0.6f)) world.particles.spawn(x + 2f, y + h + 2f, MathUtils.random(-20f, 20f), 30f, 0.25f, 1.5f, Pal.ember, 0f, true)
+            fuse -= dt
+            if (fuse <= 0f) {
+                dead = true
+                world.hazards.add(Hazard(world, "blast", x, y - 4f, 56f, 40f, 0.01f, 0.12f, dmg))
+            }
+            return
+        }
         if (life <= 0f) { dead = true; return }
-        if (homing > 0f && !fromPlayer) {
-            val p = world.player
-            val ang = atan2(p.cy - y, p.x - x)
+        if (homing > 0f) {
+            var tx = world.player.x
+            var ty = world.player.cy
+            if (fromPlayer) {
+                // seek the nearest enemy ahead
+                var best: Enemy? = null
+                var bd = 180f * 180f
+                for (e in world.enemies) {
+                    if (!e.alive) continue
+                    val dx = e.x - x
+                    val dy = e.cy - y
+                    val d = dx * dx + dy * dy
+                    if (d < bd && dx * vx >= -10f) { bd = d; best = e }
+                }
+                val bs = world.boss
+                if (bs != null && world.bossStarted && !bs.dead) { val d = (bs.x - x) * (bs.x - x) + (bs.cy - y) * (bs.cy - y); if (d < bd) { bd = d; tx = bs.x; ty = bs.cy } }
+                if (best != null) { tx = best.x; ty = best.cy } else if (bd >= 180f * 180f) { tx = x + vx; ty = y + vy }
+            }
+            val ang = atan2(ty - y, tx - x)
             val sp = sqrt(vx * vx + vy * vy)
             val cur = atan2(vy, vx)
             var d = ang - cur
@@ -58,13 +97,19 @@ class Projectile(val world: World, val anim: String, x: Float, y: Float, w: Floa
                 if (e.left < right && e.right > left && e.y < top && e.top > y) {
                     hitIds.add(e.hitId)
                     world.hitEnemy(e, dmg, 160f, x - kotlin.math.sign(vx) * 20f, heavy = true)
-                    if (!pierce) { burst(); return }
+                    onHitEnemy?.invoke(e)
+                    if (!pierce) {
+                        if (pierceLeft > 0) pierceLeft-- else { burst(); return }
+                    }
                 }
             }
         } else {
             val p = world.player
             if (!p.dead && overlaps(p)) {
-                if (!p.invulnerable) world.hurtPlayer(dmg, x - vx, hitPlayerKnock)
+                if (!p.invulnerable) {
+                    world.hurtPlayer(dmg, x - vx, hitPlayerKnock)
+                    if (slow > 0f) { p.slowT = slow; world.texts.add(FloatText("Замедление!", p.x, p.top + 14f, Color.valueOf("d8d8e8"), false)) }
+                }
                 burst()
             }
         }
@@ -111,6 +156,26 @@ class Projectile(val world: World, val anim: String, x: Float, y: Float, w: Floa
             this.vx = vx; this.vy = vy; trail = Pal.green; life = 4f; glow = Pal.green; throughWalls = true
         }
 
+        fun playerArrow(w: World, x: Float, y: Float, vx: Float, vy: Float, dmg: Float) = Projectile(w, "proj_parrow", x, y, 8f, 4f, dmg, true).apply {
+            this.vx = vx; this.vy = vy; useGravity = true; gravScale = 0.12f; life = 1.4f; trail = Pal.gold; additiveTrail = true
+        }
+
+        fun playerBolt(w: World, x: Float, y: Float, vx: Float, vy: Float, dmg: Float) = Projectile(w, "proj_bolt", x, y, 9f, 9f, dmg, true).apply {
+            this.vx = vx; this.vy = vy; homing = 4f; rotate = false; trail = Pal.cyan; glow = Pal.cyan; life = 1.8f
+        }
+
+        fun playerShock(w: World, x: Float, y: Float, dir: Int, dmg: Float) = Projectile(w, "proj_shock", x, y, 18f, 16f, dmg, true).apply {
+            vx = dir * 210f; groundWave = true; rotate = false; life = 0.8f; pierce = true; trail = Pal.gold
+        }
+
+        fun bomb(w: World, x: Float, y: Float, vx: Float, vy: Float, dmg: Float, fuse: Float) = Projectile(w, "proj_bomb", x, y, 8f, 8f, dmg, false).apply {
+            this.vx = vx; this.vy = vy; useGravity = true; gravScale = 0.8f; bounce = true; this.fuse = fuse; life = fuse + 1f; rotate = false; spin = -vx * 2.5f
+        }
+
+        fun web(w: World, x: Float, y: Float, vx: Float, vy: Float, dmg: Float) = Projectile(w, "proj_web", x, y, 9f, 9f, dmg, false).apply {
+            this.vx = vx; this.vy = vy; useGravity = true; gravScale = 0.3f; slow = 1.8f; rotate = false; spin = 240f; life = 2.5f
+        }
+
         fun skull(w: World, x: Float, y: Float, vx: Float, vy: Float, dmg: Float) = Projectile(w, "proj_skull", x, y, 9f, 9f, dmg, false).apply {
             this.vx = vx; this.vy = vy; homing = 1.6f; rotate = false; trail = Pal.green; life = 3.5f; throughWalls = true; glow = Pal.green
         }
@@ -124,6 +189,7 @@ class Pickup(val world: World, val kind: Kind, x: Float, y: Float, val value: In
     var t = 0f
     var bounced = 0
     var warned = false
+    var altar = false
 
     init {
         vx = MathUtils.random(-70f, 70f)
@@ -137,6 +203,12 @@ class Pickup(val world: World, val kind: Kind, x: Float, y: Float, val value: In
         val dx = p.x - x
         val dy = p.cy - cy
         val d = sqrt(dx * dx + dy * dy)
+        if (altar) {
+            // floats above the shrine
+            y += kotlin.math.sin(t * 2.5f) * 0.15f
+            if (t > 0.4f && !p.dead && abs(dx) < 12f && abs(dy) < 24f) world.collect(this)
+            return
+        }
         if (t > 0.35f && kind == Kind.GOLD && d < 56f && !p.dead) {
             // magnet
             collides = false
@@ -210,12 +282,17 @@ class Hazard(val world: World, val kind: String, x: Float, y: Float, w: Float, h
     fun update(dt: Float) {
         t += dt
         if (t < delay) {
-            if (MathUtils.randomBoolean(0.5f)) world.particles.spawn(x + MathUtils.random(-w / 2, w / 2), y + 1f, 0f, MathUtils.random(20f, 50f), 0.4f, 2f,
+            if (kind == "blast") {
+                if (MathUtils.randomBoolean(0.6f)) world.particles.spawn(x + MathUtils.random(-6f, 6f), y + MathUtils.random(4f, 14f), MathUtils.random(-40f, 40f), MathUtils.random(10f, 60f), 0.3f, 2f, Pal.ember, 0f, true)
+            } else if (MathUtils.randomBoolean(0.5f)) world.particles.spawn(x + MathUtils.random(-w / 2, w / 2), y + 1f, 0f, MathUtils.random(20f, 50f), 0.4f, 2f,
                 if (kind == "root") Pal.dust else Pal.red, 80f, kind != "root")
         } else if (t < delay + active) {
             if (t - dt < delay) {
-                world.addShake(0.15f)
-                world.particles.burst(x, y + 4f, 10, Pal.dust, 120f, 0.5f, 3f, 300f, spread = 120f)
+                if (kind == "blast") world.explosionFx(x, y + h / 2, 1f)
+                else {
+                    world.addShake(0.15f)
+                    world.particles.burst(x, y + 4f, 10, Pal.dust, 120f, 0.5f, 3f, 300f, spread = 120f)
+                }
                 if (kind == "root") Audio.play("boss_slam", 0.35f, pitch = 1.5f, minGapMs = 60)
             }
             val p = world.player

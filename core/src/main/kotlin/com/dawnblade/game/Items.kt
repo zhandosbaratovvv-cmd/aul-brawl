@@ -40,15 +40,33 @@ enum class Stat(val label: String, val pct: Boolean, val icon: String, val perIl
     }
 }
 
-/** Base templates: name, grammatical gender (true = feminine), icon, damage multiplier, attack speed. */
-class BaseType(val name: String, val fem: Boolean, val icon: String, val dmg: Float = 1f, val speed: Float = 1f)
+/** How a weapon is wielded: drives the hero's animations and the attack mechanics. */
+enum class WeaponClass(val anim: String, val title: String, val desc: String) {
+    SWORD("sword", "Клинок", "Комбо из 3 ударов широкой дугой"),
+    HEAVY("axe", "Тяжёлое", "Медленные сокрушительные удары; второй бьёт ударной волной"),
+    SPEAR("spear", "Копьё", "Длинные выпады; третий удар — рывок насквозь"),
+    DAGGER("dagger", "Кинжалы", "Шквал быстрых ударов; удар в спину ×1.6"),
+    ORBIT("none", "Парящие косы", "Косы кружат вокруг героя и режут всех рядом; атака — вихрь"),
+    BOW("bow", "Лук", "Стрелы издалека с автоприцелом; каждый 3-й выстрел — веер"),
+    STAFF("staff", "Посох", "Самонаводящиеся заряды с цепной молнией"),
+}
+
+/** Base templates: name, grammatical gender (true = feminine), icon, damage multiplier, attack speed, weapon class. */
+class BaseType(val name: String, val fem: Boolean, val icon: String, val dmg: Float = 1f, val speed: Float = 1f, val cls: WeaponClass = WeaponClass.SWORD,
+               val plural: Boolean = false)
 
 object ItemBases {
+    // order matters for save compatibility: only append new entries
     val weapons = listOf(
         BaseType("Меч", false, "icon_weapon0"), BaseType("Длинный меч", false, "icon_weapon1", 1.15f, 0.9f),
-        BaseType("Топор", false, "icon_weapon2", 1.3f, 0.82f), BaseType("Булава", true, "icon_weapon3", 1.35f, 0.8f),
+        BaseType("Топор", false, "icon_weapon2", 1.3f, 0.82f, WeaponClass.HEAVY), BaseType("Булава", true, "icon_weapon3", 1.35f, 0.8f, WeaponClass.HEAVY),
         BaseType("Рапира", true, "icon_weapon4", 0.85f, 1.22f), BaseType("Палаш", false, "icon_weapon5", 1.2f, 0.92f),
-        BaseType("Сабля", true, "icon_weapon6", 0.95f, 1.12f), BaseType("Глефа", true, "icon_weapon7", 1.25f, 0.88f),
+        BaseType("Сабля", true, "icon_weapon6", 0.95f, 1.12f), BaseType("Глефа", true, "icon_weapon7", 1.2f, 0.9f, WeaponClass.SPEAR),
+        BaseType("Копьё", false, "icon_weapon8", 1.05f, 1f, WeaponClass.SPEAR), BaseType("Боевой молот", false, "icon_weapon9", 1.45f, 0.75f, WeaponClass.HEAVY),
+        BaseType("Кинжалы", false, "icon_weapon10", 0.6f, 1f, WeaponClass.DAGGER, plural = true), BaseType("Парные клинки", false, "icon_weapon11", 0.68f, 0.95f, WeaponClass.DAGGER, plural = true),
+        BaseType("Парящие косы", true, "icon_weapon12", 0.8f, 1f, WeaponClass.ORBIT, plural = true), BaseType("Призрачные серпы", false, "icon_weapon13", 0.9f, 0.92f, WeaponClass.ORBIT, plural = true),
+        BaseType("Лук", false, "icon_weapon14", 0.9f, 1f, WeaponClass.BOW), BaseType("Арбалет", false, "icon_weapon15", 1.3f, 0.75f, WeaponClass.BOW),
+        BaseType("Посох", false, "icon_weapon16", 1f, 1f, WeaponClass.STAFF), BaseType("Жезл молний", false, "icon_weapon17", 0.85f, 1.15f, WeaponClass.STAFF),
     )
     val helmets = listOf(BaseType("Капюшон", false, "icon_helmet0"), BaseType("Шлем", false, "icon_helmet1"),
         BaseType("Рогатая маска", true, "icon_helmet2"), BaseType("Корона", true, "icon_helmet3"))
@@ -157,9 +175,9 @@ object ItemGen {
         }
     }
 
-    fun generate(ilvl: Int, rarity: Rarity, slot: Slot = randomSlot()): Item {
+    fun generate(ilvl: Int, rarity: Rarity, slot: Slot = randomSlot(), forceBase: Int = -1): Item {
         val bases = ItemBases.list(slot)
-        val bi = MathUtils.random(bases.size - 1)
+        val bi = if (forceBase >= 0) forceBase else MathUtils.random(bases.size - 1)
         val b = bases[bi]
         val rm = rarity.statMult
         var dmin = 0f
@@ -203,10 +221,27 @@ object ItemGen {
             Rarity.COMMON -> ItemBases.adjCommon; Rarity.RARE -> ItemBases.adjRare
             Rarity.EPIC -> ItemBases.adjEpic; Rarity.LEGENDARY -> ItemBases.adjLeg
         }.random()
-        var name = "${if (b.fem) adj.second else adj.first} ${b.name.lowercase().replaceFirstChar { it }}"
+        val adjWord = if (b.plural) plural(adj.first) else if (b.fem) adj.second else adj.first
+        var name = "$adjWord ${b.name.lowercase().replaceFirstChar { it }}"
         name = name.split(" ").let { parts -> parts[0] + " " + parts.drop(1).joinToString(" ") { it.lowercase() } }
         if (rarity == Rarity.LEGENDARY || (rarity == Rarity.EPIC && MathUtils.randomBoolean(0.5f))) name += " " + ItemBases.suffixes.random()
         return Item(slot, rarity, bi, ilvl, name, dmin, dmax, b.speed, armor, hp, affixes)
+    }
+
+    /** Weapon offered on a shrine altar: always rare or better. */
+    fun shrineWeapon(ilvl: Int, d: PlayerData): Item {
+        val r = rollRarity(d.stats().magic, Rarity.RARE, 0.8f)
+        val cur = d.equipped[Slot.WEAPON]?.base?.cls
+        // altars offer a weapon of a different style than the one in hand
+        val choices = ItemBases.weapons.indices.filter { ItemBases.weapons[it].cls != cur }
+        return generate(ilvl, r, Slot.WEAPON, choices.random())
+    }
+
+    /** "Острый" -> "Острые", "Древний" -> "Древние". */
+    private fun plural(m: String): String = when {
+        m.endsWith("ий") -> m.dropLast(2) + "ие"
+        m.endsWith("ый") || m.endsWith("ой") -> m.dropLast(2) + "ые"
+        else -> m
     }
 
     fun starterWeapon() = Item(Slot.WEAPON, Rarity.COMMON, 0, 1, "Учебный меч", 7f, 11f, 1f)

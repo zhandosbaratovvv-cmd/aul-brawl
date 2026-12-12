@@ -63,6 +63,7 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
     var stats = data.stats()
     val player = Player(this, level.startX, level.startY)
     val enemies = ArrayList<Enemy>()
+    val spawnQueue = ArrayList<Enemy>()
     var boss: Boss? = null
     val projectiles = ArrayList<Projectile>()
     val pickups = ArrayList<Pickup>()
@@ -106,6 +107,8 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
             when {
                 s.kind.startsWith("chest") -> chests.add(Chest(this, s.x, s.y, s.kind == "chest_gold"))
                 s.kind.startsWith("boss_") -> boss = Boss(this, s.kind.removePrefix("boss_"), s.x, s.y)
+                s.kind == "altar" -> pickups.add(Pickup(this, Pickup.Kind.ITEM, s.x, s.y + 18f, item = ItemGen.shrineWeapon(stage + loop * 3, data)).apply { vx = 0f; vy = 0f; altar = true })
+                s.kind.startsWith("elite:") -> EnemyType.byKey(s.kind.removePrefix("elite:"))?.let { enemies.add(Enemy(this, it, s.x, s.y, elite = true)) }
                 else -> EnemyType.byKey(s.kind)?.let { enemies.add(Enemy(this, it, s.x, s.y)) }
             }
         }
@@ -241,8 +244,10 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
         }
         enemies.forEach { it.update(dt) }
         enemies.removeAll { it.removed }
+        if (spawnQueue.isNotEmpty()) { enemies.addAll(spawnQueue); spawnQueue.clear() }
         boss?.let { b ->
-            if (!bossStarted && player.x > (level.arenaX0 + 3) * Tile.SIZE) startBoss()
+            if (!bossStarted && player.onGround && player.x > level.arenaX0 * Tile.SIZE && player.x < (level.arenaX1 + 1) * Tile.SIZE &&
+                player.y < level.arenaTop * Tile.SIZE - 30f && player.y >= level.arenaFloor * Tile.SIZE - 4f) startBoss()
             if (bossStarted) b.update(dt)
         }
         projectiles.forEach { it.update(dt) }
@@ -266,6 +271,19 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
         fxFront.removeAll { it.update(dt); it.done }
         ambientParticles(dt)
         updateCamera(dt)
+        trackRooms()
+    }
+
+    /** Minimap bookkeeping: rooms the hero entered, and the doorways seen from them. */
+    var currentRoom: Room? = null
+    private fun trackRooms() {
+        val rm = level.roomAt(player.x, player.cy) ?: return
+        currentRoom = rm
+        if (rm.visited) return
+        rm.visited = true
+        rm.seen = true
+        if (rm.type == RoomType.ARENA) level.rooms.forEach { if (it.type == RoomType.ARENA) { it.visited = true; it.seen = true } }
+        for (n in level.neighbors(rm)) n.seen = true
     }
 
     private fun ambientParticles(dt: Float) {
@@ -289,19 +307,25 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
     }
 
     private var lookAhead = 0f
+    private var lookDown = 0f
     private fun updateCamera(dt: Float) {
         lookAhead += (player.facing * 28f + player.vx * 0.28f - lookAhead) * min(1f, dt * 3f)
         val lookX = lookAhead
         val tx = player.x + lookX
-        val ty = player.y + 24f
+        // look further down while falling through shafts
+        lookDown += ((if (player.vy < -220f && !player.onGround) -56f else 0f) - lookDown) * min(1f, dt * 3f)
+        val ty = player.y + 24f + lookDown
         camX += (tx - camX) * min(1f, dt * 6f)
-        camY += (ty - camY) * min(1f, dt * (if (player.vy < -300f) 8f else 4f))
+        camY += (ty - camY) * min(1f, dt * (if (player.vy < -300f) 8f else 4.5f))
         val halfW = viewW / 2
         val halfH = viewH / 2
         if (arenaLocked) {
             val ax0 = level.arenaX0 * Tile.SIZE
             val ax1 = (level.arenaX1 + 1) * Tile.SIZE
             camX = if (ax1 - ax0 > viewW) camX.coerceIn(ax0 + halfW - 8f, ax1 - halfW + 8f) else (ax0 + ax1) / 2
+            val ay0 = (level.arenaFloor - 1) * Tile.SIZE
+            val ay1 = (level.arenaTop + 1) * Tile.SIZE
+            camY = if (ay1 - ay0 > viewH) camY.coerceIn(ay0 + halfH, ay1 - halfH) else (ay0 + ay1) / 2
         }
         camX = camX.coerceIn(halfW, max(halfW, level.pixelW - halfW))
         camY = camY.coerceIn(halfH, max(halfH, level.pixelH - halfH))
@@ -311,15 +335,27 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
         val b = boss ?: return
         bossStarted = true
         arenaLocked = true
-        val wx = level.arenaX0 - 1
-        for (ty in 0 until level.h) level.set(wx, ty, Tile.SOLID)
-        particles.burst(wx * Tile.SIZE + 8f, level.arenaFloor * Tile.SIZE + 20f, 30, Pal.dust, 100f, 0.7f, 3f)
+        for (idx in level.seal) {
+            level.tiles[idx] = Tile.SOLID
+            val tx = idx % level.w
+            val ty = idx / level.w
+            if (MathUtils.randomBoolean(0.5f)) particles.burst(tx * Tile.SIZE + 8f, ty * Tile.SIZE, 6, Pal.dust, 90f, 0.7f, 3f, 300f)
+        }
         addShake(0.6f)
         b.roar()
         events.onBossStart(b.title)
     }
 
     // ------------------------------------------------------------------ combat
+    fun explosionFx(x: Float, y: Float, scale: Float) {
+        fx.add(FxAnim("fx_explosion", x, y, 14f, scale = scale * 1.3f))
+        particles.burst(x, y, 24, Pal.ember, 200f, 0.6f, 3f, 200f, true)
+        particles.burst(x, y, 14, Pal.dark, 120f, 0.8f, 4f, -30f)
+        Audio.play("explosion", 0.8f)
+        addShake(0.35f * scale)
+        flash = max(flash, 0.12f); flashColor.set(1f, 0.6f, 0.3f, 1f)
+    }
+
     fun addShake(v: Float) {
         if (Settings.shake) shake = min(1f, shake + v)
     }
@@ -329,8 +365,9 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
     }
 
     /** Player deals damage; returns final damage. */
-    fun hitEnemy(target: Damageable, base: Float, knock: Float, fromX: Float, heavy: Boolean = false, canCrit: Boolean = true): Float {
-        val crit = canCrit && MathUtils.random(100f) < stats.crit
+    fun hitEnemy(target: Damageable, base: Float, knock: Float, fromX: Float, heavy: Boolean = false, canCrit: Boolean = true,
+                 critBonus: Float = 0f, quiet: Boolean = false): Float {
+        val crit = canCrit && MathUtils.random(100f) < stats.crit + critBonus
         var dmg = base * (if (crit) stats.critDmg / 100f else 1f) * MathUtils.random(0.95f, 1.05f)
         val blocked = target.isBlocking(fromX)
         if (blocked) dmg *= 0.15f
@@ -344,14 +381,14 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
             fx.add(FxAnim("fx_hit", hx, hy, 24f, scale = 0.8f, additive = true))
             damageNumber(hx, hy + 10, dmg, false, Color.LIGHT_GRAY)
         } else {
-            Audio.play(if (crit) "crit" else "hit", if (crit) 1f else 0.9f)
+            Audio.play(if (crit) "crit" else "hit", if (crit) 1f else if (quiet) 0.55f else 0.9f, minGapMs = if (quiet) 70 else 35)
             damageNumber(hx, hy + 10, dmg, crit)
-            particles.burst(hx, hy, if (crit) 16 else 8, target.bloodColor(), if (crit) 170f else 120f, 0.5f, 2.5f, 450f)
-            particles.burst(hx, hy, if (crit) 10 else 5, Pal.spark, 160f, 0.2f, 1.5f, 0f, true)
-            fx.add(FxAnim("fx_hit", hx, hy, 24f, scale = if (crit) 1.3f else 1f, rot = MathUtils.random(360f)))
-            hitstop = max(hitstop, if (crit) 0.075f else if (heavy) 0.06f else 0.035f)
-            if (crit) { flash = max(flash, 0.12f); flashColor.set(1f, 0.95f, 0.8f, 1f) }
-            addShake(if (crit) 0.28f else if (heavy) 0.22f else 0.12f)
+            particles.burst(hx, hy, if (crit) 16 else if (quiet) 4 else 8, target.bloodColor(), if (crit) 170f else 120f, 0.5f, 2.5f, 450f)
+            particles.burst(hx, hy, if (crit) 10 else if (quiet) 3 else 5, Pal.spark, 160f, 0.2f, 1.5f, 0f, true)
+            if (!quiet || crit) fx.add(FxAnim("fx_hit", hx, hy, 24f, scale = if (crit) 1.3f else 1f, rot = MathUtils.random(360f)))
+            if (!quiet) hitstop = max(hitstop, if (crit) 0.075f else if (heavy) 0.06f else 0.035f)
+            if (crit && !quiet) { flash = max(flash, 0.12f); flashColor.set(1f, 0.95f, 0.8f, 1f) }
+            addShake(if (quiet) (if (crit) 0.1f else 0.03f) else if (crit) 0.28f else if (heavy) 0.22f else 0.12f)
             if (stats.lifesteal > 0f) player.heal(dmg * stats.lifesteal / 100f, show = false)
         }
         return dmg

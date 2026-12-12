@@ -9,7 +9,7 @@ import kotlin.math.min
 import kotlin.math.sign
 
 class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
-    enum class State { NORMAL, ATTACK, DASH, ROLL, SPECIAL, HURT, DEAD }
+    enum class State { NORMAL, ATTACK, DASH, ROLL, SPECIAL, HURT, DEAD, LEDGE, CLIMB }
 
     companion object {
         // ---- movement tuning (pixels, seconds). Momentum-heavy, Super-Meat-Boy-like feel.
@@ -39,7 +39,7 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
     var hp = 100f
     var stateT = 0f
     var animT = 0f
-    var anim = "hero_idle"
+    var anim = "hero_sword_idle"
     var iframes = 0f
     var coyote = 0f
     var jumpBuffer = 0f
@@ -78,11 +78,34 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
     private var preVy = 0f
     private var airTime = 0f
     val afterImages = ArrayList<FloatArray>()   // x, y, frameIdx, life, flip, animId
+    // status
+    var slowT = 0f
+    // ledge grab
+    private var ledgeDir = 0
+    private var ledgeTop = 0f
+    private var ledgeTx = 0
+    private var regrabCd = 0f
+    private var climbX0 = 0f
+    private var climbY0 = 0f
+    private var climbX1 = 0f
+    // weapons
+    val weapon get() = world.data.equipped[Slot.WEAPON]
+    val wclass get() = weapon?.base?.cls ?: WeaponClass.SWORD
+    private fun A(n: String) = "hero_${wclass.anim}_$n"
+    private var shots = 0
+    // orbiting scythes
+    var orbitCount = 0
+    val orbitPos = FloatArray(16)
+    var orbitSpin = 0f
+    private var orbitAng = 0f
+    private var orbitR = 30f
+    private var vortexT = 0f
+    private val orbitHits = HashMap<Int, Float>()
 
     val dead get() = state == State.DEAD
     val rollInvuln get() = state == State.ROLL && stateT < ROLL_TIME * 0.85f
-    val invulnerable get() = iframes > 0f || state == State.DASH || state == State.SPECIAL || rollInvuln
-    val runSpeed get() = RUN_MAX * (1f + world.stats.move / 100f)
+    val invulnerable get() = iframes > 0f || state == State.DASH || state == State.SPECIAL || state == State.CLIMB || rollInvuln
+    val runSpeed get() = RUN_MAX * (1f + world.stats.move / 100f) * (if (slowT > 0f) 0.55f else 1f)
 
     fun heal(v: Float, show: Boolean = true) {
         if (dead || v <= 0f) return
@@ -105,6 +128,12 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
         comboReset = max(0f, comboReset - dt)
         wallJumpLock = max(0f, wallJumpLock - dt)
         wallCoyote = max(0f, wallCoyote - dt)
+        regrabCd = max(0f, regrabCd - dt)
+        if (slowT > 0f) {
+            slowT -= dt
+            if (MathUtils.randomBoolean(0.25f)) world.particles.spawn(x + MathUtils.random(-6f, 6f), y + MathUtils.random(2f, 22f), 0f, -10f, 0.5f, 1.5f, Color.valueOf("d8d8e8"), 30f)
+        }
+        updateOrbit(dt)
         if (comboReset <= 0f && state != State.ATTACK) combo = 0
         specialMax = 7f * (1f - world.stats.cdr / 100f)
         afterImages.removeAll { it[3] -= dt; it[3] <= 0f }
@@ -118,7 +147,7 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
             vx *= 0.9f
             gravScale = 1f
             world.move(this, dt)
-            setAnim("hero_death", false)
+            setAnim(A("death"), false)
             if (deathT > 1.8f && deathT - dt <= 1.8f) world.events.onPlayerDied()
             return
         }
@@ -136,21 +165,23 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
 
         // wall contact (only meaningful in the air)
         wallDir = 0
-        if (!onGround && state != State.ROLL) {
+        if (!onGround && state != State.ROLL && state != State.LEDGE) {
             if (wallAt(1)) wallDir = 1 else if (wallAt(-1)) wallDir = -1
         }
 
         when (state) {
             State.NORMAL -> normal(dt, c)
-            State.ATTACK -> attacking(dt, c)
+            State.ATTACK -> if (wclass == WeaponClass.BOW || wclass == WeaponClass.STAFF) shotUpdate(dt, c) else attacking(dt, c)
             State.DASH -> dashing(dt, c)
             State.ROLL -> rolling(dt, c)
             State.SPECIAL -> special(dt)
+            State.LEDGE -> hanging(dt, c)
+            State.CLIMB -> { climbing(dt); return }
             State.HURT -> {
                 vx *= 0.92f
                 gravScale = 1f
                 if (stateT > 0.28f) state = State.NORMAL
-                setAnim("hero_hurt", false)
+                setAnim(A("hurt"), false)
             }
             State.DEAD -> {}
         }
@@ -212,7 +243,7 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
         world.particles.burst(x, y, if (hard) 14 else 6, Pal.dust, if (hard) 90f else 55f, 0.4f, 2f, 60f, spread = 70f, dir = if (facing > 0) 20f else 160f)
         world.fx.add(FxAnim("fx_dust", x, y + 5f, 16f, scale = if (hard) 1.2f else 0.8f))
         if (hard) world.addShake(0.12f)
-        if (state == State.NORMAL && abs(vx) < 30f) { setAnim("hero_land", false); animT = 0f }
+        if (state == State.NORMAL && abs(vx) < 30f) { setAnim(A("land"), false); animT = 0f }
     }
 
     private fun groundJump() {
@@ -285,6 +316,7 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
             }
         }
         applyGravity(c)
+        if (!onGround && tryLedgeGrab(c)) return
 
         if (c.dash) {
             if (onGround && rollCd <= 0f) { startRoll(c); return }
@@ -296,17 +328,17 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
         // ---- animation
         if (!onGround) {
             when {
-                wallSliding -> setAnim("hero_wall", true, 8f)
-                flipping && vy > -40f -> setAnim("hero_flip", true, 18f)
-                else -> setAnim("hero_jump", false).also { animT = if (vy > 40f) 0f else 0.2f }
+                wallSliding -> setAnim(A("wall"), true, 8f)
+                flipping && vy > -40f -> setAnim(A("flip"), true, 18f)
+                else -> setAnim(A("jump"), false).also { animT = if (vy > 40f) 0f else 0.2f }
             }
         } else if (skidding) {
-            setAnim("hero_skid", false)
-        } else if (anim == "hero_land" && animT < 0.08f && abs(vx) < 30f) {
+            setAnim(A("skid"), false)
+        } else if (anim == A("land") && animT < 0.08f && abs(vx) < 30f) {
             // brief crouch after landing
         } else if (abs(vx) > 12f) {
             val sp = abs(vx) / runSpeed
-            setAnim("hero_run", true, 9f + 9f * sp.coerceIn(0f, 1.4f))
+            setAnim(A("run"), true, 9f + 9f * sp.coerceIn(0f, 1.4f))
             val fi = frameIndex()
             if ((fi == 1 || fi == 5) && fi != lastStepFrame) {
                 Audio.play("step", 0.3f + 0.15f * sp, 0.15f)
@@ -314,7 +346,7 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
             }
             lastStepFrame = fi
             if (sp > 0.95f && MathUtils.randomBoolean(0.3f)) world.particles.spawn(x - facing * 6, y + 2, -facing * 40f, MathUtils.random(5f, 25f), 0.3f, 2f, Pal.dust, 40f)
-        } else setAnim("hero_idle", true, 6f)
+        } else setAnim(A("idle"), true, 6f)
     }
 
     private var lastStepFrame = -1
@@ -348,7 +380,7 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
         Audio.play("dash", 0.7f, pitch = 0.8f)
         Audio.play("land", 0.35f, pitch = 1.3f)
         world.particles.burst(x, y + 2f, 10, Pal.dust, 90f, 0.35f, 2f, 60f, spread = 50f, dir = if (facing > 0) 160f else 20f)
-        setAnim("hero_roll", true, 18f)
+        setAnim(A("roll"), true, 18f)
     }
 
     private fun canStand(): Boolean {
@@ -369,7 +401,7 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
         if (onGround) vx = facing * max(speed, if (stateT > ROLL_TIME) 60f else 0f)
         maxFall = FALL_MAX
         gravScale = 1.45f
-        setAnim("hero_roll", true, 18f * (abs(vx) / ROLL_SPEED1).coerceIn(0.5f, 1.6f))
+        setAnim(A("roll"), true, 18f * (abs(vx) / ROLL_SPEED1).coerceIn(0.5f, 1.6f))
         if (onGround && MathUtils.randomBoolean(0.5f)) world.particles.spawn(x - facing * 5f, y + 1f, -facing * 30f, MathUtils.random(10f, 30f), 0.3f, 2f, Pal.dust, 80f)
         // roll-jump: keep the roll's momentum for a long, fast jump
         if (jumpBuffer > 0f && (onGround || coyote > 0f) && stateT > 0.05f && canStand()) {
@@ -403,14 +435,14 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
         squash(1.35f, 0.7f)
         Audio.play("dash", 0.8f)
         world.particles.burst(x, cy, 10, Pal.dust, 80f, 0.3f, 2f, 0f, spread = 60f, dir = if (facing > 0) 180f else 0f)
-        setAnim("hero_dash", true, 18f)
+        setAnim(A("dash"), true, 18f)
     }
 
     private fun dashing(dt: Float, c: Controls) {
         vy = 0f
         useGravity = false
         vx = facing * 340f
-        setAnim("hero_dash", true, 18f)
+        setAnim(A("dash"), true, 18f)
         if (MathUtils.randomBoolean(0.6f)) world.particles.spawn(x - facing * 6f, cy + MathUtils.random(-6f, 6f), -facing * 60f, 0f, 0.25f, 2f, Pal.cyan, 0f, true)
         if (stateT > 0.16f || hitWallX) {
             useGravity = true
@@ -437,35 +469,71 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
         return best
     }
 
+    // ================================================================== weapons
+    /** Per-class swing tables: duration, reach, height, damage multiplier, knockback. */
+    private class Swing(val dur: Float, val reach: Float, val height: Float, val mult: Float, val knock: Float, val heavy: Boolean = false, val fx: String? = null,
+                        val fxScale: Float = 1f, val back: Float = 14f, val yOff: Float = -10f)
+
+    private val swingTable = mapOf(
+        WeaponClass.SWORD to listOf(
+            Swing(0.28f, 58f, 52f, 1f, 110f, fx = "fx_slash1"), Swing(0.28f, 58f, 52f, 1.15f, 110f, fx = "fx_slash2"),
+            Swing(0.40f, 68f, 62f, 1.9f, 190f, heavy = true, fx = "fx_slash3")),
+        WeaponClass.HEAVY to listOf(
+            Swing(0.48f, 68f, 62f, 1.7f, 230f, heavy = true, fx = "fx_slash3", fxScale = 1.1f),
+            Swing(0.62f, 78f, 56f, 2.6f, 300f, heavy = true, fx = "fx_slash2", fxScale = 1.25f)),
+        WeaponClass.SPEAR to listOf(
+            Swing(0.30f, 94f, 22f, 1.0f, 120f, fx = "fx_thrust", back = 4f, yOff = 6f), Swing(0.30f, 94f, 22f, 1.05f, 120f, fx = "fx_thrust", back = 4f, yOff = 8f),
+            Swing(0.46f, 104f, 26f, 1.75f, 200f, heavy = true, fx = "fx_thrust", back = 4f, yOff = 6f)),
+        WeaponClass.DAGGER to listOf(
+            Swing(0.15f, 42f, 40f, 0.55f, 60f, fx = "fx_slash1", fxScale = 0.7f), Swing(0.15f, 42f, 40f, 0.55f, 60f, fx = "fx_slash2", fxScale = 0.7f),
+            Swing(0.16f, 44f, 40f, 0.6f, 60f, fx = "fx_slash1", fxScale = 0.7f), Swing(0.28f, 50f, 48f, 1.25f, 150f, heavy = true, fx = "fx_slash3", fxScale = 0.85f)),
+    )
+
+    private val curSwing get() = swingTable[wclass]?.getOrNull(combo - 1)
+
     private fun startAttack() {
+        when (wclass) {
+            WeaponClass.ORBIT -> { startVortex(); return }
+            WeaponClass.BOW, WeaponClass.STAFF -> { startShot(); return }
+            else -> {}
+        }
         assistTarget()?.let { t ->
             val b = t as Body
             val dx = b.x - x
             if (abs(dx) > 2f) facing = sign(dx).toInt()
-            if (onGround && abs(dx) > 34f) vx = facing * min(260f, (abs(dx) - 26f) * 6f)
+            val reachHint = if (wclass == WeaponClass.SPEAR) 60f else 34f
+            if (onGround && abs(dx) > reachHint) vx = facing * min(260f, (abs(dx) - reachHint + 8f) * 6f)
         }
+        val table = swingTable[wclass]!!
         if (comboReset <= 0f) combo = 0
-        combo = combo % 3 + 1
+        combo = combo % table.size + 1
+        val sw = table[combo - 1]
         state = State.ATTACK
         stateT = 0f
         comboQueued = false
         swingHit.clear()
         swingDone = false
-        val base = when (combo) { 1 -> 0.28f; 2 -> 0.28f; else -> 0.4f }
-        attackDur = base / world.stats.atkSpeed.coerceAtLeast(0.5f)
-        Audio.play(if (combo == 3) "swing_heavy" else "swing", 0.8f, pitch = 1f + (combo - 1) * 0.06f)
-        if (onGround && abs(vx) < 60f) vx = facing * (if (combo == 3) 90f else 45f)
-        if (combo == 3 && onGround) vy = 120f
-        squash(if (combo == 3) 1.2f else 1.08f, if (combo == 3) 0.85f else 0.95f)
-        val slash = when (combo) { 1 -> "fx_slash1"; 2 -> "fx_slash2"; else -> "fx_slash3" }
-        world.fxFront.add(FxAnim(slash, x, y + 15f, Assets.anim(slash).size / (attackDur * 0.85f), flip = facing < 0, follow = this, oy = 15f,
-            color = if (combo == 3) Color(1f, 0.95f, 0.75f, 0.95f) else Color(0.85f, 1f, 1f, 0.9f)))
-        setAnim("hero_atk$combo", false, Assets.anim("hero_atk$combo").size / attackDur)
+        attackDur = sw.dur / world.stats.atkSpeed.coerceAtLeast(0.5f)
+        val last = combo == table.size
+        Audio.play(if (sw.heavy) "swing_heavy" else "swing", 0.8f, pitch = (if (wclass == WeaponClass.DAGGER) 1.3f else if (wclass == WeaponClass.HEAVY) 0.8f else 1f) + (combo - 1) * 0.06f)
+        if (onGround && abs(vx) < 60f) vx = facing * (if (sw.heavy) 90f else 45f)
+        if (wclass == WeaponClass.SWORD && last && onGround) vy = 120f
+        if (wclass == WeaponClass.SPEAR && last) vx = facing * 340f          // lunge straight through
+        squash(if (sw.heavy) 1.2f else 1.08f, if (sw.heavy) 0.85f else 0.95f)
+        sw.fx?.let { fxName ->
+            val fy = if (wclass == WeaponClass.SPEAR) 13f else 15f
+            val fxX = if (wclass == WeaponClass.SPEAR) facing * 44f else 0f
+            world.fxFront.add(FxAnim(fxName, x + fxX, y + fy, Assets.anim(fxName).size / (attackDur * 0.85f), flip = facing < 0, follow = this, ox = fxX, oy = fy,
+                scale = sw.fxScale, color = if (sw.heavy) Color(1f, 0.95f, 0.75f, 0.95f) else Color(0.85f, 1f, 1f, 0.9f)))
+        }
+        setAnim(A("atk$combo"), false, Assets.anim(A("atk$combo")).size / attackDur)
     }
 
     private fun attacking(dt: Float, c: Controls) {
         val p = stateT / attackDur
-        if (onGround) vx = approach(vx, c.moveX * runSpeed * 0.25f, 1100f * dt) else vx = approach(vx, c.moveX * runSpeed * 0.8f, 600f * dt)
+        val spearLunge = wclass == WeaponClass.SPEAR && combo == 3 && p < 0.45f
+        if (spearLunge) vx = facing * 340f * (1f - p)
+        else if (onGround) vx = approach(vx, c.moveX * runSpeed * 0.25f, 1100f * dt) else vx = approach(vx, c.moveX * runSpeed * 0.8f, 600f * dt)
         maxFall = FALL_MAX
         gravScale = if (!onGround && vy < 0f) 1.2f else 1f
         if (c.attack && p > 0.35f) comboQueued = true
@@ -474,29 +542,266 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
             if (!onGround && airDashes > 0 && dashCd <= 0f) { startDash(c); return }
         }
         if (c.jump && coyote > 0f && p > 0.45f) { state = State.NORMAL; groundJump(); return }
-        if (p in 0.12f..0.7f && !swingDone) {
-            // wide, generous arc: reaches far forward, a bit behind, above and below
-            val reach = if (combo == 3) 68f else 58f
-            val back = 14f
-            val hbH = if (combo == 3) 62f else 52f
-            val hb = Rectangle(if (facing > 0) x - back else x - reach, y - 10f, reach + back, hbH)
-            val heavy = combo == 3
-            val mult = when (combo) { 1 -> 1f; 2 -> 1.15f; else -> 1.9f }
+        val sw = curSwing
+        if (sw != null && p in 0.12f..0.7f && !swingDone) {
+            val hb = Rectangle(if (facing > 0) x - sw.back else x - sw.reach, y + sw.yOff, sw.reach + sw.back, sw.height)
             for (e in targets()) {
                 if (!e.alive || e.hitId in swingHit) continue
                 if (overlapsTarget(e, hb)) {
                     swingHit.add(e.hitId)
-                    world.hitEnemy(e, world.stats.rollDamage() * mult, if (heavy) 190f else 110f, x, heavy)
+                    var dmg = world.stats.rollDamage() * sw.mult
+                    // daggers: stab them in the back
+                    if (wclass == WeaponClass.DAGGER && e is Enemy && e.facing == facing) {
+                        dmg *= 1.6f
+                        if (MathUtils.randomBoolean(0.3f)) world.texts.add(FloatText("В спину!", e.x, e.top + 14f, Pal.crit, false, 0.7f))
+                    }
+                    world.hitEnemy(e, dmg, sw.knock, x, sw.heavy, critBonus = if (wclass == WeaponClass.DAGGER) 15f else 0f)
                 }
+            }
+            // heavy weapons: the finisher sends shockwaves along the floor
+            if (wclass == WeaponClass.HEAVY && combo == 2 && p > 0.45f && !swingDone && onGround) {
+                val dmg = world.stats.rollDamage() * 1.1f
+                world.projectiles.add(Projectile.playerShock(world, x + facing * 30f, y, facing, dmg))
+                world.projectiles.add(Projectile.playerShock(world, x - facing * 18f, y, -facing, dmg * 0.7f))
+                world.addShake(0.35f)
+                world.particles.burst(x + facing * 30f, y, 18, Pal.dust, 140f, 0.6f, 3f, 300f, spread = 160f)
+                Audio.play("boss_slam", 0.55f, pitch = 1.4f)
+                swingDone = true
             }
             if (p > 0.66f) swingDone = true
         }
         if (stateT >= attackDur) {
+            val n = swingTable[wclass]?.size ?: 1
             comboReset = 0.35f
             state = State.NORMAL
             stateT = 0f
-            if (comboQueued && combo < 3) startAttack()
-            else if (combo >= 3) combo = 0
+            if (comboQueued && combo < n) startAttack()
+            else if (combo >= n) combo = 0
+        }
+    }
+
+    // ---------------------------------------------------------------- ranged: bow & staff
+    private fun startShot() {
+        state = State.ATTACK
+        stateT = 0f
+        swingDone = false
+        combo = 0
+        val base = if (wclass == WeaponClass.BOW) (if (weapon?.baseIdx == 15) 0.5f else 0.34f) else 0.42f
+        attackDur = base / world.stats.atkSpeed.coerceAtLeast(0.5f)
+        setAnim(A("atk1"), false, Assets.anim(A("atk1")).size / attackDur)
+        aimTarget()?.let { if (abs(it.x - x) > 2f) facing = sign(it.x - x).toInt() }
+    }
+
+    /** Nearest enemy roughly in front for ranged auto-aim. */
+    private fun aimTarget(): Body? {
+        var best: Body? = null
+        var bd = Float.MAX_VALUE
+        for (e in targets()) {
+            if (!e.alive || e !is Body || e is Chest) continue
+            val dx = e.x - x
+            val dy = e.cy - cy
+            if (abs(dx) > 300f || abs(dy) > 140f) continue
+            if (abs(dy) > abs(dx) * 0.9f + 20f) continue
+            val d = abs(dx) + abs(dy) * 1.5f + (if (dx * facing < 0) 120f else 0f)
+            if (d < bd && world.los(x, cy, e.x, e.cy)) { bd = d; best = e }
+        }
+        return best
+    }
+
+    private fun shotUpdate(dt: Float, c: Controls) {
+        val p = stateT / attackDur
+        vx = approach(vx, c.moveX * runSpeed * 0.45f, 900f * dt)
+        if (c.dash && p > 0.2f) {
+            if (onGround && rollCd <= 0f) { startRoll(c); return }
+            if (!onGround && airDashes > 0 && dashCd <= 0f) { startDash(c); return }
+        }
+        if (c.jump && coyote > 0f) { state = State.NORMAL; groundJump(); return }
+        val fireAt = if (wclass == WeaponClass.BOW) 0.55f else 0.4f
+        if (!swingDone && p >= fireAt) {
+            swingDone = true
+            val t = aimTarget()
+            var ang = if (facing > 0) 0f else MathUtils.PI
+            if (t != null) ang = kotlin.math.atan2(t.cy - (cy + 2f), t.x - x)
+            if (wclass == WeaponClass.BOW) fireArrows(ang) else fireBolt(ang, t)
+        }
+        if (stateT >= attackDur) { state = State.NORMAL; stateT = 0f }
+    }
+
+    private fun fireArrows(ang: Float) {
+        shots++
+        val crossbow = weapon?.baseIdx == 15
+        val dmg = world.stats.rollDamage() * (if (crossbow) 1.15f else 0.9f)
+        val spread = if (shots % 3 == 0 && !crossbow) floatArrayOf(-0.12f, 0f, 0.12f) else floatArrayOf(0f)
+        for (d in spread) {
+            val a = ang + d
+            val sp = if (crossbow) 520f else 440f
+            world.projectiles.add(Projectile.playerArrow(world, x + facing * 8f, cy + 2f, MathUtils.cos(a) * sp, MathUtils.sin(a) * sp, dmg).apply {
+                pierceLeft = (weapon?.rarity?.ordinal ?: 0) / 2 + (if (crossbow) 1 else 0)
+            })
+        }
+        Audio.play("shoot", 0.8f, pitch = if (crossbow) 0.8f else 1.1f)
+        vx -= facing * (if (crossbow) 60f else 25f)
+        world.particles.burst(x + facing * 10f, cy + 2f, 4, Pal.spark, 60f, 0.2f, 1.5f, 0f, true, spread = 40f, dir = if (facing > 0) 0f else 180f)
+    }
+
+    private fun fireBolt(ang: Float, target: Body?) {
+        shots++
+        val dmg = world.stats.rollDamage() * 1.05f
+        val sp = 260f
+        world.projectiles.add(Projectile.playerBolt(world, x + facing * 12f, cy + 6f, MathUtils.cos(ang) * sp, MathUtils.sin(ang) * sp, dmg).apply {
+            onHitEnemy = { hit -> chainLightning(hit, dmg * 0.5f) }
+        })
+        Audio.play("magic", 0.7f, pitch = 1.3f)
+        world.particles.burst(x + facing * 12f, cy + 8f, 8, Pal.cyan, 80f, 0.3f, 2f, 0f, true)
+    }
+
+    /** Staff bolts arc to up to two more enemies nearby. */
+    private fun chainLightning(from: Damageable, dmg: Float) {
+        val src = from as? Body ?: return
+        var cur: Body = src
+        val hit = HashSet<Int>().apply { add(from.hitId) }
+        repeat(if (weapon?.baseIdx == 17) 3 else 2) {
+            val next = world.enemies.filter { it.alive && it.hitId !in hit && kotlin.math.hypot(it.x - cur.x, it.cy - cur.cy) < 80f }.minByOrNull { kotlin.math.hypot(it.x - cur.x, it.cy - cur.cy) } ?: return
+            hit.add(next.hitId)
+            // zig-zag spark line
+            val n = 6
+            for (i in 0..n) {
+                val k = i / n.toFloat()
+                world.particles.spawn(cur.x + (next.x - cur.x) * k + MathUtils.random(-3f, 3f), cur.cy + (next.cy - cur.cy) * k + MathUtils.random(-3f, 3f), 0f, 0f, 0.25f, 2f, Pal.cyan, 0f, true)
+            }
+            world.hitEnemy(next, dmg, 40f, cur.x, quiet = true)
+            cur = next
+        }
+    }
+
+    // ---------------------------------------------------------------- orbiting scythes
+    private fun startVortex() {
+        state = State.ATTACK
+        stateT = 0f
+        combo = 0
+        swingDone = true
+        attackDur = 0.3f / world.stats.atkSpeed.coerceAtLeast(0.5f)
+        vortexT = 0.75f / world.stats.atkSpeed.coerceAtLeast(0.5f)
+        setAnim(A("atk1"), false, Assets.anim(A("atk1")).size / attackDur)
+        Audio.play("swing_heavy", 0.7f, pitch = 1.5f)
+        world.particles.burst(x, cy, 14, Pal.cyan, 120f, 0.4f, 2f, 0f, true)
+    }
+
+    private fun updateOrbit(dt: Float) {
+        if (wclass != WeaponClass.ORBIT || dead) { orbitCount = 0; vortexT = 0f; return }
+        val n = (2 + (weapon?.rarity?.ordinal ?: 0)).coerceAtMost(6)
+        orbitCount = n
+        vortexT -= dt
+        val vortex = vortexT > 0f
+        orbitR += ((if (vortex) 56f else 30f) - orbitR) * min(1f, dt * 10f)
+        orbitAng += dt * (if (vortex) 11f else 4.2f)
+        orbitSpin = orbitAng * MathUtils.radiansToDegrees * 2.2f
+        val now = world.time
+        val tg = if (state != State.LEDGE && state != State.CLIMB) targets() else emptyList()
+        for (i in 0 until n) {
+            val a = orbitAng + i * MathUtils.PI2 / n
+            val px = x + MathUtils.cos(a) * orbitR
+            val py = cy + MathUtils.sin(a) * orbitR * 0.8f
+            orbitPos[i * 2] = px
+            orbitPos[i * 2 + 1] = py
+            if (vortex && MathUtils.randomBoolean(0.3f)) world.particles.spawn(px, py, 0f, 0f, 0.25f, 2f, Pal.cyan, 0f, true)
+            for (e in tg) {
+                if (!e.alive || e !is Body) continue
+                if (px < e.left - 8f || px > e.right + 8f || py < e.y - 8f || py > e.top + 8f) continue
+                val last = orbitHits[e.hitId] ?: -10f
+                if (now - last < (if (vortex) 0.18f else 0.33f)) continue
+                orbitHits[e.hitId] = now
+                world.hitEnemy(e, world.stats.rollDamage() * (if (vortex) 0.72f else 0.42f), 70f, x, quiet = true)
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- ledge grab
+    private fun tryLedgeGrab(c: Controls): Boolean {
+        if (vy > 160f || regrabCd > 0f || state != State.NORMAL) return false
+        if (abs(c.moveX) < 0.3f || c.down) return false
+        val dir = sign(c.moveX).toInt()
+        val fx = if (dir > 0) right + 2f else left - 2f
+        val tx = kotlin.math.floor(fx / Tile.SIZE).toInt()
+        val ownTx = kotlin.math.floor(x / Tile.SIZE).toInt()
+        val rLo = kotlin.math.floor((y + h * 0.45f) / Tile.SIZE).toInt()
+        val rHi = kotlin.math.floor((y + h + 10f) / Tile.SIZE).toInt()
+        for (r in rLo..rHi) {
+            val lv = world.level
+            if (!lv.solid(tx, r) || lv.solid(tx, r + 1) || lv.solid(tx, r + 2)) continue
+            if (lv.solid(ownTx, r + 1) || lv.solid(ownTx, r + 2)) continue
+            val topY = (r + 1) * Tile.SIZE
+            if (topY < y + h * 0.5f || topY > y + h + 10f) continue
+            // grab!
+            state = State.LEDGE
+            stateT = 0f
+            ledgeDir = dir
+            ledgeTop = topY
+            ledgeTx = tx
+            facing = dir
+            x = if (dir > 0) tx * Tile.SIZE - w / 2 - 0.3f else (tx + 1) * Tile.SIZE + w / 2 + 0.3f
+            y = topY - 24f
+            vx = 0f; vy = 0f
+            useGravity = false
+            jumping = false
+            flipping = false
+            jumpsLeft = 1
+            airDashes = 1
+            squash(0.9f, 1.12f)
+            Audio.play("land", 0.45f, pitch = 1.4f)
+            world.particles.burst(x + dir * 6f, topY, 6, Pal.dust, 50f, 0.3f, 2f, 100f, spread = 120f)
+            setAnim("hero_hang", true, 3f)
+            return true
+        }
+        return false
+    }
+
+    private fun hanging(dt: Float, c: Controls) {
+        vx = 0f; vy = 0f
+        useGravity = false
+        setAnim("hero_hang", true, 3f)
+        val toward = c.moveX * ledgeDir
+        when {
+            c.jump && toward < -0.4f -> {                     // kick off the wall
+                state = State.NORMAL; useGravity = true; regrabCd = 0.3f
+                vx = -ledgeDir * WALL_JUMP_VX; vy = WALL_JUMP_VY; facing = -ledgeDir; jumping = true
+                wallJumpLock = 0.13f
+                Audio.play("jump", 0.7f, pitch = 1.15f)
+            }
+            c.jump || (toward > 0.5f && stateT > 0.1f) -> startClimb()
+            c.down || (toward < -0.5f && stateT > 0.08f) -> {   // let go
+                state = State.NORMAL; useGravity = true; regrabCd = 0.35f
+            }
+        }
+    }
+
+    private fun startClimb() {
+        state = State.CLIMB
+        stateT = 0f
+        climbX0 = x
+        climbY0 = y
+        climbX1 = if (ledgeDir > 0) ledgeTx * Tile.SIZE + 7f else (ledgeTx + 1) * Tile.SIZE - 7f
+        setAnim("hero_climb", false, 4f / 0.26f)
+        Audio.play("jump", 0.45f, pitch = 0.85f)
+        squash(1.1f, 0.92f)
+    }
+
+    private fun climbing(dt: Float) {
+        val t = (stateT / 0.26f).coerceIn(0f, 1f)
+        // first pull the body up, then roll it over the edge
+        val ty = (t / 0.6f).coerceIn(0f, 1f)
+        val txp = ((t - 0.45f) / 0.55f).coerceIn(0f, 1f)
+        y = climbY0 + (ledgeTop - climbY0) * (1f - (1f - ty) * (1f - ty))
+        x = climbX0 + (climbX1 - climbX0) * txp
+        vx = 0f; vy = 0f
+        if (t >= 1f) {
+            state = State.NORMAL
+            useGravity = true
+            y = ledgeTop
+            onGround = true
+            vx = ledgeDir * 40f
+            squash(1.12f, 0.9f)
+            world.particles.burst(x, y, 6, Pal.dust, 50f, 0.3f, 2f, 60f, spread = 140f)
         }
     }
 
@@ -520,7 +825,7 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
         vx = 0f
         Audio.play("special")
         world.particles.burst(x, cy, 20, Pal.cyan, 60f, 0.5f, 2f, 0f, true)
-        setAnim("hero_special", false, 12f)
+        setAnim(A("special"), false, 12f)
     }
 
     private var waveFired = false
@@ -545,6 +850,7 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
     fun hurt(dmg: Float, fromX: Float, knock: Float) {
         hp -= dmg
         if (state == State.ROLL) h = STAND_H
+        if (state == State.LEDGE || state == State.CLIMB) { state = State.NORMAL; regrabCd = 0.4f }
         useGravity = true
         squash(0.8f, 1.2f)
         iframes = 0.9f

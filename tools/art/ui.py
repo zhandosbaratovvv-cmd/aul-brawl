@@ -212,6 +212,84 @@ def projectiles():
         s.rect(8, 6, 2, 2, P['green_l'] if k else P['black'])
         sk.append(s)
     o['proj_skull'] = sk
+    # bomb with a sputtering fuse
+    bm = []
+    for k in range(2):
+        s = Spr(14, 14)
+        b = Spr(14, 14)
+        b.ellipse(7, 8, 4.5, 4.5, hx('2a2a36'))
+        b.shade(hx('6a6a7e'), P['black'])
+        s.paste(b)
+        s.rect(6, 2, 3, 2, P['steel_d'])
+        s.line(8, 2, 10, 0, P['wood_l'])
+        s.px(10 + k, 0, P['yellow'])
+        s.px(11 - k, 1, P['orange'])
+        s.outline()
+        bm.append(s)
+    o['proj_bomb'] = bm
+    wb = Spr(14, 14)
+    for k in range(4):
+        a = k / 4 * math.pi
+        wb.line(7 + math.cos(a) * 6, 7 + math.sin(a) * 6, 7 - math.cos(a) * 6, 7 - math.sin(a) * 6, (235, 235, 245, 220))
+    for rr in (2, 4, 6):
+        pts = [(7 + math.cos(k / 8 * math.tau) * rr, 7 + math.sin(k / 8 * math.tau) * rr) for k in range(9)]
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            wb.line(x0, y0, x1, y1, (235, 235, 245, 200))
+    o['proj_web'] = [wb]
+    pa = Spr(16, 5)
+    pa.line(0, 2, 11, 2, P['gold_l'])
+    pa.poly([(11, 0), (15, 2), (11, 4)], P['cyan_l'])
+    pa.line(0, 0, 2, 2, P['cyan'])
+    pa.line(0, 4, 2, 2, P['cyan'])
+    pa.outline()
+    o['proj_parrow'] = [pa]
+    bo = []
+    for k in range(3):
+        s = Spr(14, 14)
+        s.ellipse(7, 7, 4 - k * 0.5, 4 - k * 0.5, P['cyan'])
+        s.ellipse(7, 7, 2, 2, P['white'])
+        for i in range(4):
+            a = i / 4 * math.tau + k * 0.7
+            s.px(7 + math.cos(a) * 6, 7 + math.sin(a) * 6, P['cyan_l'])
+        bo.append(s)
+    o['proj_bolt'] = bo
+    # spectral orbiting scythe
+    sc = Spr(22, 22)
+    pts = []
+    for i in range(14):
+        t = i / 13
+        a = math.pi * 0.95 * t - 0.2
+        pts.append((11 + math.cos(a) * (9 - t * 2), 11 - math.sin(a) * (9 - t * 2)))
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        sc.line(x0, y0, x1, y1, P['cyan_l'], 2)
+    for (x0, y0), (x1, y1) in zip(pts[:-3], pts[1:-2]):
+        sc.line(x0 * 0.9 + 1.1, y0 * 0.9 + 1.1, x1 * 0.9 + 1.1, y1 * 0.9 + 1.1, P['white'])
+    sc.line(11, 11, 4, 19, P['purple_l'], 2)
+    sc.px(3, 20, P['white'])
+    sc.outline(P['purple_dd'])
+    o['proj_scythe'] = [sc]
+    # laser strip (stretched along its length in the engine)
+    lz = np.zeros((8, 8, 4), np.uint8)
+    for y in range(8):
+        d = abs(y - 3.5) / 4
+        lz[y, :] = (255, 255, 255, int(max(0, 1 - d) ** 1.5 * 255))
+    lzs = Spr(8, 8)
+    lzs.set_arr(lz)
+    o['fx_laser'] = [lzs]
+    # spear thrust streak
+    th = []
+    for k in range(4):
+        s = Spr(80, 16)
+        L = [40, 72, 76, 60][k]
+        for x in range(L):
+            t = x / max(1, L - 1)
+            al = int(255 * t * [1, 1, 0.7, 0.35][k])
+            s.px(x, 7, (255, 255, 255, al))
+            if 0.3 < t:
+                s.px(x, 6, (200, 250, 255, al // 2))
+                s.px(x, 8, (200, 250, 255, al // 2))
+        th.append(s)
+    o['fx_thrust'] = th
     return o
 
 
@@ -297,6 +375,79 @@ def weapon_icon(kind, blade, blade_d, blade_l, hilt):
     return s
 
 
+def icon_spear(s):
+    s.line(2, 14, 12, 4, P['wood'], 1)
+    s.poly([(11, 3), (15, 0), (13, 5)], P['steel_l'])
+    s.px(10, 6, P['red'])
+
+
+def icon_hammer(s):
+    s.line(3, 14, 10, 7, P['wood'], 2)
+    h = Spr(16, 16)
+    h.poly([(7, 3), (11, 0), (15, 4), (11, 8)], P['steel_d'])
+    h.shade(P['steel_l'], P['steel_dd'])
+    s.paste(h)
+
+
+def icon_daggers(s):
+    for flip in (0, 1):
+        x0 = 3 if not flip else 12
+        dx = 1 if not flip else -1
+        s.line(x0, 13, x0 + dx * 7, 4, P['steel_l'])
+        s.line(x0 + dx * -1, 11, x0 + dx * 2, 13, P['gold'])
+
+
+def icon_twin(s):
+    s.line(2, 13, 12, 2, P['steel_l'])
+    s.line(4, 14, 14, 3, P['steel_d'])
+    s.line(1, 11, 4, 14, P['gold'])
+
+
+def icon_scythes(s):
+    for cx_, cy_ in ((6, 7), (10, 9)):
+        for i in range(8):
+            a = math.pi * 0.9 * i / 7
+            s.px(cx_ + math.cos(a) * 5, cy_ - math.sin(a) * 4, P['cyan_l'])
+    s.px(4, 13, P['purple_l'])
+
+
+def icon_sickles(s):
+    for i in range(10):
+        a = math.pi * 1.1 * i / 9 - 0.3
+        s.px(8 + math.cos(a) * 6, 7 - math.sin(a) * 5, P['purple_l'] if i % 2 else P['white'])
+    s.line(8, 7, 3, 14, P['wood'], 1)
+
+
+def icon_bow(s):
+    for i in range(-6, 7):
+        s.px(6 + int(2.5 * math.cos(i / 6 * 1.3)), 8 + i, P['wood'])
+    s.line(6, 2, 6, 14, P['white'])
+    s.line(6, 8, 14, 8, P['wood_l'])
+    s.px(14, 8, P['steel_l'])
+
+
+def icon_crossbow(s):
+    s.line(3, 8, 13, 8, P['wood'], 2)
+    for i in range(-5, 6):
+        s.px(10 + int(1.5 * math.cos(i / 5 * 1.3)), 8 + i, P['steel_d'])
+    s.line(10, 3, 5, 8, P['white'])
+    s.line(10, 13, 5, 8, P['white'])
+
+
+def icon_staff(s):
+    s.line(4, 15, 11, 4, P['wood'], 2)
+    g = Spr(16, 16)
+    g.ellipse(12, 3, 2.5, 2.5, P['purple_l'])
+    g.shade(P['white'], P['purple'])
+    s.paste(g)
+
+
+def icon_wand(s):
+    s.line(3, 14, 10, 6, P['wood_d'], 2)
+    s.poly([(10, 1), (12, 5), (15, 6), (12, 8), (11, 12), (9, 8), (6, 7), (9, 5)], P['yellow'])
+    s.px(10, 6, P['white'])
+
+
 def helmet_icon(kind, c, cd, cl):
     s = Spr(16, 16)
     h = Spr(16, 16)
@@ -367,6 +518,11 @@ def icons():
     for k in range(8):
         m = mats[k % 4]
         o[f'icon_weapon{k}'] = [weapon_icon(k, *m)]
+    for k, fn in enumerate((icon_spear, icon_hammer, icon_daggers, icon_twin, icon_scythes, icon_sickles, icon_bow, icon_crossbow, icon_staff, icon_wand)):
+        s = Spr(16, 16)
+        fn(s)
+        s.outline()
+        o[f'icon_weapon{8 + k}'] = [s]
     hmats = [(P['wood'], P['wood_d'], P['wood_l']), (P['steel_d'], P['steel_dd'], P['steel']), (P['bone'], P['bone_d'], P['white']),
              (P['gold'], P['gold_d'], P['gold_l'])]
     for k in range(4):

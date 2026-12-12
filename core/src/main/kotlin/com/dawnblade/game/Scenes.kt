@@ -58,7 +58,7 @@ class MenuScene(game: DawnbladeGame) : Scene(game) {
         batch.projectionMatrix = v.screenCam.combined
         drawGroundStrip(game, "forest", scroll)
         // the hero runs towards adventure
-        val hf = Assets.anim("hero_run")
+        val hf = Assets.anim("hero_sword_run")
         Draw.frame(batch, hf[((t * 12).toInt()) % hf.size], v.w * 0.28f, 32f)
         if (MathUtils.randomBoolean(0.25f)) particles.spawn(v.w * 0.28f - 6, 33f, -40f, 20f, 0.4f, 2f, Pal.dust, 60f)
         if (MathUtils.randomBoolean(0.08f)) particles.spawn(MathUtils.random(v.w), MathUtils.random(30f, v.h * 0.7f), MathUtils.random(-8f, 8f), MathUtils.random(4f, 12f), 4f, 2f, Color.valueOf("ffe68a"), 0f, true)
@@ -195,7 +195,7 @@ class CampScene(game: DawnbladeGame, private val debugOpen: String? = null) : Sc
         Draw.frame(batch, fire[((t * 10).toInt()) % fire.size], cx - 30f, gy - 2f)
         val mf = Assets.anim("camp_merchant")
         Draw.frame(batch, mf[((t * 3).toInt()) % mf.size], cx + 55f, gy, flip = true)
-        val hf = Assets.anim("hero_idle")
+        val hf = Assets.anim("hero_${(data.equipped[Slot.WEAPON]?.base?.cls ?: WeaponClass.SWORD).anim}_idle")
         Draw.frame(batch, hf[((t * 5).toInt()) % hf.size], cx - 62f, gy)
         Draw.frame(batch, Assets.frame("chest"), cx - 165f, gy)
         if (MathUtils.randomBoolean(0.35f)) particles.spawn(cx - 30f + MathUtils.random(-5f, 5f), gy + 12f, MathUtils.random(-10f, 10f), MathUtils.random(30f, 60f), 1.2f, 2f, Pal.ember, -10f, true)
@@ -302,7 +302,7 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
     private var completeT = -1f
     private var deathT = -1f
     private var goldLost = 0
-    private var bannerT = 3.5f
+    private var bannerT = 4.5f
     private var bossBanner = ""
     private var bossBannerT = 0f
     private val msgs = ArrayList<Triple<String, Color, Float>>()
@@ -330,6 +330,10 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
         if (completeT < 0 && deathT < 0) paused = true
     }
 
+    override fun hide() {
+        renderer.dispose()   // free the light-map framebuffer
+    }
+
     private val overlay get() = paused || items.open || perks.open || settings.open || completeT >= 0f || deathT >= 0f
 
     override fun render(dt: Float) {
@@ -351,7 +355,7 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
         if (completeT >= 0f) completeT += dt
         if (deathT >= 0f) deathT += dt
         if (game.dbgBot && perks.open && t % 1f < dt) perks.pick(0)
-        if (game.dbgBot && completeT > 2f) { DebugLog.log("COMPLETE stage=$stage t=$t kills=${world.kills} lvl=${game.data.level} gold=${game.data.gold}"); completeT = -100f }
+        if (game.dbgBot && completeT > 2f) { DebugLog.log("COMPLETE stage=$stage t=$t kills=${world.kills} lvl=${game.data.level} gold=${game.data.gold}"); completeT = -100f; if (System.getenv("DB_REG") != null) Gdx.app.exit() }
         if (game.dbgBot && deathT > 1f) { DebugLog.log("DIED stage=$stage t=$t x=${world.player.x}"); deathT = -100f }
         renderer.render(batch)
         drawUi(dt)
@@ -406,12 +410,15 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
             if (d.inventory.any { it.isNew }) ui.rect(ui.w - 42f, ui.h - 12f, 4f, 4f, Color.valueOf("ffe14d"))
         }
         touch.specialFrac = 1f - p.specialCd / max(0.1f, p.specialMax)
+        drawMinimap()
         // stage banner
         if (bannerT > 0f) {
             bannerT -= dt
             val a = min(1f, bannerT)
             ui.text(world.level.title.let { if (world.loop > 0) "$it (НГ+${world.loop})" else it }, 0f, ui.h - 60f, Color(1f, 0.92f, 0.7f, a), big = true, align = Align.center, width = ui.w)
             ui.text("Этап $stage", 0f, ui.h - 80f, Color(0.8f, 0.75f, 0.9f, a), align = Align.center, width = ui.w)
+            ui.text(if (world.level.isBoss) "Спуститесь в логово и победите босса" else "Найдите дверь выхода — путь петляет вниз",
+                0f, ui.h - 94f, Color(1f, 0.88f, 0.4f, a), align = Align.center, width = ui.w)
         }
         // boss bar
         world.boss?.let { b ->
@@ -430,7 +437,7 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
             ui.text(bossBanner, 0f, ui.h / 2 + 40f, Color(1f, 0.4f, 0.35f, a), big = true, scl = s.coerceAtMost(2f), align = Align.center, width = ui.w)
         }
         // pickup messages
-        var my = ui.h - 64f
+        var my = ui.h - 64f - world.level.rows * 8f - 10f
         val it = msgs.listIterator()
         while (it.hasNext()) {
             val (txt, c, tt) = it.next()
@@ -453,6 +460,53 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
             ui.text("СЕРИЯ", sx, sy - 26f, Color(1f, 1f, 1f, min(1f, world.streakT) * 0.8f), align = Align.right, width = 110f)
             ui.bar(sx + 50f, sy - 42f, 60f, 3f, world.streakT / 2.6f, col)
         }
+    }
+
+    private fun drawMinimap() {
+        val lv = world.level
+        val cw = 9f
+        val ch = 6f
+        val gap = 2f
+        val mw = lv.cols * (cw + gap) + 6f
+        val mh = lv.rows * (ch + gap) + 6f
+        val ox = 6f
+        val oy = ui.h - 52f - mh
+        ui.rect(ox, oy, mw, mh, Color(0.05f, 0.03f, 0.09f, 0.6f))
+        ui.rect(ox, oy + mh - 1f, mw, 1f, Color(1f, 1f, 1f, 0.15f))
+        val hint = t > 90f
+        val blink = (t * 3f).toInt() % 2 == 0
+        fun cell(rm: Room): Pair<Float, Float> = (ox + 3f + rm.c * (cw + gap)) to (oy + 3f + (lv.rows - 1 - rm.r) * (ch + gap))
+        for (rm in lv.rooms) {
+            if (!rm.active) continue
+            val showExit = rm === lv.exitRoom && (rm.seen || hint)
+            if (!rm.seen && !showExit) continue
+            val (cx, cy) = cell(rm)
+            val col = when (rm.type) {
+                RoomType.TREASURE -> Color.valueOf("ffd84a")
+                RoomType.SHRINE -> Color.valueOf("5fe0e8")
+                RoomType.AMBUSH -> Color.valueOf("ff6a6a")
+                RoomType.EXIT, RoomType.ARENA -> Color.valueOf("7aff8a")
+                RoomType.START -> Color.valueOf("c8b8ff")
+                else -> Color.valueOf("8a84a8")
+            }
+            if (rm.visited) {
+                ui.rect(cx, cy, cw, ch, Color(col.r, col.g, col.b, 0.85f))
+                // doorways towards neighbours
+                if (rm.openR) ui.rect(cx + cw, cy + 2f, gap, 2f, Color(1f, 1f, 1f, 0.6f))
+                if (rm.shaftD >= 0) ui.rect(cx + cw / 2 - 1f, cy - gap, 2f, gap, Color(1f, 1f, 1f, 0.6f))
+            } else {
+                ui.rect(cx, cy, cw, 1f, Color(col.r, col.g, col.b, 0.6f)); ui.rect(cx, cy + ch - 1f, cw, 1f, Color(col.r, col.g, col.b, 0.6f))
+                ui.rect(cx, cy, 1f, ch, Color(col.r, col.g, col.b, 0.6f)); ui.rect(cx + cw - 1f, cy, 1f, ch, Color(col.r, col.g, col.b, 0.6f))
+            }
+            if (showExit && (rm.seen || blink)) {
+                ui.rect(cx + cw / 2 - 1.5f, cy + 1f, 3f, ch - 2f, Color.valueOf("ffe14d"))
+            }
+            if (rm === world.currentRoom && blink) {
+                ui.rect(cx - 1f, cy - 1f, cw + 2f, 1f, Color.WHITE); ui.rect(cx - 1f, cy + ch, cw + 2f, 1f, Color.WHITE)
+                ui.rect(cx - 1f, cy - 1f, 1f, ch + 2f, Color.WHITE); ui.rect(cx + cw, cy - 1f, 1f, ch + 2f, Color.WHITE)
+            }
+        }
+        if (hint && lv.exitRoom?.seen == false && blink) ui.text("Ищите дверь (жёлтая метка)", ox, oy - 4f, Color.valueOf("ffe14d"))
     }
 
     private fun pauseMenu() = ui.animated("pause", 0.6f) { pauseInner() }
@@ -581,23 +635,106 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
 
     private var botJumpT = 0f
     private var botLogT = 0f
+    private var navPath: List<Int> = emptyList()
+    private var navIdx = 0
+    private var navReplan = 0f
+    private var navStuck = 0f
+    private var navLastX = 0f
+    private var navLastY = 0f
+    private var navDropT = 0f
+    private var botFight = 0f
+    private var navJumpGoal = -1f
+
+    /** Debug bot: follows a BFS path through the room maze to the exit door, fighting on the way. */
+    private fun navigate(c: Controls): Boolean {
+        val p = world.player
+        val lv = world.level
+        navReplan -= 1f / 60f
+        val ptx = (p.x / Tile.SIZE).toInt()
+        val pty = ((p.y + 2f) / Tile.SIZE).toInt()
+        if ((navReplan <= 0f || navIdx >= navPath.size) && p.onGround && LevelCheck.isStand(lv, ptx, pty)) {
+            navReplan = 1.2f
+            val gx = (world.portal?.x ?: lv.portalX) / Tile.SIZE
+            val gy = (world.portal?.y ?: lv.portalY) / Tile.SIZE
+            navPath = LevelCheck.path(lv, ptx, pty, gx.toInt(), gy.toInt())
+            navIdx = 0
+        }
+        if (navPath.isEmpty()) return false
+        // advance along the path while we are at (or past) the next node
+        while (navIdx < navPath.size - 1) {
+            val n = navPath[navIdx]
+            val nx = n % lv.w
+            val ny = n / lv.w
+            if (abs(nx - ptx) <= 0 && abs(ny - pty) <= 0 && p.onGround) navIdx++ else break
+        }
+        val tgt = navPath[min(navIdx, navPath.size - 1)]
+        val tx = tgt % lv.w
+        val ty = tgt / lv.w
+        val dxp = tx * Tile.SIZE + 8f - p.x
+        val dy = ty - pty
+        c.moveX = if (abs(dxp) > 3f) Math.signum(dxp) else 0f
+        // a lower node is reached by walking off an edge, and that edge can lie away from the node
+        // (drop into a shaft, then drift back under the floor): head for an edge the fall can steer from
+        if (dy < 0 && p.onGround && lv.get(ptx, pty - 1) == Tile.SOLID) {
+            val best = listOf(-1, 1).map { d -> d to edgeDist(lv, ptx, pty, d) }
+                .filter { (d, e) -> e < 99 && abs(ptx + d * e - tx) <= 4 }
+                .minByOrNull { (d, e) -> abs(ptx + d * e - tx) * 2 + e }
+            if (best != null) c.moveX = best.first.toFloat()
+        }
+        val targetY = ty * Tile.SIZE
+        if (dy > 0 && p.onGround && abs(dxp) < 16f * (dy + 3)) { c.jump = botJumpT <= 0f; c.jumpHeld = true; botJumpT = 0.25f; navJumpGoal = targetY }
+        if (!p.onGround && p.y < navJumpGoal + 2f) {
+            c.jumpHeld = true
+            if (p.vy < 60f && botJumpT <= 0f && p.jumpsLeft > 0) { c.jump = true; botJumpT = 0.3f }
+        }
+        if (p.onGround && dy <= 0) navJumpGoal = -1f
+        if (dy < 0 && p.onGround && abs(dxp) < 10f && lv.get(ptx, pty - 1) == Tile.PLAT) { c.down = true; c.jump = navDropT <= 0f; navDropT = 0.4f }
+        if (p.state == Player.State.LEDGE) { c.jump = true }
+        navDropT -= 1f / 60f
+        // unstick: if no progress for a while, jump and replan
+        if (abs(p.x - navLastX) + abs(p.y - navLastY) < 0.5f) navStuck += 1f / 60f else navStuck = 0f
+        navLastX = p.x; navLastY = p.y
+        if (navStuck > 0.8f) { c.jump = true; c.jumpHeld = true; navReplan = 0f; navStuck = 0f; if (MathUtils.randomBoolean()) c.moveX = -c.moveX }
+        return true
+    }
+
+    /** Tiles to walk from x0 in direction d before the floor ends (99: a wall comes first or no edge nearby). */
+    private fun edgeDist(lv: LevelData, x0: Int, y: Int, d: Int): Int {
+        var x = x0
+        for (k in 1..10) {
+            x += d
+            if (lv.solid(x, y) || lv.solid(x, y + 1)) return 99
+            val g = lv.get(x, y - 1)
+            if (g != Tile.SOLID && g != Tile.PLAT) return k
+        }
+        return 99
+    }
+
     private fun bot(c: Controls) {
         val p = world.player
         botLogT += 1f / 60f
-        if (botLogT > 5f) { botLogT = 0f; DebugLog.log("t=${t.toInt()} x=${p.x.toInt()}/${world.level.pixelW.toInt()} y=${p.y.toInt()} hp=${p.hp.toInt()} enemies=${world.enemies.size} fps=${Gdx.graphics.framesPerSecond}") }
-        c.moveX = 1f
+        if (botLogT > 5f) { botLogT = 0f; DebugLog.log("t=${t.toInt()} x=${p.x.toInt()} y=${p.y.toInt()} room=${world.currentRoom?.let { "${it.c},${it.r} ${it.type}" }} hp=${p.hp.toInt()} st=${p.state} enemies=${world.enemies.size} path=${navIdx}/${navPath.size} fps=${Gdx.graphics.framesPerSecond}") }
         botJumpT -= 1f / 60f
+        c.moveX = 1f
+        val navOk = navigate(c)
         val near = world.enemies.firstOrNull { it.alive && abs(it.x - p.x) < 45f && abs(it.cy - p.cy) < 40f }
         val bossNear = world.boss?.let { world.bossStarted && !it.dead && abs(it.x - p.x) < 60f } ?: false
-        if (near != null || bossNear) {
+        if (near != null) botFight += 1f / 60f else botFight = 0f
+        if (near != null && botFight > 3.5f) {
+            // stuck trading blows with a tank: roll through it and keep going
+            c.dash = true
+            if (botFight > 4.2f) botFight = 0f
+        } else if (near != null || bossNear) {
             c.moveX = if (near != null) Math.signum(near.x - p.x) * 0.2f else Math.signum(world.boss!!.x - p.x) * 0.2f
             c.attack = true
         }
-        val wall = world.solidAt(p.x + 10f, p.y + 8f) || world.solidAt(p.x + 10f, p.y + 20f)
-        val gap = !world.standable(p.x + 14f, p.y - 4f) && p.onGround
-        if ((wall || gap) && botJumpT <= 0f) { c.jump = true; c.jumpHeld = true; botJumpT = 0.25f }
-        if (!p.onGround && p.vy < 0f && (wall || !world.standable(p.x + 20f, p.y - 30f)) && botJumpT <= 0f) { c.jump = true; botJumpT = 0.4f }
-        if (p.vy > 0) c.jumpHeld = true
+        world.boss?.let { b -> if (world.bossStarted && !b.dead && !bossNear) { c.moveX = Math.signum(b.x - p.x); c.attack = abs(b.x - p.x) < 90f } }
+        if (!navOk) {
+            val wall = world.solidAt(p.x + 10f, p.y + 8f) || world.solidAt(p.x + 10f, p.y + 20f)
+            val gap = !world.standable(p.x + 14f, p.y - 4f) && p.onGround
+            if ((wall || gap) && botJumpT <= 0f) { c.jump = true; c.jumpHeld = true; botJumpT = 0.25f }
+            if (p.vy > 0) c.jumpHeld = true
+        }
         if (MathUtils.randomBoolean(0.004f)) c.dash = true
         if (p.specialCd <= 0f && (near != null || bossNear)) c.special = true
         if (p.hp < world.stats.maxHp * 0.35f) c.potion = true

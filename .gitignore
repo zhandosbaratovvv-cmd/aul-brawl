@@ -8,3 +8,5 @@ android/libs/
 tools/__pycache__/
 tools/**/__pycache__/
 assets/save*.json
+assets/dawnblade_*
+assets/.lwjgl/

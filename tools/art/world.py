@@ -34,6 +34,10 @@ def tile_fill(b, seed, castle=False):
                 s.line(x, y, x + 5, y, c['fill_l'])
         for _ in range(3):
             s.px(r.randrange(16), r.randrange(16), c['fill_d'])
+        if r.random() < 0.35:                    # moss creeping over castle bricks
+            x, y = r.randrange(0, 12), r.randrange(0, 12)
+            for k in range(r.randint(3, 6)):
+                s.px(x + r.randint(0, 4), y + r.randint(0, 3), P['leaf_dd'] if k % 2 else P['leaf_d'])
     else:
         for _ in range(10):
             x, y = r.randrange(16), r.randrange(16)
@@ -47,6 +51,15 @@ def tile_fill(b, seed, castle=False):
             s.rect(x, y, 3, 2, c['speck'])
             s.px(x, y, lighter(c['speck'], 0.3))
             s.line(x, y + 2, x + 2, y + 2, darker(c['speck'], 0.6))
+        if b == 'forest' and seed % 3 == 1:      # a root threading through the soil
+            x = r.randrange(16)
+            for y in range(16):
+                s.px(x, y, P['wood_d'])
+                x = (x + r.choice((-1, 0, 0, 1))) % 16
+        if b == 'cave' and seed % 3 == 2:        # glittering crystal vein
+            x, y = r.randrange(2, 10), r.randrange(4, 12)
+            for k in range(5):
+                s.px(x + k, y - k // 2, P['cyan'] if k % 2 else P['cyan_d'])
     return s
 
 
@@ -673,8 +686,8 @@ def backgrounds():
 def frames():
     o = {}
     for b in BIOMES:
-        o[f'tile_{b}_top'] = [tile_top(b, k) for k in range(3)]
-        o[f'tile_{b}_mid'] = [tile_fill(b, k * 7 + 1, castle=(b == 'castle')) for k in range(3)]
+        o[f'tile_{b}_top'] = [tile_top(b, k) for k in range(5)]
+        o[f'tile_{b}_mid'] = [tile_fill(b, k * 7 + 1, castle=(b == 'castle')) for k in range(6)]
         for k, v in overlays(b).items():
             o[f'tile_{b}_{k}'] = [v]
         o[f'tile_{b}_plat'] = [platform(b)]

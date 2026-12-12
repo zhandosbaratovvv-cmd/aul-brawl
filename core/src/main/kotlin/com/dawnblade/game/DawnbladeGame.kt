@@ -54,6 +54,20 @@ class DawnbladeGame : ApplicationAdapter() {
         data = SaveSystem.load() ?: PlayerData().also { it.newGame() }
         Gdx.input.inputProcessor = ui
         resize(Gdx.graphics.width, Gdx.graphics.height)
+        env("DB_CHECK")?.let { spec ->
+            val parts = spec.split("-").map { it.trim().toInt() }
+            for (st in parts[0]..parts.last()) {
+                val t0 = System.currentTimeMillis()
+                val lv = LevelGen.generate(st)
+                val t1 = System.currentTimeMillis()
+                val err = LevelCheck.check(lv)
+                val rooms = lv.rooms.count { it.active }
+                DebugLog.log("CHECK stage=$st grid=${lv.cols}x${lv.rows} rooms=$rooms spawns=${lv.spawns.size} gen=${t1 - t0}ms -> ${err ?: "OK"}")
+                Gdx.files.absolute("$dbgOut/map_$st.txt").writeString(LevelCheck.dump(lv), false)
+            }
+            Gdx.app.exit()
+            return
+        }
         scene = when {
             dbgScene == null -> MenuScene(this)
             dbgScene == "camp" -> CampScene(this)
@@ -62,6 +76,7 @@ class DawnbladeGame : ApplicationAdapter() {
                 val st = dbgScene.substringAfter(":", "1").toIntOrNull() ?: 1
                 data.stage = st
                 if (env("DB_GEAR") != null) debugGear(st)
+                env("DB_WEAPON")?.toIntOrNull()?.let { data.equipped[Slot.WEAPON] = ItemGen.generate(st, Rarity.LEGENDARY, Slot.WEAPON, it) }
                 GameScene(this, st)
             }
             dbgScene.startsWith("shop") || dbgScene.startsWith("sell") || dbgScene.startsWith("inv") || dbgScene.startsWith("smith") || dbgScene.startsWith("perk") -> {

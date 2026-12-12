@@ -245,7 +245,7 @@ class Boss(val world: World, val kind: String, x: Float, y: Float) : Body(x, y, 
                         for (i in 0 until n) {
                             val sx = MathUtils.random(arenaL + 16f, arenaR - 16f)
                             world.hazards.add(Hazard(world, "warn", sx, floorY, 10f, 4f, 0.01f, 0.01f, 0f))
-                            world.projectiles.add(Projectile.stalactite(world, sx, (world.level.h - 2) * Tile.SIZE, dmgBase * 0.8f).apply { life = 4f; t = -i * 0.12f })
+                            world.projectiles.add(Projectile.stalactite(world, sx, (world.level.arenaTop - 1) * Tile.SIZE, dmgBase * 0.8f).apply { life = 4f; t = -i * 0.12f })
                         }
                     }
                 }

@@ -51,6 +51,12 @@ fun drawItemCard(ui: UI, item: Item, other: Item?, x: Float, top: Float, w: Floa
     y -= ui.text(item.displayName, x, y, item.rarity.color, big = true, width = w, wrap = true) + 6
     ui.text("${item.rarity.title} · ${item.slot.title} · ур. ${item.ilvl}", x, y, DIM)
     y -= 16
+    if (item.slot == Slot.WEAPON) {
+        val cls = item.base.cls
+        ui.text("Тип: ${cls.title}", x, y, Color.valueOf("ffd08a"))
+        y -= 11
+        y -= ui.text(cls.desc, x, y, DIM, width = w, wrap = true) + 4
+    }
     val mine = item.statLines()
     val theirs = if (showCompare && other != null) other.statLines().associateBy { it.first } else emptyMap()
     for ((key, v, txt) in mine) {
