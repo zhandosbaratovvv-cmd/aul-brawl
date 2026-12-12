@@ -43,9 +43,10 @@ def fx():
     o = {}
     W = 64
     # slash1: overhead to forward-down; slash2: low to high; slash3: big vertical smash
-    o['fx_slash1'] = [arc(W, 48, 26, 26, 0, 22, 120, -50, t, P['white'], P['cyan_l'], 6, f) for t, f in ((0.45, 1), (0.8, 1), (1.1, 0.8), (1.4, 0.45))]
-    o['fx_slash2'] = [arc(W, 48, 26, 24, 0, 22, -60, 100, t, P['white'], P['cyan_l'], 6, f) for t, f in ((0.45, 1), (0.8, 1), (1.1, 0.8), (1.4, 0.45))]
-    o['fx_slash3'] = [arc(W, 56, 26, 30, 0, 27, 170, -60, t, P['white'], P['gold_l'], 8, f) for t, f in ((0.4, 1), (0.7, 1), (1.0, 1), (1.3, 0.7), (1.6, 0.35))]
+    ts = ((0.35, 1), (0.6, 1), (0.85, 1), (1.1, 0.8), (1.35, 0.5), (1.6, 0.25))
+    o['fx_slash1'] = [arc(96, 80, 40, 40, 0, 36, 125, -55, t, P['white'], P['cyan_l'], 10, f) for t, f in ts]
+    o['fx_slash2'] = [arc(96, 80, 40, 40, 0, 36, -65, 105, t, P['white'], P['cyan_l'], 10, f) for t, f in ts]
+    o['fx_slash3'] = [arc(104, 96, 40, 46, 0, 44, 175, -65, t, P['white'], P['gold_l'], 13, f) for t, f in ts + ((1.85, 0.12),)]
     o['fx_eslash'] = [arc(48, 48, 18, 24, 0, 18, 110, -40, t, P['white'], P['red_l'], 5, f) for t, f in ((0.5, 1), (0.9, 1), (1.3, 0.6))]
     # hit spark
     hs = []

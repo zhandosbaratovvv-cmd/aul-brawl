@@ -57,6 +57,7 @@ class Pose:
         self.scarf_lift = 0.0
         self.glow = False
         self.head_dy = 0
+        self.blink = False
         self.__dict__.update(kw)
 
 
@@ -105,8 +106,12 @@ def hero(p: Pose):
     # headband
     s.line(hx - 3, hy - 1, hx + 3, hy - 2, P['scarf'])
     # eye
-    s.px(hx + 2, hy, P['out'])
-    s.px(hx + 2, hy - 1, P['white'])
+    if p.blink:
+        s.px(hx + 2, hy, P['skin_d'])
+        s.px(hx + 1, hy, P['skin_d'])
+    else:
+        s.px(hx + 2, hy, P['out'])
+        s.px(hx + 2, hy - 1, P['white'])
     # scarf collar
     s.rect(sx - 3, sy - 1, 6, 2, P['scarf'])
     s.px(sx + 2, sy - 1, P['scarf_l'])
@@ -125,8 +130,8 @@ def hero(p: Pose):
 def frames():
     out = {}
     # idle: breathing + scarf wave
-    out['hero_idle'] = [hero(Pose(by=[0, 0, 1, 1][i], arm=-60 + [0, 2, 4, 2][i], scarf=i * 1.6,
-                                  barm=-100 + [0, -3, -5, -3][i])) for i in range(4)]
+    out['hero_idle'] = [hero(Pose(by=[0, 0, 0, 1, 1, 1, 0, 0][i], arm=-60 + 4 * math.sin(i / 8 * math.tau), scarf=i * 0.8,
+                                  barm=-100 - 5 * math.sin(i / 8 * math.tau), blink=(i == 6))) for i in range(8)]
     # run: 8 frames
     run = []
     for i in range(8):

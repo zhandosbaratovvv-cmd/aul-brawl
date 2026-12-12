@@ -8,36 +8,55 @@ import kotlin.math.sqrt
 
 /** Floating virtual joystick (left half) + four big action buttons (right), multi-touch, plus keyboard. */
 class TouchControls(val ui: UI) {
-    class Btn(val id: String, val icon: String, var x: Float = 0f, var y: Float = 0f, val r: Float) {
+    class Btn(val id: String, val icon: String, var x: Float = 0f, var y: Float = 0f, val baseR: Float) {
+        var r = baseR
         var pointer = -1
         var down = false
         var justDown = false
     }
 
-    val attack = Btn("attack", "ui_sword", r = 30f)
-    val jump = Btn("jump", "ui_jump", r = 26f)
-    val dash = Btn("dash", "ui_dash", r = 22f)
-    val special = Btn("special", "ui_special", r = 22f)
-    private val btns = listOf(attack, jump, dash, special)
+    val attack = Btn("attack", "ui_sword", baseR = 30f)
+    val jump = Btn("jump", "ui_jump", baseR = 26f)
+    val dash = Btn("dash", "ui_dash", baseR = 22f)
+    val special = Btn("special", "ui_special", baseR = 22f)
+    val btns = listOf(attack, jump, dash, special)
 
     var joyPointer = -1
     var joyBaseX = 0f
     var joyBaseY = 0f
     var joyX = 0f
     var joyY = 0f
-    val joyR = 30f
+    val joyR get() = 30f * Settings.ctrlScale
     private val wasTouched = BooleanArray(10)
     var specialFrac = 1f     // cooldown fraction for drawing (1 = ready)
     var bot: ((Controls) -> Unit)? = null
     var usedTouch = false
 
-    fun layout() {
+    val allIds = listOf("attack", "jump", "dash", "special", "joy")
+
+    fun defaultPos(id: String): Pair<Float, Float> {
         val w = ui.w
-        attack.x = w - 58f; attack.y = 60f
-        jump.x = w - 130f; jump.y = 40f
-        dash.x = w - 40f; dash.y = 132f
-        special.x = w - 108f; special.y = 118f
-        joyBaseX = 70f; joyBaseY = 62f
+        return when (id) {
+            "attack" -> (w - 58f) to 60f
+            "jump" -> (w - 130f) to 40f
+            "dash" -> (w - 40f) to 132f
+            "special" -> (w - 108f) to 118f
+            else -> 70f to 62f
+        }
+    }
+
+    fun posOf(id: String): Pair<Float, Float> {
+        val l = Settings.layout[id] ?: return defaultPos(id)
+        return (l[0] * ui.w) to (l[1] * ui.h)
+    }
+
+    var restX = 70f
+    var restY = 62f
+
+    fun layout() {
+        for (b in btns) { val (px, py) = posOf(b.id); b.x = px; b.y = py; b.r = b.baseR * Settings.ctrlScale }
+        val (jx, jy) = posOf("joy")
+        restX = jx; restY = jy
     }
 
     fun reset() {
@@ -63,10 +82,14 @@ class TouchControls(val ui: UI) {
                         b.pointer = i; b.down = true; b.justDown = true; taken = true; break
                     }
                 }
-                if (!taken && joyPointer == -1 && x < ui.w * 0.48f && y < ui.h - 52f) {
+                val inZone = if (Settings.floatingJoy) x < ui.w * 0.48f && y < ui.h - 52f
+                    else (x - restX) * (x - restX) + (y - restY) * (y - restY) < (joyR * 2.4f) * (joyR * 2.4f)
+                if (!taken && joyPointer == -1 && inZone) {
                     joyPointer = i
-                    joyBaseX = x.coerceIn(joyR + 6f, ui.w * 0.48f - joyR)
-                    joyBaseY = y.coerceIn(joyR + 6f, ui.h - 80f)
+                    if (Settings.floatingJoy) {
+                        joyBaseX = x.coerceIn(joyR + 6f, ui.w * 0.48f - joyR)
+                        joyBaseY = y.coerceIn(joyR + 6f, ui.h - 80f)
+                    } else { joyBaseX = restX; joyBaseY = restY }
                     joyX = 0f; joyY = 0f
                 }
             }
@@ -74,7 +97,9 @@ class TouchControls(val ui: UI) {
                 var dx = x - joyBaseX
                 var dy = y - joyBaseY
                 val d = sqrt(dx * dx + dy * dy)
-                if (d > joyR) {
+                if (d > joyR && !Settings.floatingJoy) {
+                    dx = dx / d * joyR; dy = dy / d * joyR
+                } else if (d > joyR) {
                     // drag the base along so the stick never "sticks"
                     val over = d - joyR
                     joyBaseX += dx / d * over; joyBaseY += dy / d * over
@@ -88,7 +113,7 @@ class TouchControls(val ui: UI) {
             }
             wasTouched[i] = t
         }
-        if (joyPointer == -1) { joyBaseX = 70f; joyBaseY = 62f }
+        if (joyPointer == -1) { joyBaseX = restX; joyBaseY = restY }
         val mx = if (abs(joyX) < 0.18f) 0f else joyX.coerceIn(-1f, 1f)
         c.moveX = if (abs(mx) > 0.85f) Math.signum(mx) else mx / 0.85f
         c.down = joyY < -0.6f && abs(joyX) < 0.6f
@@ -117,28 +142,33 @@ class TouchControls(val ui: UI) {
         if (inp.isKeyJustPressed(Keys.Q)) c.potion = true
     }
 
-    fun draw() {
+    fun draw(edit: Boolean = false, highlight: String? = null) {
         layout()
+        if (joyPointer == -1) { joyBaseX = restX; joyBaseY = restY }
+        val ga = Settings.ctrlAlpha / 0.75f
         val b = ui.batch
         // joystick
         val base = Assets.frame("ui_joy_base")
         val knob = Assets.frame("ui_joy_knob")
         val active = joyPointer != -1
-        b.setColor(1f, 1f, 1f, if (active) 0.9f else 0.45f)
-        b.draw(base.region, joyBaseX - 41f, joyBaseY - 41f, 82f, 82f)
-        b.draw(knob.region, joyBaseX + joyX * joyR - 17f, joyBaseY + joyY * joyR - 17f, 34f, 34f)
+        val js = Settings.ctrlScale
+        b.setColor(1f, 1f, 1f, ((if (active) 0.9f else 0.45f) * ga).coerceAtMost(1f))
+        if (highlight == "joy") b.setColor(1f, 0.9f, 0.4f, 1f)
+        b.draw(base.region, joyBaseX - 41f * js, joyBaseY - 41f * js, 82f * js, 82f * js)
+        b.draw(knob.region, joyBaseX + joyX * joyR - 17f * js, joyBaseY + joyY * joyR - 17f * js, 34f * js, 34f * js)
         b.color = Color.WHITE
         for (bt in btns) {
             val f = Assets.frame(if (bt.down) "ui_touch_btn_down" else "ui_touch_btn")
             val s = bt.r * 2 + 2
-            b.setColor(1f, 1f, 1f, if (bt.down) 0.95f else 0.7f)
+            b.setColor(1f, 1f, 1f, ((if (bt.down) 0.95f else 0.7f) * ga).coerceAtMost(1f))
+            if (highlight == bt.id) b.setColor(1f, 0.9f, 0.4f, 1f)
             b.draw(f.region, bt.x - s / 2, bt.y - s / 2, s, s)
-            val isz = if (bt === attack) 32f else if (bt === jump) 24f else 16f
+            val isz = (if (bt === attack) 32f else if (bt === jump) 24f else 16f) * Settings.ctrlScale.coerceIn(0.75f, 1.4f)
             if (bt === special && specialFrac < 1f) {
                 // cooldown: dark fill rising from the bottom
                 ui.rect(bt.x - bt.r * 0.7f, bt.y - bt.r * 0.7f, bt.r * 1.4f, bt.r * 1.4f * (1f - specialFrac), Color(0f, 0f, 0f, 0.55f))
                 b.setColor(0.5f, 0.5f, 0.6f, 0.7f)
-            } else b.setColor(1f, 1f, 1f, 0.9f)
+            } else b.setColor(1f, 1f, 1f, (0.9f * ga).coerceAtMost(1f))
             val fi = Assets.frame(bt.icon)
             b.draw(fi.region, bt.x - isz / 2, bt.y - isz / 2, isz, isz)
             b.color = Color.WHITE

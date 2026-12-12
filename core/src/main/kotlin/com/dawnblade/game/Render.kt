@@ -97,6 +97,7 @@ class WorldRenderer(val world: World, val view: PixelView) {
         val camY = world.camY + shakeY
         b.begin()
         Backdrop.draw(b, view, biome, camX, camY, view.h / 2)
+        drawRays(b, camX)
         view.look(camX, camY)
         b.projectionMatrix = view.cam.combined
         val x0 = camX - view.w / 2 - 32
@@ -141,7 +142,43 @@ class WorldRenderer(val world: World, val view: PixelView) {
         world.particles.draw(b, false)
         for (f in world.fxFront) f.draw(b)
         for (d in lv.decos) if (d.front && d.x in x0..x1) drawDeco(b, d)
+        drawOverlay(b)
         b.end()
+    }
+
+    private fun drawRays(b: SpriteBatch, camX: Float) {
+        if (biome == "cave") return
+        val col = if (biome == "forest") Color(1f, 0.95f, 0.7f, 1f) else Color(1f, 0.55f, 0.35f, 1f)
+        Draw.additive(b) {
+            for (i in 0 until 5) {
+                val span = view.w + 160f
+                val px = ((i * 137f - camX * 0.18f) % span + span) % span - 80f
+                val a = (0.075f + 0.045f * sin(world.time * 0.6f + i * 1.7f)) * (if (biome == "forest") 1f else 0.7f)
+                b.setColor(col.r, col.g, col.b, a)
+                b.draw(beam.region, px, -20f, 0f, 0f, 26f + (i % 3) * 14f, view.h + 80f, 1f, 1f, -18f)
+            }
+            b.color = Color.WHITE
+        }
+    }
+
+    private fun drawOverlay(b: SpriteBatch) {
+        b.projectionMatrix = view.screenCam.combined
+        val p = world.player
+        val low = (1f - p.hp / world.stats.maxHp / 0.35f).coerceIn(0f, 1f)
+        val baseA = when (biome) { "forest" -> 0.45f; "cave" -> 0.9f; else -> 0.8f }
+        b.setColor(1f, 1f, 1f, baseA)
+        b.draw(Assets.vignette, -2f, -2f, view.w + 4f, view.h + 4f)
+        if (low > 0f && !p.dead) {
+            val pulse = 0.5f + 0.5f * sin(world.time * 7f)
+            b.setColor(1f, 0.1f, 0.1f, low * (0.35f + 0.35f * pulse))
+            Draw.additive(b) { b.draw(Assets.vignette, -2f, -2f, view.w + 4f, view.h + 4f) }
+        }
+        if (world.flash > 0f) {
+            val c = world.flashColor
+            b.setColor(c.r, c.g, c.b, world.flash * 0.6f)
+            Draw.additive(b) { b.draw(Assets.white, 0f, 0f, view.w, view.h) }
+        }
+        b.color = Color.WHITE
     }
 
     private fun drawTiles(b: SpriteBatch, x0: Float, x1: Float, y0: Float, y1: Float) {
@@ -175,6 +212,22 @@ class WorldRenderer(val world: World, val view: PixelView) {
         val f = if (frames.size > 1) frames[((world.time * 8f).toInt() + d.x.toInt()) % frames.size] else frames[0]
         if (d.hanging) {
             b.draw(f.region, Math.round(d.x - f.w / 2).toFloat(), d.y - f.h)
+            return
+        }
+        val n = d.name
+        val plant = n.contains("grass") || n.contains("flower") || n.contains("bush") || n.contains("mushroom") || n.contains("crystal") && false
+        if (plant) {
+            var rot = sin(world.time * 2.1f + d.x * 0.37f) * (if (n.contains("bush")) 1.5f else 4f)
+            val p = world.player
+            val dx = d.x - p.x
+            if (kotlin.math.abs(dx) < 14f && kotlin.math.abs(p.y - d.y) < 10f) {
+                // brushed aside by the hero
+                rot += -kotlin.math.sign(dx) * (1f - kotlin.math.abs(dx) / 14f) * (12f + kotlin.math.abs(p.vx) * 0.12f)
+                if (kotlin.math.abs(p.vx) > 80f && MathUtils.randomBoolean(0.08f) && n.contains("grass")) world.particles.spawn(d.x, d.y + 4f, -kotlin.math.sign(dx) * 30f, 50f, 0.6f, 2f, Pal.leaf, 300f)
+            }
+            Draw.frame(b, f, d.x, d.y, rot = rot)
+        } else if (n.startsWith("deco_forest_tree")) {
+            Draw.frame(b, f, d.x, d.y, rot = sin(world.time * 0.9f + d.x * 0.1f) * 0.8f)
         } else Draw.frame(b, f, d.x, d.y)
     }
 
@@ -228,6 +281,12 @@ class WorldRenderer(val world: World, val view: PixelView) {
                     b.draw(f.region, Math.round(p.x - 8f).toFloat(), Math.round(p.y + 1f + bob).toFloat())
                 }
                 Pickup.Kind.GOLD -> {
+                    Draw.additive(b) {
+                        b.setColor(1f, 0.85f, 0.3f, 0.3f + 0.15f * sin(world.time * 6f + p.x))
+                        b.draw(glow.region, p.x - 8f, p.y - 4f, 16f, 16f)
+                        b.color = Color.WHITE
+                    }
+                    if (MathUtils.randomBoolean(0.01f)) world.particles.spawn(p.x + MathUtils.random(-3f, 3f), p.y + 6f, 0f, 20f, 0.4f, 1.5f, Pal.spark, 0f, true)
                     val fr = Assets.anim("coin")
                     Draw.frame(b, fr[((world.time * 10 + p.x).toInt()) % fr.size], p.x, p.y + 4f)
                 }
@@ -256,20 +315,33 @@ class WorldRenderer(val world: World, val view: PixelView) {
         }
     }
 
-    private fun flashDraw(b: SpriteBatch, f: Frame, x: Float, y: Float, flip: Boolean, flash: Float, alpha: Float = 1f) {
+    private fun flashDraw(b: SpriteBatch, f: Frame, x: Float, y: Float, flip: Boolean, flash: Float, alpha: Float = 1f, sx: Float = 1f, sy: Float = 1f) {
         b.setColor(1f, 1f, 1f, alpha)
-        Draw.frame(b, f, x, y, flip)
+        Draw.frame(b, f, x, y, flip, sx, sy)
         if (flash > 0f) Draw.additive(b) {
             b.setColor(1f, 1f, 1f, min(1f, flash * 10f))
-            Draw.frame(b, f, x, y, flip)
-            Draw.frame(b, f, x, y, flip)
+            Draw.frame(b, f, x, y, flip, sx, sy)
+            Draw.frame(b, f, x, y, flip, sx, sy)
         }
         b.color = Color.WHITE
     }
 
     private fun drawEnemy(b: SpriteBatch, e: Enemy) {
         val f = e.currentFrame()
-        flashDraw(b, f, e.x, e.y, e.facing < 0, e.flash, e.drawAlpha)
+        val hs = e.hitSquash * e.hitSquash
+        val bob = if (e.alive && !e.type.flying) 1f + 0.04f * sin(world.time * 5f + e.hitId) else 1f
+        flashDraw(b, f, e.x, e.y, e.facing < 0, e.flash, e.drawAlpha, 1f + hs * 0.3f, (1f - hs * 0.22f) * bob)
+        if (e.s == Enemy.S.WINDUP) {
+            // attack telegraph: pulsing red glow + outline flash
+            val pulse = 0.5f + 0.5f * sin(e.st * 30f)
+            Draw.additive(b) {
+                b.setColor(1f, 0.15f, 0.1f, 0.35f + 0.35f * pulse)
+                Draw.frame(b, f, e.x, e.y, e.facing < 0, 1f + hs * 0.3f, (1f - hs * 0.22f) * bob)
+                b.setColor(1f, 0.3f, 0.2f, 0.25f * pulse)
+                b.draw(glow.region, e.x - 16f, e.y + e.h - 8f, 32f, 32f)
+                b.color = Color.WHITE
+            }
+        }
         if (e.hpShow > 0f && e.alive) {
             val bw = max(16f, e.w + 4f)
             val by = e.y + f.h - f.oy + 2f

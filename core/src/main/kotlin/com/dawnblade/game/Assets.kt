@@ -19,6 +19,7 @@ object Assets {
     lateinit var small: BitmapFont
     lateinit var big: BitmapFont
     lateinit var white: TextureRegion
+    lateinit var vignette: Texture
     private lateinit var missing: Array<Frame>
 
     fun load() {
@@ -48,6 +49,7 @@ object Assets {
                 }
             }
         }
+        vignette = Texture(Gdx.files.internal("gfx/vignette.png")).apply { setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear) }
         small = font("small")
         big = font("big")
     }

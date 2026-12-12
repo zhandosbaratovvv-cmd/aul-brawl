@@ -62,7 +62,7 @@ def slime(pal):
         return s
 
     out = {}
-    out['idle'] = [body(9 + d, 7 - d) for d in (0, 1, 1, 0)]
+    out['idle'] = [body(9 + d, 7 - d) for d in (0, 0, 1, 1, 2, 1, 1, 0)]
     out['move'] = [body(10, 6), body(7, 9, oy=-3), body(7, 9, oy=-6), body(8, 8, oy=-3), body(10, 6)]
     out['attack'] = [body(11, 5, angry=True), body(12, 4, angry=True), body(8, 9, ox=3, oy=-4, angry=True), body(10, 7, ox=2, angry=True)]
     out['hurt'] = [body(11, 6)]
@@ -176,8 +176,8 @@ def goblin():
     sp = HSpec(W=32, H=32, leg=6, torso=6, tw=3, body=P['dirt'], body_d=P['dirt_dd'], body_l=P['dirt_l'], legs=P['pants_d'],
                head=goblin_head, weapon=club, skin=P['green'])
     out = {}
-    out['idle'] = [humanoid(sp, arm=-40 + k, by=k % 2, barm=-110) for k in range(4)]
-    out['move'] = [humanoid(sp, ph=k / 6 * math.tau, walk=1, arm=-120 + math.sin(k) * 10, barm=-60, by=(k % 3 == 1), lean=1) for k in range(6)]
+    out['idle'] = [humanoid(sp, arm=-40 + 6 * math.sin(k / 6 * math.tau), by=int(k in (2, 3, 4)), barm=-110 + 8 * math.sin(k / 6 * math.tau)) for k in range(6)]
+    out['move'] = [humanoid(sp, ph=k / 8 * math.tau, walk=1, arm=-120 + math.sin(k / 8 * math.tau) * 15, barm=-60 - math.sin(k / 8 * math.tau) * 30, by=(k % 4 in (1, 2)), lean=1) for k in range(8)]
     out['attack'] = [humanoid(sp, arm=a, lean=l, wang=w) for a, l, w in ((110, -1, 130), (150, -2, 160), (40, 2, 20), (-30, 3, -40), (-45, 2, -60))]
     out['hurt'] = [humanoid(sp, arm=120, lean=-2, hurt=True)]
     out['death'] = death_fall(lambda hurt: humanoid(sp, arm=120, lean=-2, hurt=True), 32, 32, (15, 29))
@@ -222,8 +222,8 @@ def archer():
             for k in range(3):
                 s.line(sx - 2, sy + 1 + k * 2, sx + 2, sy + 1 + k * 2, P['bone_dd'])
         return humanoid(sp, extra=rib, **kw)
-    out['idle'] = [mk(arm=0, by=k % 2, barm=-100) for k in range(4)]
-    out['move'] = [mk(ph=k / 6 * math.tau, walk=1, arm=-10, by=(k % 3 == 1)) for k in range(6)]
+    out['idle'] = [mk(arm=3 * math.sin(k / 6 * math.tau), by=int(k in (2, 3, 4)), barm=-100) for k in range(6)]
+    out['move'] = [mk(ph=k / 8 * math.tau, walk=1, arm=-10, by=(k % 4 in (1, 2))) for k in range(8)]
     out['attack'] = [mk(draw=d, arm=0, barm=b, lean=l) for d, b, l in ((1, -10, 0), (3, 0, -1), (5, 10, -1), (6, 10, -1), (0, -60, 1))]
     out['hurt'] = [mk(arm=30, lean=-2, hurt=True)]
     # bone collapse
@@ -257,7 +257,7 @@ def bat(pal):
     def frame(wing, dive=0, eyes=True, rot=0):
         s = Spr(W, H)
         cx, cy = 16, 11
-        wy = {0: -7, 1: -2, 2: 4, 3: -2}[wing]
+        wy = {0: -7, 1: -2, 2: 4, 3: -2}[wing] if isinstance(wing, int) else int(round(-1.5 - 5.5 * math.cos(wing)))
         for sgn in (-1, 1):
             w = Spr(W, H)
             if dive:
@@ -283,7 +283,7 @@ def bat(pal):
             s = s.rotate(rot, 16, 12)
         return s
     out = {}
-    out['idle'] = [frame(k) for k in range(4)]
+    out['idle'] = [frame(k / 6 * math.tau) for k in range(6)]
     out['move'] = out['idle']
     out['attack'] = [frame(0), frame(0, dive=1), frame(0, dive=1)]
     out['hurt'] = [frame(1, rot=20)]
@@ -330,8 +330,8 @@ def spider():
             s = s2
         return s
     out = {}
-    out['idle'] = [frame(ph=k * 0.4) for k in range(4)]
-    out['move'] = [frame(ph=k / 6 * math.tau) for k in range(6)]
+    out['idle'] = [frame(ph=k * 0.5) for k in range(6)]
+    out['move'] = [frame(ph=k / 8 * math.tau) for k in range(8)]
     out['attack'] = [frame(rear=2), frame(rear=4, up=1), frame(up=4, legs_curl=0.4), frame(up=2)]
     out['hurt'] = [frame(rear=1, legs_curl=0.3)]
     out['death'] = [frame(legs_curl=0.3), frame(legs_curl=0.6, flip=True, eyes=False), frame(legs_curl=0.9, flip=True, eyes=False),
@@ -369,8 +369,8 @@ def knight():
                    shield=kw.pop('shield', tower_shield))
         return humanoid(sp, **kw)
     out = {}
-    out['idle'] = [mk(arm=-70, by=k % 2, barm=-100) for k in range(4)]
-    out['move'] = [mk(ph=k / 6 * math.tau, walk=0.8, arm=-70, by=(k % 3 == 1)) for k in range(6)]
+    out['idle'] = [mk(arm=-70 + 4 * math.sin(k / 6 * math.tau), by=int(k in (2, 3, 4)), barm=-100) for k in range(6)]
+    out['move'] = [mk(ph=k / 8 * math.tau, walk=0.8, arm=-70, by=(k % 4 in (1, 2))) for k in range(8)]
     out['attack'] = [mk(arm=150, wang=160, lean=-1), mk(arm=170, wang=170, lean=-2), mk(arm=30, wang=10, lean=3), mk(arm=-10, wang=-20, lean=4),
                      mk(arm=-40, wang=-50, lean=2)]
     out['block'] = [mk(arm=-70, lean=1, by=1)]
@@ -400,7 +400,7 @@ def mage():
             s.line(sx, sy + 1, sx, 35, P['gold_d'])
         return humanoid(sp, extra=trim, **kw)
     out = {}
-    out['idle'] = [mk(arm=-30, by=[0, -1, -1, 0][k]) for k in range(4)]
+    out['idle'] = [mk(arm=-30 + 5 * math.sin(k / 6 * math.tau), by=[0, -1, -1, -2, -1, 0][k], glow=int(k in (2, 3))) for k in range(6)]
     out['move'] = out['idle']
     out['attack'] = [mk(arm=20, glow=1), mk(arm=60, glow=2, lean=-1), mk(arm=80, glow=3, lean=-1), mk(arm=10, glow=2, lean=2), mk(arm=-20, glow=0, lean=1)]
     tp = []
@@ -448,7 +448,7 @@ def ghost():
         s.alpha(alpha)
         return s
     out = {}
-    out['idle'] = [frame(ph=k * 1.5, up=[0, 1, 1, 0][k]) for k in range(4)]
+    out['idle'] = [frame(ph=k / 6 * math.tau, up=[0, 1, 2, 2, 1, 0][k]) for k in range(6)]
     out['move'] = out['idle']
     out['attack'] = [frame(reach=1), frame(reach=3), frame(reach=5, alpha=0.95), frame(reach=2)]
     out['hurt'] = [frame(alpha=0.6)]

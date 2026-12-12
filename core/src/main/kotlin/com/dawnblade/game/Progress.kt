@@ -218,7 +218,9 @@ object SaveSystem {
 
     fun saveSettings() {
         try {
-            Gdx.files.local(SETTINGS).writeString("{\"music\":${Audio.musicVol},\"sfx\":${Audio.sfxVol},\"shake\":${Settings.shake}}", false)
+            val lay = Settings.layout.entries.joinToString(",") { (k, v) -> "\"$k\":[${v[0]},${v[1]}]" }
+            Gdx.files.local(SETTINGS).writeString("{\"music\":${Audio.musicVol},\"sfx\":${Audio.sfxVol},\"shake\":${Settings.shake}," +
+                "\"ctrlScale\":${Settings.ctrlScale},\"ctrlAlpha\":${Settings.ctrlAlpha},\"floatingJoy\":${Settings.floatingJoy},\"layout\":{$lay}}", false)
         } catch (e: Exception) { }
     }
 
@@ -230,10 +232,19 @@ object SaveSystem {
             Audio.musicVol = j.getFloat("music", 0.7f)
             Audio.sfxVol = j.getFloat("sfx", 0.85f)
             Settings.shake = j.getBoolean("shake", true)
+            Settings.ctrlScale = j.getFloat("ctrlScale", 1f)
+            Settings.ctrlAlpha = j.getFloat("ctrlAlpha", 0.75f)
+            Settings.floatingJoy = j.getBoolean("floatingJoy", true)
+            j.get("layout")?.forEach { e -> runCatching { Settings.layout[e.name] = floatArrayOf(e.getFloat(0), e.getFloat(1)) } }
         } catch (e: Exception) { }
     }
 }
 
 object Settings {
     var shake = true
+    var ctrlScale = 1f
+    var ctrlAlpha = 0.75f
+    var floatingJoy = true
+    /** custom positions of touch controls: id -> (x, y) as fractions of the UI width/height */
+    val layout = HashMap<String, FloatArray>()
 }

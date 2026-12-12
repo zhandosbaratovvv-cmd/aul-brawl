@@ -57,6 +57,7 @@ class DawnbladeGame : ApplicationAdapter() {
         scene = when {
             dbgScene == null -> MenuScene(this)
             dbgScene == "camp" -> CampScene(this)
+            dbgScene == "controls" -> MenuScene(this).apply { debugControls = true }
             dbgScene.startsWith("game") -> {
                 val st = dbgScene.substringAfter(":", "1").toIntOrNull() ?: 1
                 data.stage = st

@@ -19,9 +19,9 @@ def origin_for(name, f):
         return (23, 2)
     if name.startswith(('bat_', 'ghost_', 'proj_', 'fx_', 'coin', 'icon_', 'ui_', 'px', 'logo')):
         if name.startswith(('fx_slash1', 'fx_slash2')):
-            return (26, h - 26)
+            return (40, h - 40)
         if name.startswith('fx_slash3'):
-            return (26, h - 30)
+            return (40, h - 46)
         if name.startswith('fx_eslash'):
             return (18, h - 24)
         if name == 'proj_root':
@@ -50,6 +50,13 @@ def main():
     for biome, layers in world.backgrounds().items():
         for i, L in enumerate(layers):
             Image.fromarray(L.astype(np.uint8), 'RGBA').save(os.path.join(OUT, f'bg_{biome}_{i}.png'), optimize=True)
+    vw, vh = 256, 144
+    va = np.zeros((vh, vw, 4), np.uint8)
+    yy, xx = np.mgrid[0:vh, 0:vw]
+    d = np.sqrt(((xx - vw / 2 + 0.5) / (vw / 2)) ** 2 + ((yy - vh / 2 + 0.5) / (vh / 2)) ** 2)
+    va[:, :, 3] = (np.clip((d - 0.55) / 0.75, 0, 1) ** 1.6 * 255).astype(np.uint8)
+    va[:, :, 0:3] = (8, 4, 16)
+    Image.fromarray(va, 'RGBA').save(os.path.join(OUT, 'vignette.png'))
     ui.build_font(os.path.join(FONTS, 'small.png'), os.path.join(FONTS, 'small.fnt'), 'DejaVuSans-Bold.ttf', 10, 'small')
     ui.build_font(os.path.join(FONTS, 'big.png'), os.path.join(FONTS, 'big.fnt'), 'DejaVuSans-Bold.ttf', 16, 'big')
     # launcher icon: hero portrait on a dawn-coloured disc

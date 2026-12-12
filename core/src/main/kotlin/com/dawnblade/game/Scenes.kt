@@ -37,7 +37,8 @@ private fun drawGroundStrip(game: DawnbladeGame, biome: String, scroll: Float, r
 // =====================================================================================================================
 class MenuScene(game: DawnbladeGame) : Scene(game) {
     private var t = 0f
-    private val particles = Particles(200)
+    private val particles = Particles(500)
+    var debugControls = false
     private val settings = SettingsPanel()
     private var confirmNew = false
     private val hasSave = SaveSystem.hasSave()
@@ -45,6 +46,7 @@ class MenuScene(game: DawnbladeGame) : Scene(game) {
     override fun show() {
         Audio.playMusic("menu", 2f)
         Audio.playAmbience(null)
+        if (debugControls) { settings.open = true; settings.editor.open = true }
     }
 
     override fun render(dt: Float) {
@@ -60,6 +62,9 @@ class MenuScene(game: DawnbladeGame) : Scene(game) {
         Draw.frame(batch, hf[((t * 12).toInt()) % hf.size], v.w * 0.28f, 32f)
         if (MathUtils.randomBoolean(0.25f)) particles.spawn(v.w * 0.28f - 6, 33f, -40f, 20f, 0.4f, 2f, Pal.dust, 60f)
         if (MathUtils.randomBoolean(0.08f)) particles.spawn(MathUtils.random(v.w), MathUtils.random(30f, v.h * 0.7f), MathUtils.random(-8f, 8f), MathUtils.random(4f, 12f), 4f, 2f, Color.valueOf("ffe68a"), 0f, true)
+        // falling leaves drifting with the wind
+        if (MathUtils.randomBoolean(0.2f)) particles.spawn(MathUtils.random(v.w + 80f), v.h + 4f, MathUtils.random(-45f, -15f), MathUtils.random(-28f, -12f), 9f,
+            MathUtils.random(2f, 3f), if (MathUtils.randomBoolean()) Color.valueOf("e8743b") else Color.valueOf("c8e060"), 3f)
         particles.update(dt)
         Draw.additive(batch) { particles.draw(batch, true) }
         particles.draw(batch, false)
@@ -77,6 +82,25 @@ class MenuScene(game: DawnbladeGame) : Scene(game) {
             batch.color = Color.WHITE
         }
         batch.draw(logo.region, ui.w / 2 - lw / 2, ly, lw, logo.h * ls)
+        // twinkling sparkles over the title
+        Draw.additive(batch) {
+            for (i in 0 until 6) {
+                val ph = t * 0.9f + i * 0.37f
+                val cyc = ph.toInt()
+                val loc = ph - cyc
+                val hx = ((cyc * 73 + i * 151) % 97) / 97f
+                val hy = ((cyc * 37 + i * 89) % 61) / 61f
+                val sxp = ui.w / 2 - lw / 2 + 8f + hx * (lw - 16f)
+                val syp = ly + 6f + hy * (logo.h * ls - 12f)
+                val a = sin(loc * MathUtils.PI)
+                val sz = 3f + 7f * a
+                batch.setColor(1f, 0.95f, 0.75f, a)
+                batch.draw(Assets.white, sxp - sz, syp - 0.5f, sz * 2, 1f)
+                batch.draw(Assets.white, sxp - 0.5f, syp - sz, 1f, sz * 2)
+                batch.draw(Assets.frame("fx_glow").region, sxp - 5f, syp - 5f, 10f, 10f)
+            }
+            batch.color = Color.WHITE
+        }
         ui.text("Пиксельная action-RPG", 0f, ly - 6f, TITLE_C, align = Align.center, width = ui.w)
 
         val bw = 190f
@@ -176,6 +200,11 @@ class CampScene(game: DawnbladeGame, private val debugOpen: String? = null) : Sc
         Draw.frame(batch, Assets.frame("chest"), cx - 165f, gy)
         if (MathUtils.randomBoolean(0.35f)) particles.spawn(cx - 30f + MathUtils.random(-5f, 5f), gy + 12f, MathUtils.random(-10f, 10f), MathUtils.random(30f, 60f), 1.2f, 2f, Pal.ember, -10f, true)
         if (MathUtils.randomBoolean(0.05f)) particles.spawn(MathUtils.random(v.w), MathUtils.random(40f, v.h * 0.8f), MathUtils.random(-6f, 6f), MathUtils.random(3f, 9f), 4f, 2f, Color.valueOf("ffe68a"), 0f, true)
+        // campfire smoke curling up and leaves drifting down
+        if (MathUtils.randomBoolean(0.25f)) particles.spawn(cx - 30f + MathUtils.random(-3f, 3f), gy + 22f, MathUtils.random(-4f, 8f), MathUtils.random(12f, 22f), 3.2f,
+            MathUtils.random(3f, 5f), Color(0.45f, 0.42f, 0.5f, 1f), -2f)
+        if (MathUtils.randomBoolean(0.08f)) particles.spawn(MathUtils.random(v.w + 60f), v.h + 4f, MathUtils.random(-30f, -10f), MathUtils.random(-20f, -10f), 9f,
+            MathUtils.random(2f, 3f), if (MathUtils.randomBoolean()) Color.valueOf("e8743b") else Color.valueOf("c8a040"), 2f)
         particles.update(dt)
         Draw.additive(batch) {
             val fl = 0.85f + 0.15f * sin(t * 11f) * sin(t * 7.3f)
@@ -184,6 +213,7 @@ class CampScene(game: DawnbladeGame, private val debugOpen: String? = null) : Sc
             particles.draw(batch, true)
             batch.color = Color.WHITE
         }
+        particles.draw(batch, false)
         batch.end()
 
         // ------------------------------------------------------------- UI
@@ -279,6 +309,9 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
     private val tmp = FloatArray(2)
     private var t = 0f
     private var autoPerkT = 0f
+    private var ghostHp = 1f
+    private var prevFrac = 1f
+    private var lastHurtT = -10f
 
     init {
         items.onChanged = { world.refreshStats() }
@@ -331,7 +364,7 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
         for (ft in world.texts) {
             game.view.worldToUi(ft.x, ft.y, ui, tmp)
             val c = ft.color
-            ui.text(ft.text, tmp[0] - 40f, tmp[1], Color(c.r, c.g, c.b, ft.alpha), big = ft.big, scl = if (ft.big) ft.pop else 1f, align = Align.center, width = 80f)
+            ui.text(ft.text, tmp[0] - 150f, tmp[1], Color(c.r, c.g, c.b, ft.alpha), big = ft.big, scl = if (ft.big) ft.pop else 1f, align = Align.center, width = 300f)
         }
         hud(dt)
         if (!overlay && !world.player.dead) touch.draw()
@@ -350,8 +383,16 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
         val st = world.stats
         val d = game.data
         // health & xp
-        ui.icon("ui_heart", 8f, ui.h - 24f, 16f)
-        ui.bar(28f, ui.h - 21f, 130f, 9f, p.hp / st.maxHp, if (p.hp / st.maxHp < 0.3f) Color.valueOf("ff3a4a") else Color.valueOf("e8434f"))
+        val frac = (p.hp / st.maxHp).coerceIn(0f, 1f)
+        // delayed "ghost" bar shows the chunk of health just lost
+        if (ghostHp < frac) ghostHp = frac else ghostHp = max(frac, ghostHp - dt * (if (t - lastHurtT > 0.5f) 0.6f else 0f))
+        if (frac < prevFrac - 0.001f) lastHurtT = t
+        prevFrac = frac
+        val beat = if (frac < 0.3f) 1f + 0.15f * max(0f, sin(t * 9f)) else 1f
+        ui.icon("ui_heart", 8f - (beat - 1f) * 8f, ui.h - 24f - (beat - 1f) * 8f, 16f * beat)
+        ui.bar(28f, ui.h - 21f, 130f, 9f, ghostHp, Color(1f, 0.95f, 0.8f, 0.85f))
+        ui.rect(28f, ui.h - 21f, 130f * frac, 9f, if (frac < 0.3f) Color.valueOf("ff3a4a") else Color.valueOf("e8434f"))
+        ui.rect(28f, ui.h - 13f, 130f * frac, 1f, Color(1f, 1f, 1f, 0.35f))
         ui.text("${p.hp.roundToInt()}/${st.maxHp.roundToInt()}", 28f, ui.h - 12f, Color.WHITE, width = 130f, align = Align.center)
         ui.bar(28f, ui.h - 29f, 130f, 3f, d.xp / d.xpToNext().toFloat(), Color.valueOf("7fc8ff"))
         ui.text("Ур.${d.level}", 162f, ui.h - 12f, TITLE_C)
@@ -400,10 +441,23 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
             my -= 12f
         }
         if (d.pendingLevelUps > 0 && !perks.open) ui.text("Новый уровень!", 0f, ui.h - 100f, GOLD_C, big = true, align = Align.center, width = ui.w)
+        // kill streak counter
+        if (world.streak >= 2) {
+            val k = world.streak
+            val pop = 1f + world.streakPop * world.streakPop * 0.8f
+            val heat = (k / 30f).coerceIn(0f, 1f)
+            val col = Color(1f, 0.9f - heat * 0.5f, 0.45f - heat * 0.35f, min(1f, world.streakT))
+            val sx = ui.w - 120f
+            val sy = ui.h - 52f
+            ui.text("×$k", sx, sy, col, big = true, scl = (1.4f * pop).coerceAtMost(2.6f), align = Align.right, width = 110f)
+            ui.text("СЕРИЯ", sx, sy - 26f, Color(1f, 1f, 1f, min(1f, world.streakT) * 0.8f), align = Align.right, width = 110f)
+            ui.bar(sx + 50f, sy - 42f, 60f, 3f, world.streakT / 2.6f, col)
+        }
     }
 
-    private fun pauseMenu() {
-        ui.dim(0.6f)
+    private fun pauseMenu() = ui.animated("pause", 0.6f) { pauseInner() }
+
+    private fun pauseInner() {
         val w = 240f; val h = 232f; val x = (ui.w - w) / 2; val y = (ui.h - h) / 2
         ui.panel(x, y, w, h)
         ui.text("Пауза", x, y + h - 12, TITLE_C, big = true, align = Align.center, width = w)

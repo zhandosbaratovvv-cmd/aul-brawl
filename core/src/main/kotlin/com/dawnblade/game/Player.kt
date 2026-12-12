@@ -421,7 +421,29 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
         }
     }
 
+    /** Aim assist: turn toward (and lunge at) the nearest enemy in front-ish range. */
+    private fun assistTarget(): Damageable? {
+        var best: Damageable? = null
+        var bd = Float.MAX_VALUE
+        for (e in targets()) {
+            if (!e.alive || e !is Body) continue
+            val dx = e.x - x
+            val dy = e.cy - cy
+            if (abs(dy) > 56f || abs(dx) > 96f) continue
+            // prefer what we're facing, but accept targets just behind us
+            val d = abs(dx) + abs(dy) * 0.6f + (if (dx * facing < 0) 40f else 0f)
+            if (d < bd) { bd = d; best = e }
+        }
+        return best
+    }
+
     private fun startAttack() {
+        assistTarget()?.let { t ->
+            val b = t as Body
+            val dx = b.x - x
+            if (abs(dx) > 2f) facing = sign(dx).toInt()
+            if (onGround && abs(dx) > 34f) vx = facing * min(260f, (abs(dx) - 26f) * 6f)
+        }
         if (comboReset <= 0f) combo = 0
         combo = combo % 3 + 1
         state = State.ATTACK
@@ -432,11 +454,11 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
         val base = when (combo) { 1 -> 0.28f; 2 -> 0.28f; else -> 0.4f }
         attackDur = base / world.stats.atkSpeed.coerceAtLeast(0.5f)
         Audio.play(if (combo == 3) "swing_heavy" else "swing", 0.8f, pitch = 1f + (combo - 1) * 0.06f)
-        if (onGround) vx = facing * (if (combo == 3) 90f else 45f)
+        if (onGround && abs(vx) < 60f) vx = facing * (if (combo == 3) 90f else 45f)
         if (combo == 3 && onGround) vy = 120f
         squash(if (combo == 3) 1.2f else 1.08f, if (combo == 3) 0.85f else 0.95f)
         val slash = when (combo) { 1 -> "fx_slash1"; 2 -> "fx_slash2"; else -> "fx_slash3" }
-        world.fxFront.add(FxAnim(slash, x, y + 4f, Assets.anim(slash).size / (attackDur * 0.85f), flip = facing < 0, follow = this, oy = 4f,
+        world.fxFront.add(FxAnim(slash, x, y + 15f, Assets.anim(slash).size / (attackDur * 0.85f), flip = facing < 0, follow = this, oy = 15f,
             color = if (combo == 3) Color(1f, 0.95f, 0.75f, 0.95f) else Color(0.85f, 1f, 1f, 0.9f)))
         setAnim("hero_atk$combo", false, Assets.anim("hero_atk$combo").size / attackDur)
     }
@@ -452,9 +474,12 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
             if (!onGround && airDashes > 0 && dashCd <= 0f) { startDash(c); return }
         }
         if (c.jump && coyote > 0f && p > 0.45f) { state = State.NORMAL; groundJump(); return }
-        if (p in 0.22f..0.62f && !swingDone) {
-            val reach = if (combo == 3) 40f else 34f
-            val hb = Rectangle(if (facing > 0) x - 4f else x - reach, y - 2f, reach + 4f, if (combo == 3) 40f else 34f)
+        if (p in 0.12f..0.7f && !swingDone) {
+            // wide, generous arc: reaches far forward, a bit behind, above and below
+            val reach = if (combo == 3) 68f else 58f
+            val back = 14f
+            val hbH = if (combo == 3) 62f else 52f
+            val hb = Rectangle(if (facing > 0) x - back else x - reach, y - 10f, reach + back, hbH)
             val heavy = combo == 3
             val mult = when (combo) { 1 -> 1f; 2 -> 1.15f; else -> 1.9f }
             for (e in targets()) {
@@ -464,7 +489,7 @@ class Player(val world: World, x: Float, y: Float) : Body(x, y, 11f, 26f) {
                     world.hitEnemy(e, world.stats.rollDamage() * mult, if (heavy) 190f else 110f, x, heavy)
                 }
             }
-            if (p > 0.55f) swingDone = true
+            if (p > 0.66f) swingDone = true
         }
         if (stateT >= attackDur) {
             comboReset = 0.35f

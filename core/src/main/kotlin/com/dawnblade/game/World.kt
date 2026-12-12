@@ -70,7 +70,7 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
     val hazards = ArrayList<Hazard>()
     val fx = ArrayList<FxAnim>()
     val fxFront = ArrayList<FxAnim>()
-    val particles = Particles()
+    val particles = Particles(2400)
     val texts = ArrayList<FloatText>()
     var portal: Portal? = null
     val loop = (stage - 1) / 15
@@ -88,6 +88,15 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
     var arenaLocked = false
     var completed = false
     var kills = 0
+    // kill streak / combo
+    var streak = 0
+    var streakT = 0f
+    var bestStreak = 0
+    var streakPop = 0f
+    private val recentKills = ArrayList<Float>()
+    var slowT = 0f
+    var flash = 0f
+    var flashColor = Color(1f, 1f, 1f, 1f)
     var goldEarned = 0
     var itemsFound = 0
     private var regenAcc = 0f
@@ -132,6 +141,9 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
                 if (abs(b.y - (floor(b.y / Tile.SIZE) * Tile.SIZE)) < 0.6f) b.onGround = true
             }
         }
+        // invisible ceiling above the level: no escaping by wall-jumping off the map edges
+        val ceil = level.pixelH - 2f
+        if (b.top > ceil) { b.y = ceil - b.h; if (b.vy > 0f) b.vy = 0f }
         // keep inside level horizontally
         if (b.left < 0f) { b.x = b.w / 2; b.vx = max(0f, b.vx); b.hitWallX = true }
         if (b.right > level.pixelW) { b.x = level.pixelW - b.w / 2; b.vx = min(0f, b.vx); b.hitWallX = true }
@@ -211,11 +223,16 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
         shake = max(0f, shake - dt0 * 2.2f)
         particles.update(dt0)
         texts.removeAll { it.update(dt0); it.done }
+        streakT -= dt0
+        if (streakT <= 0f && streak > 0) { bestStreak = max(bestStreak, streak); streak = 0 }
+        streakPop = max(0f, streakPop - dt0 * 4f)
+        flash = max(0f, flash - dt0 * 3f)
         if (hitstop > 0f) {
             hitstop -= dt0
             return
         }
-        val dt = dt0
+        slowT = max(0f, slowT - dt0)
+        val dt = if (slowT > 0f) dt0 * 0.35f else dt0
         player.update(dt, c)
         regenAcc += dt
         if (regenAcc >= 0.5f) {
@@ -252,14 +269,21 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
     }
 
     private fun ambientParticles(dt: Float) {
-        val rate = when (level.biome) { Biome.FOREST -> 4f; Biome.CAVE -> 6f; Biome.CASTLE -> 5f }
-        if (MathUtils.random() < rate * dt) {
-            val x = camX + MathUtils.random(-viewW / 2, viewW / 2)
-            val y = camY + MathUtils.random(-viewH / 2, viewH / 2)
-            when (level.biome) {
-                Biome.FOREST -> particles.spawn(x, y, MathUtils.random(-10f, 10f), MathUtils.random(5f, 15f), 3f, 2f, Color.valueOf("d8ff8a"), 0f, true)
-                Biome.CAVE -> particles.spawn(x, y, 0f, MathUtils.random(4f, 10f), 4f, 2f, Pal.crystal, 0f, true)
-                Biome.CASTLE -> particles.spawn(x, y - 60f, MathUtils.random(-5f, 5f), MathUtils.random(20f, 40f), 3f, 2f, Pal.ember, 0f, true)
+        val l = camX - viewW / 2
+        val t = camY + viewH / 2
+        when (level.biome) {
+            Biome.FOREST -> {
+                if (MathUtils.random() < 6f * dt) particles.spawn(l + MathUtils.random(viewW + 60f), t + 4f, MathUtils.random(-30f, -8f), MathUtils.random(-25f, -10f), 6f, 2.5f,
+                    if (MathUtils.randomBoolean()) Pal.leaf else Color.valueOf("c8e060"), 4f, false, 0f)
+                if (MathUtils.random() < 3f * dt) particles.spawn(l + MathUtils.random(viewW), camY + MathUtils.random(-viewH / 2, viewH / 2), MathUtils.random(-10f, 10f), MathUtils.random(-4f, 10f), 3f, 2f, Color.valueOf("e8ff9a"), 0f, true)
+            }
+            Biome.CAVE -> {
+                if (MathUtils.random() < 5f * dt) particles.spawn(l + MathUtils.random(viewW), t, 0f, -20f, 1.4f, 1.5f, Pal.crystal, 380f, true)
+                if (MathUtils.random() < 4f * dt) particles.spawn(l + MathUtils.random(viewW), camY + MathUtils.random(-viewH / 2, viewH / 2), 0f, MathUtils.random(4f, 10f), 4f, 2f, Pal.crystal, 0f, true)
+            }
+            Biome.CASTLE -> {
+                if (MathUtils.random() < 6f * dt) particles.spawn(l + MathUtils.random(viewW), camY - viewH / 2, MathUtils.random(-10f, 10f), MathUtils.random(15f, 40f), 4f, 2f, Pal.ember, -3f, true)
+                if (MathUtils.random() < 4f * dt) particles.spawn(l + MathUtils.random(viewW + 40f), t, MathUtils.random(-20f, -5f), MathUtils.random(-15f, -5f), 6f, 1.5f, Color.valueOf("8a8496"), 2f, false)
             }
         }
     }
@@ -326,6 +350,7 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
             particles.burst(hx, hy, if (crit) 10 else 5, Pal.spark, 160f, 0.2f, 1.5f, 0f, true)
             fx.add(FxAnim("fx_hit", hx, hy, 24f, scale = if (crit) 1.3f else 1f, rot = MathUtils.random(360f)))
             hitstop = max(hitstop, if (crit) 0.075f else if (heavy) 0.06f else 0.035f)
+            if (crit) { flash = max(flash, 0.12f); flashColor.set(1f, 0.95f, 0.8f, 1f) }
             addShake(if (crit) 0.28f else if (heavy) 0.22f else 0.12f)
             if (stats.lifesteal > 0f) player.heal(dmg * stats.lifesteal / 100f, show = false)
         }
@@ -345,6 +370,35 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
 
     fun enemyKilled(e: Damageable, x: Float, y: Float, xp: Int, goldBase: Int, dropChance: Float, minRarity: Rarity = Rarity.COMMON, items: Int = 1) {
         kills++
+        // gibs: chunky debris that tumbles away
+        val gc = e.bloodColor()
+        repeat(10) {
+            val a = MathUtils.random(20f, 160f) * MathUtils.degreesToRadians
+            val sp = MathUtils.random(90f, 230f)
+            particles.spawn(x, y, MathUtils.cos(a) * sp, MathUtils.sin(a) * sp, MathUtils.random(0.6f, 1.1f), MathUtils.random(2.5f, 4.5f),
+                if (it % 3 == 0) Pal.dark else gc, 620f)
+        }
+        fx.add(FxAnim("fx_ring", x, y, 20f, scale = 0.45f, color = Color(gc.r, gc.g, gc.b, 0.6f), additive = true))
+        // kill streak
+        streak++
+        streakT = 2.6f
+        streakPop = 1f
+        recentKills.add(time)
+        recentKills.removeAll { time - it > 0.45f }
+        if (recentKills.size >= 3) {
+            slowT = 0.22f
+            addShake(0.25f)
+            texts.add(FloatText(if (recentKills.size >= 5) "МЯСОРУБКА!" else "МУЛЬТИ-УБИЙСТВО!", player.x, player.top + 16f, Pal.crit, true, 1.2f))
+            recentKills.clear()
+        }
+        if (streak % 10 == 0) {
+            val bonus = ((10 + streak) * (1f + 0.3f * (stage - 1))).roundToInt()
+            dropGold(player.x, player.top, bonus)
+            Audio.play("levelup", 0.6f, pitch = 1.3f)
+            texts.add(FloatText("СЕРИЯ ×$streak  +$bonus", player.x, player.top + 26f, Pal.gold, true, 1.4f))
+            flash = 0.25f; flashColor.set(1f, 0.85f, 0.4f, 1f)
+            player.heal(stats.maxHp * 0.05f)
+        }
         val xpGain = (xp * (1f + 0.25f * (stage - 1))).roundToInt()
         texts.add(FloatText("+$xpGain XP", x, y + 20f, Pal.xp, false, 1.1f))
         val ups = data.addXp(xpGain)

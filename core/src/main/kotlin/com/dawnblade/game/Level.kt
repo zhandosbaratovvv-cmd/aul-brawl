@@ -1,5 +1,6 @@
 package com.dawnblade.game
 
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.random.Random
@@ -77,16 +78,26 @@ object LevelGen {
 
         fun enemy(at: Int, air: Boolean = false, kind: String? = null) {
             if (at < 22 || at >= mainLen - 6) return
-            val k = kind ?: enemyPool.random(rnd)
-            val flyer = k.startsWith("bat") || k == "ghost"
-            val gy = ground[at.coerceIn(0, w - 1)]
-            val y = (gy + if (flyer || air) rnd.nextInt(3, 6) else 0) * Tile.SIZE
-            lv.spawns.add(Spawn(k, at * Tile.SIZE + 8f, y))
+            val lead = kind ?: enemyPool.random(rnd)
+            val leadFlyer = lead.startsWith("bat") || lead == "ghost"
+            // enemies come in packs: mostly the same kind plus the odd extra
+            val n = if (leadFlyer) rnd.nextInt(2, 5) else rnd.nextInt(3, 7) + difficulty / 5
+            val baseG = ground[at.coerceIn(0, w - 1)]
+            for (i in 0 until n) {
+                val k = if (i == 0 || rnd.nextFloat() < 0.65f) lead else enemyPool.random(rnd)
+                val flyer = k.startsWith("bat") || k == "ghost"
+                var col = at + rnd.nextInt(-4, 5)
+                col = col.coerceIn(22, min(x - 1, mainLen - 7))
+                if (pits[col] || abs(ground[col] - baseG) > 1) col = at.coerceIn(0, w - 1)
+                val gy = ground[col]
+                val y = (gy + if (flyer || air) rnd.nextInt(3, 7) else 0) * Tile.SIZE
+                lv.spawns.add(Spawn(k, col * Tile.SIZE + rnd.nextInt(2, 14), y))
+            }
         }
 
         flat(14)
         var chests = 0
-        val density = 0.65f + difficulty * 0.035f
+        val density = 0.75f + difficulty * 0.03f
         while (x < mainLen - 14) {
             val r = rnd.nextInt(100)
             val start = x

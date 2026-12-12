@@ -59,6 +59,8 @@ class UI(val batch: SpriteBatch) : InputAdapter() {
     }
 
     fun begin() {
+        clock += Gdx.graphics.deltaTime
+        val tmp = seenPrev; seenPrev = seenNow; seenNow = tmp; seenNow.clear()
         pressed = false; released = false
         back = backQueued; backQueued = false
         synchronized(queue) {
@@ -81,6 +83,39 @@ class UI(val batch: SpriteBatch) : InputAdapter() {
 
     fun end() {
         if (released) active = null
+    }
+
+    // ---------------------------------------------------------------- enter animations
+    var clock = 0f
+    private val enterStart = HashMap<String, Float>()
+    private var seenNow = HashSet<String>()
+    private var seenPrev = HashSet<String>()
+
+    /** Progress 0..1 of the "appear" animation of a panel; restarts whenever the panel was not drawn last frame. */
+    fun enter(key: String, dur: Float = 0.22f): Float {
+        seenNow.add(key)
+        if (key !in seenPrev && enterStart[key]?.let { it == clock } != true) enterStart[key] = clock
+        val p = ((clock - (enterStart[key] ?: clock)) / dur).coerceIn(0f, 1f)
+        if (p < 1f) { pressed = false }   // ignore taps while the panel is still flying in
+        return p
+    }
+
+    fun easeOut(p: Float) = 1f - (1f - p) * (1f - p) * (1f - p)
+
+    fun offset(dx: Float, dy: Float) {
+        cam.position.set(w / 2 - dx, h / 2 - dy, 0f)
+        cam.update()
+        batch.projectionMatrix = cam.combined
+    }
+
+    fun resetOffset() = offset(0f, 0f)
+
+    /** Draws [body] sliding up and fading in when it first appears. */
+    inline fun animated(key: String, dimAlpha: Float, body: () -> Unit) {
+        val p = enter(key)
+        if (dimAlpha > 0f) dim(dimAlpha * easeOut(p))
+        offset(0f, -(1f - easeOut(p)) * 34f)
+        try { body() } finally { resetOffset() }
     }
 
     fun pointerDownIn(x: Float, y: Float, ww: Float, hh: Float): Boolean {

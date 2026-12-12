@@ -1,5 +1,6 @@
 package com.dawnblade.game
 
+import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.math.MathUtils
 import com.badlogic.gdx.utils.Align
@@ -108,8 +109,11 @@ class ItemPanel(val game: DawnbladeGame) {
     fun draw(ui: UI) {
         if (!open) return
         if (ui.back) { open = false; return }
+        ui.animated("items", 0.55f) { drawInner(ui) }
+    }
+
+    private fun drawInner(ui: UI) {
         val px = PanelBox.x(ui); val py = PanelBox.y(ui); val pw = PanelBox.w(ui); val ph = PanelBox.h(ui)
-        ui.dim(0.55f)
         ui.panel(px, py, pw, ph)
         val title = when (mode) { Mode.INVENTORY -> "Снаряжение"; Mode.SELL -> "Торговец — продажа"; Mode.SMITH -> "Кузнец — улучшение" }
         ui.text(title, px + 12, py + ph - 10, TITLE, big = true)
@@ -271,8 +275,11 @@ class ShopPanel(val game: DawnbladeGame) {
     fun draw(ui: UI) {
         if (!open) return
         if (ui.back) { open = false; return }
+        ui.animated("shop", 0.55f) { drawInner(ui) }
+    }
+
+    private fun drawInner(ui: UI) {
         val px = PanelBox.x(ui); val py = PanelBox.y(ui); val pw = PanelBox.w(ui); val ph = PanelBox.h(ui)
-        ui.dim(0.55f)
         ui.panel(px, py, pw, ph)
         ui.text("Торговец — покупка", px + 12, py + ph - 10, TITLE, big = true)
         ui.icon("ui_gold", px + pw - 120, py + ph - 26, 14f)
@@ -410,13 +417,18 @@ class PerkPanel(val game: DawnbladeGame) {
 
 class SettingsPanel {
     var open = false
+    val editor = ControlsEditor()
 
     fun draw(ui: UI) {
         if (!open) return
+        if (editor.open) { editor.draw(ui); return }
         if (ui.back) { close(); return }
-        ui.dim(0.6f)
+        ui.animated("settings", 0.6f) { drawInner(ui) }
+    }
+
+    private fun drawInner(ui: UI) {
         val w = 300f
-        val h = 190f
+        val h = 222f
         val x = (ui.w - w) / 2
         val y = (ui.h - h) / 2
         ui.panel(x, y, w, h)
@@ -431,12 +443,112 @@ class SettingsPanel {
         Audio.sfxVol = ui.slider("sfx", x + 120, y + h - 100, 150f, Audio.sfxVol)
         if (ui.released && abs(before - Audio.sfxVol) < 0.0001f && ui.active == "sfx") Audio.play("coin")
         ui.text("${(Audio.sfxVol * 100).roundToInt()}%", x + 120, y + h - 84, DIM)
-        if (ui.button("shake", x + 20, y + 44, w - 40, 22f, "Тряска экрана: " + if (Settings.shake) "вкл" else "выкл", "ui_button_blue")) Settings.shake = !Settings.shake
-        if (ui.button("settings_back", x + 20, y + 12, w - 40, 24f, "Готово", "ui_button_green")) close()
+        if (ui.button("ctrl_edit", x + 20, y + 76, w - 40, 24f, "Настроить управление", "ui_button", "ui_gear")) editor.open = true
+        if (ui.button("shake", x + 20, y + 44, w - 40, 24f, "Тряска экрана: " + if (Settings.shake) "вкл" else "выкл", "ui_button_blue")) Settings.shake = !Settings.shake
+        if (ui.button("settings_back", x + 20, y + 12, w - 40, 26f, "Готово", "ui_button_green")) close()
     }
 
     private fun close() {
         open = false
+        SaveSystem.saveSettings()
+    }
+}
+
+/** Drag-and-drop editor for the on-screen controls: position, size, opacity and joystick mode. */
+class ControlsEditor {
+    var open = false
+    private var touch: TouchControls? = null
+    private var drag: String? = null
+    private var offX = 0f
+    private var offY = 0f
+    private var t = 0f
+    private val names = mapOf("attack" to "Атака", "jump" to "Прыжок", "dash" to "Перекат", "special" to "Умение", "joy" to "Джойстик")
+
+    fun draw(ui: UI) {
+        if (!open) return
+        t += 1f / 60f
+        val tc = touch ?: TouchControls(ui).also { touch = it }
+        if (ui.back) { close(); return }
+        ui.dim(0.72f)
+        // faint safe-area grid for orientation
+        var gx = 0f
+        while (gx < ui.w) { ui.rect(gx, 0f, 1f, ui.h, Color(1f, 1f, 1f, 0.04f)); gx += 40f }
+        var gy = 0f
+        while (gy < ui.h) { ui.rect(0f, gy, ui.w, 1f, Color(1f, 1f, 1f, 0.04f)); gy += 40f }
+        ui.text("Настройка управления", 0f, ui.h - 10f, TITLE, big = true, align = Align.center, width = ui.w)
+        ui.text("Перетащите джойстик и кнопки пальцем в удобное место", 0f, ui.h - 30f, DIM, align = Align.center, width = ui.w)
+
+        tc.layout()
+        val pw = min(460f, ui.w - 20f)
+        val ph = 80f
+        val px = (ui.w - pw) / 2
+        val py = ui.h - 50f - ph
+        // start dragging (not when the press lands on the settings panel)
+        if (ui.pressed && drag == null && !ui.hit(px, py, pw, ph, ui.pressX, ui.pressY)) {
+            var best: String? = null
+            var bd = Float.MAX_VALUE
+            for (b in tc.btns) {
+                val d = (ui.pressX - b.x) * (ui.pressX - b.x) + (ui.pressY - b.y) * (ui.pressY - b.y)
+                if (d < (b.r + 12f) * (b.r + 12f) && d < bd) { bd = d; best = b.id }
+            }
+            val jd = (ui.pressX - tc.restX) * (ui.pressX - tc.restX) + (ui.pressY - tc.restY) * (ui.pressY - tc.restY)
+            if (best == null && jd < (tc.joyR * 1.6f) * (tc.joyR * 1.6f)) best = "joy"
+            if (best != null) {
+                drag = best
+                val (bx, by) = tc.posOf(best)
+                offX = bx - ui.pressX
+                offY = by - ui.pressY
+                ui.active = "ctrl_drag"
+                Audio.play("click", 0.5f)
+            }
+        }
+        val d = drag
+        if (d != null) {
+            if (Gdx.input.isTouched) {
+                val r = if (d == "joy") tc.joyR * 1.4f else (tc.btns.first { it.id == d }.r + 2f)
+                val nx = (ui.toUiX(Gdx.input.x) + offX).coerceIn(r, ui.w - r)
+                val ny = (ui.toUiY(Gdx.input.y) + offY).coerceIn(r, ui.h - 56f - r)
+                Settings.layout[d] = floatArrayOf(nx / ui.w, ny / ui.h)
+            } else {
+                drag = null
+                Audio.play("click", 0.4f, pitch = 0.8f)
+            }
+        }
+        tc.layout()
+        tc.specialFrac = 1f
+        tc.draw(edit = true, highlight = drag)
+        // labels + pulsing outline to show what is movable
+        val pulse = 0.35f + 0.25f * MathUtils.sin(t * 4f)
+        for (b in tc.btns) {
+            ui.nine("ui_slot_frame", b.x - b.r - 3f, b.y - b.r - 3f, b.r * 2 + 6f, b.r * 2 + 6f, Color(1f, 0.9f, 0.5f, pulse), border = 3)
+            val ly = if (b.y - b.r - 6f < 14f) b.y + b.r + 14f else b.y - b.r - 6f
+            ui.text(names[b.id] ?: b.id, (b.x - 50f).coerceIn(2f, ui.w - 102f), ly, Color.WHITE, align = Align.center, width = 100f)
+        }
+        val jly = if (tc.restY - tc.joyR * 1.4f - 6f < 14f) tc.restY + tc.joyR * 1.4f + 14f else tc.restY - tc.joyR * 1.4f - 6f
+        ui.text(names["joy"]!!, (tc.restX - 50f).coerceIn(2f, ui.w - 102f), jly, Color.WHITE, align = Align.center, width = 100f)
+
+        // settings strip
+        ui.panel(px, py, pw, ph)
+        val cw = (pw - 24f) / 2
+        ui.text("Размер ${(Settings.ctrlScale * 100).roundToInt()}%", px + 12f, py + ph - 10f, Color.WHITE, width = cw, align = Align.center)
+        if (ui.button("ce_s_minus", px + 12f, py + 36f, 40f, 22f, "-", "ui_button_blue")) Settings.ctrlScale = (Settings.ctrlScale - 0.1f).coerceAtLeast(0.6f)
+        if (ui.button("ce_s_plus", px + 12f + cw - 40f, py + 36f, 40f, 22f, "+", "ui_button_blue")) Settings.ctrlScale = (Settings.ctrlScale + 0.1f).coerceAtMost(1.6f)
+        ui.bar(px + 58f, py + 44f, cw - 92f, 6f, (Settings.ctrlScale - 0.6f) / 1f, Pal.gold)
+        ui.text("Прозрачность ${(Settings.ctrlAlpha * 100).roundToInt()}%", px + 12f + cw, py + ph - 10f, Color.WHITE, width = cw, align = Align.center)
+        if (ui.button("ce_a_minus", px + 12f + cw, py + 36f, 40f, 22f, "-", "ui_button_blue")) Settings.ctrlAlpha = (Settings.ctrlAlpha - 0.1f).coerceAtLeast(0.2f)
+        if (ui.button("ce_a_plus", px + 12f + cw * 2 - 40f, py + 36f, 40f, 22f, "+", "ui_button_blue")) Settings.ctrlAlpha = (Settings.ctrlAlpha + 0.1f).coerceAtMost(1f)
+        ui.bar(px + 58f + cw, py + 44f, cw - 92f, 6f, (Settings.ctrlAlpha - 0.2f) / 0.8f, Pal.gold)
+        val bw = (pw - 32f) / 3
+        if (ui.button("ce_joy", px + 10f, py + 8f, bw, 22f, if (Settings.floatingJoy) "Джойстик: плавающий" else "Джойстик: на месте", "ui_button")) Settings.floatingJoy = !Settings.floatingJoy
+        if (ui.button("ce_reset", px + 16f + bw, py + 8f, bw, 22f, "Сбросить", "ui_button_red")) {
+            Settings.layout.clear(); Settings.ctrlScale = 1f; Settings.ctrlAlpha = 0.75f; Settings.floatingJoy = true
+        }
+        if (ui.button("ce_done", px + 22f + bw * 2, py + 8f, bw, 22f, "Готово", "ui_button_green")) close()
+    }
+
+    private fun close() {
+        open = false
+        drag = null
         SaveSystem.saveSettings()
     }
 }

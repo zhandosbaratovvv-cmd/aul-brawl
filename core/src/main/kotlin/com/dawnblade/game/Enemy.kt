@@ -40,7 +40,9 @@ class Enemy(val world: World, val type: EnemyType, x: Float, y: Float) : Body(x,
     enum class S { IDLE, MOVE, WINDUP, ATTACK, RECOVER, HURT, DEAD, TELEPORT_OUT, TELEPORT_IN }
 
     override val hitId = nextHitId++
-    var maxHp = type.hp * world.hpScale
+    val edmg = type.dmg * 0.8f
+    var hitSquash = 0f
+    var maxHp = type.hp * world.hpScale * (if (type.heavy) 0.8f else 0.6f)
     var hp = maxHp
     var s = S.IDLE
     var st = 0f
@@ -90,6 +92,7 @@ class Enemy(val world: World, val type: EnemyType, x: Float, y: Float) : Body(x,
         if (!alive) return
         hp -= dmg
         flash = 0.12f
+        hitSquash = 1f
         hpShow = 3f
         val dir = if (fromX < x) 1f else -1f
         val k = if (type.heavy) knock * 0.35f else knock
@@ -113,7 +116,7 @@ class Enemy(val world: World, val type: EnemyType, x: Float, y: Float) : Body(x,
         Audio.play("enemy_die", 0.9f)
         world.particles.burst(cx(), cy, 18, type.blood, 150f, 0.7f, 3f)
         world.particles.burst(cx(), cy, 8, Pal.spark, 120f, 0.3f, 2f, 0f, true)
-        world.enemyKilled(this, x, y + h / 2, type.xp, type.gold, 0.17f + (if (type.heavy) 0.12f else 0f))
+        world.enemyKilled(this, x, y + h / 2, (type.xp * 0.4f).toInt().coerceAtLeast(2), (type.gold * 0.45f).toInt().coerceAtLeast(1), 0.045f + (if (type.heavy) 0.06f else 0f))
         useGravity = !type.flying || type.ai == Ai.BAT
         if (type.ai == Ai.BAT) { useGravity = true; collides = true }
         vx *= 0.5f
@@ -125,6 +128,7 @@ class Enemy(val world: World, val type: EnemyType, x: Float, y: Float) : Body(x,
         st += dt
         animT += dt
         flash = max(0f, flash - dt)
+        hitSquash = max(0f, hitSquash - dt * 6f)
         hpShow = max(0f, hpShow - dt)
         cd -= dt
         phase += dt
@@ -161,7 +165,7 @@ class Enemy(val world: World, val type: EnemyType, x: Float, y: Float) : Body(x,
         }
         world.move(this, dt)
         // contact damage
-        if (s != S.HURT && contactDamage() && overlaps(player)) world.hurtPlayer(type.dmg * 0.8f, x)
+        if (s != S.HURT && contactDamage() && overlaps(player)) world.hurtPlayer(edmg * 0.8f, x)
     }
 
     private fun contactDamage() = when (type.ai) {
@@ -245,7 +249,7 @@ class Enemy(val world: World, val type: EnemyType, x: Float, y: Float) : Body(x,
                 vx *= 0.85f
                 if (!attackHit && st < 0.15f) {
                     val hb = Rectangle(if (facing > 0) x else x - 26f, y, 26f, 22f)
-                    if (player.overlaps(hb)) { attackHit = true; world.hurtPlayer(type.dmg, x) }
+                    if (player.overlaps(hb)) { attackHit = true; world.hurtPlayer(edmg, x) }
                 }
                 if (st > 0.3f) { goS(S.RECOVER) }
             }
@@ -281,7 +285,7 @@ class Enemy(val world: World, val type: EnemyType, x: Float, y: Float) : Body(x,
                     val vyA = (player.cy - sy) / t + 0.5f * 260f * t
                     val sp = sqrt(vxA * vxA + vyA * vyA)
                     val scale = min(1f, 300f / sp)
-                    world.projectiles.add(Projectile.arrow(world, sx, sy, vxA * scale, vyA * scale, type.dmg))
+                    world.projectiles.add(Projectile.arrow(world, sx, sy, vxA * scale, vyA * scale, edmg))
                     Audio.play("shoot", 0.7f)
                     goS(S.RECOVER)
                 }
@@ -368,7 +372,7 @@ class Enemy(val world: World, val type: EnemyType, x: Float, y: Float) : Body(x,
                 vx *= 0.9f
                 if (!attackHit) {
                     val hb = Rectangle(if (facing > 0) x else x - 32f, y, 32f, 26f)
-                    if (player.overlaps(hb)) { attackHit = true; world.hurtPlayer(type.dmg, x, 200f) }
+                    if (player.overlaps(hb)) { attackHit = true; world.hurtPlayer(edmg, x, 200f) }
                 }
                 if (st > 0.3f) goS(S.RECOVER)
             }
@@ -391,7 +395,7 @@ class Enemy(val world: World, val type: EnemyType, x: Float, y: Float) : Body(x,
                 if (MathUtils.randomBoolean(0.5f)) world.particles.spawn(x + facing * 4f + MathUtils.random(-3f, 3f), y + 32f, 0f, 20f, 0.4f, 2f, Pal.magic, 0f, true)
                 if (st > 0.6f) {
                     val ang = atan2(player.cy - (y + 26f), player.x - x)
-                    world.projectiles.add(Projectile.orb(world, x + facing * 6f, y + 26f, cos(ang) * 95f, sin(ang) * 95f, type.dmg))
+                    world.projectiles.add(Projectile.orb(world, x + facing * 6f, y + 26f, cos(ang) * 95f, sin(ang) * 95f, edmg))
                     Audio.play("magic", 0.7f)
                     casts++
                     goS(S.RECOVER)
