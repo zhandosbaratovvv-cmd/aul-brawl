@@ -73,6 +73,8 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
     val fxFront = ArrayList<FxAnim>()
     val particles = Particles(2400)
     val texts = ArrayList<FloatText>()
+    private var goldText: FloatText? = null
+    private var goldSum = 0
     var portal: Portal? = null
     val loop = (stage - 1) / 15
     val hpScale = (1f + 0.32f * (stage - 1)) * (1f + 0.25f * loop)
@@ -480,7 +482,16 @@ class World(val data: PlayerData, val stage: Int, val events: WorldEvents) {
                 data.gold += p.value
                 goldEarned += p.value
                 Audio.play("coin", 0.55f, 0.12f, minGapMs = 30)
-                texts.add(FloatText("+${p.value}", p.x, p.y + 10f, Pal.gold, false, 0.6f))
+                // coins stream in from the whole level: one running total over the hero's head
+                val gt = goldText
+                if (gt != null && !gt.done && gt.t < 0.45f) {
+                    goldSum += p.value
+                    gt.text = "+$goldSum"
+                    gt.t = 0f; gt.vy = 40f; gt.x = player.x; gt.y = player.top + 8f
+                } else {
+                    goldSum = p.value
+                    goldText = FloatText("+${p.value}", player.x, player.top + 8f, Pal.gold, false, 0.8f).also { texts.add(it) }
+                }
             }
             Pickup.Kind.POTION -> {
                 if (data.potions >= data.maxPotions()) {

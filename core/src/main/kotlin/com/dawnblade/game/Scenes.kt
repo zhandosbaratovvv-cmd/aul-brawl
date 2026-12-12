@@ -356,6 +356,7 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
         if (deathT >= 0f) deathT += dt
         if (game.dbgBot && perks.open && t % 1f < dt) perks.pick(0)
         if (game.dbgBot && completeT > 2f) { DebugLog.log("COMPLETE stage=$stage t=$t kills=${world.kills} lvl=${game.data.level} gold=${game.data.gold}"); completeT = -100f; if (System.getenv("DB_REG") != null) Gdx.app.exit() }
+        if (lootTest) lootTestStep(dt)
         if (game.dbgBot && deathT > 1f) { DebugLog.log("DIED stage=$stage t=$t x=${world.player.x}"); deathT = -100f }
         renderer.render(batch)
         drawUi(dt)
@@ -631,6 +632,25 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
         prevJump = c.jump
         mLog += dt
         if (mLog >= 0.1f) { mLog = 0f; DebugLog.log(String.format("t=%.1f st=%s anim=%s x=%.0f vx=%.0f vy=%.0f g=%s wall=%d slide=%s h=%.0f s=%.2f/%.2f", mt, p.state, p.anim, p.x, p.vx, p.vy, p.onGround, p.wallDir, p.wallSliding, p.h, p.sx, p.sy)) }
+    }
+
+    // debug: drop loot at the far-away exit door and log how it reaches the hero
+    private val lootTest = System.getenv("DB_LOOTTEST") != null
+    private var lootT = 0f
+    private var lootStep = 0
+    private fun lootTestStep(dt: Float) {
+        lootT += dt
+        val lv = world.level
+        if (lootStep == 0 && lootT > 1f) {
+            lootStep = 1
+            repeat(10) { world.dropGold(lv.portalX + it * 6f, lv.portalY + 10f, 60) }
+            repeat(3) { world.dropItem(lv.portalX, lv.portalY + 12f, Rarity.EPIC) }
+            world.pickups.add(Pickup(world, Pickup.Kind.POTION, lv.portalX, lv.portalY + 10f))
+            DebugLog.log("LOOT dropped at ${lv.portalX.toInt()},${lv.portalY.toInt()} hero ${world.player.x.toInt()},${world.player.y.toInt()} gold=${data.gold} items=${data.inventory.size} potions=${data.potions} left=${world.pickups.size}")
+        } else if (lootStep >= 1 && lootT > lootStep + 1f) {
+            lootStep++
+            DebugLog.log("LOOT t=${lootT.toInt()} gold=${data.gold} items=${data.inventory.size} potions=${data.potions} left=${world.pickups.size} flying=${world.pickups.count { it.homing }}")
+        }
     }
 
     private var botJumpT = 0f

@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.math.MathUtils
 import com.badlogic.gdx.utils.Align
 import kotlin.math.abs
+import kotlin.math.floor
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -34,7 +35,8 @@ fun drawSlot(ui: UI, x: Float, y: Float, s: Float, item: Item?, selected: Boolea
             }
         }
         ui.nine("ui_slot_frame", x, y, s, s, Color(c.r, c.g, c.b, if (selected) 1f else 0.75f), border = 3)
-        ui.icon(item.icon, x + (s - 32f) / 2, y + (s - 32f) / 2, 32f)
+        val isz = if (s >= 33f) 32f else 16f      // 2x pixel icon, or 1x in small slots (stays crisp)
+        ui.icon(item.icon, x + floor((s - isz) / 2), y + floor((s - isz) / 2), isz)
         if (item.upgrade > 0) ui.text("+${item.upgrade}", x + 2, y + 11, GOLDC)
         if (item.isNew) ui.rect(x + s - 6, y + s - 6, 3f, 3f, Color.valueOf("ffe14d"))
         if (upgradeMark) ui.icon("ui_up", x + s - 12, y + 2, 10f)
@@ -79,7 +81,8 @@ fun drawItemCard(ui: UI, item: Item, other: Item?, x: Float, top: Float, w: Floa
         for ((key, t) in theirs) {
             if (key in keys) continue
             ui.text(t.third, x, y, Color(0.6f, 0.5f, 0.6f, 1f), width = w)
-            ui.text("▼ теряется", x, y, RED, width = w, align = Align.right)
+            val lost = if (ui.textWidth(t.third) + ui.textWidth("▼ теряется") + 6f <= w) "▼ теряется" else "▼"
+            ui.text(lost, x, y, RED, width = w, align = Align.right)
             y -= 12
         }
     }
@@ -163,20 +166,22 @@ class ItemPanel(val game: DawnbladeGame) {
             ui.text(l, ex, y, if (l.startsWith("Уровень")) TITLE else Color.WHITE)
             y -= 11
         }
-        // ---------------- inventory grid
+        // ---------------- inventory grid: 8 columns, slots shrink only when the screen is too narrow
         val gx = px + 124
-        val cols = 6
-        val pitch = s + 3
+        val cols = 8
+        val rowsN = (data.invCap + cols - 1) / cols
+        val pitch = floor(min(36f, min((pw - 124f - 20f - 190f) / cols, (top - py - 12f - 64f) / rowsN)))
+        val bs = pitch - 2f
         ui.text("Сумка ${data.inventory.size}/${data.invCap}", gx, top, DIM)
         for (i in 0 until data.invCap) {
             val sx = gx + (i % cols) * pitch
-            val sy = top - 12 - s - (i / cols) * pitch
+            val sy = top - 12 - bs - (i / cols) * pitch
             val it = data.inventory.getOrNull(i)
             val better = it != null && (data.equipped[it.slot]?.power ?: 0f) < it.power
-            drawSlot(ui, sx, sy, s, it, it != null && sel === it, upgradeMark = better)
-            if (it != null && ui.zone("inv_$i", sx, sy, s, s)) { sel = it; selEquipped = false; it.isNew = false; Audio.play("click", 0.5f) }
+            drawSlot(ui, sx, sy, bs, it, it != null && sel === it, upgradeMark = better)
+            if (it != null && ui.zone("inv_$i", sx, sy, bs, bs)) { sel = it; selEquipped = false; it.isNew = false; Audio.play("click", 0.5f) }
         }
-        val gridBottom = top - 12 - 4 * pitch
+        val gridBottom = top - 12 - rowsN * pitch
         if (mode == Mode.SELL) {
             val junk = data.inventory.filter { it.rarity == Rarity.COMMON }
             val sum = junk.sumOf { it.sellPrice }
@@ -214,7 +219,7 @@ class ItemPanel(val game: DawnbladeGame) {
             Mode.INVENTORY -> {
                 if (!selEquipped) {
                     if (ui.button("equip", cx + 4, by + 28, bw, 24f, "Надеть", "ui_button_green")) equip(item)
-                    if (ui.button("drop", cx + 4, by, bw, 22f, if (inField) "Выбросить" else "Выбросить (освободить место)", "ui_button_red")) {
+                    if (ui.button("drop", cx + 4, by, bw, 22f, "Выбросить", "ui_button_red")) {
                         data.inventory.remove(item); sel = null; Audio.play("click")
                     }
                 } else if (item.slot != Slot.WEAPON) {

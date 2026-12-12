@@ -190,6 +190,9 @@ class Pickup(val world: World, val kind: Kind, x: Float, y: Float, val value: In
     var bounced = 0
     var warned = false
     var altar = false
+    /** Flying to the hero: loot is collected from anywhere on the level. */
+    var homing = false
+    private var rest = 0f
 
     init {
         vx = MathUtils.random(-70f, 70f)
@@ -197,26 +200,43 @@ class Pickup(val world: World, val kind: Kind, x: Float, y: Float, val value: In
         if (kind == Kind.ITEM) { vy = 280f; vx = MathUtils.random(-50f, 50f) }
     }
 
+    /** Short pause after the drop so the burst and the rarity beam can be seen before the loot flies off. */
+    private val delay get() = when (kind) { Kind.GOLD -> 0.35f; Kind.POTION -> 0.6f; Kind.ITEM -> 0.9f }
+
+    /** Whether the hero can take it right now: items need a free bag slot, potions room in the belt. */
+    private fun wanted(): Boolean = when (kind) {
+        Kind.GOLD -> true
+        Kind.ITEM -> world.data.inventory.size < world.data.invCap
+        Kind.POTION -> world.data.potions < world.data.maxPotions()
+    }
+
     fun update(dt: Float) {
         t += dt
+        rest -= dt
         val p = world.player
         val dx = p.x - x
         val dy = p.cy - cy
         val d = sqrt(dx * dx + dy * dy)
-        if (altar) {
-            // floats above the shrine
-            y += kotlin.math.sin(t * 2.5f) * 0.15f
-            if (t > 0.4f && !p.dead && abs(dx) < 12f && abs(dy) < 24f) world.collect(this)
-            return
+        if (!homing && !p.dead && rest <= 0f && t > delay && wanted()) {
+            // a shrine weapon is the reward for finding its room: it comes once the hero walks in
+            if (!altar || d < 200f || world.currentRoom === world.level.roomAt(x, y)) homing = true
         }
-        if (t > 0.35f && kind == Kind.GOLD && d < 56f && !p.dead) {
-            // magnet
+        if (homing && !p.dead) {
             collides = false
             useGravity = false
-            vx += dx / d * 900f * dt; vy += dy / d * 900f * dt
-            vx *= 0.92f; vy *= 0.92f
+            if (d > 0.5f) {
+                val sp = MathUtils.clamp(d * 3.2f, 260f, 1500f)
+                val k = if (d < 48f) 1f else min(1f, dt * 7f)   // steer straight in at close range: no orbiting
+                vx += (dx / d * sp - vx) * k
+                vy += (dy / d * sp - vy) * k
+            }
             x += vx * dt; y += vy * dt
+            if (kind != Kind.POTION && MathUtils.randomBoolean(if (kind == Kind.ITEM) 0.5f else 0.12f))
+                world.particles.spawn(x, cy, 0f, 0f, 0.35f, 1.5f, if (kind == Kind.ITEM) item!!.rarity.color else Pal.spark, 0f, true)
+        } else if (altar) {
+            y += kotlin.math.sin(t * 2.5f) * 0.15f       // floats above the shrine
         } else {
+            homing = false
             collides = true
             useGravity = true
             val wasAir = !onGround
@@ -227,8 +247,15 @@ class Pickup(val world: World, val kind: Kind, x: Float, y: Float, val value: In
         }
         val touching = abs(dx) < 12f && abs(dy) < 20f
         if (!touching) warned = false
-        if (t > 0.4f && !p.dead && touching) world.collect(this)
-        if (t > 60f && kind == Kind.GOLD) dead = true
+        if (t > 0.4f && !p.dead && touching) {
+            world.collect(this)
+            if (!dead && homing) {
+                // the bag filled up on the way: drop it at the hero's feet until there is room again
+                homing = false; altar = false
+                vx = MathUtils.random(-40f, 40f); vy = 120f; bounced = 0; rest = 1.5f
+            }
+        }
+        if (t > 60f && kind == Kind.GOLD && !homing) dead = true
     }
 }
 

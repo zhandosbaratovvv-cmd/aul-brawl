@@ -91,7 +91,8 @@ class DawnbladeGame : ApplicationAdapter() {
     private fun debugGear(st: Int) {
         data.level = 3 + st
         data.gold = 2500
-        for (i in 0 until 14) data.inventory.add(ItemGen.generate(st, Rarity.values()[i % 4]))
+        val n = System.getenv("DB_INV")?.toIntOrNull() ?: 14
+        for (i in 0 until n) data.inventory.add(ItemGen.generate(st, Rarity.values()[i % 4]))
         data.equipped[Slot.ARMOR] = ItemGen.generate(st, Rarity.RARE, Slot.ARMOR)
         data.equipped[Slot.WEAPON] = ItemGen.generate(st, Rarity.EPIC, Slot.WEAPON)
         if (dbgScene?.startsWith("perk") == true) data.pendingLevelUps = 1

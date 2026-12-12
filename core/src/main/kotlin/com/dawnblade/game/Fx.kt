@@ -100,7 +100,7 @@ class Particles(val cap: Int = 900) {
     }
 }
 
-class FloatText(val text: String, var x: Float, var y: Float, val color: Color, val big: Boolean, val life: Float = 0.9f) {
+class FloatText(var text: String, var x: Float, var y: Float, val color: Color, val big: Boolean, val life: Float = 0.9f) {
     var t = 0f
     var vy = if (big) 70f else 55f
     val vx = MathUtils.random(-18f, 18f)

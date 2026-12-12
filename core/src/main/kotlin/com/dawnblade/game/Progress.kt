@@ -47,7 +47,7 @@ class PlayerData {
     fun perk(p: Perk) = perks[p] ?: 0
     fun maxPotions() = 5 + perk(Perk.ALCHEMY)
 
-    val invCap get() = 24
+    val invCap get() = 48
 
     fun addXp(v: Int): Int {
         xp += v

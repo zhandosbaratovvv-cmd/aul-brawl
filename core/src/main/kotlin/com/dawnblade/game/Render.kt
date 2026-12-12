@@ -351,8 +351,10 @@ class WorldRenderer(val world: World, val view: PixelView) {
                     val pulse = 0.75f + 0.25f * sin(world.time * 4f + p.x)
                     val bh = when (it.rarity) { Rarity.COMMON -> 34f; Rarity.RARE -> 50f; Rarity.EPIC -> 66f; Rarity.LEGENDARY -> 96f }
                     val ba = when (it.rarity) { Rarity.COMMON -> 0.25f; Rarity.RARE -> 0.45f; Rarity.EPIC -> 0.55f; Rarity.LEGENDARY -> 0.75f }
-                    b.setColor(c.r, c.g, c.b, ba * pulse)
-                    b.draw(beam.region, p.x - 7f, p.y, 14f, bh)
+                    if (!p.homing) {
+                        b.setColor(c.r, c.g, c.b, ba * pulse)
+                        b.draw(beam.region, p.x - 7f, p.y, 14f, bh)
+                    }
                     b.setColor(c.r, c.g, c.b, (ba + 0.2f) * pulse)
                     b.draw(glow.region, p.x - 16f, p.y - 10f, 32f, 32f)
                     if (it.rarity.ordinal >= 2 && MathUtils.randomBoolean(0.15f)) world.particles.spawn(p.x + MathUtils.random(-5f, 5f), p.y + 4f, 0f, MathUtils.random(20f, 45f), 0.9f, 1.5f, c, 0f, true)
