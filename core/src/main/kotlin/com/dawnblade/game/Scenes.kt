@@ -702,7 +702,23 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
             if (best != null) c.moveX = best.first.toFloat()
         }
         val targetY = ty * Tile.SIZE
-        if (dy > 0 && p.onGround && abs(dxp) < 16f * (dy + 3)) { c.jump = botJumpT <= 0f; c.jumpHeld = true; botJumpT = 0.25f; navJumpGoal = targetY }
+        // a higher node behind a ceiling: step into the nearest open column (a shaft), jump inside it, then step over
+        if (p.onGround && botJumpT <= 0f) navShaftJump = false
+        var shaft = false
+        if (dy > 0 && p.y < targetY - 2f && !openAbove(lv, ptx, pty, ty)) {
+            val col = (1..4).flatMap { listOf(ptx + it, ptx - it) }.firstOrNull { openAbove(lv, it, pty, ty) }
+            if (col != null) {
+                shaft = true
+                val cx = col * Tile.SIZE + 8f
+                c.moveX = if (abs(cx - p.x) > 2f) Math.signum(cx - p.x) else 0f
+                val inside = abs(p.x - cx) <= Tile.SIZE / 2f - p.w / 2f + 1f
+                if (inside && !navShaftJump && (p.coyote > 0f || p.jumpsLeft > 0 || p.onGround)) {
+                    c.jump = true; c.jumpHeld = true; botJumpT = 0.3f; navJumpGoal = targetY; navShaftJump = true
+                }
+                if (!p.onGround) c.jumpHeld = true
+            }
+        }
+        if (!shaft && dy > 0 && p.onGround && abs(dxp) < 16f * (dy + 3)) { c.jump = botJumpT <= 0f; c.jumpHeld = true; botJumpT = 0.25f; navJumpGoal = targetY }
         if (!p.onGround && p.y < navJumpGoal + 2f) {
             c.jumpHeld = true
             if (p.vy < 60f && botJumpT <= 0f && p.jumpsLeft > 0) { c.jump = true; botJumpT = 0.3f }
@@ -715,6 +731,14 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
         if (abs(p.x - navLastX) + abs(p.y - navLastY) < 0.5f) navStuck += 1f / 60f else navStuck = 0f
         navLastX = p.x; navLastY = p.y
         if (navStuck > 0.8f) { c.jump = true; c.jumpHeld = true; navReplan = 0f; navStuck = 0f; if (MathUtils.randomBoolean()) c.moveX = -c.moveX }
+        return true
+    }
+
+    private var navShaftJump = false
+
+    /** No solid tile in column x from row y0 up to one row above y1 (one-way platforms can be jumped through). */
+    private fun openAbove(lv: LevelData, x: Int, y0: Int, y1: Int): Boolean {
+        for (y in y0..y1 + 1) if (lv.solid(x, y)) return false
         return true
     }
 
@@ -733,7 +757,7 @@ class GameScene(game: DawnbladeGame, val stage: Int) : Scene(game), WorldEvents 
     private fun bot(c: Controls) {
         val p = world.player
         botLogT += 1f / 60f
-        if (botLogT > 5f) { botLogT = 0f; DebugLog.log("t=${t.toInt()} x=${p.x.toInt()} y=${p.y.toInt()} room=${world.currentRoom?.let { "${it.c},${it.r} ${it.type}" }} hp=${p.hp.toInt()} st=${p.state} enemies=${world.enemies.size} path=${navIdx}/${navPath.size} fps=${Gdx.graphics.framesPerSecond}") }
+        if (botLogT > 5f) { botLogT = 0f; DebugLog.log("t=${t.toInt()} x=${p.x.toInt()} y=${p.y.toInt()} room=${world.currentRoom?.let { "${it.c},${it.r} ${it.type}" }} hp=${p.hp.toInt()} st=${p.state} enemies=${world.enemies.size} path=${navIdx}/${navPath.size}${world.boss?.let { " boss=${it.hp.toInt()}/${it.maxHp.toInt()} ph=${it.phase}" } ?: ""} fps=${Gdx.graphics.framesPerSecond}") }
         botJumpT -= 1f / 60f
         c.moveX = 1f
         val navOk = navigate(c)
