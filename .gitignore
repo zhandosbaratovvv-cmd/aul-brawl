@@ -1,0 +1,5 @@
+.godot/
+*.import.tmp
+/builds/*.idsig
+__pycache__/
+/tools/cache/
