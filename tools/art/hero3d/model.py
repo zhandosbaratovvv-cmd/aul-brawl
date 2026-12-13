@@ -219,21 +219,37 @@ def build(p: Pose):
             shin_dir = _down(ta - kb)
             ankle = knee + shin_dir * SHIN
         far = side == 'far'
-        prims.append(Capsule(hip, knee, 9.6, 8.0, mat='pants', far=far))
-        prims.append(Ellipsoid(knee + v3(1.4, 0.4, 0), (7.8, 7.4, 7.4), mat='pants', far=far))
-        prims.append(Capsule(knee, ankle + shin_dir * 2.0, 7.4, 5.4, mat='pants', far=far, matfn=shin_mat))
-        # boot: shaft, strap, foot box angled with the shin and the pose's foot pitch
-        lean_f = -math.degrees(math.atan2(shin_dir[0], -shin_dir[1])) * 0.25
-        Rf = rot_z((lean_f + fpitch) * D2R)
-        prims.append(Capsule(ankle + v3(0, 6, 0), ankle - v3(0, 2, 0), 6.4, 6.6, mat='boot', far=far))
-        prims.append(Torus(ankle + v3(0, 1.5, 0), 6.4, 1.3, mat='strap', far=far, tag='body'))
-        prims.append(RoundBox(ankle + Rf @ v3(5.6, -4.7, 0), (10.6, 3.7, 4.8), R=Rf, r=2.3, mat='boot', far=far, matfn=boot_mat))
+        t_dir = (knee - hip) / max(np.linalg.norm(knee - hip), 1e-6)
+        s_dir = shin_dir
+        R_t = rot_z(math.atan2(-t_dir[0], t_dir[1]))
+        R_s = rot_z(math.atan2(-s_dir[0], s_dir[1]))
+        fwd_t = v3(-t_dir[1], t_dir[0])
+        fwd_s = v3(-s_dir[1], s_dir[0])
+        # thigh: tapered, with the front muscle swelling the trouser leg
+        prims.append(Capsule(hip, knee, 7.7, 5.3, mat='pants', far=far))
+        prims.append(Ellipsoid(hip + t_dir * THIGH * 0.40 + fwd_t * 1.3, (5.8, 11.5, 6.2), R=R_t, mat='pants', far=far))
+        # knee cap, calf, slim shin gathered into the wraps
+        prims.append(Ellipsoid(knee + fwd_t * 1.3, (4.5, 4.8, 4.9), R=R_t, mat='pants', far=far))
+        prims.append(Ellipsoid(knee + s_dir * SHIN * 0.30 - fwd_s * 1.6, (4.8, 10.5, 5.1), R=R_s, mat='pants', far=far))
+        prims.append(Capsule(knee, ankle + s_dir * 1.5, 4.9, 3.6, mat='pants', far=far, matfn=shin_mat))
+        # boot: slim shaft and strap, heel, instep, rounded toe, thin sole
+        if p.feet_ik and side in p.feet_ik:
+            Rf = rot_z(fpitch * D2R)                 # planted feet stay flat
+        else:
+            lean_f = -math.degrees(math.atan2(shin_dir[0], -shin_dir[1])) * 0.25
+            Rf = rot_z((lean_f + fpitch) * D2R)
+        prims.append(Capsule(ankle + v3(0, 5.5, 0), ankle - v3(0, 1.5, 0), 4.6, 4.9, mat='boot', far=far))
+        prims.append(Torus(ankle + v3(0, 1.2, 0), 4.6, 1.1, mat='strap', far=far, tag='body'))
+        prims.append(Ellipsoid(ankle + Rf @ v3(-2.2, -5.6, 0), (4.4, 3.8, 4.2), R=Rf, mat='boot', far=far))
+        prims.append(Capsule(ankle + Rf @ v3(-1.0, -4.0, 0), ankle + Rf @ v3(9.5, -5.8, 0), 4.6, 3.7, mat='boot', far=far))
+        prims.append(Ellipsoid(ankle + Rf @ v3(12.6, -6.5, 0), (4.8, 3.0, 3.9), R=Rf, mat='boot', far=far))
+        prims.append(RoundBox(ankle + Rf @ v3(5.4, -9.0, 0), (11.2, 0.8, 4.0), R=Rf, r=0.5, mat='sole', far=far))
         part('leg_' + side[0])
         info[side + '_ankle'] = ankle
         info[side + '_knee'] = knee
         info[side + '_hip'] = hip
-        info[side + '_toe'] = ankle + Rf @ v3(17.5, -8.4, 0)
-        info[side + '_heel'] = ankle + Rf @ v3(-6.5, -8.4, 0)
+        info[side + '_toe'] = ankle + Rf @ v3(17.2, -9.8, 0)
+        info[side + '_heel'] = ankle + Rf @ v3(-6.6, -9.8, 0)
 
     leg('far')
     leg('near')

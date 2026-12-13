@@ -140,22 +140,24 @@ def run(n=12):
 # ---------------------------------------------------------------- the set
 
 def idle(n=12):
+    """Ready stance: knees bent, feet wide, hips low, chest over the front knee, blade low and forward."""
     frames = []
     for i in range(n):
         t = i / n
         s = math.sin(2 * math.pi * t)
         c = math.cos(2 * math.pi * t)
-        p = full(dict(y=-2.6 + 0.9 * s, lean=3 + 1.2 * s, head=0.6 * c, ikn_x=11, ikn_y=0, ikf_x=-9, ikf_y=0,
-                      n_arm=13 + 2.5 * s, n_elbow=26 + 2 * c, w_ang=-40 + 2.5 * s, f_arm=-8 + 2.5 * s, f_elbow=18,
-                      wind=0.18, phase=2 * math.pi * t, lift=0.05 * s, twist=-4))
+        p = full(dict(STANCE, y=STANCE['y'] + 1.1 * s, lean=STANCE['lean'] + 1.4 * s, head=STANCE['head'] + 0.8 * c,
+                      n_arm=STANCE['n_arm'] + 2.5 * s, n_elbow=STANCE['n_elbow'] + 2 * c, w_ang=STANCE['w_ang'] + 3 * s,
+                      f_arm=STANCE['f_arm'] + 3 * s, f_elbow=STANCE['f_elbow'] - 2 * c,
+                      phase=2 * math.pi * t, lift=0.05 * s))
         if i == 9:
             p['blink'] = True
         frames.append({'pose': to_pose(p), 'ground': True})
     return frames
 
 
-STANCE = dict(ikn_x=11, ikn_y=0, ikf_x=-9, ikf_y=0, y=-2.6, lean=3, twist=-4, n_arm=13, n_elbow=26, w_ang=-40,
-              f_arm=-8, f_elbow=18, wind=0.18)
+STANCE = dict(ikn_x=21, ikn_y=0, ikf_x=-27, ikf_y=1.5, n_foot=3, f_foot=-15, y=-6.5, pelvis=4, lean=9, twist=-10, head=4,
+              n_arm=22, n_elbow=46, w_ang=-22, f_arm=30, f_elbow=64, wind=0.22)
 
 
 def jump():
