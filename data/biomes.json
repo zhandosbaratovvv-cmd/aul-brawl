@@ -1,0 +1,16 @@
+[
+{"id":"bulaq","n":1,"name":"Мұзды бұлақ","ingredient":"Су","boss":"aqqala","rune":"baishesh","alt":{"name":"Құпия үңгір","rune":"barys"},"music":"biome1_bulak","indoor":true,"door_time":150,
+ "art_far":"frozen spring in ice caves, waterfalls frozen into icicles, glowing blue crystals, dark cave background","art_tex":"blue ice and frozen rock wall texture","art_back":"dark blue ice cave back wall texture"},
+{"id":"tuz","n":2,"name":"Тұз кеніші","ingredient":"Тұз","boss":"dau","rune":"tulpar","alt":{"name":"Тұз көлі түбі","rune":"samuryq"},"music":"biome2_tuz","indoor":true,"door_time":360,
+ "art_far":"salt mine caverns with pink and white salt crystals, wooden mine supports, distant salt lake","art_tex":"pink white salt rock wall texture","art_back":"dark salt mine tunnel wall with wooden beams"},
+{"id":"diirmen","n":3,"name":"Ескі диірмен","ingredient":"Ұн","boss":"zheztyrnaq","rune":"barys","alt":{"name":"Ескі зират","rune":"tulpar"},"music":"biome3_diirmen","indoor":false,"door_time":600,
+ "art_far":"abandoned winter village at night with old wooden windmill, broken adobe houses, snow, moon","art_tex":"old clay adobe brick wall with snow","art_back":"dark wooden plank wall of old house"},
+{"id":"dala","n":4,"name":"Қарлы дала","ingredient":"Дән","boss":"aq_boran","rune":"samuryq","alt":{"name":"Обалы қорған","rune":"shanyraq"},"music":"biome4_dala","indoor":false,"door_time":870,
+ "art_far":"vast snowy kazakh steppe with burial mounds kurgans and ancient stone balbal statues, blizzard sky","art_tex":"frozen earth and stone ground texture with snow","art_back":"dark earthen kurgan interior wall"},
+{"id":"shatqal","n":5,"name":"Қасқыр шатқалы","ingredient":"Ет","boss":"kokzhal","rune":"shanyraq","alt":{"name":"Бүркіт ұясы","rune":"baishesh"},"music":"biome5_shatqal","indoor":false,"door_time":1140,
+ "art_far":"snowy mountain gorge with pine trees and shepherd winter hut, wolves howling at moon","art_tex":"grey granite mountain rock texture with frost","art_back":"dark mountain cave rock wall"},
+{"id":"zhailau","n":6,"name":"Бұлтты жайлау","ingredient":"Сүт","boss":"aidahar","rune":"temirqazyq","alt":null,"music":"biome6_zhailau","indoor":false,"door_time":1440,
+ "art_far":"plateau above clouds with white mares grazing, pastel sky, floating cloud islands","art_tex":"white fluffy cloud stone texture","art_back":"soft pale cloud wall"},
+{"id":"saray","n":7,"name":"Мұз сарайы","ingredient":"Май","boss":"zhalmauyz","rune":null,"alt":null,"music":"biome7_saray","indoor":true,"door_time":1740,
+ "art_far":"grand evil ice palace hall with purple crystal pillars and frozen chandeliers","art_tex":"polished blue ice bricks texture with purple veins","art_back":"dark ice palace wall with ornament"}
+]

@@ -1,0 +1,2206 @@
+[
+ {
+  "id": "hero",
+  "kind": "char",
+  "out": "assets/sprites/hero/hero.png",
+  "prompt": "pixel art game sprite, side view, full body, facing right, cute 10 year old kazakh girl Balausa, round red embroidered taqiya cap with a tuft of white owl feathers on top, red velvet kamzol vest with golden kazakh ornament over long white shirt, dark blue trousers, soft red boots, one long black braid hanging down her back, standing straight in neutral pose, arms hanging slightly away from body, legs slightly apart, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 44,
+  "variants": 4
+ },
+ {
+  "id": "kydyr",
+  "kind": "char",
+  "out": "assets/sprites/npc/kydyr.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, wise old kazakh man Kydyr ata with long white beard, white robe and white felt hat, wooden staff, kind face, gentle glow",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 48,
+  "variants": 2
+ },
+ {
+  "id": "kydyr_portrait",
+  "kind": "portrait",
+  "out": "assets/portraits/kydyr.png",
+  "prompt": "pixel art character portrait bust, wise old kazakh man Kydyr ata with long white beard, white robe and white felt hat, wooden staff, kind face, gentle glow, facing viewer, warm lighting, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 96,
+  "variants": 2
+ },
+ {
+  "id": "aldar",
+  "kind": "char",
+  "out": "assets/sprites/npc/aldar.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, cunning cheerful kazakh trickster merchant Aldar Kose, beardless young man, patched colorful chapan robe, fur hat, sly smile",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 48,
+  "variants": 2
+ },
+ {
+  "id": "aldar_portrait",
+  "kind": "portrait",
+  "out": "assets/portraits/aldar.png",
+  "prompt": "pixel art character portrait bust, cunning cheerful kazakh trickster merchant Aldar Kose, beardless young man, patched colorful chapan robe, fur hat, sly smile, facing viewer, warm lighting, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 96,
+  "variants": 2
+ },
+ {
+  "id": "usta",
+  "kind": "char",
+  "out": "assets/sprites/npc/usta.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, strong kazakh blacksmith with leather apron, mustache, holding hammer, sleeves rolled up",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 48,
+  "variants": 2
+ },
+ {
+  "id": "usta_portrait",
+  "kind": "portrait",
+  "out": "assets/portraits/usta.png",
+  "prompt": "pixel art character portrait bust, strong kazakh blacksmith with leather apron, mustache, holding hammer, sleeves rolled up, facing viewer, warm lighting, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 96,
+  "variants": 2
+ },
+ {
+  "id": "balausa_portrait",
+  "kind": "portrait",
+  "out": "assets/portraits/balausa.png",
+  "prompt": "pixel art character portrait bust, cute 10 year old kazakh girl, round red embroidered taqiya cap with white owl feathers, red vest with gold ornament, black braid, brave smile, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 96,
+  "variants": 2
+ },
+ {
+  "id": "qarpyq",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/qarpyq.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: small mischievous snow imp creature with icy horns and glowing blue eyes, made of snow, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "muzbalyq",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/muzbalyq.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: leaping ice fish creature with crystal fins and sharp ice teeth, standing on its tail, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "sumelek",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/sumelek.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: flying icicle spirit with angry face and small frosty wings, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "ayazshy",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/ayazshy.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: frost goblin archer made of ice holding a bow of ice, blue skin, white fur hood, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "domalaq",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/domalaq.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: rolling snowball monster with angry face, rocks and ice shards stuck in it, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "bulaq_ruhy",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/bulaq_ruhy.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ghostly spirit of a frozen spring, translucent blue water woman with ice crown, floating, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "muz_tasbaqa",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/muz_tasbaqa.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ice turtle with a huge shell made of blue ice crystals, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "tuz_qurt",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/tuz_qurt.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: giant pale salt worm creature with crystal teeth, emerging, white and pink, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "muz_kenshi",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/muz_kenshi.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: frozen undead miner covered in frost holding a pickaxe, icy blue skin, miner helmet, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "tuz_shayan",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/tuz_shayan.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: crab made of pink salt crystals with one huge claw like a shield, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "zharqanat",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/zharqanat.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: frost cave bat with icy wings, white and blue, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "tuz_kristal",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/tuz_kristal.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: living salt crystal cluster with a single glowing eye in the middle, pink white crystals, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "arbakesh",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/arbakesh.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: haunted mine cart full of salt rocks with angry icy face and spikes, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "tuz_tukirgish",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/tuz_tukirgish.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: small fat salt toad creature with crystal warts that spits salt balls, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "qaskunem",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/qaskunem.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: creepy straw scarecrow covered in frost with sickle hands, old felt hat, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "un_ruhy",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/un_ruhy.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: floating ghost made of white flour dust with hollow dark eyes, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "qara_qarga",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/qara_qarga.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: black crow with frosty icy feathers and glowing blue eyes, flying, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "albasty",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/albasty.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: tall shadowy hag spirit with long white hair holding an ice spear, dark robe, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "diirmen_tasy",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/diirmen_tasy.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: living round millstone with carved angry face rolling, frost on edges, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "tyshqan",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/tyshqan.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: small frost mouse with blue glowing eyes, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 14,
+  "variants": 1
+ },
+ {
+  "id": "sham_zhyn",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/sham_zhyn.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: old oil lantern imp with legs and blue cold flame inside, about to explode, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "boran_quiyny",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/boran_quiyny.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: small snow whirlwind spirit with glowing eyes, swirling snow tornado, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "tas_balbal",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/tas_balbal.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ancient turkic stone balbal statue come to life, carved face, holding a cup, frost covered, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 46,
+  "variants": 1
+ },
+ {
+  "id": "qar_tulki",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/qar_tulki.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: white arctic fox with icy blue eyes, pouncing, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "ayaz_mergen",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/ayaz_mergen.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: undead frozen steppe archer in fur hat and old armor, blue icy skin, bow, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "qorgan_ruhy",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/qorgan_ruhy.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ghost of an ancient warrior chief from a burial mound, translucent, golden helmet, floating, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "sengir",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/sengir.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: creature of sharp ice spikes bursting from the ground with one eye, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "muz_shabandoz",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/muz_shabandoz.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ghostly ice horse rider warrior charging with a lance, made of ice and snow, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 46,
+  "variants": 1
+ },
+ {
+  "id": "aq_qasqyr",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/aq_qasqyr.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: white frost wolf with icy fur and glowing blue eyes, snarling, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "muz_ayu",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/muz_ayu.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: huge ice bear with crystal spikes on its back standing up, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 46,
+  "variants": 1
+ },
+ {
+  "id": "tau_teke",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/tau_teke.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: mountain ibex goat with huge curved icy horns, frost fur, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "quzgyn",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/quzgyn.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: big dark raven with ice crystal beak flying, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "tas_atqysh",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/tas_atqysh.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: stocky rock and ice troll throwing boulders, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "arbalgan_shopan",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/arbalgan_shopan.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: bewitched old shepherd with frozen beard, sheepskin coat and crook staff, glowing blue eyes, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "muz_zhylan",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/muz_zhylan.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ice serpent snake rising up, crystal scales, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "bult_qozy",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/bult_qozy.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: tiny fluffy cloud lamb with angry face, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 14,
+  "variants": 1
+ },
+ {
+  "id": "nayzager",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/nayzager.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: cloud warrior with lightning spear, white armor, storm cloud cape, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "aq_tuman",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/aq_tuman.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: white mist phantom with long arms and blank glowing eyes, floating, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "muz_qus",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/muz_qus.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: elegant ice bird with crystal tail feathers flying, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "nayzagay_shar",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/nayzagay_shar.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: crackling ball lightning spirit with small face, electric blue, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "bult_alyp",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/bult_alyp.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: huge cloud giant with storm cloud body and big fists, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 46,
+  "variants": 1
+ },
+ {
+  "id": "zhel_perisi",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/zhel_perisi.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: small wind fairy with swirling air wings, pale blue, mischievous, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "saray_saqshysy",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/saray_saqshysy.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ice palace guard knight made of blue ice with tower shield and halberd, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 46,
+  "variants": 1
+ },
+ {
+  "id": "ayna_zhyn",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/ayna_zhyn.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: demon made of shattered mirror ice shards with purple eyes, floating, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "muz_peri",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/muz_peri.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: evil ice fairy with sharp crystal wings, purple and blue, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 22,
+  "variants": 1
+ },
+ {
+  "id": "kempir_quyrshagy",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/kempir_quyrshagy.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: creepy rag doll of a witch with button eyes and purple cloth, stitched, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "muz_qylyshker",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/muz_qylyshker.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ice swordsman warrior with crystal curved sword, armor of ice, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "muz_munara",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/muz_munara.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: small ice tower turret with purple crystal eye on top, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "zhalmauyz_iti",
+  "kind": "enemy",
+  "out": "assets/sprites/enemies/zhalmauyz_iti.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: witch hound dog made of dark ice with purple glowing eyes and spiky back, winter creature made of snow and ice, menacing but stylized",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32,
+  "variants": 1
+ },
+ {
+  "id": "aqqala",
+  "kind": "boss",
+  "out": "assets/sprites/bosses/aqqala.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, huge boss monster: giant evil snowman boss with coal eyes, icicle teeth, carrot nose, stick arms, bucket helmet, huge, epic, detailed",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 120,
+  "variants": 2
+ },
+ {
+  "id": "dau",
+  "kind": "boss",
+  "out": "assets/sprites/bosses/dau.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, huge boss monster: giant ogre made of salt and frost with a huge club, one eye, fur loincloth, crystal on shoulders, epic, detailed",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 120,
+  "variants": 2
+ },
+ {
+  "id": "zheztyrnaq",
+  "kind": "boss",
+  "out": "assets/sprites/bosses/zheztyrnaq.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, huge boss monster: terrifying witch woman with long copper metal claws, wild hair, tattered dark robe, glowing eyes, epic, detailed",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 120,
+  "variants": 2
+ },
+ {
+  "id": "aq_boran",
+  "kind": "boss",
+  "out": "assets/sprites/bosses/aq_boran.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, huge boss monster: huge ghostly blizzard spirit with long white beard made of snow storm, icy eyes, swirling wind body, epic, detailed",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 120,
+  "variants": 2
+ },
+ {
+  "id": "kokzhal",
+  "kind": "boss",
+  "out": "assets/sprites/bosses/kokzhal.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, huge boss monster: huge enchanted grey blue wolf leader with ice crystals on back, glowing eyes, scar, epic, detailed",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 120,
+  "variants": 2
+ },
+ {
+  "id": "aidahar",
+  "kind": "boss",
+  "out": "assets/sprites/bosses/aidahar.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, huge boss monster: white eastern cloud dragon with icy scales, long body, frost breath, epic, detailed",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 110,
+  "variants": 2
+ },
+ {
+  "id": "zhalmauyz",
+  "kind": "boss",
+  "out": "assets/sprites/bosses/zhalmauyz.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, huge boss monster: evil old witch hag with long nose, purple and black robes, ice crown, crooked staff, glowing purple eyes, epic, detailed",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 120,
+  "variants": 2
+ },
+ {
+  "id": "zhalmauyz_p2",
+  "kind": "boss",
+  "out": "assets/sprites/bosses/zhalmauyz_p2.png",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, huge boss monster: seven-headed ice serpent dragon form of an evil witch, purple and ice blue, seven snake heads, epic",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 140,
+  "variants": 2
+ },
+ {
+  "id": "weapons_ata_qylyshy",
+  "kind": "icon",
+  "out": "assets/icons/weapons/ata_qylyshy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, old curved kazakh sabre with simple wooden hilt",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_qylysh",
+  "kind": "icon",
+  "out": "assets/icons/weapons/qylysh.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, curved steel kazakh sabre with golden ornamented hilt",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_semser",
+  "kind": "icon",
+  "out": "assets/icons/weapons/semser.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, straight double edged sword with ornate crossguard",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_nayza",
+  "kind": "icon",
+  "out": "assets/icons/weapons/nayza.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long spear with steel tip and red horsehair tassel",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_sungi",
+  "kind": "icon",
+  "out": "assets/icons/weapons/sungi.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, thin light lance with blue ribbon",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_aybalta",
+  "kind": "icon",
+  "out": "assets/icons/weapons/aybalta.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, crescent moon battle axe with long handle",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_shoqpar",
+  "kind": "icon",
+  "out": "assets/icons/weapons/shoqpar.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden war club with iron studs",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_temir_balga",
+  "kind": "icon",
+  "out": "assets/icons/weapons/temir_balga.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, heavy blacksmith hammer",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_shalgy",
+  "kind": "icon",
+  "out": "assets/icons/weapons/shalgy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long farming scythe with curved blade",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_soyyl",
+  "kind": "icon",
+  "out": "assets/icons/weapons/soyyl.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long wooden shepherd fighting staff",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_ayyr",
+  "kind": "icon",
+  "out": "assets/icons/weapons/ayyr.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, three pronged pitchfork",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_qamshy",
+  "kind": "icon",
+  "out": "assets/icons/weapons/qamshy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, braided leather kazakh whip with wooden handle",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_buzau_qamshy",
+  "kind": "icon",
+  "out": "assets/icons/weapons/buzau_qamshy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, whip with glowing orange fiery tip",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_pyshaq",
+  "kind": "icon",
+  "out": "assets/icons/weapons/pyshaq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, small kazakh knife with bone handle",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_egiz_pyshaq",
+  "kind": "icon",
+  "out": "assets/icons/weapons/egiz_pyshaq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, pair of twin curved daggers crossed",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_qanzhar",
+  "kind": "icon",
+  "out": "assets/icons/weapons/qanzhar.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, ornate dagger with green poison on blade",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_ozhau",
+  "kind": "icon",
+  "out": "assets/icons/weapons/ozhau.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, big wooden ladle with carved handle",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_keli_tuigish",
+  "kind": "icon",
+  "out": "assets/icons/weapons/keli_tuigish.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, large wooden pestle",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_toqpaq",
+  "kind": "icon",
+  "out": "assets/icons/weapons/toqpaq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden mallet",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_ketpen",
+  "kind": "icon",
+  "out": "assets/icons/weapons/ketpen.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, farming hoe tool with wide iron blade",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_burkit_tyrnagy",
+  "kind": "icon",
+  "out": "assets/icons/weapons/burkit_tyrnagy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden eagle claw gauntlet glove",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_quryq",
+  "kind": "icon",
+  "out": "assets/icons/weapons/quryq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long wooden pole with rope lasso loop",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_altyn_balta",
+  "kind": "icon",
+  "out": "assets/icons/weapons/altyn_balta.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden battle axe with turquoise gems",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_batyr_qylyshy",
+  "kind": "icon",
+  "out": "assets/icons/weapons/batyr_qylyshy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, legendary hero sword with blue gem and golden ornament",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_sadaq",
+  "kind": "icon",
+  "out": "assets/icons/weapons/sadaq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, recurve wooden bow",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_mergen_sadaq",
+  "kind": "icon",
+  "out": "assets/icons/weapons/mergen_sadaq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long elegant hunting bow with feathers",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_ush_zhebe",
+  "kind": "icon",
+  "out": "assets/icons/weapons/ush_zhebe.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, bow with three arrows nocked",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_shapshan_sadaq",
+  "kind": "icon",
+  "out": "assets/icons/weapons/shapshan_sadaq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, small short bow",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_arbalet",
+  "kind": "icon",
+  "out": "assets/icons/weapons/arbalet.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden crossbow",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_sapan",
+  "kind": "icon",
+  "out": "assets/icons/weapons/sapan.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden slingshot with leather strap",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_laqtyru_nayza",
+  "kind": "icon",
+  "out": "assets/icons/weapons/laqtyru_nayza.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, short throwing javelin",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_dombyra",
+  "kind": "icon",
+  "out": "assets/icons/weapons/dombyra.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, kazakh dombra two string instrument with long neck, ornamented",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_qobyz",
+  "kind": "icon",
+  "out": "assets/icons/weapons/qobyz.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, kazakh kobyz bowed instrument with bow, carved wood",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_sybyzgy",
+  "kind": "icon",
+  "out": "assets/icons/weapons/sybyzgy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long wooden end blown flute",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_shanqobyz",
+  "kind": "icon",
+  "out": "assets/icons/weapons/shanqobyz.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, metal jaw harp instrument",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_dauylpaz",
+  "kind": "icon",
+  "out": "assets/icons/weapons/dauylpaz.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, small kazakh war drum with leather",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_sham",
+  "kind": "icon",
+  "out": "assets/icons/weapons/sham.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, old brass oil lamp with flame",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_asatayaq",
+  "kind": "icon",
+  "out": "assets/icons/weapons/asatayaq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wise old man's wooden staff with jingling rings on top",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_bumerang",
+  "kind": "icon",
+  "out": "assets/icons/weapons/bumerang.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, curved wooden throwing stick",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_qalqan",
+  "kind": "icon",
+  "out": "assets/icons/weapons/qalqan.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, round leather shield with ornament",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_temir_qalqan",
+  "kind": "icon",
+  "out": "assets/icons/weapons/temir_qalqan.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, heavy round iron shield",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_qazan_qaqpagy",
+  "kind": "icon",
+  "out": "assets/icons/weapons/qazan_qaqpagy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, black iron cauldron lid with handle used as shield",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_muyiz_qalqan",
+  "kind": "icon",
+  "out": "assets/icons/weapons/muyiz_qalqan.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, shield decorated with ram horn ornament",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "weapons_kun_qalqany",
+  "kind": "icon",
+  "out": "assets/icons/weapons/kun_qalqany.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden sun shaped shield",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_asyq",
+  "kind": "icon",
+  "out": "assets/icons/skills/asyq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, three kazakh asyk knucklebones",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_qaqpan",
+  "kind": "icon",
+  "out": "assets/icons/skills/qaqpan.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, iron hunting trap with teeth",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_berkut",
+  "kind": "icon",
+  "out": "assets/icons/skills/berkut.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden eagle with spread wings",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_otty_tas",
+  "kind": "icon",
+  "out": "assets/icons/skills/otty_tas.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, glowing red hot stone with flames",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_qyzyl_burysh",
+  "kind": "icon",
+  "out": "assets/icons/skills/qyzyl_burysh.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, red chili pepper pouch",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_kun_tasy",
+  "kind": "icon",
+  "out": "assets/icons/skills/kun_tasy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, bright yellow sun stone crystal",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_boytumar",
+  "kind": "icon",
+  "out": "assets/icons/skills/boytumar.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, triangular kazakh amulet tumar with ornament",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_arqan",
+  "kind": "icon",
+  "out": "assets/icons/skills/arqan.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, coiled rope lasso",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_qazan",
+  "kind": "icon",
+  "out": "assets/icons/skills/qazan.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, black cauldron kazan with steam",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_tobet",
+  "kind": "icon",
+  "out": "assets/icons/skills/tobet.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, big kazakh shepherd dog tobet",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_qoshqar",
+  "kind": "icon",
+  "out": "assets/icons/skills/qoshqar.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, ram with big curled horns charging",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_qobyz_saryny",
+  "kind": "icon",
+  "out": "assets/icons/skills/qobyz_saryny.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, musical notes swirling around kobyz",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_shashu",
+  "kind": "icon",
+  "out": "assets/icons/skills/shashu.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, handful of candies and sweets scattered",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_dauyl",
+  "kind": "icon",
+  "out": "assets/icons/skills/dauyl.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, swirling gust of wind",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_baiterek",
+  "kind": "icon",
+  "out": "assets/icons/skills/baiterek.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden tree of life with roots",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_uly_tiken",
+  "kind": "icon",
+  "out": "assets/icons/skills/uly_tiken.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, green poison thorns caltrops",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_oshaq",
+  "kind": "icon",
+  "out": "assets/icons/skills/oshaq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, small stone hearth with fire",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_aspan_zhebesi",
+  "kind": "icon",
+  "out": "assets/icons/skills/aspan_zhebesi.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, rain of glowing arrows from sky",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_kun_shuagy",
+  "kind": "icon",
+  "out": "assets/icons/skills/kun_shuagy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, sun ray beam warm light",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_qyran",
+  "kind": "icon",
+  "out": "assets/icons/skills/qyran.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, diving falcon",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "skills_bal",
+  "kind": "icon",
+  "out": "assets/icons/skills/bal.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, pot of golden honey dripping",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_batyr_zhurek",
+  "kind": "icon",
+  "out": "assets/icons/bata/batyr_zhurek.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, glowing red heart with gold ornament",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_kek",
+  "kind": "icon",
+  "out": "assets/icons/bata/kek.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, clenched fist with red aura",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_tauekel",
+  "kind": "icon",
+  "out": "assets/icons/bata/tauekel.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, cracked red skull mask",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_toqtyq",
+  "kind": "icon",
+  "out": "assets/icons/bata/toqtyq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, bowl of soup with steam",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_yrys",
+  "kind": "icon",
+  "out": "assets/icons/bata/yrys.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, pile of gold coins",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_shydam",
+  "kind": "icon",
+  "out": "assets/icons/bata/shydam.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, hourglass with snow",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_sabyr",
+  "kind": "icon",
+  "out": "assets/icons/bata/sabyr.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, calm white feather on shield",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_shapshan",
+  "kind": "icon",
+  "out": "assets/icons/bata/shapshan.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, running boot with wind",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_tuyaq",
+  "kind": "icon",
+  "out": "assets/icons/bata/tuyaq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, horse hoof",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_ystyq_qan",
+  "kind": "icon",
+  "out": "assets/icons/bata/ystyq_qan.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, flame drop",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_zhyly_qol",
+  "kind": "icon",
+  "out": "assets/icons/bata/zhyly_qol.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, warm hands holding bread",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_mergendik",
+  "kind": "icon",
+  "out": "assets/icons/bata/mergendik.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, arrow hitting target",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_qairat",
+  "kind": "icon",
+  "out": "assets/icons/bata/qairat.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, crossed swords",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_aqyl",
+  "kind": "icon",
+  "out": "assets/icons/bata/aqyl.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, glowing owl eye",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_saqtyq",
+  "kind": "icon",
+  "out": "assets/icons/bata/saqtyq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden shield with eye",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_qaita_turu",
+  "kind": "icon",
+  "out": "assets/icons/bata/qaita_turu.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, owl feather rising with light",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_uki_kozi",
+  "kind": "icon",
+  "out": "assets/icons/bata/uki_kozi.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, owl face",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_tynymsyz",
+  "kind": "icon",
+  "out": "assets/icons/bata/tynymsyz.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, spinning wheel arrows",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_amanat",
+  "kind": "icon",
+  "out": "assets/icons/bata/amanat.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, blue protective bubble",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_uzaq_dert",
+  "kind": "icon",
+  "out": "assets/icons/bata/uzaq_dert.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, green poison flask with skull",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_zhuirik_relli",
+  "kind": "icon",
+  "out": "assets/icons/bata/zhuirik_relli.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, lightning heart",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_qyran_qanat",
+  "kind": "icon",
+  "out": "assets/icons/bata/qyran_qanat.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, eagle wing",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_azhe_batasy",
+  "kind": "icon",
+  "out": "assets/icons/bata/azhe_batasy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, teapot with steam and heart",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_mol_dastarqan",
+  "kind": "icon",
+  "out": "assets/icons/bata/mol_dastarqan.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, tablecloth with food",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_bereket",
+  "kind": "icon",
+  "out": "assets/icons/bata/bereket.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, sheaf of golden wheat",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_muz_zhurek",
+  "kind": "icon",
+  "out": "assets/icons/bata/muz_zhurek.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, heart made of ice",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "bata_zhenis_tugyry",
+  "kind": "icon",
+  "out": "assets/icons/bata/zhenis_tugyry.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden victory pedestal with star",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "rune_baishesh",
+  "kind": "icon",
+  "out": "assets/icons/runes/baishesh.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of magic blooming spring flower with green vine sprout",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "rune_tulpar",
+  "kind": "icon",
+  "out": "assets/icons/runes/tulpar.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of golden winged horse hoof",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "rune_barys",
+  "kind": "icon",
+  "out": "assets/icons/runes/barys.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of snow leopard claw",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "rune_samuryq",
+  "kind": "icon",
+  "out": "assets/icons/runes/samuryq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of glowing golden phoenix feather",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "rune_shanyraq",
+  "kind": "icon",
+  "out": "assets/icons/runes/shanyraq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of kazakh yurt crown shanyraq wooden circle glowing",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "rune_temirqazyq",
+  "kind": "icon",
+  "out": "assets/icons/runes/temirqazyq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of bright north star with compass",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "ingr_su",
+  "kind": "icon",
+  "out": "assets/icons/ingredients/su.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, bowl of clear spring water, glowing magical ingredient",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "ingr_tuz",
+  "kind": "icon",
+  "out": "assets/icons/ingredients/tuz.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, pile of white salt crystals, glowing magical ingredient",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "ingr_un",
+  "kind": "icon",
+  "out": "assets/icons/ingredients/un.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, small sack of flour, glowing magical ingredient",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "ingr_dan",
+  "kind": "icon",
+  "out": "assets/icons/ingredients/dan.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, handful of golden wheat grains, glowing magical ingredient",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "ingr_et",
+  "kind": "icon",
+  "out": "assets/icons/ingredients/et.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, piece of dried meat, glowing magical ingredient",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "ingr_sut",
+  "kind": "icon",
+  "out": "assets/icons/ingredients/sut.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden bowl of milk, glowing magical ingredient",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "ingr_mai",
+  "kind": "icon",
+  "out": "assets/icons/ingredients/mai.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden butter in small dish, glowing magical ingredient",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "food_bauyrsaq",
+  "kind": "icon",
+  "out": "assets/icons/food/bauyrsaq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden fried dough balls baursak",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "food_qurt",
+  "kind": "icon",
+  "out": "assets/icons/food/qurt.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, white dried cheese balls kurt",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "food_qazy",
+  "kind": "icon",
+  "out": "assets/icons/food/qazy.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, kazakh horse meat sausage kazy slices",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "food_shuzhyq",
+  "kind": "icon",
+  "out": "assets/icons/food/shuzhyq.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, smoked sausage",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "food_kespe",
+  "kind": "icon",
+  "out": "assets/icons/food/kespe.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, bowl of noodle soup",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "misc_tenge",
+  "kind": "icon",
+  "out": "assets/icons/misc/tenge.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, shiny gold coin with ornament",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "misc_nur",
+  "kind": "icon",
+  "out": "assets/icons/misc/nur.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, glowing white blue light orb spirit",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "misc_ornek",
+  "kind": "icon",
+  "out": "assets/icons/misc/ornek.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, rolled parchment blueprint scroll with kazakh ornament",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "misc_flask",
+  "kind": "icon",
+  "out": "assets/icons/misc/flask.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, kazakh porcelain teapot with blue pattern",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "misc_tumar",
+  "kind": "icon",
+  "out": "assets/icons/misc/tumar.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, triangular amulet tumar with ornament",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "misc_key",
+  "kind": "icon",
+  "out": "assets/icons/misc/key.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, ornate golden key",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "misc_bag",
+  "kind": "icon",
+  "out": "assets/icons/misc/bag.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, mysterious cloth sack tied with rope",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 24
+ },
+ {
+  "id": "tex_bulaq",
+  "kind": "tex",
+  "out": "assets/tiles/bulaq_wall.png",
+  "prompt": "seamless tileable texture, pixel art, blue ice and frozen rock wall texture, top down flat, game tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "back_bulaq",
+  "kind": "tex",
+  "out": "assets/tiles/bulaq_back.png",
+  "prompt": "seamless tileable texture, pixel art, dark blue ice cave back wall texture, dark, low contrast, game background tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "far_bulaq",
+  "kind": "bg",
+  "out": "assets/bg/bulaq_far.png",
+  "prompt": "pixel art game background, wide landscape, frozen spring in ice caves, waterfalls frozen into icicles, glowing blue crystals, dark cave background, atmospheric depth, no characters",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "mid_bulaq",
+  "kind": "bg_mid",
+  "out": "assets/bg/bulaq_mid.png",
+  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for frozen spring in ice caves, waterfalls frozen into icicles, glowing blue crystals, dark cave background, dark shapes at the bottom, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "tex_tuz",
+  "kind": "tex",
+  "out": "assets/tiles/tuz_wall.png",
+  "prompt": "seamless tileable texture, pixel art, pink white salt rock wall texture, top down flat, game tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "back_tuz",
+  "kind": "tex",
+  "out": "assets/tiles/tuz_back.png",
+  "prompt": "seamless tileable texture, pixel art, dark salt mine tunnel wall with wooden beams, dark, low contrast, game background tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "far_tuz",
+  "kind": "bg",
+  "out": "assets/bg/tuz_far.png",
+  "prompt": "pixel art game background, wide landscape, salt mine caverns with pink and white salt crystals, wooden mine supports, distant salt lake, atmospheric depth, no characters",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "mid_tuz",
+  "kind": "bg_mid",
+  "out": "assets/bg/tuz_mid.png",
+  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for salt mine caverns with pink and white salt crystals, wooden mine supports, distant salt lake, dark shapes at the bottom, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "tex_diirmen",
+  "kind": "tex",
+  "out": "assets/tiles/diirmen_wall.png",
+  "prompt": "seamless tileable texture, pixel art, old clay adobe brick wall with snow, top down flat, game tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "back_diirmen",
+  "kind": "tex",
+  "out": "assets/tiles/diirmen_back.png",
+  "prompt": "seamless tileable texture, pixel art, dark wooden plank wall of old house, dark, low contrast, game background tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "far_diirmen",
+  "kind": "bg",
+  "out": "assets/bg/diirmen_far.png",
+  "prompt": "pixel art game background, wide landscape, abandoned winter village at night with old wooden windmill, broken adobe houses, snow, moon, atmospheric depth, no characters",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "mid_diirmen",
+  "kind": "bg_mid",
+  "out": "assets/bg/diirmen_mid.png",
+  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for abandoned winter village at night with old wooden windmill, broken adobe houses, snow, moon, dark shapes at the bottom, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "tex_dala",
+  "kind": "tex",
+  "out": "assets/tiles/dala_wall.png",
+  "prompt": "seamless tileable texture, pixel art, frozen earth and stone ground texture with snow, top down flat, game tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "back_dala",
+  "kind": "tex",
+  "out": "assets/tiles/dala_back.png",
+  "prompt": "seamless tileable texture, pixel art, dark earthen kurgan interior wall, dark, low contrast, game background tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "far_dala",
+  "kind": "bg",
+  "out": "assets/bg/dala_far.png",
+  "prompt": "pixel art game background, wide landscape, vast snowy kazakh steppe with burial mounds kurgans and ancient stone balbal statues, blizzard sky, atmospheric depth, no characters",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "mid_dala",
+  "kind": "bg_mid",
+  "out": "assets/bg/dala_mid.png",
+  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for vast snowy kazakh steppe with burial mounds kurgans and ancient stone balbal statues, blizzard sky, dark shapes at the bottom, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "tex_shatqal",
+  "kind": "tex",
+  "out": "assets/tiles/shatqal_wall.png",
+  "prompt": "seamless tileable texture, pixel art, grey granite mountain rock texture with frost, top down flat, game tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "back_shatqal",
+  "kind": "tex",
+  "out": "assets/tiles/shatqal_back.png",
+  "prompt": "seamless tileable texture, pixel art, dark mountain cave rock wall, dark, low contrast, game background tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "far_shatqal",
+  "kind": "bg",
+  "out": "assets/bg/shatqal_far.png",
+  "prompt": "pixel art game background, wide landscape, snowy mountain gorge with pine trees and shepherd winter hut, wolves howling at moon, atmospheric depth, no characters",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "mid_shatqal",
+  "kind": "bg_mid",
+  "out": "assets/bg/shatqal_mid.png",
+  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for snowy mountain gorge with pine trees and shepherd winter hut, wolves howling at moon, dark shapes at the bottom, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "tex_zhailau",
+  "kind": "tex",
+  "out": "assets/tiles/zhailau_wall.png",
+  "prompt": "seamless tileable texture, pixel art, white fluffy cloud stone texture, top down flat, game tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "back_zhailau",
+  "kind": "tex",
+  "out": "assets/tiles/zhailau_back.png",
+  "prompt": "seamless tileable texture, pixel art, soft pale cloud wall, dark, low contrast, game background tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "far_zhailau",
+  "kind": "bg",
+  "out": "assets/bg/zhailau_far.png",
+  "prompt": "pixel art game background, wide landscape, plateau above clouds with white mares grazing, pastel sky, floating cloud islands, atmospheric depth, no characters",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "mid_zhailau",
+  "kind": "bg_mid",
+  "out": "assets/bg/zhailau_mid.png",
+  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for plateau above clouds with white mares grazing, pastel sky, floating cloud islands, dark shapes at the bottom, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "tex_saray",
+  "kind": "tex",
+  "out": "assets/tiles/saray_wall.png",
+  "prompt": "seamless tileable texture, pixel art, polished blue ice bricks texture with purple veins, top down flat, game tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "back_saray",
+  "kind": "tex",
+  "out": "assets/tiles/saray_back.png",
+  "prompt": "seamless tileable texture, pixel art, dark ice palace wall with ornament, dark, low contrast, game background tileset",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "far_saray",
+  "kind": "bg",
+  "out": "assets/bg/saray_far.png",
+  "prompt": "pixel art game background, wide landscape, grand evil ice palace hall with purple crystal pillars and frozen chandeliers, atmospheric depth, no characters",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "mid_saray",
+  "kind": "bg_mid",
+  "out": "assets/bg/saray_mid.png",
+  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for grand evil ice palace hall with purple crystal pillars and frozen chandeliers, dark shapes at the bottom, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "tex_wood",
+  "kind": "tex",
+  "out": "assets/tiles/wood.png",
+  "prompt": "seamless tileable texture, pixel art, horizontal wooden planks, warm brown",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "tex_felt",
+  "kind": "tex",
+  "out": "assets/tiles/felt.png",
+  "prompt": "seamless tileable texture, pixel art, kazakh felt carpet with red and white ornament",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 64
+ },
+ {
+  "id": "bg_yurt",
+  "kind": "bg",
+  "out": "assets/bg/yurt_in.png",
+  "prompt": "pixel art game background, interior of a cozy kazakh yurt, wooden lattice walls, colorful felt carpets, dombra on wall, warm stove light, winter night",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "bg_passage",
+  "kind": "bg",
+  "out": "assets/bg/passage.png",
+  "prompt": "pixel art game background, quiet snowy campfire place on a hill under starry sky, old sacred tree with ribbons, distant mountains",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "bg_aul",
+  "kind": "bg",
+  "out": "assets/bg/aul.png",
+  "prompt": "pixel art game background, kazakh village aul in winter night with yurts covered in snow, frozen, blue moonlight",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 960,
+  "h": 360
+ },
+ {
+  "id": "prop_chest",
+  "kind": "prop",
+  "out": "assets/props/chest.png",
+  "prompt": "pixel art game prop sprite, wooden chest with kazakh ornament and iron bands, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 20
+ },
+ {
+  "id": "prop_chest_cursed",
+  "kind": "prop",
+  "out": "assets/props/chest_cursed.png",
+  "prompt": "pixel art game prop sprite, wooden chest wrapped in purple glowing chains with a skull, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 20
+ },
+ {
+  "id": "prop_shop",
+  "kind": "prop",
+  "out": "assets/props/shop.png",
+  "prompt": "pixel art game prop sprite, colorful merchant cart stall with goods and small canopy, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 48
+ },
+ {
+  "id": "prop_forge",
+  "kind": "prop",
+  "out": "assets/props/forge.png",
+  "prompt": "pixel art game prop sprite, blacksmith anvil with glowing forge fire, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 32
+ },
+ {
+  "id": "prop_exit_gate",
+  "kind": "prop",
+  "out": "assets/props/exit_gate.png",
+  "prompt": "pixel art game prop sprite, magic arch gate made of ice and wood with glowing light inside, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 64
+ },
+ {
+  "id": "prop_tan_door",
+  "kind": "prop",
+  "out": "assets/props/tan_door.png",
+  "prompt": "pixel art game prop sprite, golden door with sunrise ornament, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 48
+ },
+ {
+  "id": "prop_tan_door_closed",
+  "kind": "prop",
+  "out": "assets/props/tan_door_closed.png",
+  "prompt": "pixel art game prop sprite, door covered in thick ice, closed, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 48
+ },
+ {
+  "id": "prop_pedestal",
+  "kind": "prop",
+  "out": "assets/props/pedestal.png",
+  "prompt": "pixel art game prop sprite, small stone pedestal altar with ornament, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 16
+ },
+ {
+  "id": "prop_balbal",
+  "kind": "prop",
+  "out": "assets/props/balbal.png",
+  "prompt": "pixel art game prop sprite, ancient turkic stone balbal statue with carved face, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 40
+ },
+ {
+  "id": "prop_petroglyph",
+  "kind": "prop",
+  "out": "assets/props/petroglyph.png",
+  "prompt": "pixel art game prop sprite, large flat rock with ancient petroglyph carvings of deer and hunters, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 36
+ },
+ {
+  "id": "prop_yurt",
+  "kind": "prop",
+  "out": "assets/props/yurt.png",
+  "prompt": "pixel art game prop sprite, white kazakh yurt with red ornament door, snow on top, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 72
+ },
+ {
+  "id": "prop_kazan",
+  "kind": "prop",
+  "out": "assets/props/kazan.png",
+  "prompt": "pixel art game prop sprite, big black cauldron kazan on fire, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 28
+ },
+ {
+  "id": "prop_altybaqan",
+  "kind": "prop",
+  "out": "assets/props/altybaqan.png",
+  "prompt": "pixel art game prop sprite, kazakh swing altybakan wooden frame with ribbons, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 64
+ },
+ {
+  "id": "prop_torch",
+  "kind": "prop",
+  "out": "assets/props/torch.png",
+  "prompt": "pixel art game prop sprite, wall torch with warm flame, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 20
+ },
+ {
+  "id": "prop_lantern",
+  "kind": "prop",
+  "out": "assets/props/lantern.png",
+  "prompt": "pixel art game prop sprite, hanging oil lantern, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 18
+ },
+ {
+  "id": "prop_ice_crystals",
+  "kind": "prop",
+  "out": "assets/props/ice_crystals.png",
+  "prompt": "pixel art game prop sprite, cluster of blue ice crystals, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 24
+ },
+ {
+  "id": "prop_frozen_tree",
+  "kind": "prop",
+  "out": "assets/props/frozen_tree.png",
+  "prompt": "pixel art game prop sprite, small frozen tree covered in ice, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 48
+ },
+ {
+  "id": "prop_mill",
+  "kind": "prop",
+  "out": "assets/props/mill.png",
+  "prompt": "pixel art game prop sprite, old wooden windmill, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 96
+ },
+ {
+  "id": "prop_haystack",
+  "kind": "prop",
+  "out": "assets/props/haystack.png",
+  "prompt": "pixel art game prop sprite, frosty haystack, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 24
+ },
+ {
+  "id": "prop_cloud_pillar",
+  "kind": "prop",
+  "out": "assets/props/cloud_pillar.png",
+  "prompt": "pixel art game prop sprite, white marble pillar with clouds, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 64
+ },
+ {
+  "id": "prop_ice_pillar",
+  "kind": "prop",
+  "out": "assets/props/ice_pillar.png",
+  "prompt": "pixel art game prop sprite, purple ice palace pillar, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 80
+ },
+ {
+  "id": "prop_shanyraq_tp",
+  "kind": "prop",
+  "out": "assets/props/shanyraq_tp.png",
+  "prompt": "pixel art game prop sprite, glowing magic circle made of yurt crown shanyraq lying on ground, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 20
+ },
+ {
+  "id": "prop_vine",
+  "kind": "prop",
+  "out": "assets/props/vine.png",
+  "prompt": "pixel art game prop sprite, green spring vine with small leaves, vertical, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 48
+ },
+ {
+  "id": "prop_spikes",
+  "kind": "prop",
+  "out": "assets/props/spikes.png",
+  "prompt": "pixel art game prop sprite, row of sharp icicle spikes pointing up, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 12
+ },
+ {
+  "id": "prop_frozen_villager",
+  "kind": "prop",
+  "out": "assets/props/frozen_villager.png",
+  "prompt": "pixel art game prop sprite, kazakh villager frozen inside block of ice, sleeping, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 44
+ },
+ {
+  "id": "prop_ladder",
+  "kind": "prop",
+  "out": "assets/props/ladder.png",
+  "prompt": "pixel art game prop sprite, wooden ladder vertical, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 48
+ },
+ {
+  "id": "prop_breakable",
+  "kind": "prop",
+  "out": "assets/props/breakable.png",
+  "prompt": "pixel art game prop sprite, cracked stone block with cracks, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 16
+ },
+ {
+  "id": "prop_kokzhal_ally",
+  "kind": "prop",
+  "out": "assets/props/kokzhal_ally.png",
+  "prompt": "pixel art game prop sprite, ghostly blue spirit wolf running, isolated on plain flat white background",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target_h": 30
+ },
+ {
+  "id": "scene_intro1",
+  "kind": "scene",
+  "out": "assets/scenes/intro1.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, night before Nauryz, kazakh village with yurts, a terrible old witch with glowing purple eyes flying over and stealing seven glowing ingredients",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_intro2",
+  "kind": "scene",
+  "out": "assets/scenes/intro2.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the steppe frozen in eternal winter, people of the village frozen in ice, blizzard, blue night",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_intro3",
+  "kind": "scene",
+  "out": "assets/scenes/intro3.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a little kazakh girl in a red vest and taqiya cap with white owl feathers waking up, the owl feather glowing warmly protecting her from frost, inside a yurt",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_intro4",
+  "kind": "scene",
+  "out": "assets/scenes/intro4.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the little girl stepping out of the yurt into the frozen steppe, old wise man with white beard and staff pointing to the far mountains",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_trans1",
+  "kind": "scene",
+  "out": "assets/scenes/trans1.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding a glowing bowl of spring water, ice cave melting behind her",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_trans2",
+  "kind": "scene",
+  "out": "assets/scenes/trans2.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding glowing salt crystals, defeated giant sleeping in salt mine",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_trans3",
+  "kind": "scene",
+  "out": "assets/scenes/trans3.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl with a sack of flour leaving an old village with a windmill at dawn",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_trans4",
+  "kind": "scene",
+  "out": "assets/scenes/trans4.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding golden wheat on snowy steppe with stone balbal statues, blizzard calming",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_trans5",
+  "kind": "scene",
+  "out": "assets/scenes/trans5.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl and a great blue wolf standing together on a mountain, friendship",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_trans6",
+  "kind": "scene",
+  "out": "assets/scenes/trans6.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding a bowl of milk on a plateau above clouds with white mares",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_final1",
+  "kind": "scene",
+  "out": "assets/scenes/final1.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the witch defeated, ice palace shattering into spring light, the girl holding golden butter",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_final2",
+  "kind": "scene",
+  "out": "assets/scenes/final2.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the kazakh village waking up, ice melting, people hugging, first spring flowers on the steppe, sunrise",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_final3",
+  "kind": "scene",
+  "out": "assets/scenes/final3.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, big cauldron of nauryz kozhe soup, villagers gathering around, bowls, steam, festive",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_final4",
+  "kind": "scene",
+  "out": "assets/scenes/final4.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, children swinging on altybakan swing, festive kazakh yurts, colorful ribbons, spring",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "scene_final5",
+  "kind": "scene",
+  "out": "assets/scenes/final5.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, old man playing dombra by the yurt, the girl dancing, sunrise over spring steppe, celebration of Nauryz",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 2
+ },
+ {
+  "id": "title",
+  "kind": "scene",
+  "out": "assets/ui/title.png",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, little kazakh girl with owl feather taqiya and red vest standing on a snowy hill looking at a distant ice palace, steppe, aurora, spring flowers breaking through the snow",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 640,
+  "h": 360,
+  "variants": 3
+ },
+ {
+  "id": "app_icon",
+  "kind": "appicon",
+  "out": "assets/ui/icon.png",
+  "prompt": "pixel art app icon, cute kazakh girl face with red taqiya cap and white owl feathers, bright blue background, centered, bold",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "w": 512,
+  "h": 512,
+  "variants": 3
+ },
+ {
+  "id": "ornament",
+  "kind": "icon",
+  "out": "assets/ui/ornament.png",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, kazakh koshkar muiz ram horn ornament symbol, gold",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "target": 32
+ }
+]

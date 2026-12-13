@@ -1,0 +1,23 @@
+{
+"asyq":{"name":"Асық","ru":"Асыки","type":"grenade","colors":["a"],"cd":6,"dmg":18,"unlock":0,"desc":"3 прыгающих асыка.","art":"three kazakh asyk knucklebones"},
+"qaqpan":{"name":"Қақпан","ru":"Капкан","type":"trap","colors":["t"],"cd":12,"dmg":30,"unlock":0,"desc":"Сковывает врага на 3 с.","art":"iron hunting trap with teeth"},
+"berkut":{"name":"Беркут","ru":"Беркут","type":"turret","colors":["a"],"cd":16,"dmg":12,"unlock":0,"desc":"Беркут пикирует на врагов 15 с.","art":"golden eagle with spread wings"},
+"otty_tas":{"name":"Отты тас","ru":"Огненный камень","type":"grenade","colors":["k"],"cd":10,"dmg":60,"unlock":40,"desc":"Взрыв, поджигает.","art":"glowing red hot stone with flames"},
+"qyzyl_burysh":{"name":"Қызыл бұрыш","ru":"Красный перец","type":"grenade","colors":["k"],"cd":14,"dmg":6,"unlock":50,"desc":"Облако жгучего перца.","art":"red chili pepper pouch"},
+"kun_tasy":{"name":"Күн тасы","ru":"Солнечный камень","type":"grenade","colors":["t"],"cd":12,"dmg":10,"unlock":50,"desc":"Вспышка оглушает на 2 с.","art":"bright yellow sun stone crystal"},
+"boytumar":{"name":"Бойтұмар","ru":"Оберег","type":"power","colors":["t"],"cd":20,"dmg":0,"unlock":60,"desc":"Неуязвимость 1.5 с, отражает удары.","art":"triangular kazakh amulet tumar with ornament"},
+"arqan":{"name":"Арқан","ru":"Аркан","type":"power","colors":["a"],"cd":8,"dmg":25,"unlock":40,"desc":"Притягивает к врагу и бьёт.","art":"coiled rope lasso"},
+"qazan":{"name":"Қазан","ru":"Казан","type":"turret","colors":["t"],"cd":18,"dmg":8,"unlock":60,"desc":"Казан плюётся кипятком 12 с.","art":"black cauldron kazan with steam"},
+"tobet":{"name":"Төбет","ru":"Пёс-тобет","type":"turret","colors":["k"],"cd":20,"dmg":14,"unlock":80,"desc":"Верный пёс кусает врагов 20 с.","art":"big kazakh shepherd dog tobet"},
+"qoshqar":{"name":"Қошқар","ru":"Баран","type":"power","colors":["k"],"cd":10,"dmg":50,"unlock":50,"desc":"Призрачный баран таранит вперёд.","art":"ram with big curled horns charging"},
+"qobyz_saryny":{"name":"Қобыз сарыны","ru":"Напев кобыза","type":"power","colors":["a"],"cd":18,"dmg":0,"unlock":70,"desc":"Замедляет врагов вокруг на 5 с.","art":"musical notes swirling around kobyz"},
+"shashu":{"name":"Шашу","ru":"Шашу","type":"grenade","colors":["a"],"cd":9,"dmg":8,"unlock":40,"desc":"Град конфет: убитые роняют теңге.","art":"handful of candies and sweets scattered"},
+"dauyl":{"name":"Дауыл","ru":"Буря","type":"power","colors":["t"],"cd":9,"dmg":10,"unlock":40,"desc":"Порыв ветра отбрасывает.","art":"swirling gust of wind"},
+"baiterek":{"name":"Бәйтерек","ru":"Древо жизни","type":"trap","colors":["t"],"cd":16,"dmg":10,"unlock":80,"desc":"Корни в радиусе на 3 с.","art":"golden tree of life with roots"},
+"uly_tiken":{"name":"Улы тікен","ru":"Ядовитые шипы","type":"trap","colors":["a"],"cd":10,"dmg":5,"unlock":50,"desc":"Шипы отравляют ×3.","art":"green poison thorns caltrops"},
+"oshaq":{"name":"Ошақ","ru":"Очаг","type":"trap","colors":["k"],"cd":14,"dmg":6,"unlock":50,"desc":"Огонь на полу поджигает.","art":"small stone hearth with fire"},
+"aspan_zhebesi":{"name":"Аспан жебесі","ru":"Небесные стрелы","type":"power","colors":["a"],"cd":14,"dmg":14,"unlock":70,"desc":"Дождь из 10 стрел.","art":"rain of glowing arrows from sky"},
+"kun_shuagy":{"name":"Күн шуағы","ru":"Луч солнца","type":"power","colors":["k"],"cd":12,"dmg":120,"unlock":90,"desc":"Луч солнца сжигает всё впереди.","art":"sun ray beam warm light"},
+"qyran":{"name":"Қыран","ru":"Сокол","type":"power","colors":["a"],"cd":8,"dmg":40,"unlock":60,"desc":"Рывок-пике сквозь врагов.","art":"diving falcon"},
+"bal":{"name":"Бал","ru":"Мёд","type":"trap","colors":["t"],"cd":10,"dmg":0,"unlock":40,"desc":"Липкий мёд: замедляет, +30% урона по врагу.","art":"pot of golden honey dripping"}
+}
