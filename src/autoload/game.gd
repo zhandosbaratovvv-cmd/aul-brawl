@@ -365,7 +365,7 @@ func make_item(id: String, tier: int, quality: int, r: RandomNumberGenerator = n
 	if r == null: r = rng
 	var kind := "w" if weapons.has(id) else "s"
 	var it := {"id": id, "kind": kind, "tier": tier, "q": quality, "affixes": []}
-	var n_aff: int = [0, 1, 2, 2][quality]
+	var n_aff: int = [0, 1, 2, 3][quality]   # Аңыз — три аффикса
 	var pool := []
 	for a in AFFIXES:
 		if kind in AFFIXES[a][3]: pool.append(a)

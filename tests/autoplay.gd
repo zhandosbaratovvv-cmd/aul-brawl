@@ -100,6 +100,10 @@ func _physics_process(dt: float) -> void:
 			"pause": level.hud.open_pause()
 			"settings": level.hud.open_settings()
 			"map": level.hud.toggle_map()
+			"legend":
+				# окно легендарного предмета (три аффикса) — проверка вёрстки
+				var o := level.add_obj(Obj.make("item_drop", {"item": G.make_item("batyr_qylyshy", 4, 3)}), level.player.position + Vector2(20, 0))
+				level.hud.item_popup(o)
 			_:
 				for o in level.objs:
 					if o.kind == str(args["ui"]):

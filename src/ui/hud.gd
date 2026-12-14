@@ -568,7 +568,7 @@ func _item_desc(it: Dictionary) -> String:
 	s += str(d.get("desc", ""))
 	for a in it["affixes"]:
 		s += "\n• " + G.affix_text(a)
-	if int(it["q"]) == 3: s += "\n★ Аңыз: +50% силы"
+	if int(it["q"]) == 3: s += "\n★ Аңыз: +50% силы, третий аффикс"
 	return s
 
 func item_popup(o: Node) -> void:
