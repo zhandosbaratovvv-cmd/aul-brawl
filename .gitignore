@@ -3,3 +3,4 @@
 /builds/*.idsig
 __pycache__/
 /tools/cache/
+/tools/art/overrides.json.lock

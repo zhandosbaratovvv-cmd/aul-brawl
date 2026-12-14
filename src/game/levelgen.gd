@@ -154,6 +154,15 @@ static func count_for_biome(biome_id: String) -> int:
 			n += 1
 	return n
 
+## Уровень из одного шаблона (хаб, Тоқтау).
+static func single_room(tpl_id: String, opts: Dictionary) -> Dictionary:
+	for t in templates():
+		if t["id"] == tpl_id:
+			var placed := [{"rect": Rect2i(0, 0, t["w"], t["h"]), "tpl": t, "type": t["types"][0], "used": {}, "links": {}, "main": true, "depth": 0}]
+			return _compose(placed, opts, RandomNumberGenerator.new())
+	push_error("нет шаблона " + tpl_id)
+	return {}
+
 # ------------------------------------------------------------------ генерация
 const OPP := {"L": "R", "R": "L", "U": "D", "D": "U"}
 

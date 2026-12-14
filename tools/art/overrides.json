@@ -1,0 +1,72 @@
+{
+ "aldar": {
+  "accept": true,
+  "choose": 515098709,
+  "model": "Z-Image-Turbo",
+  "more": 3,
+  "n_per_request": 2,
+  "note": "AlbedoBase gave a beard; Aldar Kose must be beardless -> Z-Image",
+  "prompt_raw": "Pixel art sprite of a 2D side-scrolling game character: Aldar Kose, a cunning cheerful young Kazakh trickster merchant with a completely clean-shaven beardless face and a sly smile, wearing a patched colorful chapan robe and a round fur hat. Full body from hat to boots, side view facing right, standing. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+  "reject": [
+   515098705,
+   515098706
+  ]
+ },
+ "aldar_portrait": {
+  "accept": true,
+  "choose": 18569766,
+  "model": "Z-Image-Turbo",
+  "more": 3,
+  "n_per_request": 2,
+  "prompt_raw": "Pixel art character portrait bust of Aldar Kose, a cunning cheerful young Kazakh trickster merchant with a completely clean-shaven beardless face and a sly smile, wearing a patched colorful chapan robe and a round fur hat. Head and shoulders, facing the viewer, warm lighting. Plain white background, retro 16-bit game portrait, clean dark outlines, flat colors. No text.",
+  "reject": [
+   18569762,
+   18569763,
+   18569765
+  ]
+ },
+ "balausa_portrait": {
+  "model": "Z-Image-Turbo",
+  "n_per_request": 2,
+  "prompt_raw": "Pixel art character portrait bust of a cute 10-year-old Kazakh girl with a brave smile, wearing a round red embroidered taqiya cap topped with a plume of fluffy white feathers, a red vest with golden ornament over a white shirt, one long black braid over her shoulder. Head and shoulders, facing the viewer, warm lighting. Plain white background, retro 16-bit game portrait, clean dark outlines, flat colors. No text."
+ },
+ "hero": {
+  "choose": 298741391,
+  "model": "Flux.1-Schnell fp8 (Compact)",
+  "more": 16,
+  "n_per_request": 4,
+  "negative_raw": "adult, woman, mature female, teenager, tall, long legs, breasts, makeup, lipstick, front view, from front, facing viewer, three-quarter view, back view, multiple characters, two braids, twin braids, weapon, ground shadow, dark background, gradient background, scenery, text, letters, watermark, signature, logo, frame, border, cropped, cut off, out of frame, blurry, 3d render, photo",
+  "note": "AlbedoBase: adult woman, 3/4 view - rejected; Flux/Z-Image follow side view + child",
+  "prompt": "pixel art, 2d side-scrolling platformer game character sprite, full body, side view profile facing right, a little kazakh girl about 10 years old with child proportions, round red embroidered taqiya cap with a tuft of white owl feathers on top, red kamzol vest with golden kazakh ornament over a long white shirt, dark blue trousers, red boots, one long black braid hanging down her back, standing in neutral pose, arms hanging slightly away from the body, legs slightly apart, isolated on plain flat white background",
+  "prompt_raw": "Pixel art sprite of a 2D side-scrolling platformer heroine: a cute small 10-year-old Kazakh girl with a round childlike face, shown in strict side profile facing right, full body from cap to boots. She stands in a relaxed ready pose: her near arm hangs slightly forward and away from her body with a small gap between arm and torso, elbow slightly bent, hand visible; her legs are slightly apart so both boots are visible. She wears a round red embroidered taqiya cap topped with a tall plume of fluffy white feathers, a short red kamzol vest with golden ornament over a long-sleeved white shirt, dark blue trousers tucked into red boots. One long black braid hangs down her back. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+  "reject": [
+   298741382,
+   298741383,
+   298741384,
+   298741385,
+   298741386,
+   298741387,
+   298741388,
+   298741389
+  ],
+  "reprocess": 2
+ },
+ "kydyr": {
+  "accept": true,
+  "choose": 836759300,
+  "reprocess": 1
+ },
+ "kydyr_portrait": {
+  "accept": true,
+  "choose": 775008511,
+  "reprocess": 1
+ },
+ "usta": {
+  "accept": true,
+  "choose": 452244615
+ },
+ "usta_portrait": {
+  "accept": true,
+  "choose": 372044059
+ }
+}

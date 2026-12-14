@@ -1,0 +1,462 @@
+"""Обработка сгенерированных нейросетью картинок в игровой пиксель-арт.
+
+Код здесь ничего не рисует сам: только удаление фона, кадрирование, уменьшение,
+приведение к палитре, обводка, бесшовность, раскладка.
+"""
+import os, sys
+import numpy as np
+from PIL import Image, ImageEnhance, ImageFilter
+from scipy import ndimage as ndi
+
+R = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + "/../..")
+sys.path.insert(0, f"{R}/tools")
+import palette  # noqa: E402
+
+PAL = np.array(palette.RGB, dtype=np.float32)          # (52,3)
+PAL_SET = set(tuple(c) for c in palette.RGB)
+OUTLINE = tuple(palette.RGB[0])
+
+_SESS = {}
+
+
+def rembg_session(name="isnet-general-use"):
+    if name not in _SESS:
+        from rembg import new_session
+        _SESS[name] = new_session(name)
+    return _SESS[name]
+
+
+# ---------------------------------------------------------------- проверки
+def blank_reason(img):
+    """Возвращает строку-причину, если картинка пустая/чёрная/цензура, иначе None."""
+    a = np.asarray(img.convert("RGB"), dtype=np.float32)
+    if a.mean() < 6:
+        return "black"
+    if a.std() < 5:
+        return "uniform"
+    # почти вся картинка одного цвета (например, белая) — предмета нет
+    g = a.mean(axis=2)
+    small = np.asarray(img.convert("L").resize((64, 64), Image.BOX), dtype=np.float32)
+    if small.std() < 6:
+        return "flat"
+    return None
+
+
+def border_stats(rgb):
+    """Медианный цвет рамки 6px и доля пикселей рамки, близких к нему."""
+    a = np.asarray(rgb, dtype=np.float32)
+    b = np.concatenate([a[:6].reshape(-1, 3), a[-6:].reshape(-1, 3), a[:, :6].reshape(-1, 3), a[:, -6:].reshape(-1, 3)])
+    med = np.median(b, axis=0)
+    d = np.sqrt(((b - med) ** 2).sum(1))
+    return med, float((d < 40).mean())
+
+
+# ---------------------------------------------------------------- удаление фона
+def remove_bg(img, model="isnet-general-use", tol=42.0):
+    """RGB -> (RGBA с бинарной альфой, info). rembg + ключ по цвету фона от краёв."""
+    rgb = img.convert("RGB")
+    a = np.asarray(rgb, dtype=np.float32)
+    H, W = a.shape[:2]
+    info = {}
+    # 1) rembg
+    m_rem = None
+    try:
+        from rembg import remove
+        out = remove(rgb, session=rembg_session(model), post_process_mask=True)
+        m_rem = np.asarray(out.getchannel("A"), dtype=np.float32) / 255.0
+        info["rembg"] = model
+    except Exception as e:  # noqa
+        info["rembg_error"] = str(e)[:200]
+    # 2) ключ по фону, связанному с краем
+    bg, frac = border_stats(rgb)
+    info["bg"] = [int(x) for x in bg]
+    info["border_uniform"] = round(frac, 3)
+    if frac > 0.80:
+        d = np.sqrt(((a - bg) ** 2).sum(2))
+        bgl = d < tol
+        lab, n = ndi.label(bgl)
+        edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+        flood = np.isin(lab, list(edge))
+        if m_rem is not None and (m_rem > 0.5).any():
+            rem_fg = m_rem > 0.5
+            # основа — маска rembg; фон, связанный с краем, срезает ореол, но только там,
+            # где rembg не уверен (иначе тёмные штаны на тёмном фоне «съедаются»)
+            fg = rem_fg & ~(flood & (m_rem < 0.9))
+            # фоноподобные пиксели внутри (просветы между рукой и телом)
+            fg &= ~(bgl & (m_rem < 0.6))
+            # тонкие детали, которые rembg пропустил (посох, перо): явно не цвет фона и рядом с объектом
+            r = max(3, int(0.015 * max(H, W)))
+            near = ndi.binary_dilation(rem_fg, iterations=r)
+            fg |= (d > 2.2 * tol) & near & ~flood
+            info["method"] = "rembg+key"
+            # страховка: если ключ срезал больше трети того, что нашёл rembg (белое на светлом) — верим rembg
+            if fg.sum() < 0.67 * rem_fg.sum():
+                fg = rem_fg & ~(bgl & (m_rem < 0.6))
+                info["method"] = "rembg(key-guard)"
+        else:
+            fg = ~flood
+            info["method"] = "key"
+    elif m_rem is not None:
+        fg = m_rem > 0.5
+        info["method"] = "rembg"
+    else:
+        fg = np.ones((H, W), bool)
+        info["method"] = "none"
+    fg = clean_mask(fg)
+    rgba = rgb.convert("RGBA")
+    rgba.putalpha(Image.fromarray((fg * 255).astype(np.uint8)))
+    info["fg_frac"] = round(float(fg.mean()), 4)
+    return rgba, info
+
+
+def clean_mask(fg, min_rel=0.02):
+    """Оставляет компоненты не меньше min_rel от крупнейшей, закрывает мелкие дырки."""
+    lab, n = ndi.label(fg, structure=np.ones((3, 3)))
+    if n == 0:
+        return fg
+    sizes = ndi.sum(fg, lab, range(1, n + 1))
+    big = sizes.max()
+    keep = [i + 1 for i, s in enumerate(sizes) if s >= big * min_rel]
+    fg = np.isin(lab, keep)
+    # мелкие дырки (шум) закрываем, большие (просветы) оставляем
+    holes = ndi.binary_fill_holes(fg) & ~fg
+    hl, hn = ndi.label(holes)
+    if hn:
+        hs = ndi.sum(holes, hl, range(1, hn + 1))
+        small = [i + 1 for i, s in enumerate(hs) if s < 0.0008 * fg.size]
+        fg = fg | np.isin(hl, small)
+    return fg
+
+
+def components_info(rgba):
+    a = np.asarray(rgba.getchannel("A")) > 127
+    lab, n = ndi.label(a, structure=np.ones((3, 3)))
+    if n == 0:
+        return 0, 0.0
+    sizes = sorted(ndi.sum(a, lab, range(1, n + 1)), reverse=True)
+    second = sizes[1] / sizes[0] if len(sizes) > 1 else 0.0
+    return n, float(second)
+
+
+def crop_alpha(rgba, pad=0):
+    bbox = rgba.getchannel("A").point(lambda v: 255 if v > 127 else 0).getbbox()
+    if not bbox:
+        return rgba
+    x0, y0, x1, y1 = bbox
+    return rgba.crop((max(0, x0 - pad), max(0, y0 - pad), min(rgba.width, x1 + pad), min(rgba.height, y1 + pad)))
+
+
+def touches_edge(rgba, margin=2):
+    a = np.asarray(rgba.getchannel("A")) > 127
+    return {"top": bool(a[:margin].any()), "bottom": bool(a[-margin:].any()),
+            "left": bool(a[:, :margin].any()), "right": bool(a[:, -margin:].any())}
+
+
+# ---------------------------------------------------------------- уменьшение и палитра
+def premult_resize(rgba, size, resample=Image.BOX):
+    a = np.asarray(rgba, dtype=np.float32) / 255.0
+    pm = a.copy()
+    pm[..., :3] *= pm[..., 3:4]
+    chans = [Image.fromarray(pm[..., i]).resize(size, resample) for i in range(4)]
+    out = np.stack([np.asarray(c, dtype=np.float32) for c in chans], axis=-1)
+    al = np.clip(out[..., 3:4], 1e-6, 1)
+    rgb = np.clip(out[..., :3] / al, 0, 1)
+    res = np.concatenate([rgb, np.clip(out[..., 3:4], 0, 1)], axis=-1)
+    return Image.fromarray((res * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+def enhance(img, sat=1.15, con=1.08, sharp=0.0):
+    rgb = img.convert("RGB")
+    if sat != 1:
+        rgb = ImageEnhance.Color(rgb).enhance(sat)
+    if con != 1:
+        rgb = ImageEnhance.Contrast(rgb).enhance(con)
+    if sharp:
+        rgb = rgb.filter(ImageFilter.UnsharpMask(radius=1, percent=int(sharp * 100), threshold=2))
+    if img.mode == "RGBA":
+        rgb = rgb.convert("RGBA")
+        rgb.putalpha(img.getchannel("A"))
+    return rgb
+
+
+def pal_map(rgb_arr, dither=0.0, bayer_n=4):
+    """numpy RGB (H,W,3 float 0..255) -> индексы палитры. dither — сила упорядоченного дизеринга."""
+    x = rgb_arr.astype(np.float32)
+    if dither > 0:
+        B = bayer(bayer_n)
+        H, W = x.shape[:2]
+        t = np.tile(B, (H // bayer_n + 1, W // bayer_n + 1))[:H, :W]
+        x = x + (t[..., None] - 0.5) * dither
+    w = np.array([0.30, 0.59, 0.11], np.float32)
+    best = np.zeros(x.shape[:2], np.int32)
+    bd = np.full(x.shape[:2], np.inf, np.float32)
+    for i, c in enumerate(PAL):
+        d = (((x - c) ** 2) * w).sum(-1)
+        m = d < bd
+        bd[m] = d[m]
+        best[m] = i
+    return best
+
+
+def bayer(n):
+    """Матрица Байера n×n с порогами в (0,1)."""
+    M = np.array([[0, 2], [3, 1]], np.float32)
+    while M.shape[0] < n:
+        M = np.block([[4 * M, 4 * M + 2], [4 * M + 3, 4 * M + 1]])
+    return (M + 0.5) / (n * n)
+
+
+def quantize_rgba(rgba, dither=False):
+    """Палитра через tools/palette.py (quantize_image), альфа бинарная."""
+    return palette.quantize_image(rgba, dither=dither)
+
+
+def add_outline(rgba, color=OUTLINE, diagonal=False):
+    a = np.asarray(rgba).copy()
+    op = a[..., 3] > 127
+    if diagonal:
+        st = np.ones((3, 3), bool)
+    else:
+        st = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], bool)
+    ring = ndi.binary_dilation(op, structure=st) & ~op
+    a[ring, :3] = color
+    a[ring, 3] = 255
+    a[~op & ~ring] = 0
+    return Image.fromarray(a, "RGBA")
+
+
+def binarize_alpha(rgba, thr=128):
+    a = np.asarray(rgba).copy()
+    op = a[..., 3] >= thr
+    a[..., 3] = np.where(op, 255, 0)
+    a[~op, :3] = 0
+    return Image.fromarray(a, "RGBA")
+
+
+def mode_downscale(cut, cw, ch, sat=1.18, con=1.10, dark_bias=1.35, alpha_min=0.45):
+    """Уменьшение «по большинству»: исходник сначала приводится к палитре (tools/palette.py,
+    quantize_image без дизеринга), затем каждый пиксель результата берёт самый частый цвет своего
+    блока (тёмные цвета немного весомее — сохраняются линии). Даёт чистые плоские пятна цвета
+    вместо каши от усреднения."""
+    W, H = cut.size
+    # предварительно ужимаем до ×6 цели (Lanczos) — убирает шум генерации и ускоряет подсчёт
+    k = 6
+    if W > cw * k and H > ch * k:
+        cut = premult_resize(cut, (cw * k, ch * k), Image.LANCZOS)
+        W, H = cut.size
+    rgb = enhance(cut, sat=sat, con=con)
+    q = quantize_rgba(rgb.convert("RGBA"), dither=False)
+    qa = np.asarray(q)
+    alpha = np.asarray(cut.getchannel("A")) > 127
+    # индексы палитры
+    lut = {tuple(c): n for n, c in enumerate(palette.RGB)}
+    flat = qa[..., :3].reshape(-1, 3)
+    keys = flat[:, 0].astype(np.int64) * 65536 + flat[:, 1].astype(np.int64) * 256 + flat[:, 2]
+    pk = np.array([c[0] * 65536 + c[1] * 256 + c[2] for c in palette.RGB], np.int64)
+    order = np.argsort(pk)
+    pos = np.searchsorted(pk[order], keys)
+    pos = np.clip(pos, 0, len(pk) - 1)
+    idx = order[pos].reshape(H, W)
+    lum = PAL @ np.array([0.30, 0.59, 0.11], np.float32)
+    weight = np.where(lum < 60, dark_bias, 1.0).astype(np.float32)
+    xs = np.linspace(0, W, cw + 1).astype(int)
+    ys = np.linspace(0, H, ch + 1).astype(int)
+    out = np.zeros((ch, cw, 4), np.uint8)
+    npal = len(palette.RGB)
+    for y in range(ch):
+        for x in range(cw):
+            ba = alpha[ys[y]:ys[y + 1], xs[x]:xs[x + 1]]
+            if ba.size == 0 or ba.mean() < alpha_min:
+                continue
+            blk = idx[ys[y]:ys[y + 1], xs[x]:xs[x + 1]][ba]
+            cnt = np.bincount(blk, minlength=npal).astype(np.float32) * weight
+            c = int(cnt.argmax())
+            out[y, x, :3] = palette.RGB[c]
+            out[y, x, 3] = 255
+    return Image.fromarray(out, "RGBA")
+
+
+def sprite_from_cutout(cut, target_h=None, box=None, margin=0, sat=1.18, con=1.10, method="mode"):
+    """Вырезка (RGBA, кадрированная) -> маленький спрайт в палитре с обводкой.
+    target_h: итоговая высота холста (с обводкой). box: вписать в квадрат box×box (с обводкой и полем margin)."""
+    W, H = cut.size
+    if target_h:
+        ch = max(4, target_h - 2)
+        cw = max(1, round(W * ch / H))
+    else:
+        inner = box - 2 - 2 * margin
+        s = inner / max(W, H)
+        cw, ch = max(1, round(W * s)), max(1, round(H * s))
+    if method == "mode":
+        q = mode_downscale(cut, cw, ch, sat=sat, con=con)
+    else:
+        # двухступенчатое уменьшение: ×4 Lanczos, потом BOX (усреднение по площади)
+        mid = cut
+        if W > cw * 4 and H > ch * 4:
+            mid = premult_resize(cut, (cw * 4, ch * 4), Image.LANCZOS)
+        small = premult_resize(mid, (cw, ch), Image.BOX)
+        small = enhance(small, sat=sat, con=con)
+        small = binarize_alpha(small, 110)
+        q = quantize_rgba(small, dither=False)
+    # холст с местом под обводку
+    if target_h:
+        canvas = Image.new("RGBA", (cw + 2, target_h), (0, 0, 0, 0))
+        canvas.paste(q, (1, target_h - 1 - ch))
+    else:
+        canvas = Image.new("RGBA", (box, box), (0, 0, 0, 0))
+        canvas.paste(q, ((box - cw) // 2, (box - ch) // 2))
+    out = add_outline(canvas)
+    return out
+
+
+def src_image(cut, max_side=512):
+    W, H = cut.size
+    s = min(1.0, max_side / max(W, H))
+    if s < 1:
+        cut = premult_resize(cut, (max(1, round(W * s)), max(1, round(H * s))), Image.LANCZOS)
+    a = np.asarray(cut).copy()
+    a[a[..., 3] < 8] = 0
+    return Image.fromarray(a, "RGBA")
+
+
+# ---------------------------------------------------------------- текстуры
+def seam_error(arr):
+    a = arr.astype(np.float32)
+    lr = np.abs(a[:, 0] - a[:, -1]).mean()
+    tb = np.abs(a[0] - a[-1]).mean()
+    inner = (np.abs(a[:, 1:] - a[:, :-1]).mean() + np.abs(a[1:] - a[:-1]).mean()) / 2
+    return float(max(lr, tb) / (inner + 1e-3))
+
+
+def make_seamless(arr):
+    """Смешивание с половинно-сдвинутой копией: швы уходят в центр, где их закрывает оригинал."""
+    H, W = arr.shape[:2]
+    S = np.roll(arr, (H // 2, W // 2), axis=(0, 1)).astype(np.float32)
+    T = arr.astype(np.float32)
+    yy = np.minimum(np.arange(H), H - 1 - np.arange(H)) / (H / 2)
+    xx = np.minimum(np.arange(W), W - 1 - np.arange(W)) / (W / 2)
+    w = np.clip(np.minimum(yy[:, None], xx[None, :]) * 2.2, 0, 1)[..., None]
+    return T * w + S * (1 - w)
+
+
+def process_tex(img, size=64):
+    rgb = img.convert("RGB")
+    W, H = rgb.size
+    s = min(W, H)
+    rgb = rgb.crop(((W - s) // 2, (H - s) // 2, (W - s) // 2 + s, (H - s) // 2 + s))
+    hi = np.asarray(rgb, dtype=np.float32)
+    info = {"seam_raw": round(seam_error(hi), 2)}
+    if info["seam_raw"] > 1.6:
+        hi = make_seamless(hi)
+        info["seam_fixed"] = True
+    small = Image.fromarray(np.clip(hi, 0, 255).astype(np.uint8)).resize((size, size), Image.BOX)
+    small = enhance(small, sat=1.12, con=1.08)
+    idx = pal_map(np.asarray(small, dtype=np.float32), dither=0)
+    out = Image.fromarray(PAL[idx].astype(np.uint8), "RGB")
+    info["seam_final"] = round(seam_error(np.asarray(out)), 2)
+    return out, info
+
+
+# ---------------------------------------------------------------- фоны и сцены
+def fit_cover(rgb, w, h, anchor_y=0.5):
+    W, H = rgb.size
+    s = max(w / W, h / H)
+    nw, nh = max(w, round(W * s)), max(h, round(H * s))
+    r = rgb.resize((nw, nh), Image.LANCZOS)
+    x0 = (nw - w) // 2
+    y0 = int(round((nh - h) * anchor_y))
+    return r.crop((x0, y0, x0 + w, y0 + h))
+
+
+def process_bg(img, w, h, dither=24.0):
+    rgb = fit_cover(img.convert("RGB"), w, h)
+    rgb = enhance(rgb, sat=1.12, con=1.06)
+    idx = pal_map(np.asarray(rgb, dtype=np.float32), dither=dither)
+    return Image.fromarray(PAL[idx].astype(np.uint8), "RGB")
+
+
+def process_bg_mid(img, w, h):
+    rgba, info = remove_bg(img, model="isnet-general-use", tol=36.0)
+    # слой привязан к низу: масштабируем по ширине, прижимаем к нижнему краю
+    W, H = rgba.size
+    s = w / W
+    nh = round(H * s)
+    r = premult_resize(rgba, (w, nh), Image.LANCZOS)
+    canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    if nh >= h:
+        r = r.crop((0, nh - h, w, nh))
+        canvas.paste(r, (0, 0))
+    else:
+        canvas.paste(r, (0, h - nh))
+    canvas = enhance(canvas, sat=1.1, con=1.05)
+    canvas = binarize_alpha(canvas, 128)
+    a = np.asarray(canvas)
+    idx = pal_map(a[..., :3].astype(np.float32), dither=0)
+    rgb = PAL[idx].astype(np.uint8)
+    out = np.concatenate([rgb, a[..., 3:4]], axis=-1)
+    out[a[..., 3] == 0] = 0
+    return Image.fromarray(out, "RGBA"), info
+
+
+def process_scene(img, w, h, dither=20.0):
+    return process_bg(img, w, h, dither=dither)
+
+
+# ---------------------------------------------------------------- иконка приложения
+def process_appicon(img):
+    """-> (icon 512 opaque, fg 432 transparent, bg 432 solid, info)"""
+    rgb = img.convert("RGB")
+    s = min(rgb.size)
+    rgb = rgb.crop(((rgb.width - s) // 2, (rgb.height - s) // 2, (rgb.width - s) // 2 + s, (rgb.height - s) // 2 + s))
+    # пиксельная версия: 128×128 в палитре, затем ×4 ближайшим соседом
+    small = enhance(rgb.resize((128, 128), Image.BOX), sat=1.15, con=1.08)
+    idx = pal_map(np.asarray(small, dtype=np.float32), dither=0)
+    icon = Image.fromarray(PAL[idx].astype(np.uint8), "RGB").resize((512, 512), Image.NEAREST)
+    # передний план: вырезка, вписанная в круг 264 px в центре холста 432
+    cut, info = remove_bg(rgb, model="isnet-general-use")
+    cut = crop_alpha(cut)
+    a = np.asarray(cut.getchannel("A")) > 127
+    ys, xs = np.nonzero(a)
+    cy, cx = (a.shape[0] - 1) / 2, (a.shape[1] - 1) / 2
+    rmax = np.sqrt((ys - cy) ** 2 + (xs - cx) ** 2).max() + 1
+    scale = 132.0 / rmax
+    nw, nh = max(1, int(cut.width * scale)), max(1, int(cut.height * scale))
+    # пикселизация переднего плана с шагом 4 px (108×108 сетка)
+    g = 4
+    sw, sh = max(1, nw // g), max(1, nh // g)
+    sm = premult_resize(cut, (sw, sh), Image.BOX)
+    sm = binarize_alpha(enhance(sm, sat=1.15, con=1.08), 128)
+    sm = quantize_rgba(sm, dither=False)
+    sm = add_outline(sm)
+    big = sm.resize((sm.width * g, sm.height * g), Image.NEAREST)
+    fg = Image.new("RGBA", (432, 432), (0, 0, 0, 0))
+    fg.paste(big, ((432 - big.width) // 2, (432 - big.height) // 2))
+    # проверка круга безопасной зоны (с обводкой может выйти на 1 клетку — ужмём при необходимости)
+    fa = np.asarray(fg.getchannel("A")) > 127
+    ys, xs = np.nonzero(fa)
+    r = np.sqrt((ys - 215.5) ** 2 + (xs - 215.5) ** 2).max() if len(ys) else 0
+    if r > 132:
+        k = 132.0 / r
+        big2 = big.resize((max(1, int(big.width * k)), max(1, int(big.height * k))), Image.NEAREST)
+        fg = Image.new("RGBA", (432, 432), (0, 0, 0, 0))
+        fg.paste(big2, ((432 - big2.width) // 2, (432 - big2.height) // 2))
+    info["fg_radius"] = float(r)
+    # фон: цвет рамки исходника, приведённый к палитре
+    bgc, _ = border_stats(rgb)
+    bi = pal_map(np.array([[bgc]], np.float32))[0, 0]
+    bg = Image.new("RGB", (432, 432), tuple(int(v) for v in PAL[bi]))
+    info["bg_color"] = palette.HEX[bi]
+    return icon, fg, bg, info
+
+
+# ---------------------------------------------------------------- проверка палитры
+def palette_ok(img):
+    im = img.convert("RGBA")
+    a = np.asarray(im)
+    op = a[..., 3] > 0
+    if not op.any():
+        return True
+    if not np.all((a[..., 3] == 0) | (a[..., 3] == 255)):
+        return False
+    cols = np.unique(a[op][:, :3].reshape(-1, 3), axis=0)
+    return all(tuple(int(v) for v in c) in PAL_SET for c in cols)

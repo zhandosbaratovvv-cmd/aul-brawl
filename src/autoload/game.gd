@@ -56,6 +56,7 @@ var run := {}          # пустой словарь = забега нет
 
 var rng := RandomNumberGenerator.new()
 var _tex_cache := {}
+var font: Font = preload("res://assets/fonts/unifont.otf")
 var current_scene: Node = null
 var paused_by_system := false
 
@@ -256,6 +257,8 @@ func new_run(daily := false, zhuldyz := 0) -> void:
 	run["skills"][0] = make_item("asyq", 1, 0)
 	run["flask"] = flask_max()
 	run["ally"] = bool(meta.get("kokzhal_ally", false))
+	run["tenge"] = int(meta.get("bank_tenge", 0))
+	meta["bank_tenge"] = 0
 	meta["runs"] = int(meta["runs"]) + 1
 	save_meta()
 	emit_signal("run_changed")
@@ -298,9 +301,13 @@ func end_run(won: bool, cause := "") -> void:
 		var z := int(run["zhuldyz"])
 		if not run["daily"] and z >= int(meta["zhuldyz_max"]) and z < 5:
 			meta["zhuldyz_max"] = z + 1
+		if z >= 5: meta["wins_z5"] = int(meta.get("wins_z5", 0)) + 1
 	else:
 		meta["deaths"] = int(meta["deaths"]) + 1
 	meta["kills"] = int(meta["kills"]) + int(run["kills"])
+	meta["best_biome"] = max(int(meta.get("best_biome", 0)), int(run["biome"]) + 1)
+	var keep := 0.1 * int(meta["upgrades"].get("keep", 0))
+	meta["bank_tenge"] = int(float(run["tenge"]) * keep) if not won else 0
 	if run["daily"]:
 		var key := today_key()
 		var prev: Dictionary = meta["daily"].get(key, {"best_biome": 0, "time": 0.0, "done": false})

@@ -1,7 +1,12 @@
 extends Node
-func _ready():
-	var l := Label.new(); l.text = "Наурыз: Жеті дәм — әғқңөұүһі ӘҒҚҢӨҰҮҺІ «Ұлыс оң болсын!»"; l.position = Vector2(10, 10); add_child(l)
-	await get_tree().create_timer(0.5).timeout
-	var img := get_viewport().get_texture().get_image()
-	img.save_png("/tmp/claude-0/s/256869879774/scratchpad/shot_test.png")
-	get_tree().quit()
+## Точка входа: главное меню. Для автотестов: --scene=<имя> [--shot=путь] [--frames=N].
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	var scene := "title"
+	for a in args:
+		if a.begins_with("--scene="): scene = a.substr(8)
+	if scene == "title":
+		G.goto("title")
+	else:
+		get_tree().root.call_deferred("add_child", load("res://tests/autoplay.gd").new())
