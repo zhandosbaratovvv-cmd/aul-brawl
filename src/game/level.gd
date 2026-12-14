@@ -528,13 +528,18 @@ func _spawn_shop(pos: Vector2) -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed = int(L.get("seed", 1)) + int(pos.x)
 	var n := 3
+	var left_used := false
 	for i in n:
 		var it := G.random_item(tier, r)
-		var p := pos + Vector2(36 + i * 30, 0)
-		if is_solid(int(p.x / T), int((p.y - 1) / T)): p = pos + Vector2(-36 - i * 30, 0)
-		add_obj(Obj.make("shop_item", {"item": it, "price": G.item_price(it)}), p)
+		var p := pos + Vector2(38 + i * 40, 0)
+		if is_solid(int(p.x / T), int((p.y - 1) / T)):
+			p = pos + Vector2(-38 - i * 40, 0)
+			left_used = true
+		add_obj(Obj.make("shop_item", {"item": it, "price": G.item_price(it), "slot": i}), p)
+	# еда — с другой стороны от Алдара, чем предметы
 	var fp := pos + Vector2(-40, 0)
-	if is_solid(int(fp.x / T), int((fp.y - 1) / T)): fp = pos + Vector2(36 + n * 30, 0)
+	if left_used: fp = pos + Vector2(38, 0)
+	if is_solid(int(fp.x / T), int((fp.y - 1) / T)): fp = pos + Vector2(-38 - n * 40, 0)
 	add_obj(Obj.make("shop_food", {"food": "kespe", "price": 60 * tier}), fp)
 
 # ------------------------------------------------------------------ UI

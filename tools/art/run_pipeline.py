@@ -633,6 +633,7 @@ class Pipeline:
         score = 1.0 - (0.6 if hard else 0) - 0.15 * len([f for f in flags if f in ("busybg", "wide", "seam", "edge:b")])
         a["score"] = round(score, 3)
         a["status"] = "processed"
+        a["t_proc"] = round(time.time(), 3)
         log(f"processed {i} seed={a['seed']} size={out.size} flags={flags}")
 
     def process_sheet(self, sid, a, img):
@@ -695,7 +696,8 @@ class Pipeline:
             src = P.src_image(cut)
             src.save(cp)
             ia.update(status="processed", proc=rel(op), cut=rel(cp), cut_size=list(src.size), size=list(out.size),
-                      flags=fl, hard=False, score=round(1.0 - 0.15 * len(fl), 3), info={"parts": cinfo.get("parts")})
+                      flags=fl, hard=False, score=round(1.0 - 0.15 * len(fl), 3), info={"parts": cinfo.get("parts")},
+                      t_proc=round(time.time(), 3))
             self.choose(it)
         # предметы листа, которым в этом варианте не досталось ячейки: их попытки из этого листа недействительны
         for it in items:
@@ -737,11 +739,14 @@ class Pipeline:
         if pick is None:
             pick = max(cands, key=lambda a: (a.get("score", 0), -a["k"]))
             by = "auto"
-        if ent.get("chosen") != pick["seed"] or ent.get("exported") != pick["seed"] or ent.get("chosen_by") != by:
+        # переобработанная картинка (тот же сид, новая обработка) тоже выгружается заново
+        if (ent.get("chosen") != pick["seed"] or ent.get("exported") != pick["seed"] or ent.get("chosen_by") != by
+                or ent.get("exported_t") != pick.get("t_proc")):
             ent["chosen"] = pick["seed"]
             ent["chosen_by"] = by
             self.export(i, pick)
             ent["exported"] = pick["seed"]
+            ent["exported_t"] = pick.get("t_proc")
             self.dirty = True
 
     def export(self, i, a):

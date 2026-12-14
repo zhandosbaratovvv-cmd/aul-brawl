@@ -161,6 +161,11 @@ func _process(_dt: float) -> void:
 
 # ------------------------------------------------------------------ API
 func toast(txt: String, dur := 2.0) -> void:
+	# одинаковое сообщение не дублируем — продлеваем
+	for t in toasts:
+		if t[0] == txt:
+			t[1] = maxf(float(t[1]), dur)
+			return
 	toasts.append([txt, dur])
 	if toasts.size() > 3: toasts.remove_at(0)
 
@@ -298,12 +303,19 @@ func _draw() -> void:
 		var key := "" if level.touch.visible_controls() else "[E] "
 		_text_c(Vector2(_vs().x * 0.5, sr.end.y - 46.0), key + prompt_text, Color("fff0a0"))
 	_draw_hint()
-	# тосты
-	var ty := y0 + 70.0
+	# тосты: по центру, ниже мини-карты и таймера; длинные — в две строки, на тёмной подложке
+	var ty := y0 + 100.0
+	if float(card[2]) > 0.0: ty = maxf(ty, _vs().y * 0.32 + 36.0)   # под заставкой уровня
 	for tt2 in toasts:
 		var a: float = clampf(float(tt2[1]) * 3.0, 0.0, 1.0)
-		_text_c(Vector2(_vs().x * 0.5, ty), tt2[0], Color(1, 1, 1, a))
-		ty += 18.0
+		var lines := _wrap2(str(tt2[0]), 380.0)
+		var tw := 0.0
+		for ln in lines: tw = maxf(tw, G.font.get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x)
+		draw_rect(Rect2(_vs().x * 0.5 - tw * 0.5 - 6.0, ty - 14.0, tw + 12.0, 18.0 * lines.size() + 2.0), Color(0.05, 0.04, 0.1, 0.5 * a))
+		for ln in lines:
+			_text_c(Vector2(_vs().x * 0.5, ty), ln, Color(1, 1, 1, a))
+			ty += 18.0
+		ty += 4.0
 	# заставка уровня
 	if float(card[2]) > 0.0:
 		var a2: float = clampf(float(card[2]) * 1.5, 0.0, 1.0) * clampf((3.0 - float(card[2])) * 3.0, 0.0, 1.0)
@@ -332,6 +344,21 @@ func _draw() -> void:
 func _text(pos: Vector2, s: String, col: Color) -> void:
 	draw_string_outline(G.font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 3, Color(0.07, 0.06, 0.12, col.a))
 	draw_string(G.font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, col)
+
+## Делит строку на две по пробелу ближе к середине, если она шире max_w.
+func _wrap2(s: String, max_w: float) -> PackedStringArray:
+	if G.font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x <= max_w: return PackedStringArray([s])
+	var mid := s.length() / 2
+	var best := -1
+	for d in mid:
+		if mid + d < s.length() and s[mid + d] == " ":
+			best = mid + d
+			break
+		if mid - d > 0 and s[mid - d] == " ":
+			best = mid - d
+			break
+	if best < 0: return PackedStringArray([s])
+	return PackedStringArray([s.substr(0, best), s.substr(best + 1)])
 
 func _text_c(pos: Vector2, s: String, col: Color) -> void:
 	var w := G.font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x

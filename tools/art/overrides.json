@@ -410,6 +410,10 @@
    650866578
   ]
  },
+ "prop_frozen_tree": {
+  "accept": true,
+  "choose": 39185245703
+ },
  "prop_frozen_villager": {
   "accept": true,
   "choose": 264596485,
@@ -419,6 +423,10 @@
   "reject": [
    264596483
   ]
+ },
+ "prop_haystack": {
+  "accept": true,
+  "choose": 39185245702
  },
  "prop_ice_crystals": {
   "accept": true,
@@ -438,6 +446,10 @@
  "prop_lantern": {
   "accept": true,
   "choose": 291933058
+ },
+ "prop_mill": {
+  "accept": true,
+  "choose": 39185245701
  },
  "prop_pedestal": {
   "accept": true,
@@ -470,6 +482,10 @@
  "prop_vine": {
   "accept": true,
   "choose": 1001714768
+ },
+ "prop_yurt": {
+  "accept": true,
+  "choose": 39185245700
  },
  "qarpyq": {
   "accept": true,
@@ -636,7 +652,7 @@
    ]
   },
   "more": -2,
-  "reprocess": 1
+  "reprocess": 2
  },
  "sheet_proj_01": {
   "map": {
@@ -659,7 +675,7 @@
   "reprocess": 1
  },
  "sheet_props_01": {
-  "reprocess": 1
+  "reprocess": 2
  },
  "skills_arqan": {
   "accept": true,
@@ -766,6 +782,8 @@
   "prompt": "seamless tileable texture, pixel art, rough grey granite mountain rock with cracks and a thin white frost, chunky stone blocks, top down flat, game tileset"
  },
  "tex_tuz": {
+  "accept": true,
+  "choose": 920573001,
   "more": 1,
   "note": "слишком блёклый, после палитры плоский бежевый",
   "prompt": "seamless tileable texture, pixel art, wall of large rough pink rock salt blocks with white salt crystal highlights and dark rose-red cracks between the blocks, strong contrast, chunky shapes, top down flat, game tileset",
@@ -876,7 +894,9 @@
  },
  "weapons_qamshy": {
   "accept": true,
-  "choose": 71871006411
+  "choose": 71871006411,
+  "hole_max": 0,
+  "reprocess": 1
  },
  "weapons_qanzhar": {
   "accept": true,

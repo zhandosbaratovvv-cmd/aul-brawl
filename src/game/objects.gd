@@ -81,7 +81,7 @@ func _add_glow(col: Color, size := 1.0) -> void:
 	glow.position = Vector2(0, -10)
 	add_child(glow)
 
-func _price_label(txt: String, col := Color.WHITE) -> void:
+func _price_label(txt: String, col := Color.WHITE, dy := 0.0) -> void:
 	label = Label.new()
 	label.text = txt
 	label.add_theme_color_override("font_color", col)
@@ -89,7 +89,7 @@ func _price_label(txt: String, col := Color.WHITE) -> void:
 	label.add_theme_constant_override("outline_size", 4)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size = Vector2(60, 16)
-	label.position = Vector2(-30, -44)
+	label.position = Vector2(-30, -44 + dy)
 	add_child(label)
 
 func _ready() -> void:
@@ -119,7 +119,8 @@ func _ready() -> void:
 			var qc: Color = [Color("c8d0e8"), Color("74c96a"), Color("4aa3df"), Color("eebd47")][int(it["q"])]
 			_add_glow(qc, 0.7)
 			glow.position = spr.position
-			if kind == "shop_item": _price_label("%d ₸" % int(data["price"]), G.COLOR_GOLD)
+			# соседние ценники — на разной высоте, чтобы не налезали
+			if kind == "shop_item": _price_label("%d ₸" % int(data["price"]), G.COLOR_GOLD, -12.0 * (int(data.get("slot", 0)) % 2))
 		"shop_food":
 			spr2 = _sprite("res://assets/props/pedestal.png")
 			spr = _sprite("res://assets/icons/food/%s.png" % data["food"], 1.0, false)
@@ -179,7 +180,21 @@ func _ready() -> void:
 			if list.is_empty():
 				removed = true
 				return
-			var p: String = list[int(data["i"]) % list.size()]
+			# первый из списка (начиная со случайного), которому хватает места: крупный декор
+			# (юрта, мельница) не должен залезать в стены и потолок
+			var p := ""
+			for k in list.size():
+				var cand: String = list[(int(data["i"]) + k) % list.size()]
+				var tx0: Texture2D = G.tex(cand)
+				if tx0 == null: continue
+				var w0 := float(tx0.get_width())
+				var h0 := float(tx0.get_height())
+				if data["biome"] == "hub" or not level.rect_solid(Rect2(position.x - w0 * 0.5 + 2.0, position.y - h0 + 2.0, w0 - 4.0, h0 - 4.0)):
+					p = cand
+					break
+			if p == "":
+				removed = true
+				return
 			spr = _sprite(p)
 			spr.modulate = Color(0.85, 0.85, 0.92)
 			z_index = -2
@@ -225,7 +240,7 @@ func _deco_list(bid: String) -> Array:
 	match bid:
 		"bulaq": return ["res://assets/props/ice_crystals.png", "res://assets/props/frozen_tree.png", "res://assets/props/ice_crystals.png"]
 		"tuz": return ["res://assets/props/ice_crystals.png", "res://assets/props/torch.png"]
-		"diirmen": return ["res://assets/props/haystack.png", "res://assets/props/frozen_villager.png", "res://assets/props/frozen_tree.png"]
+		"diirmen": return ["res://assets/props/haystack.png", "res://assets/props/frozen_villager.png", "res://assets/props/mill.png", "res://assets/props/frozen_tree.png"]
 		"dala": return ["res://assets/props/balbal.png", "res://assets/props/frozen_tree.png", "res://assets/props/haystack.png"]
 		"shatqal": return ["res://assets/props/frozen_tree.png", "res://assets/props/yurt.png", "res://assets/props/frozen_villager.png"]
 		"zhailau": return ["res://assets/props/cloud_pillar.png", "res://assets/props/frozen_tree.png"]

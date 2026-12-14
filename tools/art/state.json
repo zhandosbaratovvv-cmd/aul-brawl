@@ -3494,12 +3494,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216557.44
     }
    ],
    "chosen": 39185245700,
-   "chosen_by": "auto",
-   "exported": 39185245700
+   "chosen_by": "manual",
+   "exported": 39185245700,
+   "exported_t": 1797216557.44
   },
   "prop_kazan": {
    "attempts": [
@@ -3859,12 +3861,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216557.634
     }
    ],
    "chosen": 39185245703,
-   "chosen_by": "auto",
-   "exported": 39185245703
+   "chosen_by": "manual",
+   "exported": 39185245703,
+   "exported_t": 1797216557.634
   },
   "prop_mill": {
    "attempts": [
@@ -3915,12 +3919,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216557.532
     }
    ],
    "chosen": 39185245701,
-   "chosen_by": "auto",
-   "exported": 39185245701
+   "chosen_by": "manual",
+   "exported": 39185245701,
+   "exported_t": 1797216557.532
   },
   "prop_haystack": {
    "attempts": [
@@ -3971,12 +3977,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216557.576
     }
    ],
    "chosen": 39185245702,
-   "chosen_by": "auto",
-   "exported": 39185245702
+   "chosen_by": "manual",
+   "exported": 39185245702,
+   "exported_t": 1797216557.576
   },
   "prop_cloud_pillar": {
    "attempts": [
@@ -4537,12 +4545,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.401
     }
    ],
    "chosen": 71871006400,
    "chosen_by": "manual",
-   "exported": 71871006400
+   "exported": 71871006400,
+   "exported_t": 1797216554.401
   },
   "weapons_qylysh": {
    "attempts": [
@@ -4593,12 +4603,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.417
     }
    ],
    "chosen": 71871006401,
    "chosen_by": "manual",
-   "exported": 71871006401
+   "exported": 71871006401,
+   "exported_t": 1797216554.417
   },
   "weapons_semser": {
    "attempts": [
@@ -4649,12 +4661,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.433
     }
    ],
    "chosen": 71871006402,
    "chosen_by": "manual",
-   "exported": 71871006402
+   "exported": 71871006402,
+   "exported_t": 1797216554.433
   },
   "weapons_nayza": {
    "attempts": [
@@ -4705,12 +4719,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.447
     }
    ],
    "chosen": 71871006403,
    "chosen_by": "manual",
-   "exported": 71871006403
+   "exported": 71871006403,
+   "exported_t": 1797216554.447
   },
   "weapons_sungi": {
    "attempts": [
@@ -4761,12 +4777,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.461
     }
    ],
    "chosen": 71871006404,
    "chosen_by": "manual",
-   "exported": 71871006404
+   "exported": 71871006404,
+   "exported_t": 1797216554.461
   },
   "weapons_aybalta": {
    "attempts": [
@@ -4817,12 +4835,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.477
     }
    ],
    "chosen": 71871006405,
    "chosen_by": "manual",
-   "exported": 71871006405
+   "exported": 71871006405,
+   "exported_t": 1797216554.477
   },
   "weapons_shoqpar": {
    "attempts": [
@@ -4873,12 +4893,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.494
     }
    ],
    "chosen": 71871006406,
    "chosen_by": "manual",
-   "exported": 71871006406
+   "exported": 71871006406,
+   "exported_t": 1797216554.494
   },
   "weapons_temir_balga": {
    "attempts": [
@@ -4929,12 +4951,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.51
     }
    ],
    "chosen": 71871006407,
    "chosen_by": "manual",
-   "exported": 71871006407
+   "exported": 71871006407,
+   "exported_t": 1797216554.51
   },
   "weapons_shalgy": {
    "attempts": [
@@ -4985,12 +5009,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.525
     }
    ],
    "chosen": 71871006408,
    "chosen_by": "manual",
-   "exported": 71871006408
+   "exported": 71871006408,
+   "exported_t": 1797216554.525
   },
   "weapons_soyyl": {
    "attempts": [
@@ -5118,12 +5144,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216556.899
     }
    ],
    "chosen": 4733467100,
    "chosen_by": "manual",
-   "exported": 4733467100
+   "exported": 4733467100,
+   "exported_t": 1797216556.899
   },
   "weapons_ayyr": {
    "attempts": [
@@ -5174,12 +5202,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.539
     }
    ],
    "chosen": 71871006410,
    "chosen_by": "manual",
-   "exported": 71871006410
+   "exported": 71871006410,
+   "exported_t": 1797216554.539
   },
   "weapons_qamshy": {
    "attempts": [
@@ -5230,12 +5260,15 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.552
     }
    ],
    "chosen": 71871006411,
    "chosen_by": "manual",
-   "exported": 71871006411
+   "exported": 71871006411,
+   "reprocess": 1,
+   "exported_t": 1797216554.552
   },
   "weapons_buzau_qamshy": {
    "attempts": [
@@ -5287,7 +5320,8 @@
      "info": {
       "parts": 1
      },
-     "err": "sheet: no cell"
+     "err": "sheet: no cell",
+     "t_proc": 1797216554.566
     },
     {
      "k": 2,
@@ -5370,7 +5404,8 @@
    "chosen": 71871006412,
    "chosen_by": "auto",
    "exported": 71871006412,
-   "reprocess": 1
+   "reprocess": 1,
+   "exported_t": 1797216554.566
   },
   "weapons_pyshaq": {
    "attempts": [
@@ -5421,12 +5456,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.582
     }
    ],
    "chosen": 71871006414,
    "chosen_by": "manual",
-   "exported": 71871006414
+   "exported": 71871006414,
+   "exported_t": 1797216554.582
   },
   "weapons_egiz_pyshaq": {
    "attempts": [
@@ -5477,12 +5514,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216554.598
     }
    ],
    "chosen": 71871006415,
    "chosen_by": "manual",
-   "exported": 71871006415
+   "exported": 71871006415,
+   "exported_t": 1797216554.598
   },
   "weapons_qanzhar": {
    "attempts": [
@@ -5610,12 +5649,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216556.928
     }
    ],
    "chosen": 4733467105,
    "chosen_by": "manual",
-   "exported": 4733467105
+   "exported": 4733467105,
+   "exported_t": 1797216556.928
   },
   "weapons_ozhau": {
    "attempts": [
@@ -5997,13 +6038,15 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216556.912
     }
    ],
    "chosen": 4733467102,
    "chosen_by": "manual",
    "exported": 4733467102,
-   "reprocess": 1
+   "reprocess": 1,
+   "exported_t": 1797216556.912
   },
   "weapons_altyn_balta": {
    "attempts": [
@@ -6275,13 +6318,15 @@
      "score": 0.85,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216556.965
     }
    ],
    "chosen": 4733467112,
    "chosen_by": "manual",
    "exported": 4733467112,
-   "reprocess": 1
+   "reprocess": 1,
+   "exported_t": 1797216556.965
   },
   "weapons_ush_zhebe": {
    "attempts": [
@@ -6372,12 +6417,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216556.942
     }
    ],
    "chosen": 4733467110,
    "chosen_by": "manual",
-   "exported": 4733467110
+   "exported": 4733467110,
+   "exported_t": 1797216556.942
   },
   "weapons_shapshan_sadaq": {
    "attempts": [
@@ -6470,13 +6517,15 @@
      "score": 0.85,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797216556.988
     }
    ],
    "chosen": 4733467113,
    "chosen_by": "manual",
    "exported": 4733467113,
-   "reprocess": 1
+   "reprocess": 1,
+   "exported_t": 1797216556.988
   },
   "weapons_arbalet": {
    "attempts": [
@@ -11944,15 +11993,35 @@
      "extra": {
       "tiling": true
      },
-     "status": "submitted",
+     "status": "processed",
      "req": "2e6cbf5f-188c-4534-bb27-627c01ce194e",
      "tries": 0,
-     "t_sub": 1797216085.9347935
+     "t_sub": 1797216085.9347935,
+     "worker": "Simebone",
+     "gen_seed": "920573001",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797216573.649047,
+     "raw": "tools/cache/raw/tex_tuz__920573001.webp",
+     "proc": "tools/cache/proc/tex_tuz__920573001.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.69,
+      "seam_fixed": true,
+      "seam_final": 0.5
+     },
+     "score": 1.0,
+     "t_proc": 1797216576.679
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 920573000
+   "chosen": 920573001,
+   "chosen_by": "manual",
+   "exported": 920573001,
+   "exported_t": 1797216576.679
   },
   "back_tuz": {
    "attempts": [
@@ -12000,10 +12069,28 @@
      "extra": {
       "tiling": true
      },
-     "status": "submitted",
+     "status": "processed",
      "req": "03a081e6-2f8c-4aa0-bac8-b6954fc3178b",
      "tries": 0,
-     "t_sub": 1797216219.8474565
+     "t_sub": 1797216219.8474565,
+     "worker": "Simebone",
+     "gen_seed": "413257408",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797216775.208061,
+     "raw": "tools/cache/raw/back_tuz__413257408.webp",
+     "proc": "tools/cache/proc/back_tuz__413257408.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.11,
+      "seam_final": 1.76
+     },
+     "score": 1.0,
+     "t_proc": 1797216778.269
     }
    ],
    "chosen": 413257407,
@@ -12086,9 +12173,10 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "fd36c03f-c180-4b30-9904-00e8d9fccf08",
+     "tries": 0,
+     "t_sub": 1797216575.0600243
     }
    ],
    "chosen": null,
@@ -12284,9 +12372,10 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "16113fd3-a1d5-4895-928b-fc99f093dddd",
+     "tries": 0,
+     "t_sub": 1797216776.6782007
     }
    ],
    "chosen": null,
@@ -15336,7 +15425,7 @@
    "chosen": null,
    "chosen_by": null,
    "exported": null,
-   "reprocess": 1
+   "reprocess": 2
   },
   "sheet_enemy_tuz_1": {
    "attempts": [
@@ -15675,7 +15764,7 @@
    "chosen": null,
    "chosen_by": null,
    "exported": null,
-   "reprocess": 1
+   "reprocess": 2
   },
   "sheet_icons_fix2": {
    "attempts": [
@@ -15728,16 +15817,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797215805.1022701,
-   "t_check": 1797216491.5060332,
+   "t_check": 1797216762.4426522,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 823,
-    "queue_position": 354,
-    "eligible_workers": 2
+    "wait_time": 379,
+    "queue_position": 146,
+    "eligible_workers": 3
    }
   },
   "5817ba8f-6670-42d7-8e50-6326f7fbfcbb": {
@@ -15747,54 +15836,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797215878.7363458,
-   "t_check": 1797216521.667981,
+   "t_check": 1797216781.2874312,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 910,
-    "queue_position": 392,
-    "eligible_workers": 3
-   }
-  },
-  "2e6cbf5f-188c-4534-bb27-627c01ce194e": {
-   "entry": "tex_tuz",
-   "ks": [
-    1
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797216085.9347935,
-   "t_check": 1797216491.5060332,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1407,
-    "queue_position": 579,
-    "eligible_workers": 5
-   }
-  },
-  "03a081e6-2f8c-4aa0-bac8-b6954fc3178b": {
-   "entry": "back_tuz",
-   "ks": [
-    1
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797216219.8474565,
-   "t_check": 1797216500.6743388,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1613,
-    "queue_position": 699,
-    "eligible_workers": 3
+    "wait_time": 513,
+    "queue_position": 196,
+    "eligible_workers": 1
    }
   },
   "d3a05b13-f1fb-43d8-8697-d8b5d0e66a91": {
@@ -15804,16 +15855,16 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797216359.5784943,
-   "t_check": 1797216504.7225578,
+   "t_check": 1797216754.6454089,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1880,
-    "queue_position": 846,
-    "eligible_workers": 5
+    "wait_time": 1380,
+    "queue_position": 614,
+    "eligible_workers": 4
    }
   },
   "28dfa5d1-a8db-41e2-8be6-9fca28800450": {
@@ -15823,17 +15874,47 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797216496.0319533,
-   "t_check": 1797216517.6677437,
+   "t_check": 1797216770.429238,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 2044,
-    "queue_position": 942,
+    "wait_time": 1531,
+    "queue_position": 687,
     "eligible_workers": 4
    }
+  },
+  "fd36c03f-c180-4b30-9904-00e8d9fccf08": {
+   "entry": "back_diirmen",
+   "ks": [
+    0
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797216575.0600243,
+   "t_check": 1797216766.3765657,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1776,
+    "queue_position": 770,
+    "eligible_workers": 4
+   }
+  },
+  "16113fd3-a1d5-4895-928b-fc99f093dddd": {
+   "entry": "tex_shatqal",
+   "ks": [
+    0
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797216776.6782007,
+   "t_check": 1797216776.6782007,
+   "impossible": 0,
+   "last": {}
   }
  },
  "meta": {}
