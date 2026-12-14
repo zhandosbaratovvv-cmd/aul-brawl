@@ -10615,10 +10615,32 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "54dddf0b-3fa5-41b3-aad7-3182db3c8cfa",
      "tries": 0,
-     "t_sub": 1797214842.6514277
+     "t_sub": 1797214842.6514277,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "549063806",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797216084.7206657,
+     "raw": "tools/cache/raw/app_icon__549063806.webp",
+     "proc_fg": "tools/cache/proc/app_icon__549063806_fg.png",
+     "proc_bg": "tools/cache/proc/app_icon__549063806_bg.png",
+     "proc": "tools/cache/proc/app_icon__549063806.png",
+     "size": [
+      512,
+      512
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.636,
+      "method": "rembg",
+      "fg_frac": 0.3956,
+      "bg_color": "74cbe0"
+     },
+     "score": 1.0
     },
     {
      "k": 4,
@@ -10629,15 +10651,37 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "54dddf0b-3fa5-41b3-aad7-3182db3c8cfa",
      "tries": 0,
-     "t_sub": 1797214842.6514277
+     "t_sub": 1797214842.6514277,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "549063807",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797216084.1396868,
+     "raw": "tools/cache/raw/app_icon__549063807.webp",
+     "proc_fg": "tools/cache/proc/app_icon__549063807_fg.png",
+     "proc_bg": "tools/cache/proc/app_icon__549063807_bg.png",
+     "proc": "tools/cache/proc/app_icon__549063807.png",
+     "size": [
+      512,
+      512
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.641,
+      "method": "rembg",
+      "fg_frac": 0.3853,
+      "bg_color": "74cbe0"
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 549063803
+   "chosen": 549063807,
+   "chosen_by": "manual",
+   "exported": 549063807
   },
   "tuz_qurt": {
    "attempts": [
@@ -11756,9 +11800,10 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "2e6cbf5f-188c-4534-bb27-627c01ce194e",
+     "tries": 0,
+     "t_sub": 1797216085.9347935
     }
    ],
    "chosen": null,
@@ -11811,9 +11856,10 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "03a081e6-2f8c-4aa0-bac8-b6954fc3178b",
+     "tries": 0,
+     "t_sub": 1797216219.8474565
     }
    ],
    "chosen": 413257407,
@@ -11866,7 +11912,7 @@
      "k": 0,
      "seed": 576069519,
      "model": "AlbedoBase XL (SDXL)",
-     "prompt": "seamless tileable texture, pixel art, old clay adobe brick wall with snow, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+     "prompt": "seamless tileable texture, pixel art, old weathered clay adobe brick wall, warm brown and ochre mud bricks with straw, a little white frost in the cracks, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
      "w": 1024,
      "h": 1024,
@@ -11957,15 +12003,47 @@
      "extra": {
       "tiling": true
      },
-     "status": "submitted",
+     "status": "processed",
      "req": "84b17459-4e1d-47ad-a466-ae8bec8b5c5a",
      "tries": 0,
-     "t_sub": 1797215483.0292945
+     "t_sub": 1797215483.0292945,
+     "worker": "Simebone",
+     "gen_seed": "120078545",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797216218.4736092,
+     "raw": "tools/cache/raw/tex_dala__120078545.webp",
+     "proc": "tools/cache/proc/tex_dala__120078545.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.53,
+      "seam_final": 1.33
+     },
+     "score": 1.0
+    },
+    {
+     "k": 1,
+     "seed": 120078546,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "seamless tileable texture, pixel art, dark brown frozen steppe soil with embedded grey pebbles, dry grass roots and thin white frost, earth ground cross section, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
+     "w": 1024,
+     "h": 1024,
+     "extra": {
+      "tiling": true
+     },
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": 120078545
   },
   "back_dala": {
    "attempts": [
@@ -12036,7 +12114,7 @@
      "k": 0,
      "seed": 20350027,
      "model": "AlbedoBase XL (SDXL)",
-     "prompt": "seamless tileable texture, pixel art, grey granite mountain rock texture with frost, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+     "prompt": "seamless tileable texture, pixel art, rough grey granite mountain rock with cracks and a thin white frost, chunky stone blocks, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
      "w": 1024,
      "h": 1024,
@@ -12120,7 +12198,7 @@
      "k": 0,
      "seed": 105436729,
      "model": "AlbedoBase XL (SDXL)",
-     "prompt": "seamless tileable texture, pixel art, white fluffy cloud stone texture, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+     "prompt": "seamless tileable texture, pixel art, solid white and light blue fluffy cloud stone with soft round puffs, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
      "w": 1024,
      "h": 1024,
@@ -12142,7 +12220,7 @@
      "k": 0,
      "seed": 360789335,
      "model": "AlbedoBase XL (SDXL)",
-     "prompt": "seamless tileable texture, pixel art, soft pale cloud wall, dark, low contrast, game background tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+     "prompt": "seamless tileable texture, pixel art, soft dim lavender grey cloud wall with gentle swirls, low contrast, game background tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
      "w": 1024,
      "h": 1024,
@@ -15456,26 +15534,6 @@
   }
  },
  "requests": {
-  "54dddf0b-3fa5-41b3-aad7-3182db3c8cfa": {
-   "entry": "app_icon",
-   "ks": [
-    3,
-    4
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797214842.6514277,
-   "t_check": 1797215997.7734666,
-   "impossible": 0,
-   "last": {
-    "waiting": 2,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 96,
-    "queue_position": 29,
-    "eligible_workers": 2
-   }
-  },
   "0a4e1c5b-3449-495b-a487-bc5e36075a10": {
    "entry": "sheet_props_01",
    "ks": [
@@ -15483,35 +15541,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797215129.565066,
-   "t_check": 1797216001.8612983,
+   "t_check": 1797216291.2000225,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 597,
-    "queue_position": 311,
-    "eligible_workers": 2
-   }
-  },
-  "84b17459-4e1d-47ad-a466-ae8bec8b5c5a": {
-   "entry": "tex_dala",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797215483.0292945,
-   "t_check": 1797216005.9686158,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1210,
-    "queue_position": 601,
-    "eligible_workers": 4
+    "wait_time": 78,
+    "queue_position": 59,
+    "eligible_workers": 5
    }
   },
   "a719b864-eeae-4446-8d16-bb733f18d687": {
@@ -15521,16 +15560,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797215805.1022701,
-   "t_check": 1797215992.7907233,
+   "t_check": 1797216282.4060662,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1908,
-    "queue_position": 932,
-    "eligible_workers": 3
+    "wait_time": 1232,
+    "queue_position": 549,
+    "eligible_workers": 4
    }
   },
   "5817ba8f-6670-42d7-8e50-6326f7fbfcbb": {
@@ -15540,16 +15579,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797215878.7363458,
-   "t_check": 1797215982.7687058,
+   "t_check": 1797216270.4961793,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 2090,
-    "queue_position": 1010,
-    "eligible_workers": 3
+    "wait_time": 1532,
+    "queue_position": 668,
+    "eligible_workers": 4
    }
   },
   "aedac3c0-85e1-4c1a-ae4b-75ae385a9a34": {
@@ -15559,16 +15598,54 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797215928.2532525,
-   "t_check": 1797215992.7907233,
+   "t_check": 1797216282.4060662,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 2202,
-    "queue_position": 1067,
-    "eligible_workers": 6
+    "wait_time": 1524,
+    "queue_position": 673,
+    "eligible_workers": 5
+   }
+  },
+  "2e6cbf5f-188c-4534-bb27-627c01ce194e": {
+   "entry": "tex_tuz",
+   "ks": [
+    1
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797216085.9347935,
+   "t_check": 1797216275.3741615,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1880,
+    "queue_position": 795,
+    "eligible_workers": 4
+   }
+  },
+  "03a081e6-2f8c-4aa0-bac8-b6954fc3178b": {
+   "entry": "back_tuz",
+   "ks": [
+    1
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797216219.8474565,
+   "t_check": 1797216287.3506372,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 2087,
+    "queue_position": 920,
+    "eligible_workers": 4
    }
   }
  },

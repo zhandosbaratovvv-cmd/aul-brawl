@@ -17,6 +17,10 @@ static func tileset_for(wall_path: String, back_path: String, dark_back := 0.5) 
 	ts.tile_size = Vector2i(T, T)
 	var wall := _load(wall_path, Color("4d6d9a"))
 	var back := _load(back_path, Color("27324f"))
+	# выравнивание контраста: блёклые текстуры нейросети (соль) становятся читаемыми,
+	# слишком пёстрые — спокойнее; средний цвет сохраняется
+	_normalize(wall, 0.13)
+	_normalize(back, 0.10)
 	_add_source(ts, 0, _wall_atlas(wall), Vector2i(16, 18))
 	_add_source(ts, 1, _back_atlas(back, dark_back), Vector2i(16, 16))
 	_add_source(ts, 2, _platform_atlas(_load("res://assets/tiles/wood.png", Color("8a5a3c"))), Vector2i(4, 1))
@@ -49,6 +53,32 @@ static func _load(path: String, fallback: Color) -> Image:
 	var im := Image.create(64, 64, false, Image.FORMAT_RGBA8)
 	im.fill(fallback)
 	return im
+
+static func _normalize(img: Image, target: float) -> void:
+	var w := img.get_width()
+	var h := img.get_height()
+	var n := float(w * h)
+	var mean := Vector3.ZERO
+	var lsum := 0.0
+	var lsq := 0.0
+	for y in h:
+		for x in w:
+			var c := img.get_pixel(x, y)
+			mean += Vector3(c.r, c.g, c.b)
+			var l := c.get_luminance()
+			lsum += l
+			lsq += l * l
+	mean /= n
+	var lm := lsum / n
+	var sd := sqrt(maxf(0.0, lsq / n - lm * lm))
+	if sd < 0.002: return
+	var k := clampf(target / sd, 0.75, 2.0)
+	if absf(k - 1.0) < 0.08: return
+	for y in h:
+		for x in w:
+			var c := img.get_pixel(x, y)
+			var v := mean + (Vector3(c.r, c.g, c.b) - mean) * k
+			img.set_pixel(x, y, Color(clampf(v.x, 0.0, 1.0), clampf(v.y, 0.0, 1.0), clampf(v.z, 0.0, 1.0), c.a))
 
 static func _sub(img: Image, vx: int, vy: int) -> Image:
 	var w := img.get_width()

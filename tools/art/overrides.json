@@ -26,6 +26,8 @@
   ]
  },
  "app_icon": {
+  "accept": true,
+  "choose": 549063807,
   "hold": true,
   "model": "Z-Image-Turbo",
   "more": 2,
@@ -68,6 +70,9 @@
   "choose": 413257407,
   "more": 1,
   "prompt": "seamless tileable texture, pixel art, dark dim cave wall of rough pinkish grey rock salt with faint pale crystal veins, dark, low contrast, game background tileset"
+ },
+ "back_zhailau": {
+  "prompt": "seamless tileable texture, pixel art, soft dim lavender grey cloud wall with gentle swirls, low contrast, game background tileset"
  },
  "balausa_portrait": {
   "accept": true,
@@ -739,9 +744,23 @@
   "accept": true,
   "choose": 338186573
  },
+ "tex_dala": {
+  "more": 1,
+  "note": "ледяные шестиугольники вместо мёрзлой земли степи",
+  "prompt": "seamless tileable texture, pixel art, dark brown frozen steppe soil with embedded grey pebbles, dry grass roots and thin white frost, earth ground cross section, top down flat, game tileset",
+  "reject": [
+   120078545
+  ]
+ },
+ "tex_diirmen": {
+  "prompt": "seamless tileable texture, pixel art, old weathered clay adobe brick wall, warm brown and ochre mud bricks with straw, a little white frost in the cracks, top down flat, game tileset"
+ },
  "tex_felt": {
   "accept": true,
   "choose": 133547117
+ },
+ "tex_shatqal": {
+  "prompt": "seamless tileable texture, pixel art, rough grey granite mountain rock with cracks and a thin white frost, chunky stone blocks, top down flat, game tileset"
  },
  "tex_tuz": {
   "more": 1,
@@ -754,6 +773,9 @@
  "tex_wood": {
   "accept": true,
   "choose": 341652198
+ },
+ "tex_zhailau": {
+  "prompt": "seamless tileable texture, pixel art, solid white and light blue fluffy cloud stone with soft round puffs, top down flat, game tileset"
  },
  "usta": {
   "accept": true,

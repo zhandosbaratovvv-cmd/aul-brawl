@@ -10196,7 +10196,7 @@
   "kind": "tex",
   "out": "assets/tiles/dala_wall.png",
   "group": "10",
-  "prompt": "seamless tileable texture, pixel art, frozen earth and stone ground texture with snow, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+  "prompt": "seamless tileable texture, pixel art, dark brown frozen steppe soil with embedded grey pebbles, dry grass roots and thin white frost, earth ground cross section, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
@@ -10206,7 +10206,7 @@
    "karras": true,
    "width": 1024,
    "height": 1024,
-   "seed": "120078545",
+   "seed": "120078546",
    "n": 1,
    "tiling": true
   },
@@ -10215,9 +10215,19 @@
   "seeds": [
    {
     "seed": 120078545,
+    "gen_seed": "120078545",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": true,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 120078546,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "new",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -10226,7 +10236,8 @@
   ],
   "chosen": null,
   "chosen_by": null,
-  "status": "generating"
+  "status": "generating",
+  "note": "ледяные шестиугольники вместо мёрзлой земли степи"
  },
  {
   "id": "back_dala",
@@ -10301,7 +10312,7 @@
     "seed": 920573001,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -10349,7 +10360,7 @@
     "seed": 413257408,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -10369,7 +10380,7 @@
   "kind": "tex",
   "out": "assets/tiles/diirmen_wall.png",
   "group": "10",
-  "prompt": "seamless tileable texture, pixel art, old clay adobe brick wall with snow, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+  "prompt": "seamless tileable texture, pixel art, old weathered clay adobe brick wall, warm brown and ochre mud bricks with straw, a little white frost in the cracks, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
@@ -10443,7 +10454,7 @@
   "kind": "tex",
   "out": "assets/tiles/shatqal_wall.png",
   "group": "10",
-  "prompt": "seamless tileable texture, pixel art, grey granite mountain rock texture with frost, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+  "prompt": "seamless tileable texture, pixel art, rough grey granite mountain rock with cracks and a thin white frost, chunky stone blocks, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
@@ -10517,7 +10528,7 @@
   "kind": "tex",
   "out": "assets/tiles/zhailau_wall.png",
   "group": "10",
-  "prompt": "seamless tileable texture, pixel art, white fluffy cloud stone texture, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+  "prompt": "seamless tileable texture, pixel art, solid white and light blue fluffy cloud stone with soft round puffs, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
@@ -10554,7 +10565,7 @@
   "kind": "tex",
   "out": "assets/tiles/zhailau_back.png",
   "group": "10",
-  "prompt": "seamless tileable texture, pixel art, soft pale cloud wall, dark, low contrast, game background tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+  "prompt": "seamless tileable texture, pixel art, soft dim lavender grey cloud wall with gentle swirls, low contrast, game background tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
@@ -15161,28 +15172,32 @@
    },
    {
     "seed": 549063806,
-    "gen_seed": null,
+    "gen_seed": "549063806",
     "model": "Z-Image-Turbo",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Neon_Nexus_5090"
    },
    {
     "seed": 549063807,
-    "gen_seed": null,
+    "gen_seed": "549063807",
     "model": "Z-Image-Turbo",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "tazlin-larger-machine-2"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating",
+  "chosen": 549063807,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   512,
+   512
+  ],
   "note": "coordinator: Kazakh not Native American; child face, red velvet taqiya + small upright white uki tuft, one braid, red kamzol, blue sky + soft snow; hold until reviewed (current icon.png stays)"
  }
 ]
