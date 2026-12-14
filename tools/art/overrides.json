@@ -64,6 +64,11 @@
   "accept": true,
   "choose": 850882866
  },
+ "back_tuz": {
+  "choose": 413257407,
+  "more": 1,
+  "prompt": "seamless tileable texture, pixel art, dark dim cave wall of rough pinkish grey rock salt with faint pale crystal veins, dark, low contrast, game background tileset"
+ },
  "balausa_portrait": {
   "accept": true,
   "choose": 609724425,
@@ -187,6 +192,8 @@
   ]
  },
  "bg_passage": {
+  "accept": true,
+  "choose": 886432038,
   "more": 1,
   "negative_raw": "christmas tree, star on top, ornaments, decorations, pine tree, text, letters, words, watermark, signature, logo, frame, border, blurry, characters, people",
   "note": "christmas tree with star; sacred bare tree with ribbons",
@@ -399,6 +406,8 @@
   ]
  },
  "prop_frozen_villager": {
+  "accept": true,
+  "choose": 264596485,
   "more": 2,
   "note": "isometric minecraft-like; side view prompt",
   "prompt": "pixel art game prop sprite, side view, an old kazakh villager man in a fur hat and long coat standing upright frozen inside a tall rectangular block of translucent blue ice, eyes closed as if asleep, isolated on plain flat white background",
@@ -407,6 +416,8 @@
   ]
  },
  "prop_ice_crystals": {
+  "accept": true,
+  "choose": 462859079,
   "more": 2,
   "note": "pattern / ring; cluster prompt",
   "prompt": "pixel art game prop sprite, side view, a small cluster of three glowing light blue ice crystal shards growing up from a little snowy rock, isolated on plain flat white background",
@@ -498,13 +509,13 @@
     null,
     "weapons_ayyr",
     "weapons_qamshy",
-    null,
+    "weapons_buzau_qamshy",
     null,
     "weapons_pyshaq",
     "weapons_egiz_pyshaq"
    ]
   },
-  "reprocess": 1
+  "reprocess": 2
  },
  "sheet_icons_02": {
   "map": {
@@ -598,6 +609,30 @@
   },
   "reprocess": 1
  },
+ "sheet_icons_fix1": {
+  "map": {
+   "47334671": [
+    "weapons_soyyl",
+    null,
+    "weapons_quryq",
+    null,
+    null,
+    "weapons_qanzhar",
+    null,
+    null,
+    null,
+    null,
+    "weapons_ush_zhebe",
+    null,
+    "weapons_mergen_sadaq",
+    "weapons_shapshan_sadaq",
+    null,
+    null
+   ]
+  },
+  "more": -2,
+  "reprocess": 1
+ },
  "sheet_proj_01": {
   "map": {
    "487792285": [
@@ -650,6 +685,10 @@
   "accept": true,
   "choose": 44854931111
  },
+ "skills_kun_tasy": {
+  "accept": true,
+  "choose": 44854931101
+ },
  "skills_oshaq": {
   "accept": true,
   "choose": 44854931113
@@ -700,6 +739,18 @@
   "accept": true,
   "choose": 338186573
  },
+ "tex_felt": {
+  "accept": true,
+  "choose": 133547117
+ },
+ "tex_tuz": {
+  "more": 1,
+  "note": "слишком блёклый, после палитры плоский бежевый",
+  "prompt": "seamless tileable texture, pixel art, wall of large rough pink rock salt blocks with white salt crystal highlights and dark rose-red cracks between the blocks, strong contrast, chunky shapes, top down flat, game tileset",
+  "reject": [
+   920573000
+  ]
+ },
  "tex_wood": {
   "accept": true,
   "choose": 341652198
@@ -740,6 +791,14 @@
   "accept": true,
   "choose": 87031514604
  },
+ "weapons_buzau_qamshy": {
+  "hole_max": 0,
+  "note": "золотой половник вместо камчи",
+  "reject": [
+   386062802
+  ],
+  "reprocess": 1
+ },
  "weapons_dauylpaz": {
   "accept": true,
   "choose": 8131484403
@@ -763,6 +822,12 @@
  "weapons_kun_qalqany": {
   "accept": true,
   "choose": 8131484411
+ },
+ "weapons_mergen_sadaq": {
+  "accept": true,
+  "choose": 4733467112,
+  "hole_max": 0,
+  "reprocess": 1
  },
  "weapons_muyiz_qalqan": {
   "accept": true,
@@ -788,6 +853,10 @@
   "accept": true,
   "choose": 71871006411
  },
+ "weapons_qanzhar": {
+  "accept": true,
+  "choose": 4733467105
+ },
  "weapons_qazan_qaqpagy": {
   "accept": true,
   "choose": 8131484409
@@ -795,6 +864,12 @@
  "weapons_qobyz": {
   "accept": true,
   "choose": 8131484400
+ },
+ "weapons_quryq": {
+  "accept": true,
+  "choose": 4733467102,
+  "hole_max": 0,
+  "reprocess": 1
  },
  "weapons_qylysh": {
   "accept": true,
@@ -821,14 +896,26 @@
   "choose": 8131484402
  },
  "weapons_shapshan_sadaq": {
+  "accept": true,
+  "choose": 4733467113,
+  "hole_max": 0,
   "note": "AlbedoBase drew a bow tie; -> fix sheet",
   "reject": [
    328711433
-  ]
+  ],
+  "reprocess": 1
  },
  "weapons_shoqpar": {
   "accept": true,
   "choose": 71871006406
+ },
+ "weapons_soyyl": {
+  "accept": true,
+  "choose": 4733467100,
+  "note": "подсвечник",
+  "reject": [
+   85763609
+  ]
  },
  "weapons_sungi": {
   "accept": true,
@@ -851,6 +938,8 @@
   "choose": 87031514602
  },
  "weapons_ush_zhebe": {
+  "accept": true,
+  "choose": 4733467110,
   "note": "AlbedoBase: odd pole; -> fix sheet",
   "reject": [
    751926755

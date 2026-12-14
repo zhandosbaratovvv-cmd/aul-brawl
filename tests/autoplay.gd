@@ -63,6 +63,10 @@ func _ready() -> void:
 		"font":
 			var fc: Control = load("res://tests/font_check.gd").new()
 			get_tree().root.call_deferred("add_child", fc)
+		"content":
+			var ct: Node = load("res://tests/content_test.gd").new()
+			add_child(ct)
+			frames = 10000000
 		"systems":
 			var st: Node = load("res://tests/systems_test.gd").new()
 			add_child(st)

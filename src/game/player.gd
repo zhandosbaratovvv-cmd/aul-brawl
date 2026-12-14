@@ -958,12 +958,15 @@ func _fire(charged: bool) -> void:
 	rig.play_seq("rel", [[rd["pose"][1], 0.05], [rd["pose"][1], max(0.05, rd["rec"])]])
 	var origin := position + Vector2(facing * 10.0, -17.0)
 	var dir := Vector2(facing, 0)
+	var aim_target: Vector2 = Vector2.INF
 	# автоприцел по вертикали для луков
 	if G.settings.get("auto_aim", true) and arch in ["bow", "charge_bow", "rapid_bow", "crossbow", "fireball", "staff_bolt", "sling"]:
 		var e = level.nearest_enemy(origin, 260.0, true)
 		if e and sign(e.center().x - origin.x) == facing:
 			var dv = (e.center() - origin).normalized()
-			if abs(dv.y) < 0.6: dir = dv
+			if abs(dv.y) < 0.6:
+				dir = dv
+				aim_target = e.center()
 	var eff = G.item_data(it).get("effect")
 	var base := Combat.base_dmg(it, 0)
 	match arch:
@@ -986,6 +989,10 @@ func _fire(charged: bool) -> void:
 				var p3 := Projectile.make(rd["proj"], self, it, Combat.base_dmg(it, 1) if charged else base)
 				p3.position = origin
 				p3.vel = (dv2 as Vector2) * float(rd["speed"]) * (1.15 if charged else 1.0)
+				if p3.grav > 0.0 and aim_target != Vector2.INF and abs(p3.vel.x) > 1.0:
+					# навесной снаряд (праща): поднимаем прицел на половину падения за время полёта
+					var tf: float = abs(aim_target.x - origin.x) / abs(p3.vel.x)
+					p3.vel.y -= 0.5 * p3.grav * tf
 				p3.ctx["charged"] = charged
 				if charged or eff == "pierce": p3.pierce = 99
 				level.add_proj(p3)

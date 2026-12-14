@@ -3771,7 +3771,7 @@
     }
    ],
    "chosen": 462859079,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 462859079
   },
   "prop_frozen_tree": {
@@ -4226,9 +4226,9 @@
      "score": 1.0
     }
    ],
-   "chosen": 264596484,
-   "chosen_by": "auto",
-   "exported": 264596484
+   "chosen": 264596485,
+   "chosen_by": "manual",
+   "exported": 264596485
   },
   "prop_ladder": {
    "attempts": [
@@ -4977,9 +4977,9 @@
      }
     }
    ],
-   "chosen": 85763609,
-   "chosen_by": "auto",
-   "exported": 85763609
+   "chosen": 4733467100,
+   "chosen_by": "manual",
+   "exported": 4733467100
   },
   "weapons_ayyr": {
    "attempts": [
@@ -5126,7 +5126,7 @@
      "gen_seed": "718710064",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797210522.7894893,
-     "status": "invalid",
+     "status": "processed",
      "proc": "tools/cache/proc/weapons_buzau_qamshy__71871006412.png",
      "cut": "tools/cache/cut/weapons_buzau_qamshy__71871006412.png",
      "cut_size": [
@@ -5203,7 +5203,7 @@
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
-     "status": "processed",
+     "status": "invalid",
      "proc": "tools/cache/proc/weapons_buzau_qamshy__4733467101.png",
      "cut": "tools/cache/cut/weapons_buzau_qamshy__4733467101.png",
      "cut_size": [
@@ -5219,12 +5219,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "err": "sheet: no cell"
     }
    ],
-   "chosen": 386062802,
+   "chosen": 71871006412,
    "chosen_by": "auto",
-   "exported": 386062802
+   "exported": 71871006412,
+   "reprocess": 1
   },
   "weapons_pyshaq": {
    "attempts": [
@@ -5432,7 +5434,7 @@
     },
     {
      "k": 3,
-     "seed": 4733467102,
+     "seed": 4733467105,
      "model": "Z-Image-Turbo",
      "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
      "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
@@ -5443,17 +5445,17 @@
      "tries": 0,
      "sheet": "sheet_icons_fix1",
      "sheet_key": "sheet_icons_fix1:47334671",
-     "cell": 2,
+     "cell": 5,
      "raw": "tools/cache/raw/sheet_icons_fix1__47334671.webp",
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
      "status": "processed",
-     "proc": "tools/cache/proc/weapons_qanzhar__4733467102.png",
-     "cut": "tools/cache/cut/weapons_qanzhar__4733467102.png",
+     "proc": "tools/cache/proc/weapons_qanzhar__4733467105.png",
+     "cut": "tools/cache/cut/weapons_qanzhar__4733467105.png",
      "cut_size": [
-      97,
-      191
+      161,
+      183
      ],
      "size": [
       24,
@@ -5467,9 +5469,9 @@
      }
     }
    ],
-   "chosen": 334209961,
-   "chosen_by": "auto",
-   "exported": 334209961
+   "chosen": 4733467105,
+   "chosen_by": "manual",
+   "exported": 4733467105
   },
   "weapons_ozhau": {
    "attempts": [
@@ -5819,7 +5821,7 @@
     },
     {
      "k": 3,
-     "seed": 4733467103,
+     "seed": 4733467102,
      "model": "Z-Image-Turbo",
      "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
      "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
@@ -5830,16 +5832,16 @@
      "tries": 0,
      "sheet": "sheet_icons_fix1",
      "sheet_key": "sheet_icons_fix1:47334671",
-     "cell": 3,
+     "cell": 2,
      "raw": "tools/cache/raw/sheet_icons_fix1__47334671.webp",
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
      "status": "processed",
-     "proc": "tools/cache/proc/weapons_quryq__4733467103.png",
-     "cut": "tools/cache/cut/weapons_quryq__4733467103.png",
+     "proc": "tools/cache/proc/weapons_quryq__4733467102.png",
+     "cut": "tools/cache/cut/weapons_quryq__4733467102.png",
      "cut_size": [
-      172,
+      97,
       191
      ],
      "size": [
@@ -5854,9 +5856,10 @@
      }
     }
    ],
-   "chosen": 4733467103,
-   "chosen_by": "auto",
-   "exported": 4733467103
+   "chosen": 4733467102,
+   "chosen_by": "manual",
+   "exported": 4733467102,
+   "reprocess": 1
   },
   "weapons_altyn_balta": {
    "attempts": [
@@ -6094,7 +6097,7 @@
     },
     {
      "k": 3,
-     "seed": 4733467104,
+     "seed": 4733467112,
      "model": "Z-Image-Turbo",
      "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
      "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
@@ -6105,33 +6108,36 @@
      "tries": 0,
      "sheet": "sheet_icons_fix1",
      "sheet_key": "sheet_icons_fix1:47334671",
-     "cell": 4,
+     "cell": 12,
      "raw": "tools/cache/raw/sheet_icons_fix1__47334671.webp",
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
      "status": "processed",
-     "proc": "tools/cache/proc/weapons_mergen_sadaq__4733467104.png",
-     "cut": "tools/cache/cut/weapons_mergen_sadaq__4733467104.png",
+     "proc": "tools/cache/proc/weapons_mergen_sadaq__4733467112.png",
+     "cut": "tools/cache/cut/weapons_mergen_sadaq__4733467112.png",
      "cut_size": [
-      178,
-      190
+      174,
+      433
      ],
      "size": [
       24,
       24
      ],
-     "flags": [],
+     "flags": [
+      "oversize"
+     ],
      "hard": false,
-     "score": 1.0,
+     "score": 0.85,
      "info": {
       "parts": 1
      }
     }
    ],
-   "chosen": 4733467104,
-   "chosen_by": "auto",
-   "exported": 4733467104
+   "chosen": 4733467112,
+   "chosen_by": "manual",
+   "exported": 4733467112,
+   "reprocess": 1
   },
   "weapons_ush_zhebe": {
    "attempts": [
@@ -6190,7 +6196,7 @@
     },
     {
      "k": 2,
-     "seed": 4733467105,
+     "seed": 4733467110,
      "model": "Z-Image-Turbo",
      "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
      "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
@@ -6201,17 +6207,17 @@
      "tries": 0,
      "sheet": "sheet_icons_fix1",
      "sheet_key": "sheet_icons_fix1:47334671",
-     "cell": 5,
+     "cell": 10,
      "raw": "tools/cache/raw/sheet_icons_fix1__47334671.webp",
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
      "status": "processed",
-     "proc": "tools/cache/proc/weapons_ush_zhebe__4733467105.png",
-     "cut": "tools/cache/cut/weapons_ush_zhebe__4733467105.png",
+     "proc": "tools/cache/proc/weapons_ush_zhebe__4733467110.png",
+     "cut": "tools/cache/cut/weapons_ush_zhebe__4733467110.png",
      "cut_size": [
-      161,
-      183
+      146,
+      190
      ],
      "size": [
       24,
@@ -6225,9 +6231,9 @@
      }
     }
    ],
-   "chosen": 4733467105,
-   "chosen_by": "auto",
-   "exported": 4733467105
+   "chosen": 4733467110,
+   "chosen_by": "manual",
+   "exported": 4733467110
   },
   "weapons_shapshan_sadaq": {
    "attempts": [
@@ -6286,7 +6292,7 @@
     },
     {
      "k": 2,
-     "seed": 4733467106,
+     "seed": 4733467113,
      "model": "Z-Image-Turbo",
      "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
      "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
@@ -6297,33 +6303,36 @@
      "tries": 0,
      "sheet": "sheet_icons_fix1",
      "sheet_key": "sheet_icons_fix1:47334671",
-     "cell": 6,
+     "cell": 13,
      "raw": "tools/cache/raw/sheet_icons_fix1__47334671.webp",
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
      "status": "processed",
-     "proc": "tools/cache/proc/weapons_shapshan_sadaq__4733467106.png",
-     "cut": "tools/cache/cut/weapons_shapshan_sadaq__4733467106.png",
+     "proc": "tools/cache/proc/weapons_shapshan_sadaq__4733467113.png",
+     "cut": "tools/cache/cut/weapons_shapshan_sadaq__4733467113.png",
      "cut_size": [
-      161,
-      180
+      152,
+      433
      ],
      "size": [
       24,
       24
      ],
-     "flags": [],
+     "flags": [
+      "oversize"
+     ],
      "hard": false,
-     "score": 1.0,
+     "score": 0.85,
      "info": {
       "parts": 1
      }
     }
    ],
-   "chosen": 4733467106,
-   "chosen_by": "auto",
-   "exported": 4733467106
+   "chosen": 4733467113,
+   "chosen_by": "manual",
+   "exported": 4733467113,
+   "reprocess": 1
   },
   "weapons_arbalet": {
    "attempts": [
@@ -6409,7 +6418,7 @@
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
-     "status": "processed",
+     "status": "invalid",
      "proc": "tools/cache/proc/weapons_arbalet__4733467107.png",
      "cut": "tools/cache/cut/weapons_arbalet__4733467107.png",
      "cut_size": [
@@ -6425,11 +6434,12 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "err": "sheet: no cell"
     }
    ],
-   "chosen": 4733467107,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 4733467107
   },
   "weapons_sapan": {
@@ -6616,15 +6626,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "842b4d6e-e582-4b38-8849-f4e656b4e4ec",
      "tries": 0,
-     "t_sub": 1797214773.6952438
+     "t_sub": 1797214773.6952438,
+     "worker": "Simebone",
+     "gen_seed": "1009565835",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797215678.8477135,
+     "raw": "tools/cache/raw/weapons_laqtyru_nayza__1009565835.webp",
+     "cut": "tools/cache/cut/weapons_laqtyru_nayza__1009565835.png",
+     "cut_size": [
+      474,
+      314
+     ],
+     "proc": "tools/cache/proc/weapons_laqtyru_nayza__1009565835.png",
+     "size": [
+      24,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.958,
+      "method": "rembg+key",
+      "fg_frac": 0.0733,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 87031514614
+   "chosen": 1009565835,
+   "chosen_by": "auto",
+   "exported": 1009565835
   },
   "weapons_dombyra": {
    "attempts": [
@@ -7092,7 +7128,7 @@
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
-     "status": "processed",
+     "status": "invalid",
      "proc": "tools/cache/proc/weapons_bumerang__4733467110.png",
      "cut": "tools/cache/cut/weapons_bumerang__4733467110.png",
      "cut_size": [
@@ -7108,11 +7144,12 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "err": "sheet: no cell"
     }
    ],
-   "chosen": 4733467110,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 4733467110
   },
   "weapons_qalqan": {
@@ -7579,7 +7616,7 @@
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
-     "status": "processed",
+     "status": "invalid",
      "proc": "tools/cache/proc/skills_berkut__4733467111.png",
      "cut": "tools/cache/cut/skills_berkut__4733467111.png",
      "cut_size": [
@@ -7595,11 +7632,12 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "err": "sheet: no cell"
     }
    ],
-   "chosen": 4733467111,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 4733467111
   },
   "skills_otty_tas": {
@@ -7783,7 +7821,7 @@
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
-     "status": "processed",
+     "status": "invalid",
      "proc": "tools/cache/proc/skills_kun_tasy__4733467115.png",
      "cut": "tools/cache/cut/skills_kun_tasy__4733467115.png",
      "cut_size": [
@@ -7799,11 +7837,12 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "err": "sheet: no cell"
     }
    ],
    "chosen": 44854931101,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 44854931101
   },
   "skills_boytumar": {
@@ -8156,7 +8195,7 @@
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
-     "status": "processed",
+     "status": "invalid",
      "proc": "tools/cache/proc/skills_qobyz_saryny__4733467113.png",
      "cut": "tools/cache/cut/skills_qobyz_saryny__4733467113.png",
      "cut_size": [
@@ -8174,11 +8213,12 @@
      "score": 0.85,
      "info": {
       "parts": 1
-     }
+     },
+     "err": "sheet: no cell"
     }
    ],
-   "chosen": 4733467113,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 4733467113
   },
   "skills_shashu": {
@@ -8419,7 +8459,7 @@
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
-     "status": "processed",
+     "status": "invalid",
      "proc": "tools/cache/proc/skills_uly_tiken__4733467112.png",
      "cut": "tools/cache/cut/skills_uly_tiken__4733467112.png",
      "cut_size": [
@@ -8437,11 +8477,12 @@
      "score": 0.85,
      "info": {
       "parts": 1
-     }
+     },
+     "err": "sheet: no cell"
     }
    ],
-   "chosen": 4733467112,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 4733467112
   },
   "skills_oshaq": {
@@ -10217,7 +10258,7 @@
     }
    ],
    "chosen": 133547117,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 133547117
   },
   "bg_yurt": {
@@ -10294,15 +10335,29 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "5d1bd9fe-f27b-49e9-b365-7fc408498d82",
      "tries": 0,
-     "t_sub": 1797215093.576358
+     "t_sub": 1797215093.576358,
+     "worker": "Simebone",
+     "gen_seed": "886432038",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797215876.6108015,
+     "raw": "tools/cache/raw/bg_passage__886432038.webp",
+     "proc": "tools/cache/proc/bg_passage__886432038.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 886432037
+   "chosen": 886432038,
+   "chosen_by": "manual",
+   "exported": 886432038
   },
   "bg_aul": {
    "attempts": [
@@ -11689,10 +11744,25 @@
       "seam_final": 0.99
      },
      "score": 1.0
+    },
+    {
+     "k": 1,
+     "seed": 920573001,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "seamless tileable texture, pixel art, wall of large rough pink rock salt blocks with white salt crystal highlights and dark rose-red cracks between the blocks, strong contrast, chunky shapes, top down flat, game tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
+     "w": 1024,
+     "h": 1024,
+     "extra": {
+      "tiling": true
+     },
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
-   "chosen": 920573000,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 920573000
   },
   "back_tuz": {
@@ -11708,15 +11778,47 @@
      "extra": {
       "tiling": true
      },
-     "status": "submitted",
+     "status": "processed",
      "req": "4185a7f8-f86b-46a1-ab99-d866ff21d54b",
      "tries": 0,
-     "t_sub": 1797215192.2167525
+     "t_sub": 1797215192.2167525,
+     "worker": "Simebone",
+     "gen_seed": "413257407",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797215925.8803098,
+     "raw": "tools/cache/raw/back_tuz__413257407.webp",
+     "proc": "tools/cache/proc/back_tuz__413257407.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.17,
+      "seam_final": 0.66
+     },
+     "score": 1.0
+    },
+    {
+     "k": 1,
+     "seed": 413257408,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "seamless tileable texture, pixel art, dark dim cave wall of rough pinkish grey rock salt with faint pale crystal veins, dark, low contrast, game background tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
+     "w": 1024,
+     "h": 1024,
+     "extra": {
+      "tiling": true
+     },
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 413257407,
+   "chosen_by": "manual",
+   "exported": 413257407
   },
   "far_tuz": {
    "attempts": [
@@ -11878,9 +11980,10 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "aedac3c0-85e1-4c1a-ae4b-75ae385a9a34",
+     "tries": 0,
+     "t_sub": 1797215928.2532525
     }
    ],
    "chosen": null,
@@ -12697,7 +12800,7 @@
      "gen_seed": "47334671",
      "worker": "tazlin-larger-machine-2",
      "t_done": 1797214721.7636623,
-     "status": "processed",
+     "status": "invalid",
      "proc": "tools/cache/proc/bata_tuyaq__4733467114.png",
      "cut": "tools/cache/cut/bata_tuyaq__4733467114.png",
      "cut_size": [
@@ -12713,11 +12816,12 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "err": "sheet: no cell"
     }
    ],
-   "chosen": 4733467114,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 4733467114
   },
   "bata_ystyq_qan": {
@@ -14249,7 +14353,7 @@
       1024
      ],
      "flags": [
-      "found:13/16"
+      "found:14/16"
      ],
      "hard": false,
      "info": {
@@ -14260,13 +14364,13 @@
       "major": 16,
       "extra": 0
      },
-     "score": 0.812
+     "score": 0.875
     }
    ],
    "chosen": null,
    "chosen_by": null,
    "exported": null,
-   "reprocess": 1
+   "reprocess": 2
   },
   "sheet_icons_02": {
    "attempts": [
@@ -15275,9 +15379,9 @@
       1024
      ],
      "flags": [
-      "found:14/16"
+      "found:6/16"
      ],
-     "hard": false,
+     "hard": true,
      "info": {
       "method": "grid",
       "fg_frac": 0.1663,
@@ -15286,7 +15390,64 @@
       "groups": 14,
       "major": 14
      },
-     "score": 0.875
+     "score": 0.375
+    },
+    {
+     "k": 1,
+     "seed": 47334672,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "skipped",
+     "req": "de03c269-8d9d-42de-acbe-a5f47335948d",
+     "tries": 0,
+     "t_sub": 1797215680.2205133
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null,
+   "reprocess": 1
+  },
+  "sheet_icons_fix2": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 467342517,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long braided brown leather whip with a wooden handle, the end of the whip is burning with bright orange flames; a wooden crossbow seen from the side: a horizontal wooden stock with a short steel bow mounted across its front end and a loaded bolt. Row 2, left to right: a Y-shaped forked wooden slingshot with a red rubber band and a leather pouch; a V-shaped curved wooden boomerang with a painted red stripe. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "submitted",
+     "req": "a719b864-eeae-4446-8d16-bb733f18d687",
+     "tries": 0,
+     "t_sub": 1797215805.1022701
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "sheet_icons_fix3": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 752624675,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a golden eagle with wide spread wings and sharp talons, seen from the front; a small cluster of sharp green thorny spikes (caltrops) dripping purple poison. Row 2, left to right: a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it; a brown horse hoof with a shiny iron horseshoe nailed to its bottom. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "submitted",
+     "req": "5817ba8f-6670-42d7-8e50-6326f7fbfcbb",
+     "tries": 0,
+     "t_sub": 1797215878.7363458
     }
    ],
    "chosen": null,
@@ -15295,25 +15456,6 @@
   }
  },
  "requests": {
-  "842b4d6e-e582-4b38-8849-f4e656b4e4ec": {
-   "entry": "weapons_laqtyru_nayza",
-   "ks": [
-    3
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797214773.6952438,
-   "t_check": 1797215553.8684313,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 890,
-    "queue_position": 305,
-    "eligible_workers": 4
-   }
-  },
   "54dddf0b-3fa5-41b3-aad7-3182db3c8cfa": {
    "entry": "app_icon",
    "ks": [
@@ -15322,35 +15464,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797214842.6514277,
-   "t_check": 1797215544.9271455,
+   "t_check": 1797215997.7734666,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1097,
-    "queue_position": 364,
-    "eligible_workers": 1
-   }
-  },
-  "5d1bd9fe-f27b-49e9-b365-7fc408498d82": {
-   "entry": "bg_passage",
-   "ks": [
-    1
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797215093.576358,
-   "t_check": 1797215537.9170501,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1701,
-    "queue_position": 640,
-    "eligible_workers": 4
+    "wait_time": 96,
+    "queue_position": 29,
+    "eligible_workers": 2
    }
   },
   "0a4e1c5b-3449-495b-a487-bc5e36075a10": {
@@ -15360,35 +15483,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797215129.565066,
-   "t_check": 1797215533.9871948,
+   "t_check": 1797216001.8612983,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1781,
-    "queue_position": 698,
+    "wait_time": 597,
+    "queue_position": 311,
     "eligible_workers": 2
-   }
-  },
-  "4185a7f8-f86b-46a1-ab99-d866ff21d54b": {
-   "entry": "back_tuz",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797215192.2167525,
-   "t_check": 1797215549.8685138,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1822,
-    "queue_position": 731,
-    "eligible_workers": 3
    }
   },
   "84b17459-4e1d-47ad-a466-ae8bec8b5c5a": {
@@ -15398,16 +15502,73 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797215483.0292945,
-   "t_check": 1797215544.9271455,
+   "t_check": 1797216005.9686158,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 2499,
-    "queue_position": 1016,
+    "wait_time": 1210,
+    "queue_position": 601,
+    "eligible_workers": 4
+   }
+  },
+  "a719b864-eeae-4446-8d16-bb733f18d687": {
+   "entry": "sheet_icons_fix2",
+   "ks": [
+    0
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797215805.1022701,
+   "t_check": 1797215992.7907233,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1908,
+    "queue_position": 932,
     "eligible_workers": 3
+   }
+  },
+  "5817ba8f-6670-42d7-8e50-6326f7fbfcbb": {
+   "entry": "sheet_icons_fix3",
+   "ks": [
+    0
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797215878.7363458,
+   "t_check": 1797215982.7687058,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 2090,
+    "queue_position": 1010,
+    "eligible_workers": 3
+   }
+  },
+  "aedac3c0-85e1-4c1a-ae4b-75ae385a9a34": {
+   "entry": "back_dala",
+   "ks": [
+    0
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797215928.2532525,
+   "t_check": 1797215992.7907233,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 2202,
+    "queue_position": 1067,
+    "eligible_workers": 6
    }
   }
  },

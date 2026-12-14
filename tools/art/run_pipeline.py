@@ -122,6 +122,12 @@ class Pipeline:
                 tok = int(o.get("reprocess", 0))
                 if tok != int(ent.get("reprocess", 0)):
                     for a in ent["attempts"]:
+                        if a.get("sheet"):
+                            # предмет с листа переобрабатывается вместе со своим листом (режется заново)
+                            for sa in self.state["entries"].get(a["sheet"], {}).get("attempts", []):
+                                if f"{a['sheet']}:{sa['seed']}" == a.get("sheet_key") and sa["status"] == "processed":
+                                    sa["status"] = "downloaded"
+                            continue
                         if a["status"] == "processed" or (a["status"] == "invalid" and str(a.get("err", "")).startswith("process")):
                             a["status"] = "downloaded"
                     ent["reprocess"] = tok
@@ -499,6 +505,8 @@ class Pipeline:
         for i in self.ids:
             ent = self.state["entries"][i]
             for a in ent["attempts"]:
+                if a["status"] == "downloaded" and a.get("sheet"):
+                    continue  # такие попытки обрабатывает только их лист
                 if a["status"] == "downloaded":
                     try:
                         self.process_attempt(i, a)

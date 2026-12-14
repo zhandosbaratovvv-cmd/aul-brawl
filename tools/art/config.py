@@ -181,6 +181,19 @@ FIX_SHEETS = [
                 "skills_qobyz_saryny": "a kobyz bowed string instrument with blue musical notes swirling around it",
                 "bata_tuyaq": "a horse hoof with an iron horseshoe",
                 "skills_kun_tasy": "a bright yellow glowing crystal shining like a small sun"}),
+    # fix1 (4×4) снова перепутал половину предметов -> оставшиеся по 4 штуки (2×2, 512 px на ячейку)
+    dict(id="sheet_icons_fix2", item_kind="icon", rows=2, cols=2, w=1024, h=1024,
+         items=["weapons_buzau_qamshy", "weapons_arbalet", "weapons_sapan", "weapons_bumerang"],
+         texts={"weapons_buzau_qamshy": "a long braided brown leather whip with a wooden handle, the end of the whip is burning with bright orange flames",
+                "weapons_arbalet": "a wooden crossbow seen from the side: a horizontal wooden stock with a short steel bow mounted across its front end and a loaded bolt",
+                "weapons_sapan": "a Y-shaped forked wooden slingshot with a red rubber band and a leather pouch",
+                "weapons_bumerang": "a V-shaped curved wooden boomerang with a painted red stripe"}),
+    dict(id="sheet_icons_fix3", item_kind="icon", rows=2, cols=2, w=1024, h=1024,
+         items=["skills_berkut", "skills_uly_tiken", "skills_qobyz_saryny", "bata_tuyaq"],
+         texts={"skills_berkut": "a golden eagle with wide spread wings and sharp talons, seen from the front",
+                "skills_uly_tiken": "a small cluster of sharp green thorny spikes (caltrops) dripping purple poison",
+                "skills_qobyz_saryny": "a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it",
+                "bata_tuyaq": "a brown horse hoof with a shiny iron horseshoe nailed to its bottom"}),
 ]
 
 ENEMY_SHEET_GROUPS = {2: "tuz", 3: "diirmen", 4: "dala", 5: "shatqal", 6: "zhailau", 7: "saray"}  # биом -> имя листа
