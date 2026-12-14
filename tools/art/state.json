@@ -710,6 +710,58 @@
      "req": "c28c7d1f-9db9-46fb-898c-1d6d67c63569",
      "tries": 0,
      "t_sub": 1797206437.2403061
+    },
+    {
+     "k": 20,
+     "seed": 298741402,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art sprite of a 2D side-scrolling platformer heroine: a cute little 10-year-old Kazakh girl with child proportions, a big head and a small body about four heads tall, shown in strict side profile facing right, full body from cap to boots. She stands in a relaxed ready pose: her near arm is held slightly forward and away from her body with a small gap between arm and torso, and her legs are slightly apart so both boots are visible. She wears a small round red embroidered skullcap (taqiya) with a tuft of fluffy white feathers sticking up from its top, a red kamzol vest with golden Kazakh ornament over a long-sleeved white shirt, dark trousers and red leather boots. One long dark braid hangs down her back to her waist. No wings, no Santa hat, not an adult. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+     "negative": "adult, woman, mature female, teenager, tall, long legs, breasts, makeup, lipstick, front view, from front, facing viewer, three-quarter view, back view, multiple characters, two braids, twin braids, weapon, ground shadow, dark background, gradient background, scenery, text, letters, watermark, signature, logo, frame, border, cropped, cut off, out of frame, blurry, 3d render, photo",
+     "w": 832,
+     "h": 1216,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 21,
+     "seed": 298741403,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art sprite of a 2D side-scrolling platformer heroine: a cute little 10-year-old Kazakh girl with child proportions, a big head and a small body about four heads tall, shown in strict side profile facing right, full body from cap to boots. She stands in a relaxed ready pose: her near arm is held slightly forward and away from her body with a small gap between arm and torso, and her legs are slightly apart so both boots are visible. She wears a small round red embroidered skullcap (taqiya) with a tuft of fluffy white feathers sticking up from its top, a red kamzol vest with golden Kazakh ornament over a long-sleeved white shirt, dark trousers and red leather boots. One long dark braid hangs down her back to her waist. No wings, no Santa hat, not an adult. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+     "negative": "adult, woman, mature female, teenager, tall, long legs, breasts, makeup, lipstick, front view, from front, facing viewer, three-quarter view, back view, multiple characters, two braids, twin braids, weapon, ground shadow, dark background, gradient background, scenery, text, letters, watermark, signature, logo, frame, border, cropped, cut off, out of frame, blurry, 3d render, photo",
+     "w": 832,
+     "h": 1216,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 22,
+     "seed": 298741404,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art sprite of a 2D side-scrolling platformer heroine: a cute little 10-year-old Kazakh girl with child proportions, a big head and a small body about four heads tall, shown in strict side profile facing right, full body from cap to boots. She stands in a relaxed ready pose: her near arm is held slightly forward and away from her body with a small gap between arm and torso, and her legs are slightly apart so both boots are visible. She wears a small round red embroidered skullcap (taqiya) with a tuft of fluffy white feathers sticking up from its top, a red kamzol vest with golden Kazakh ornament over a long-sleeved white shirt, dark trousers and red leather boots. One long dark braid hangs down her back to her waist. No wings, no Santa hat, not an adult. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+     "negative": "adult, woman, mature female, teenager, tall, long legs, breasts, makeup, lipstick, front view, from front, facing viewer, three-quarter view, back view, multiple characters, two braids, twin braids, weapon, ground shadow, dark background, gradient background, scenery, text, letters, watermark, signature, logo, frame, border, cropped, cut off, out of frame, blurry, 3d render, photo",
+     "w": 832,
+     "h": 1216,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 23,
+     "seed": 298741405,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art sprite of a 2D side-scrolling platformer heroine: a cute little 10-year-old Kazakh girl with child proportions, a big head and a small body about four heads tall, shown in strict side profile facing right, full body from cap to boots. She stands in a relaxed ready pose: her near arm is held slightly forward and away from her body with a small gap between arm and torso, and her legs are slightly apart so both boots are visible. She wears a small round red embroidered skullcap (taqiya) with a tuft of fluffy white feathers sticking up from its top, a red kamzol vest with golden Kazakh ornament over a long-sleeved white shirt, dark trousers and red leather boots. One long dark braid hangs down her back to her waist. No wings, no Santa hat, not an adult. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+     "negative": "adult, woman, mature female, teenager, tall, long legs, breasts, makeup, lipstick, front view, from front, facing viewer, three-quarter view, back view, multiple characters, two braids, twin braids, weapon, ground shadow, dark background, gradient background, scenery, text, letters, watermark, signature, logo, frame, border, cropped, cut off, out of frame, blurry, 3d render, photo",
+     "w": 832,
+     "h": 1216,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
    "chosen": 298741391,
@@ -1032,9 +1084,9 @@
      "w": 832,
      "h": 1216,
      "extra": {},
-     "status": "submitted",
-     "req": "65f17eb1-9097-4539-8322-937cd0fc78d6",
-     "tries": 1,
+     "status": "skipped",
+     "req": null,
+     "tries": 2,
      "t_sub": 1797205870.1712503
     },
     {
@@ -1556,9 +1608,9 @@
      "score": 1.0
     }
    ],
-   "chosen": 609724424,
-   "chosen_by": "auto",
-   "exported": 609724424
+   "chosen": 609724425,
+   "chosen_by": "manual",
+   "exported": 609724425
   },
   "qarpyq": {
    "attempts": [
@@ -1630,7 +1682,7 @@
      "cut": "tools/cache/cut/muzbalyq__41926194.png",
      "cut_size": [
       512,
-      410
+      416
      ],
      "proc": "tools/cache/proc/muzbalyq__41926194.png",
      "size": [
@@ -1643,7 +1695,7 @@
       "rembg": "isnet-general-use",
       "border_uniform": 1.0,
       "method": "rembg+key",
-      "fg_frac": 0.2852,
+      "fg_frac": 0.2995,
       "ncomp": 1,
       "second": 0.0
      },
@@ -1652,7 +1704,8 @@
    ],
    "chosen": 41926194,
    "chosen_by": "auto",
-   "exported": 41926194
+   "exported": 41926194,
+   "reprocess": 1
   },
   "sumelek": {
    "attempts": [
@@ -1695,10 +1748,36 @@
       "second": 0.0
      },
      "score": 1.0
+    },
+    {
+     "k": 1,
+     "seed": 897460226,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game sprite, 16-bit style, side view, facing right, flying icicle spirit: a sharp blue icicle-shaped ghost floating in the air with an angry face and two small frosty wings, no legs, no arms, made of ice, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 2,
+     "seed": 897460227,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game sprite, 16-bit style, side view, facing right, flying icicle spirit: a sharp blue icicle-shaped ghost floating in the air with an angry face and two small frosty wings, no legs, no arms, made of ice, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
-   "chosen": 897460225,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 897460225
   },
   "ayazshy": {
@@ -1723,7 +1802,7 @@
      "raw": "tools/cache/raw/ayazshy__773465117.webp",
      "cut": "tools/cache/cut/ayazshy__773465117.png",
      "cut_size": [
-      460,
+      459,
       512
      ],
      "proc": "tools/cache/proc/ayazshy__773465117.png",
@@ -1737,7 +1816,7 @@
       "rembg": "isnet-general-use",
       "border_uniform": 1.0,
       "method": "rembg+key",
-      "fg_frac": 0.2732,
+      "fg_frac": 0.2741,
       "ncomp": 1,
       "second": 0.0
      },
@@ -1746,7 +1825,8 @@
    ],
    "chosen": 773465117,
    "chosen_by": "auto",
-   "exported": 773465117
+   "exported": 773465117,
+   "reprocess": 1
   },
   "domalaq": {
    "attempts": [
@@ -1789,10 +1869,36 @@
       "second": 0.0
      },
      "score": 1.0
+    },
+    {
+     "k": 1,
+     "seed": 589693078,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game sprite, 16-bit style, side view, rolling snowball monster: a big round ball of packed white snow with an angry face, small rocks and ice shards stuck in it, no arms, no legs, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 2,
+     "seed": 589693079,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game sprite, 16-bit style, side view, rolling snowball monster: a big round ball of packed white snow with an angry face, small rocks and ice shards stuck in it, no arms, no legs, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
-   "chosen": 589693077,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 589693077
   },
   "bulaq_ruhy": {
@@ -1853,15 +1959,42 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "2e78f394-ed99-474b-9ec0-b3ffe49a2a0e",
      "tries": 0,
-     "t_sub": 1797206219.5981963
+     "t_sub": 1797206219.5981963,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "947566864",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797206631.3356433,
+     "raw": "tools/cache/raw/muz_tasbaqa__947566864.webp",
+     "cut": "tools/cache/cut/muz_tasbaqa__947566864.png",
+     "cut_size": [
+      491,
+      512
+     ],
+     "proc": "tools/cache/proc/muz_tasbaqa__947566864.png",
+     "size": [
+      31,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.3546,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 947566864,
+   "chosen_by": "auto",
+   "exported": 947566864,
+   "reprocess": 1
   },
   "aqqala": {
    "attempts": [
@@ -1955,9 +2088,10 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "cd0097c8-7046-4bf6-819c-13f9b393dd14",
+     "tries": 0,
+     "t_sub": 1797206633.3848755
     }
    ],
    "chosen": null,
@@ -1975,9 +2109,10 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "c0b4a222-89bc-40fe-8071-71b32e87f629",
+     "tries": 0,
+     "t_sub": 1797206635.4875824
     }
    ],
    "chosen": null,
@@ -2014,8 +2149,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, wooden chest with kazakh ornament and iron bands, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2034,8 +2169,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, wooden chest wrapped in purple glowing chains with a skull, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2054,8 +2189,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, colorful merchant cart stall with goods and small canopy, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2074,8 +2209,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, blacksmith anvil with glowing forge fire, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2094,8 +2229,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, magic arch gate made of ice and wood with glowing light inside, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2114,8 +2249,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, golden door with sunrise ornament, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2134,8 +2269,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, door covered in thick ice, closed, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2154,8 +2289,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, small stone pedestal altar with ornament, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2174,8 +2309,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, ancient turkic stone balbal statue with carved face, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2194,8 +2329,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, large flat rock with ancient petroglyph carvings of deer and hunters, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2214,8 +2349,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, white kazakh yurt with red ornament door, snow on top, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2234,8 +2369,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, big black cauldron kazan on fire, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2254,8 +2389,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, kazakh swing altybakan wooden frame with ribbons, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2274,8 +2409,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, wall torch with warm flame, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2294,8 +2429,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, hanging oil lantern, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2314,8 +2449,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, cluster of blue ice crystals, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2334,8 +2469,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, small frozen tree covered in ice, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2354,8 +2489,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, old wooden windmill, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2374,8 +2509,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, frosty haystack, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2394,8 +2529,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, white marble pillar with clouds, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2414,8 +2549,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, purple ice palace pillar, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2434,8 +2569,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, glowing magic circle made of yurt crown shanyraq lying on ground, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2454,8 +2589,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, green spring vine with small leaves, vertical, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2474,8 +2609,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, row of sharp icicle spikes pointing up, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2494,8 +2629,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, kazakh villager frozen inside block of ice, sleeping, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2514,8 +2649,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, wooden ladder vertical, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2534,8 +2669,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, cracked stone block with cracks, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2554,8 +2689,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game prop sprite, ghostly blue spirit wolf running, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -2574,10 +2709,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, old curved kazakh sabre with simple wooden hilt, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2594,10 +2729,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, curved steel kazakh sabre with golden ornamented hilt, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2614,10 +2749,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, straight double edged sword with ornate crossguard, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2634,10 +2769,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long spear with steel tip and red horsehair tassel, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2654,10 +2789,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, thin light lance with blue ribbon, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2674,10 +2809,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, crescent moon battle axe with long handle, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2694,10 +2829,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden war club with iron studs, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2714,10 +2849,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, heavy blacksmith hammer, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2734,10 +2869,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long farming scythe with curved blade, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2754,10 +2889,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long wooden shepherd fighting staff, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2774,10 +2909,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, three pronged pitchfork, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2794,10 +2929,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, braided leather kazakh whip with wooden handle, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2814,10 +2949,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, whip with glowing orange fiery tip, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2834,10 +2969,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, small kazakh knife with bone handle, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2854,10 +2989,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, pair of twin curved daggers crossed, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2874,10 +3009,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, ornate dagger with green poison on blade, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2894,10 +3029,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, big wooden ladle with carved handle, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2914,10 +3049,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, large wooden pestle, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2934,10 +3069,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden mallet, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2954,10 +3089,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, farming hoe tool with wide iron blade, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2974,10 +3109,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden eagle claw gauntlet glove, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -2994,10 +3129,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long wooden pole with rope lasso loop, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3014,10 +3149,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden battle axe with turquoise gems, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3034,10 +3169,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, legendary hero sword with blue gem and golden ornament, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3054,10 +3189,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, recurve wooden bow, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3074,10 +3209,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long elegant hunting bow with feathers, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3094,10 +3229,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, bow with three arrows nocked, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3114,10 +3249,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, small short bow, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3134,10 +3269,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden crossbow, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3154,10 +3289,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden slingshot with leather strap, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3174,10 +3309,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, short throwing javelin, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3194,10 +3329,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, kazakh dombra two string instrument with long neck, ornamented, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3214,10 +3349,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, kazakh kobyz bowed instrument with bow, carved wood, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3234,10 +3369,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long wooden end blown flute, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3254,10 +3389,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, metal jaw harp instrument, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3274,10 +3409,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, small kazakh war drum with leather, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3294,10 +3429,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, old brass oil lamp with flame, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3314,10 +3449,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wise old man's wooden staff with jingling rings on top, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3334,10 +3469,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, curved wooden throwing stick, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3354,10 +3489,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, round leather shield with ornament, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3374,10 +3509,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, heavy round iron shield, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3394,10 +3529,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, black iron cauldron lid with handle used as shield, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3414,10 +3549,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, shield decorated with ram horn ornament, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3434,10 +3569,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden sun shaped shield, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3454,10 +3589,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, three kazakh asyk knucklebones, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3474,10 +3609,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, iron hunting trap with teeth, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3494,10 +3629,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden eagle with spread wings, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3514,10 +3649,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, glowing red hot stone with flames, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3534,10 +3669,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, red chili pepper pouch, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3554,10 +3689,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, bright yellow sun stone crystal, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3574,10 +3709,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, triangular kazakh amulet tumar with ornament, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3594,10 +3729,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, coiled rope lasso, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3614,10 +3749,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, black cauldron kazan with steam, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3634,10 +3769,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, big kazakh shepherd dog tobet, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3654,10 +3789,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, ram with big curled horns charging, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3674,10 +3809,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, musical notes swirling around kobyz, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3694,10 +3829,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, handful of candies and sweets scattered, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3714,10 +3849,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, swirling gust of wind, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3734,10 +3869,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden tree of life with roots, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3754,10 +3889,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, green poison thorns caltrops, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3774,10 +3909,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, small stone hearth with fire, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3794,10 +3929,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, rain of glowing arrows from sky, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3814,10 +3949,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, sun ray beam warm light, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3834,10 +3969,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, diving falcon, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3854,10 +3989,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, pot of golden honey dripping, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3874,10 +4009,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of magic blooming spring flower with green vine sprout, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3894,10 +4029,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of golden winged horse hoof, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3914,10 +4049,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of snow leopard claw, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3934,10 +4069,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of glowing golden phoenix feather, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3954,10 +4089,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of kazakh yurt crown shanyraq wooden circle glowing, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3974,10 +4109,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, magic rune stone glowing with symbol of bright north star with compass, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -3994,10 +4129,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, bowl of clear spring water, glowing magical ingredient, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4014,10 +4149,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, pile of white salt crystals, glowing magical ingredient, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4034,10 +4169,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, small sack of flour, glowing magical ingredient, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4054,10 +4189,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, handful of golden wheat grains, glowing magical ingredient, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4074,10 +4209,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, piece of dried meat, glowing magical ingredient, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4094,10 +4229,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden bowl of milk, glowing magical ingredient, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4114,10 +4249,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden butter in small dish, glowing magical ingredient, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4134,10 +4269,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden fried dough balls baursak, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4154,10 +4289,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, white dried cheese balls kurt, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4174,10 +4309,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, kazakh horse meat sausage kazy slices, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4194,10 +4329,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, smoked sausage, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4214,10 +4349,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, bowl of noodle soup, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4234,10 +4369,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, shiny gold coin with ornament, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4254,10 +4389,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, glowing white blue light orb spirit, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4274,10 +4409,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, rolled parchment blueprint scroll with kazakh ornament, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4294,10 +4429,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, kazakh porcelain teapot with blue pattern, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4314,10 +4449,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, triangular amulet tumar with ornament, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4334,10 +4469,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, ornate golden key, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4354,10 +4489,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, mysterious cloth sack tied with rope, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4374,10 +4509,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, kazakh koshkar muiz ram horn ornament symbol, gold, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -4568,8 +4703,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: giant pale salt worm creature with crystal teeth, emerging, white and pink, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4588,8 +4723,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: frozen undead miner covered in frost holding a pickaxe, icy blue skin, miner helmet, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4608,8 +4743,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: crab made of pink salt crystals with one huge claw like a shield, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4628,8 +4763,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: frost cave bat with icy wings, white and blue, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4648,8 +4783,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: living salt crystal cluster with a single glowing eye in the middle, pink white crystals, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4668,8 +4803,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: haunted mine cart full of salt rocks with angry icy face and spikes, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4688,8 +4823,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: small fat salt toad creature with crystal warts that spits salt balls, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4708,8 +4843,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: creepy straw scarecrow covered in frost with sickle hands, old felt hat, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4728,8 +4863,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: floating ghost made of white flour dust with hollow dark eyes, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4748,8 +4883,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: black crow with frosty icy feathers and glowing blue eyes, flying, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4768,8 +4903,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: tall shadowy hag spirit with long white hair holding an ice spear, dark robe, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4788,8 +4923,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: living round millstone with carved angry face rolling, frost on edges, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4808,8 +4943,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: small frost mouse with blue glowing eyes, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4828,8 +4963,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: old oil lantern imp with legs and blue cold flame inside, about to explode, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4848,8 +4983,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: small snow whirlwind spirit with glowing eyes, swirling snow tornado, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4868,8 +5003,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ancient turkic stone balbal statue come to life, carved face, holding a cup, frost covered, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4888,8 +5023,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: white arctic fox with icy blue eyes, pouncing, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4908,8 +5043,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: undead frozen steppe archer in fur hat and old armor, blue icy skin, bow, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4928,8 +5063,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ghost of an ancient warrior chief from a burial mound, translucent, golden helmet, floating, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4948,8 +5083,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: creature of sharp ice spikes bursting from the ground with one eye, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4968,8 +5103,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ghostly ice horse rider warrior charging with a lance, made of ice and snow, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -4988,8 +5123,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: white frost wolf with icy fur and glowing blue eyes, snarling, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5008,8 +5143,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: huge ice bear with crystal spikes on its back standing up, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5028,8 +5163,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: mountain ibex goat with huge curved icy horns, frost fur, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5048,8 +5183,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: big dark raven with ice crystal beak flying, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5068,8 +5203,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: stocky rock and ice troll throwing boulders, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5088,8 +5223,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: bewitched old shepherd with frozen beard, sheepskin coat and crook staff, glowing blue eyes, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5108,8 +5243,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ice serpent snake rising up, crystal scales, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5128,8 +5263,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: tiny fluffy cloud lamb with angry face, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5148,8 +5283,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: cloud warrior with lightning spear, white armor, storm cloud cape, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5168,8 +5303,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: white mist phantom with long arms and blank glowing eyes, floating, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5188,8 +5323,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: elegant ice bird with crystal tail feathers flying, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5208,8 +5343,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: crackling ball lightning spirit with small face, electric blue, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5228,8 +5363,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: huge cloud giant with storm cloud body and big fists, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5248,8 +5383,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: small wind fairy with swirling air wings, pale blue, mischievous, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5268,8 +5403,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ice palace guard knight made of blue ice with tower shield and halberd, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5288,8 +5423,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: demon made of shattered mirror ice shards with purple eyes, floating, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5308,8 +5443,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: evil ice fairy with sharp crystal wings, purple and blue, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5328,8 +5463,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: creepy rag doll of a witch with button eyes and purple cloth, stitched, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5348,8 +5483,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: ice swordsman warrior with crystal curved sword, armor of ice, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5368,8 +5503,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: small ice tower turret with purple crystal eye on top, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -5388,8 +5523,8 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: witch hound dog made of dark ice with purple glowing eyes and spiky back, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -6143,10 +6278,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, glowing red heart with gold ornament, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6163,10 +6298,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, clenched fist with red aura, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6183,10 +6318,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, cracked red skull mask, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6203,10 +6338,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, bowl of soup with steam, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6223,10 +6358,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, pile of gold coins, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6243,10 +6378,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, hourglass with snow, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6263,10 +6398,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, calm white feather on shield, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6283,10 +6418,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, running boot with wind, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6303,10 +6438,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, horse hoof, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6323,10 +6458,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, flame drop, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6343,10 +6478,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, warm hands holding bread, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6363,10 +6498,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, arrow hitting target, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6383,10 +6518,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, crossed swords, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6403,10 +6538,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, glowing owl eye, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6423,10 +6558,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden shield with eye, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6443,10 +6578,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, owl feather rising with light, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6463,10 +6598,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, owl face, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6483,10 +6618,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, spinning wheel arrows, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6503,10 +6638,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, blue protective bubble, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6523,10 +6658,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, green poison flask with skull, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6543,10 +6678,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, lightning heart, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6563,10 +6698,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, eagle wing, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6583,10 +6718,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, teapot with steam and heart, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6603,10 +6738,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, tablecloth with food, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6623,10 +6758,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, sheaf of golden wheat, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6643,10 +6778,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, heart made of ice, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -6663,10 +6798,10 @@
      "model": "AlbedoBase XL (SDXL)",
      "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, golden victory pedestal with star, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-     "w": 1024,
-     "h": 1024,
+     "w": 768,
+     "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
@@ -7169,47 +7304,231 @@
    "chosen": null,
    "chosen_by": null,
    "exported": null
+  },
+  "sheet_icons_01": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 718710064,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: old curved kazakh sabre with simple wooden hilt; curved steel kazakh sabre with golden ornamented hilt; straight double edged sword with ornate crossguard; long spear with steel tip and red horsehair tassel. Row 2, left to right: thin light lance with blue ribbon; crescent moon battle axe with long handle; wooden war club with iron studs; heavy blacksmith hammer. Row 3, left to right: long farming scythe with curved blade; long wooden shepherd fighting staff; three pronged pitchfork; braided leather kazakh whip with wooden handle. Row 4, left to right: whip with glowing orange fiery tip; small kazakh knife with bone handle; pair of twin curved daggers crossed; ornate dagger with green poison on blade. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "sheet_icons_02": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 870315146,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: big wooden ladle with carved handle; large wooden pestle; wooden mallet; farming hoe tool with wide iron blade. Row 2, left to right: golden eagle claw gauntlet glove; long wooden pole with rope lasso loop; golden battle axe with turquoise gems; legendary hero sword with blue gem and golden ornament. Row 3, left to right: recurve wooden bow; long elegant hunting bow with feathers; bow with three arrows nocked; small short bow. Row 4, left to right: wooden crossbow; wooden slingshot with leather strap; short throwing javelin; kazakh dombra two string instrument with long neck, ornamented. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "sheet_icons_03": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 81314844,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: kazakh kobyz bowed instrument with bow, carved wood; long wooden end blown flute; metal jaw harp instrument; small kazakh war drum with leather. Row 2, left to right: old brass oil lamp with flame; wise old man's wooden staff with jingling rings on top; curved wooden throwing stick; round leather shield with ornament. Row 3, left to right: heavy round iron shield; black iron cauldron lid with handle used as shield; shield decorated with ram horn ornament; golden sun shaped shield. Row 4, left to right: three kazakh asyk knucklebones; iron hunting trap with teeth; golden eagle with spread wings; glowing red hot stone with flames. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "sheet_icons_04": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 448549311,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: red chili pepper pouch; bright yellow sun stone crystal; triangular kazakh amulet tumar with ornament; coiled rope lasso. Row 2, left to right: black cauldron kazan with steam; big kazakh shepherd dog tobet; ram with big curled horns charging; musical notes swirling around kobyz. Row 3, left to right: handful of candies and sweets scattered; swirling gust of wind; golden tree of life with roots; green poison thorns caltrops. Row 4, left to right: small stone hearth with fire; rain of glowing arrows from sky; sun ray beam warm light; diving falcon. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "sheet_icons_05": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 767254825,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: pot of golden honey dripping; glowing red heart with gold ornament; clenched fist with red aura; cracked red skull mask. Row 2, left to right: bowl of soup with steam; pile of gold coins; hourglass with snow; calm white feather on shield. Row 3, left to right: running boot with wind; horse hoof; flame drop; warm hands holding bread. Row 4, left to right: arrow hitting target; crossed swords; glowing owl eye; wooden shield with eye. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "sheet_icons_06": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 884093075,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: owl feather rising with light; owl face; spinning wheel arrows; blue protective bubble. Row 2, left to right: green poison flask with skull; lightning heart; eagle wing; teapot with steam and heart. Row 3, left to right: tablecloth with food; sheaf of golden wheat; heart made of ice; golden victory pedestal with star. Row 4, left to right: golden fried dough balls baursak; white dried cheese balls kurt; kazakh horse meat sausage kazy slices; smoked sausage. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "sheet_icons_07": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 62193669,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: bowl of noodle soup; bowl of clear spring water, glowing magical ingredient; pile of white salt crystals, glowing magical ingredient; small sack of flour, glowing magical ingredient. Row 2, left to right: handful of golden wheat grains, glowing magical ingredient; piece of dried meat, glowing magical ingredient; wooden bowl of milk, glowing magical ingredient; golden butter in small dish, glowing magical ingredient. Row 3, left to right: magic rune stone glowing with symbol of magic blooming spring flower with green vine sprout; magic rune stone glowing with symbol of golden winged horse hoof; magic rune stone glowing with symbol of snow leopard claw; magic rune stone glowing with symbol of glowing golden phoenix feather. Row 4, left to right: magic rune stone glowing with symbol of kazakh yurt crown shanyraq wooden circle glowing; magic rune stone glowing with symbol of bright north star with compass; shiny gold coin with ornament; glowing white blue light orb spirit. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "sheet_icons_08": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 319430036,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 6 different pixel art game item icons arranged in a 3x2 grid (2 rows of 3) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: rolled parchment blueprint scroll with kazakh ornament; kazakh porcelain teapot with blue pattern; triangular amulet tumar with ornament. Row 2, left to right: ornate golden key; mysterious cloth sack tied with rope; kazakh koshkar muiz ram horn ornament symbol, gold. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 704,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "sheet_proj_01": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 487792285,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 7 different pixel art game projectiles arranged in a grid of 4 rows and 2 columns on a plain white background. Each projectile is shown from the side, lying horizontally and pointing to the right, a single separate object centered in its own cell with plenty of empty white space around it; nothing touches or overlaps. Row 1, left to right: wooden arrow with feather fletching; short crossbow bolt with metal tip. Row 2, left to right: small round grey sling stone; arrow made of blue ice crystal. Row 3, left to right: round white snowball; sharp blue icicle with its point to the right. Row 4, left to right: glowing light blue musical note with a small sound wave; the rest of this row is empty white space. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "proj_arrow": {
+   "attempts": [],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "proj_bolt": {
+   "attempts": [],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "proj_stone": {
+   "attempts": [],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "proj_ice_arrow": {
+   "attempts": [],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "proj_snowball": {
+   "attempts": [],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "proj_icicle": {
+   "attempts": [],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "proj_note": {
+   "attempts": [],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
   }
  },
  "requests": {
-  "65f17eb1-9097-4539-8322-937cd0fc78d6": {
-   "entry": "aldar",
-   "ks": [
-    3
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797205870.1712503,
-   "t_check": 1797206516.6846454,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 501,
-    "queue_position": 113,
-    "eligible_workers": 4
-   }
-  },
-  "2e78f394-ed99-474b-9ec0-b3ffe49a2a0e": {
-   "entry": "muz_tasbaqa",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797206219.5981963,
-   "t_check": 1797206500.7947428,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 907,
-    "queue_position": 270,
-    "eligible_workers": 5
-   }
-  },
   "c28c7d1f-9db9-46fb-898c-1d6d67c63569": {
    "entry": "hero",
    "ks": [
@@ -7220,16 +7539,16 @@
    ],
    "model": "Flux.1-Schnell fp8 (Compact)",
    "t_sub": 1797206437.2403061,
-   "t_check": 1797206500.7947428,
+   "t_check": 1797206883.3221676,
    "impossible": 0,
    "last": {
     "waiting": 4,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1438,
-    "queue_position": 434,
-    "eligible_workers": 4
+    "wait_time": 732,
+    "queue_position": 233,
+    "eligible_workers": 2
    }
   },
   "cceca586-aca3-45a1-bddc-cddcdc05b56d": {
@@ -7240,16 +7559,16 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797206449.00852,
-   "t_check": 1797206511.8785024,
+   "t_check": 1797206893.4100192,
    "impossible": 0,
    "last": {
-    "waiting": 2,
-    "processing": 0,
-    "finished": 0,
+    "waiting": 0,
+    "processing": 1,
+    "finished": 1,
     "done": false,
-    "wait_time": 1435,
-    "queue_position": 433,
-    "eligible_workers": 5
+    "wait_time": 13,
+    "queue_position": 0,
+    "eligible_workers": 4
    }
   },
   "c07e1176-84cc-4785-a745-a906bbbf361e": {
@@ -7259,15 +7578,15 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797206451.1486316,
-   "t_check": 1797206511.8785024,
+   "t_check": 1797206893.4100192,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1478,
-    "queue_position": 434,
+    "wait_time": 741,
+    "queue_position": 232,
     "eligible_workers": 5
    }
   },
@@ -7278,16 +7597,54 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797206465.5308487,
-   "t_check": 1797206529.6109455,
+   "t_check": 1797206908.1598,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1515,
-    "queue_position": 434,
-    "eligible_workers": 4
+    "wait_time": 770,
+    "queue_position": 237,
+    "eligible_workers": 3
+   }
+  },
+  "cd0097c8-7046-4bf6-819c-13f9b393dd14": {
+   "entry": "far_bulaq",
+   "ks": [
+    0
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797206633.3848755,
+   "t_check": 1797206904.1113498,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 946,
+    "queue_position": 284,
+    "eligible_workers": 3
+   }
+  },
+  "c0b4a222-89bc-40fe-8071-71b32e87f629": {
+   "entry": "mid_bulaq",
+   "ks": [
+    0
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797206635.4875824,
+   "t_check": 1797206908.1598,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 945,
+    "queue_position": 287,
+    "eligible_workers": 3
    }
   }
  },

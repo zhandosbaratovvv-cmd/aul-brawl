@@ -27,6 +27,8 @@ def check(e):
         errs.append(f"height {h}!={e['target_h']}")
     if k in ("icon", "portrait", "tex") and (w, h) != (e["target"], e["target"]):
         errs.append(f"size {w}x{h}!={e['target']}")
+    if k == "proj" and (w > e["box_w"] or h > e["box_h"]):
+        errs.append(f"size {w}x{h} > box {e['box_w']}x{e['box_h']}")
     if k in ("bg", "bg_mid", "scene") and (w, h) != (e["w"], e["h"]):
         errs.append(f"size {w}x{h}!={e['w']}x{e['h']}")
     if k == "appicon":

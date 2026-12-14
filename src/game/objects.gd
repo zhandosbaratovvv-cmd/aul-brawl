@@ -457,18 +457,23 @@ func step(dt: float) -> void:
 			_next_wave()
 	if kind == "tandoor" and not data["open"]:
 		pass
-	if phys or kind == "nur":
-		_pickup_physics(dt)
+	var magnetized := false
 	if kind in PICKUPS:
 		var d := p.center().distance_to(global_position)
-		var magnet: bool = (kind == "coin" or kind == "nur") and t > 0.45
-		if magnet and d < 70.0:
+		var mrange := 70.0 if kind == "coin" else (110.0 if kind == "nur" else 0.0)
+		if t > 0.45 and (d < mrange or data.get("magnet", false)):
+			# притяжение к героине: летит к ней, игнорируя гравитацию
+			data["magnet"] = true
+			magnetized = true
 			var dir := (p.center() - global_position).normalized()
-			vel = vel.lerp(dir * 320.0, 0.25)
+			vel = vel.lerp(dir * 340.0, 0.25)
 			phys = false
 			position += vel * dt
 		if d < 14.0 and t > 0.25:
 			_collect(p)
+			return
+	if not magnetized and (phys or kind == "nur"):
+		_pickup_physics(dt)
 
 func _pickup_physics(dt: float) -> void:
 	if kind == "nur":

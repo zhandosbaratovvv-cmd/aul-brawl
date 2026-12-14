@@ -203,10 +203,10 @@ func _collide() -> void:
 	else:
 		var p := level.player
 		if not p.dead and not hit.has(p) and _overlaps(p.rect().grow(-1)):
-			var shield_before := p.state == Player.S_SHIELD
 			var applied := p.take_damage(dmg, self)
 			if team == 0: return   # отражено щитом
-			if applied or p.is_invuln() == false:
+			# попал или заблокирован щитом — снаряд гаснет; сквозь перекат (неуязвимость) пролетает
+			if applied or not p.is_invuln():
 				hit[p] = true
 				if kind in ["ground_spike", "boulder"]: return
 				_impact()

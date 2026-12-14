@@ -235,6 +235,13 @@ func _build_placeholder() -> void:
 	hand_node.position = Vector2(0, 5)
 	parts["fore_f"].add_child(hand_node)
 
+## Костюм: шейдер перекраски красных тканей на всех частях (кроме оружия).
+func set_costume(id: String) -> void:
+	costume_mat = Costumes.material(id)
+	for k in sprites:
+		var s = sprites[k]
+		if s is CanvasItem: (s as CanvasItem).material = costume_mat
+
 # ------------------------------------------------------------------ анимации
 func play(name: String, speed := 1.0, restart := false) -> void:
 	if name == _anim_name and not restart:

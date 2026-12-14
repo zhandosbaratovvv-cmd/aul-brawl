@@ -74,7 +74,22 @@ class Pipeline:
         self.manifest = json.load(open(MANIFEST))
         self.man = {e["id"]: e for e in self.manifest}
         self.order = C.priority_groups(self.manifest)
-        self.ids = sorted(self.man, key=lambda i: self.order[i][1])
+        base_ids = sorted(self.man, key=lambda i: self.order[i][1])
+        # листы (несколько предметов на одной картинке) — псевдозаписи перед первым своим предметом
+        self.sheets = {sh["id"]: sh for sh in C.build_sheets(self.manifest, self.order)}
+        self.sheet_of = {}
+        first = {}
+        for sid, sh in self.sheets.items():
+            self.man[sid] = dict(sh, out=None, prompt="", negative=C.SHEET_NEG)
+            self.order[sid] = self.order[sh["items"][0]]
+            first[sh["items"][0]] = sid
+            for it in sh["items"]:
+                self.sheet_of[it] = sid
+        self.ids = []
+        for i in base_ids:
+            if i in first:
+                self.ids.append(first[i])
+            self.ids.append(i)
         self.state = load_json(STATE, {"version": 1, "entries": {}, "requests": {}, "meta": {}})
         self.state.setdefault("meta", {})
         for i in self.ids:
@@ -138,6 +153,12 @@ class Pipeline:
         e = self.man[i]
         o = self.ov(i)
         kind = e["kind"]
+        if kind == "sheet":
+            more = int(o.get("more", 0))
+            w, h = o.get("size") or (e["w"], e["h"])
+            return dict(model=o.get("model") or C.SHEET_MODEL, prompt=o.get("prompt_raw") or C.sheet_prompt(e, self.man),
+                        negative=o.get("negative_raw") or C.SHEET_NEG, w=w, h=h, extra=dict(o.get("params", {})),
+                        variants=1, target=1 + more, cap=3 + more)
         model = o.get("model") or C.KIND_MODEL.get(kind, C.DEFAULT_MODEL)
         base = dict(e)
         if o.get("prompt"):
@@ -186,8 +207,22 @@ class Pipeline:
         """Создаёт новые попытки там, где их не хватает."""
         for i in self.ids:
             ent = self.state["entries"][i]
-            cf = self.conf(i)
             at = ent["attempts"]
+            # принятое вручную — больше ничего не генерируем
+            if self.ov(i).get("accept") and ent.get("chosen") is not None:
+                for a in at:
+                    if a["status"] == "new":
+                        a["status"] = "skipped"
+                        self.dirty = True
+                continue
+            # предмет листа ждёт свой лист
+            if i in self.sheet_of and self.sheet_pending(self.sheet_of[i]):
+                for a in at:
+                    if a["status"] == "new":
+                        a["status"] = "skipped"
+                        self.dirty = True
+                continue
+            cf = self.conf(i)
             live = [a for a in at if self.is_live(a)]
             done = [a for a in at if self.is_done(a)]
             tech = [a for a in at if a["status"] in ("invalid", "failed")]
@@ -206,6 +241,16 @@ class Pipeline:
                 at.append(dict(k=k, seed=seed, model=cf["model"], prompt=cf["prompt"], negative=cf["negative"],
                                w=cf["w"], h=cf["h"], extra=cf["extra"], status="new", req=None, tries=0))
                 self.dirty = True
+
+    def sheet_pending(self, sid):
+        """Лист ещё в работе (или ещё не пробовался)."""
+        at = self.state["entries"][sid]["attempts"]
+        if any(self.is_live(a) for a in at):
+            return True
+        if not any(self.is_done(a) for a in at):
+            tech = [a for a in at if a["status"] in ("invalid", "failed")]
+            return len(tech) < C.MAX_TECH_FAILS
+        return False
 
     # ------------------------------------------------------------ Horde
     def inflight(self):
@@ -471,7 +516,18 @@ class Pipeline:
             return
         base = f"{i}__{a['seed']}"
         flags, info, hard = [], {}, False
-        if kind in SPRITE_KINDS:
+        if kind == "sheet":
+            return self.process_sheet(i, a, img)
+        if kind == "proj":
+            rgba, info = P.remove_bg(img, model="isnet-general-use")
+            cut = P.crop_alpha(rgba)
+            out = P.sprite_fit(cut, int(e["box_w"]), int(e["box_h"]))
+            src = P.src_image(cut)
+            cp = f"{CUT}/{base}.png"
+            src.save(cp)
+            a["cut"] = rel(cp)
+            a["cut_size"] = list(src.size)
+        elif kind in SPRITE_KINDS:
             model = "isnet-general-use"
             ovm = self.ov(i).get("rembg")
             if ovm:
@@ -550,8 +606,61 @@ class Pipeline:
         a["status"] = "processed"
         log(f"processed {i} seed={a['seed']} size={out.size} flags={flags}")
 
+    def process_sheet(self, sid, a, img):
+        P = self.P()
+        sh = self.man[sid]
+        items = sh["items"]
+        cuts, info = P.slice_sheet(img, sh["rows"], sh["cols"], len(items))
+        prev = img.copy()
+        prev.thumbnail((768, 768))
+        pp = f"{PROC}/{sid}__{a['seed']}.png"
+        prev.save(pp)
+        a["proc"] = rel(pp)
+        a["size"] = list(img.size)
+        key = f"{sid}:{a['seed']}"
+        for idx, (cut, cinfo) in cuts.items():
+            it = items[idx]
+            ie = self.man[it]
+            ient = self.state["entries"][it]
+            ia = next((x for x in ient["attempts"] if x.get("sheet_key") == key), None)
+            if ia is None:
+                ia = dict(k=len(ient["attempts"]), seed=a["seed"] * 100 + idx, model=a["model"], prompt=a["prompt"],
+                          negative=a["negative"], w=a["w"], h=a["h"], extra=a.get("extra", {}), req=None, tries=0,
+                          sheet=sid, sheet_key=key, cell=idx, raw=a["raw"], gen_seed=a.get("gen_seed"), worker=a.get("worker"),
+                          t_done=a.get("t_done"))
+                ient["attempts"].append(ia)
+            if self.ov(it).get("flip"):
+                from PIL import Image
+                cut = cut.transpose(Image.FLIP_LEFT_RIGHT)
+            fl = []
+            if cinfo.get("oversize"):
+                fl.append("oversize")
+            if ie["kind"] == "proj":
+                out = P.sprite_fit(cut, int(ie["box_w"]), int(ie["box_h"]))
+            else:
+                out = P.sprite_from_cutout(cut, box=int(ie["target"]), margin=1)
+            if not P.palette_ok(out):
+                raise ValueError(f"palette check failed for {it}")
+            base = f"{it}__{ia['seed']}"
+            op, cp = f"{PROC}/{base}.png", f"{CUT}/{base}.png"
+            out.save(op)
+            src = P.src_image(cut)
+            src.save(cp)
+            ia.update(status="processed", proc=rel(op), cut=rel(cp), cut_size=list(src.size), size=list(out.size),
+                      flags=fl, hard=False, score=round(1.0 - 0.15 * len(fl), 3), info={"parts": cinfo.get("parts")})
+            self.choose(it)
+        found = info.get("found", 0)
+        a["flags"] = [f"found:{found}/{len(items)}"] + ([f"extra:{info['extra']}"] if info.get("extra") else [])
+        a["hard"] = found < len(items) / 2
+        a["info"] = {k: v for k, v in info.items() if k in ("method", "found", "groups", "extra", "fg_frac")}
+        a["score"] = round(found / len(items), 3)
+        a["status"] = "processed"
+        log(f"processed sheet {sid} seed={a['seed']} found={found}/{len(items)} method={info.get('method')} groups={info.get('groups')}")
+
     # ------------------------------------------------------------ выбор и экспорт
     def choose(self, i):
+        if self.man[i]["kind"] == "sheet":
+            return
         ent = self.state["entries"][i]
         cands = self.candidates(i)
         if not cands:
@@ -617,7 +726,7 @@ class Pipeline:
             o = self.ov(i)
             ch = next((a for a in at if a["seed"] == ent.get("chosen")), None)
             src = ch or (at[-1] if at else None)
-            rec = dict(id=i, kind=e["kind"], out=e["out"], group=self.order[i][0],
+            rec = dict(id=i, kind=e["kind"], out=e.get("out"), group=self.order[i][0],
                        prompt=(src or cf)["prompt"], negative=(src or cf)["negative"],
                        model=(src or cf)["model"],
                        params=horde.build_params((src or cf)["model"], (src or cf)["w"], (src or cf)["h"], (src or {}).get("seed", C.seed_for(i)), (src or cf).get("extra")),
@@ -625,6 +734,13 @@ class Pipeline:
                        seeds=[dict(seed=a["seed"], gen_seed=a.get("gen_seed"), model=a.get("model"), status=a["status"], flags=a.get("flags", []), err=a.get("err"),
                                    rejected=a["seed"] in self.rejected(i), worker=a.get("worker")) for a in at],
                        chosen=ent.get("chosen"), chosen_by=ent.get("chosen_by"), status=self.entry_status(i))
+            if e["kind"] == "sheet":
+                rec["items"] = e["items"]
+                rec["grid"] = [e["rows"], e["cols"]]
+            if ch and ch.get("sheet"):
+                rec["from_sheet"] = ch["sheet"]
+                rec["sheet_seed"] = ch["seed"] // 100
+                rec["cell"] = ch.get("cell")
             if ch and ch.get("cut"):
                 rec["src"] = f"assets/_src/{i}.png"
                 rec["src_size"] = ch.get("cut_size")

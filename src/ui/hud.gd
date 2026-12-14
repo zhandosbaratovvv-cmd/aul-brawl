@@ -294,8 +294,14 @@ func _draw_slots(sr: Rect2) -> void:
 func modal_open() -> bool:
 	return modal_root != null and is_instance_valid(modal_root)
 
+var modal_name := ""
+
+func modal_title() -> String:
+	return modal_name
+
 func _open(title: String, width := 360.0) -> VBoxContainer:
 	close_modal()
+	modal_name = title
 	var m := UI.modal(self, title, width)
 	modal_root = m[0]
 	get_tree().paused = true

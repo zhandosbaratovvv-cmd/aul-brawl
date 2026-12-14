@@ -17,7 +17,10 @@ KIND_MODEL = {
     "bg_mid": "AlbedoBase XL (SDXL)",
     "scene": "AlbedoBase XL (SDXL)",
     "appicon": "AlbedoBase XL (SDXL)",
+    "proj": "AlbedoBase XL (SDXL)",
 }
+# листы иконок/снарядов: нужна точность следования списку предметов -> модель с сильным текстовым энкодером
+SHEET_MODEL = "Z-Image-Turbo"
 # запасные модели, если у основной нет воркеров
 FALLBACK = {
     "AlbedoBase XL (SDXL)": ["AlbedoBase XL 3.1", "Juggernaut XL", "SDXL 1.0"],
@@ -27,9 +30,9 @@ FALLBACK = {
 
 # ---- размеры генерации (≈1 Мпикс, SDXL-совместимые, кратные 64)
 GEN_SIZE = {
-    "char": (832, 1216), "enemy": (1024, 1024), "boss": (1024, 1024), "prop": (1024, 1024),
-    "portrait": (1024, 1024), "icon": (1024, 1024), "tex": (1024, 1024), "bg": (1536, 576),
-    "bg_mid": (1536, 576), "scene": (1344, 768), "appicon": (1024, 1024),
+    "char": (832, 1216), "enemy": (768, 768), "boss": (1024, 1024), "prop": (768, 768),
+    "portrait": (1024, 1024), "icon": (768, 768), "tex": (1024, 1024), "bg": (1536, 576),
+    "bg_mid": (1536, 576), "scene": (1344, 768), "appicon": (1024, 1024), "proj": (768, 768),
 }
 # сколько картинок просить в одном запросе (seed, seed+1, …)
 N_PER_REQUEST = 2
@@ -50,63 +53,152 @@ NEG_EXTRA = {
 }
 
 
+ICO_PREFIX = "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, "
+PRJ_PREFIX = "pixel art game projectile sprite, side view, lying horizontally and pointing to the right, isolated on plain flat white background, "
+
+
+def item_text(e):
+    p = e["prompt"]
+    for pre in (ICO_PREFIX, PRJ_PREFIX):
+        if p.startswith(pre):
+            return p[len(pre):]
+    return p
+
+
+def build_sheets(manifest, order):
+    """Листы: иконки по 16 (сетка 4×4, 1024×1024 -> 256 px на ячейку), снаряды — один лист 4×2."""
+    ids = sorted([e["id"] for e in manifest], key=lambda i: order[i][1])
+    kind = {e["id"]: e["kind"] for e in manifest}
+    icons = [i for i in ids if kind[i] == "icon"]
+    proj = [i for i in ids if kind[i] == "proj"]
+    sheets = []
+    for n in range(0, len(icons), 16):
+        chunk = icons[n:n + 16]
+        if len(chunk) > 9:
+            rows, cols = 4, 4
+        elif len(chunk) > 6:
+            rows, cols = 3, 3
+        elif len(chunk) > 4:
+            rows, cols = 2, 3
+        else:
+            rows, cols = 2, 2
+        w = 1024
+        h = int(round(1024 * rows / cols / 64.0)) * 64
+        sheets.append(dict(id=f"sheet_icons_{n // 16 + 1:02d}", kind="sheet", item_kind="icon", items=chunk,
+                           rows=rows, cols=cols, w=w, h=h))
+    if proj:
+        sheets.append(dict(id="sheet_proj_01", kind="sheet", item_kind="proj", items=proj, rows=4, cols=2, w=1024, h=1024))
+    return sheets
+
+
+def sheet_prompt(sh, man):
+    items = [item_text(man[i]) for i in sh["items"]]
+    rows, cols = sh["rows"], sh["cols"]
+    n = len(items)
+    if sh["item_kind"] == "proj":
+        head = (f"A sprite sheet of {n} different pixel art game projectiles arranged in a grid of {rows} rows and {cols} columns "
+                f"on a plain white background. Each projectile is shown from the side, lying horizontally and pointing to the right, "
+                f"a single separate object centered in its own cell with plenty of empty white space around it; nothing touches or overlaps.")
+    else:
+        head = (f"A sprite sheet of {n} different pixel art game item icons arranged in a {cols}x{rows} grid ({rows} rows of {cols}) "
+                f"on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty "
+                f"white space around it; the icons do not touch or overlap.")
+    parts = []
+    for r in range(rows):
+        row = []
+        for c in range(cols):
+            k = r * cols + c
+            if k < n:
+                row.append(items[k])
+        if not row:
+            continue
+        txt = f"Row {r + 1}, left to right: " + "; ".join(row)
+        if len(row) < cols:
+            txt += "; the rest of this row is empty white space"
+        parts.append(txt + ".")
+    tail = ("Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. "
+            "No text, no numbers, no labels, no grid lines, no frames, no borders.")
+    return head + " " + " ".join(parts) + " " + tail
+
+
+SHEET_NEG = "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped"
+
+
 def seed_for(entry_id):
     return zlib.crc32(entry_id.encode("utf-8")) & 0x3FFFFFFF
 
 
+# пропсы по биомам (остальные — общие, нужны уже в биоме 1)
+PROP_BIOME = {"prop_mill": 3, "prop_haystack": 3, "prop_frozen_tree": 3, "prop_balbal": 4, "prop_petroglyph": 4,
+              "prop_kokzhal_ally": 5, "prop_cloud_pillar": 6, "prop_ice_pillar": 7}
+PROP_HUB = ["prop_yurt"]
+PROP_FINAL = ["prop_kazan", "prop_altybaqan"]
+
+
 def priority_groups(manifest):
-    """Порядок генерации (a)…(h). Возвращает dict id -> (group, order)."""
+    """Строгий порядок генерации (указание координатора, 2026-12-14):
+    tex/back биома 1 -> far/mid биома 1 -> героиня (+NPC, портреты) -> враги биома 1 -> босс aqqala ->
+    пропсы биома 1 -> иконки (листами) -> хаб (юрта, аул, иконка приложения) -> биомы 2–7 по порядку
+    (tex/back/bg -> враги -> босс -> пропсы) -> титул и сцены в самом конце.
+    Возвращает dict id -> (group, order)."""
     enemies = json.load(open(f"{R}/data/enemies.json"))
-    bosses = json.load(open(f"{R}/data/bosses.json"))
     biomes = json.load(open(f"{R}/data/biomes.json"))
-    b1 = biomes[0]["id"]
     ids = [e["id"] for e in manifest]
     kind = {e["id"]: e["kind"] for e in manifest}
     groups = {}
+    seq = []
 
     def put(i, g):
         if i in kind and i not in groups:
             groups[i] = g
+            seq.append(i)
 
-    for i in ["hero", "kydyr", "aldar", "usta", "balausa_portrait", "kydyr_portrait", "aldar_portrait", "usta_portrait"]:
-        put(i, "a")
+    b1 = biomes[0]
+    put(f"tex_{b1['id']}", "01")
+    put(f"back_{b1['id']}", "01")
+    put(f"far_{b1['id']}", "02")
+    put(f"mid_{b1['id']}", "02")
+    for i in ["hero", "balausa_portrait", "kydyr", "aldar", "usta", "kydyr_portrait", "aldar_portrait", "usta_portrait"]:
+        put(i, "03")
     for i, e in enemies.items():
         if e.get("biome") == 1:
-            put(i, "b")
-    put(biomes[0]["boss"], "b")
-    for i in [f"tex_{b1}", f"back_{b1}", f"far_{b1}", f"mid_{b1}", "tex_wood"]:
-        put(i, "b")
+            put(i, "04")
+    put(b1["boss"], "05")
+    put("tex_wood", "06")
     for i in ids:
-        if kind[i] == "prop":
-            put(i, "c")
+        if kind[i] == "prop" and i not in PROP_BIOME and i not in PROP_HUB and i not in PROP_FINAL:
+            put(i, "06")
+    for pref in ("weapons_", "skills_", "bata_", "food_", "ingr_", "rune_", "misc_", "proj_", "ornament"):
+        for i in ids:
+            if i.startswith(pref) and kind[i] in ("icon", "proj"):
+                put(i, "07")
     for i in ids:
-        if kind[i] == "icon" and not i.startswith("bata_"):
-            put(i, "d")
-    for i in ["app_icon", "title", "bg_yurt", "bg_passage", "bg_aul", "tex_felt"]:
-        put(i, "e")
-    # биомы 2–7 по порядку
+        if kind[i] in ("icon", "proj"):
+            put(i, "07")
+    for i in ["app_icon", "bg_yurt", "bg_aul", "bg_passage", "tex_felt"] + PROP_HUB:
+        put(i, "08")
     for n in range(2, 8):
+        b = biomes[n - 1]
+        g = f"1{n}"
+        for i in [f"tex_{b['id']}", f"back_{b['id']}", f"far_{b['id']}", f"mid_{b['id']}"]:
+            put(i, g)
         for i, e in enemies.items():
             if e.get("biome") == n:
-                put(i, "f")
-        b = biomes[n - 1]
-        put(b["boss"], "f")
+                put(i, g)
+        put(b["boss"], g)
         if b["boss"] == "zhalmauyz":
-            put("zhalmauyz_p2", "f")
-        for i in [f"tex_{b['id']}", f"back_{b['id']}", f"far_{b['id']}", f"mid_{b['id']}"]:
-            put(i, "f")
-    for i in ids:
-        if i.startswith("bata_"):
-            put(i, "g")
+            put("zhalmauyz_p2", g)
+        for i, bn in PROP_BIOME.items():
+            if bn == n:
+                put(i, g)
+    for i in PROP_FINAL + ["title"]:
+        put(i, "20")
     for i in ids:
         if kind[i] == "scene":
-            put(i, "h")
+            put(i, "21")
     for i in ids:
-        put(i, "z")
-    order = {}
-    for n, i in enumerate(sorted(ids, key=lambda x: (groups[x], ids.index(x)))):
-        order[i] = (groups[i], n)
-    return order
+        put(i, "99")
+    return {i: (groups[i], n) for n, i in enumerate(seq)}
 
 
 def build_prompt(e, model):

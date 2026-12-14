@@ -460,3 +460,84 @@ def palette_ok(img):
         return False
     cols = np.unique(a[op][:, :3].reshape(-1, 3), axis=0)
     return all(tuple(int(v) for v in c) in PAL_SET for c in cols)
+
+
+# ---------------------------------------------------------------- листы (несколько предметов на одной картинке)
+def slice_sheet(img, rows, cols, n_items, tol=40.0):
+    """Режет лист rows×cols на предметы: маска (rembg+ключ) -> связные компоненты (части одного
+    предмета склеиваются небольшим расширением) -> ячейка сетки по центру масс; если число групп
+    равно числу предметов, а по сетке что-то не сошлось — порядок чтения (строки по y, внутри по x).
+    Возвращает ({индекс_предмета: RGBA-вырезка}, info)."""
+    rgba, info = remove_bg(img, model="isnet-general-use", tol=tol)
+    a = np.asarray(rgba.getchannel("A")) > 127
+    H, W = a.shape
+    r = max(2, int(0.010 * max(H, W)))
+    merged = ndi.binary_dilation(a, iterations=r)
+    lab, n = ndi.label(merged)
+    groups = []
+    for li, sl in enumerate(ndi.find_objects(lab), start=1):
+        if sl is None:
+            continue
+        comp = (lab[sl] == li) & a[sl]
+        area = int(comp.sum())
+        if area < 0.0005 * H * W:
+            continue
+        ys, xs = np.nonzero(comp)
+        groups.append(dict(label=li, area=area, cy=float(ys.mean() + sl[0].start), cx=float(xs.mean() + sl[1].start),
+                           y0=sl[0].start, y1=sl[0].stop, x0=sl[1].start, x1=sl[1].stop))
+    chh, cww = H / rows, W / cols
+    cells = {}
+    for g in groups:
+        rr = min(rows - 1, int(g["cy"] // chh))
+        cc = min(cols - 1, int(g["cx"] // cww))
+        cells.setdefault(rr * cols + cc, []).append(g)
+    assign = {}
+    for idx in range(min(n_items, rows * cols)):
+        gs = sorted(cells.get(idx, []), key=lambda g: -g["area"])
+        if gs:
+            assign[idx] = [g for g in gs if g["area"] >= 0.25 * gs[0]["area"]]
+    method = "grid"
+    if len(assign) < n_items and len(groups) == n_items:
+        # порядок чтения
+        gs = sorted(groups, key=lambda g: g["cy"])
+        ys = [g["cy"] for g in gs]
+        gaps = sorted(range(1, len(ys)), key=lambda k: -(ys[k] - ys[k - 1]))[:rows - 1]
+        cuts = sorted(gaps)
+        rows_l, prev = [], 0
+        for c in cuts + [len(gs)]:
+            rows_l.append(sorted(gs[prev:c], key=lambda g: g["cx"]))
+            prev = c
+        flat = [g for row in rows_l for g in row]
+        assign = {k: [g] for k, g in enumerate(flat[:n_items])}
+        method = "reading-order"
+    out = {}
+    for idx, gs in assign.items():
+        mask = np.zeros_like(a)
+        for g in gs:
+            mask[g["y0"]:g["y1"], g["x0"]:g["x1"]] |= (lab[g["y0"]:g["y1"], g["x0"]:g["x1"]] == g["label"])
+        mask &= a
+        if not mask.any():
+            continue
+        ys, xs = np.nonzero(mask)
+        y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        arr = np.asarray(rgba).copy()
+        arr[~mask, 3] = 0
+        cut = Image.fromarray(arr[y0:y1, x0:x1], "RGBA")
+        # предмет, вылезающий далеко за свою ячейку, — подозрителен
+        rr, cc = idx // cols, idx % cols
+        over = max(0, (x1 - x0) - 1.35 * cww) + max(0, (y1 - y0) - 1.35 * chh)
+        out[idx] = (cut, {"parts": len(gs), "oversize": bool(over > 0)})
+    extra = sum(1 for k in cells if k >= n_items)
+    info.update(found=len(out), groups=len(groups), extra=extra, method=method)
+    return out, info
+
+
+def sprite_fit(cut, bw, bh, sat=1.18, con=1.10):
+    """Вписывает вырезку в рамку bw×bh (вместе с обводкой); холст — впритык."""
+    W, H = cut.size
+    s = min((bw - 2) / W, (bh - 2) / H)
+    cw, ch = max(1, round(W * s)), max(1, round(H * s))
+    q = mode_downscale(cut, cw, ch, sat=sat, con=con)
+    canvas = Image.new("RGBA", (cw + 2, ch + 2), (0, 0, 0, 0))
+    canvas.paste(q, (1, 1))
+    return add_outline(canvas)

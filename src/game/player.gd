@@ -70,6 +70,7 @@ func _ready() -> void:
 	hp = max_hp if saved <= 0.0 else min(saved, max_hp)
 	rig = Rig.new()
 	add_child(rig)
+	rig.set_costume(str(G.meta.get("costume", "nauryz")))
 	for a in ACTIONS: buf[a] = 0.0
 	fall_from = position.y
 	_refresh_weapon_sprite()

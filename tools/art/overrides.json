@@ -25,20 +25,38 @@
    18569765
   ]
  },
+ "ayazshy": {
+  "accept": true,
+  "flip": true,
+  "reprocess": 1
+ },
  "balausa_portrait": {
+  "accept": true,
+  "choose": 609724425,
   "model": "Z-Image-Turbo",
   "n_per_request": 2,
   "prompt_raw": "Pixel art character portrait bust of a cute 10-year-old Kazakh girl with a brave smile, wearing a round red embroidered taqiya cap topped with a plume of fluffy white feathers, a red vest with golden ornament over a white shirt, one long black braid over her shoulder. Head and shoulders, facing the viewer, warm lighting. Plain white background, retro 16-bit game portrait, clean dark outlines, flat colors. No text."
  },
+ "bulaq_ruhy": {
+  "accept": true
+ },
+ "domalaq": {
+  "more": 2,
+  "note": "first try was a furry beast, not a snowball",
+  "prompt": "pixel art game sprite, 16-bit style, side view, rolling snowball monster: a big round ball of packed white snow with an angry face, small rocks and ice shards stuck in it, no arms, no legs, isolated on plain flat white background",
+  "reject": [
+   589693077
+  ]
+ },
  "hero": {
   "choose": 298741391,
-  "model": "Flux.1-Schnell fp8 (Compact)",
-  "more": 16,
+  "model": "Z-Image-Turbo",
+  "more": 20,
   "n_per_request": 4,
   "negative_raw": "adult, woman, mature female, teenager, tall, long legs, breasts, makeup, lipstick, front view, from front, facing viewer, three-quarter view, back view, multiple characters, two braids, twin braids, weapon, ground shadow, dark background, gradient background, scenery, text, letters, watermark, signature, logo, frame, border, cropped, cut off, out of frame, blurry, 3d render, photo",
   "note": "AlbedoBase: adult woman, 3/4 view - rejected; Flux/Z-Image follow side view + child",
   "prompt": "pixel art, 2d side-scrolling platformer game character sprite, full body, side view profile facing right, a little kazakh girl about 10 years old with child proportions, round red embroidered taqiya cap with a tuft of white owl feathers on top, red kamzol vest with golden kazakh ornament over a long white shirt, dark blue trousers, red boots, one long black braid hanging down her back, standing in neutral pose, arms hanging slightly away from the body, legs slightly apart, isolated on plain flat white background",
-  "prompt_raw": "Pixel art sprite of a 2D side-scrolling platformer heroine: a cute small 10-year-old Kazakh girl with a round childlike face, shown in strict side profile facing right, full body from cap to boots. She stands in a relaxed ready pose: her near arm hangs slightly forward and away from her body with a small gap between arm and torso, elbow slightly bent, hand visible; her legs are slightly apart so both boots are visible. She wears a round red embroidered taqiya cap topped with a tall plume of fluffy white feathers, a short red kamzol vest with golden ornament over a long-sleeved white shirt, dark blue trousers tucked into red boots. One long black braid hangs down her back. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+  "prompt_raw": "Pixel art sprite of a 2D side-scrolling platformer heroine: a cute little 10-year-old Kazakh girl with child proportions, a big head and a small body about four heads tall, shown in strict side profile facing right, full body from cap to boots. She stands in a relaxed ready pose: her near arm is held slightly forward and away from her body with a small gap between arm and torso, and her legs are slightly apart so both boots are visible. She wears a small round red embroidered skullcap (taqiya) with a tuft of fluffy white feathers sticking up from its top, a red kamzol vest with golden Kazakh ornament over a long-sleeved white shirt, dark trousers and red leather boots. One long dark braid hangs down her back to her waist. No wings, no Santa hat, not an adult. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
   "reject": [
    298741382,
    298741383,
@@ -60,6 +78,27 @@
   "accept": true,
   "choose": 775008511,
   "reprocess": 1
+ },
+ "muz_tasbaqa": {
+  "accept": true,
+  "flip": true,
+  "reprocess": 1
+ },
+ "muzbalyq": {
+  "accept": true,
+  "flip": true,
+  "reprocess": 1
+ },
+ "qarpyq": {
+  "accept": true
+ },
+ "sumelek": {
+  "more": 2,
+  "note": "first try was a winged man, not an icicle spirit",
+  "prompt": "pixel art game sprite, 16-bit style, side view, facing right, flying icicle spirit: a sharp blue icicle-shaped ghost floating in the air with an angry face and two small frosty wings, no legs, no arms, made of ice, isolated on plain flat white background",
+  "reject": [
+   897460225
+  ]
  },
  "usta": {
   "accept": true,

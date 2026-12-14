@@ -2202,5 +2202,68 @@
   "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, kazakh koshkar muiz ram horn ornament symbol, gold",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
   "target": 32
+ },
+ {
+  "id": "proj_arrow",
+  "kind": "proj",
+  "out": "assets/sprites/proj/arrow.png",
+  "prompt": "pixel art game projectile sprite, side view, lying horizontally and pointing to the right, isolated on plain flat white background, wooden arrow with feather fletching",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "box_w": 20,
+  "box_h": 7
+ },
+ {
+  "id": "proj_bolt",
+  "kind": "proj",
+  "out": "assets/sprites/proj/bolt.png",
+  "prompt": "pixel art game projectile sprite, side view, lying horizontally and pointing to the right, isolated on plain flat white background, short crossbow bolt with metal tip",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "box_w": 16,
+  "box_h": 7
+ },
+ {
+  "id": "proj_stone",
+  "kind": "proj",
+  "out": "assets/sprites/proj/stone.png",
+  "prompt": "pixel art game projectile sprite, side view, lying horizontally and pointing to the right, isolated on plain flat white background, small round grey sling stone",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "box_w": 8,
+  "box_h": 8
+ },
+ {
+  "id": "proj_ice_arrow",
+  "kind": "proj",
+  "out": "assets/sprites/proj/ice_arrow.png",
+  "prompt": "pixel art game projectile sprite, side view, lying horizontally and pointing to the right, isolated on plain flat white background, arrow made of blue ice crystal",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "box_w": 20,
+  "box_h": 7
+ },
+ {
+  "id": "proj_snowball",
+  "kind": "proj",
+  "out": "assets/sprites/proj/snowball.png",
+  "prompt": "pixel art game projectile sprite, side view, lying horizontally and pointing to the right, isolated on plain flat white background, round white snowball",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "box_w": 10,
+  "box_h": 10
+ },
+ {
+  "id": "proj_icicle",
+  "kind": "proj",
+  "out": "assets/sprites/proj/icicle.png",
+  "prompt": "pixel art game projectile sprite, side view, lying horizontally and pointing to the right, isolated on plain flat white background, sharp blue icicle with its point to the right",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "box_w": 16,
+  "box_h": 7
+ },
+ {
+  "id": "proj_note",
+  "kind": "proj",
+  "out": "assets/sprites/proj/note.png",
+  "prompt": "pixel art game projectile sprite, side view, lying horizontally and pointing to the right, isolated on plain flat white background, glowing light blue musical note with a small sound wave",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "box_w": 12,
+  "box_h": 12
  }
 ]

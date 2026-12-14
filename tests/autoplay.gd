@@ -55,8 +55,22 @@ func _ready() -> void:
 		_:
 			G.goto(scene)
 
+var last_scene: Node = null
+
 func _physics_process(dt: float) -> void:
 	frame += 1
+	if G.current_scene != last_scene:
+		last_scene = G.current_scene
+		if last_scene:
+			var info := ""
+			if last_scene is Level: info = "kind=%s biome=%d" % [(last_scene as Level).kind, int(G.run.get("biome", -1))]
+			print("SCENE F%d %s %s" % [frame, last_scene.get_script().resource_path.get_file(), info])
+	if not (G.current_scene is Level) and frame % 90 == 0 and bot != "":
+		# пролистываем сцены/меню
+		var ev := InputEventAction.new()
+		ev.action = "ui_accept"
+		ev.pressed = true
+		Input.parse_input_event(ev)
 	if level == null and G.current_scene is Level:
 		level = G.current_scene
 		if args.has("boss"):
@@ -87,6 +101,10 @@ func _release() -> void:
 	for a in ["left", "right", "up", "down", "jump", "atk1", "atk2", "roll", "sk1", "sk2", "heal", "interact"]:
 		Input.action_release(a)
 
+var tour: Array = []
+var tour_i := 0
+var tour_t := 0.0
+
 func _bot(dt: float) -> void:
 	var p := level.player
 	if p.dead:
@@ -94,7 +112,26 @@ func _bot(dt: float) -> void:
 		return
 	_release()
 	if level.hud.modal_open():
-		level.hud.close_modal()
+		if frame % 30 == 0:
+			var btns: Array = []
+			_find_buttons(level.hud.modal_root, btns)
+			var names: Array = []
+			for b in btns: names.append((b as Button).text)
+			print("MODAL ", level.hud.modal_title(), " ", names)
+			if btns.size() > 0 and frame % 60 == 0:
+				var b: Button = btns[(frame / 60) % btns.size()]
+				print("  press ", b.text)
+				b.pressed.emit()
+			else:
+				level.hud.close_modal()
+		return
+	if frame % 120 == 0:
+		print("F%d pos=(%d,%d) st=%d hp=%.0f room=%d kills=%d path=%d/%d" % [frame, p.position.x, p.position.y, p.state, p.hp, level.cur_room, int(G.run.get("kills", 0)), path_i, path.size()])
+	if bot == "tour":
+		_tour(dt)
+		return
+	if bot == "fight":
+		_fight(dt)
 		return
 	repath_t -= dt
 	if repath_t <= 0.0 or path.is_empty():
@@ -140,6 +177,76 @@ func _bot(dt: float) -> void:
 	last_pos = p.position
 	if frame % 120 == 0:
 		Input.action_press("interact")
+
+func _tour(dt: float) -> void:
+	var p := level.player
+	if tour.is_empty():
+		for o in level.objs:
+			if is_instance_valid(o): tour.append(o)
+		for e in level.enemies:
+			if is_instance_valid(e): tour.append(e)
+		print("TOUR targets=", tour.size())
+	tour_t -= dt
+	if tour_t <= 0.0:
+		tour_t = 2.5
+		while tour_i < tour.size() and not is_instance_valid(tour[tour_i]):
+			tour_i += 1
+		if tour_i >= tour.size():
+			tour_i = 0
+			tour.clear()
+			return
+		var t: Node2D = tour[tour_i]
+		tour_i += 1
+		var k: String = str(t.get("kind")) if t.get("kind") != null else str(t.get("eid"))
+		print("TOUR -> ", k, " at ", t.position)
+		p.position = t.position + Vector2(-20, 0)
+		p.vel = Vector2.ZERO
+	# действия
+	var e := level.nearest_enemy(p.center(), 90.0, false)
+	if e:
+		Input.action_press("right" if e.position.x > p.position.x else "left")
+		match (frame / 20) % 6:
+			0, 1, 2: Input.action_press("atk1")
+			3: Input.action_press("atk2")
+			4: Input.action_press("sk1")
+			5: Input.action_press("sk2")
+	else:
+		if frame % 40 == 0: Input.action_press("interact")
+		if frame % 90 == 45: Input.action_press("heal")
+		if frame % 70 == 10: Input.action_press("roll")
+
+func _fight(dt: float) -> void:
+	var p := level.player
+	var e: Enemy = level.boss if level.boss and is_instance_valid(level.boss) and not level.boss.dead else level.nearest_enemy(p.center(), 2000.0, false)
+	if e == null:
+		if frame % 60 == 0: print("FIGHT no enemies; boss_done=", level.boss_done)
+		return
+	if frame % 60 == 0 and e is Boss:
+		print("FIGHT boss hp=%.0f/%.0f phase=%d move=%s pstate=%d php=%.0f" % [e.hp, e.max_hp, (e as Boss).phase, str((e as Boss).move), p.state, p.hp])
+	var dx := e.position.x - p.position.x
+	var dist: float = abs(dx)
+	if e.estate == Enemy.E_WIND and dist < 120 and frame % 4 == 0:
+		Input.action_press("roll")
+		Input.action_press("right" if dx < 0 else "left")
+		return
+	if dist > 36:
+		Input.action_press("right" if dx > 0 else "left")
+	elif frame % 3 == 0:
+		Input.action_press("right" if dx > 0 else "left")
+	if e.position.y < p.position.y - 40 and p.on_floor and frame % 30 == 0:
+		Input.action_press("jump")
+	if dist < 60:
+		if frame % 6 == 0: Input.action_press("atk1")
+	elif dist < 200 and frame % 50 == 0:
+		Input.action_press("atk2")
+	if frame % 211 == 0: Input.action_press("sk1")
+	if frame % 307 == 0: Input.action_press("sk2")
+	if p.hp < p.max_hp * 0.45 and frame % 40 == 0: Input.action_press("heal")
+
+func _find_buttons(n: Node, out: Array) -> void:
+	if n == null: return
+	if n is Button and not (n as Button).disabled: out.append(n)
+	for c in n.get_children(): _find_buttons(c, out)
 
 func _make_path() -> void:
 	var p := level.player
