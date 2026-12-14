@@ -673,6 +673,9 @@ class Pipeline:
     def choose(self, i):
         if self.man[i]["kind"] == "sheet":
             return
+        # hold: новые варианты не экспортируются автоматически, пока не выбран вручную (текущий файл остаётся)
+        if self.ov(i).get("hold") and self.ov(i).get("choose") is None:
+            return
         ent = self.state["entries"][i]
         cands = self.candidates(i)
         if not cands:

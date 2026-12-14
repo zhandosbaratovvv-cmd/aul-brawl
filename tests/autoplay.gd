@@ -60,6 +60,9 @@ func _ready() -> void:
 		"summary":
 			G.new_run()
 			G.goto("summary", {"won": false})
+		"font":
+			var fc: Control = load("res://tests/font_check.gd").new()
+			get_tree().root.call_deferred("add_child", fc)
 		"systems":
 			var st: Node = load("res://tests/systems_test.gd").new()
 			add_child(st)
@@ -93,6 +96,12 @@ func _physics_process(dt: float) -> void:
 			_teleport_boss()
 	if level and is_instance_valid(level) and bot != "":
 		_bot(dt)
+	if args.has("perf") and frame % 300 == 0 and level and is_instance_valid(level):
+		print("PERF F%d fps=%.0f proc_ms=%.2f phys_ms=%.2f nodes=%d objs=%d draw=%d enemies=%d projs=%d" % [frame,
+			Performance.get_monitor(Performance.TIME_FPS), Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+			Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+			Performance.get_monitor(Performance.OBJECT_COUNT), Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+			level.enemies.size(), level.projs.size() if "projs" in level else -1])
 	if shot != "" and every > 0 and frame % every == 0:
 		_shot("%s_%05d.png" % [shot, frame])
 	if frame >= frames:

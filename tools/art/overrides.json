@@ -26,11 +26,13 @@
   ]
  },
  "app_icon": {
+  "hold": true,
   "model": "Z-Image-Turbo",
   "more": 2,
   "n_per_request": 2,
-  "note": "knitted beanie teen, not taqiya child -> Z-Image matching hero",
-  "prompt_raw": "Pixel art mobile game app icon: the head and shoulders of a cute little 10-year-old Kazakh girl with a round friendly face, big dark eyes and rosy cheeks, smiling. She wears a small round red embroidered skullcap (taqiya) with golden ornament and a tall tuft of fluffy white feathers sticking up from its top, and two long dark braids. She wears a red vest with golden trim over a white shirt. Bright sky-blue plain background. Centered, bold shapes, clean dark outlines, retro 16-bit game art. No text.",
+  "negative_raw": "native american, headdress, war bonnet, dreamcatcher, beads, feathers around the head, earrings, knitted hat, beanie, adult woman, text, letters, watermark, signature, logo, frame, border, blurry",
+  "note": "coordinator: Kazakh not Native American; child face, red velvet taqiya + small upright white uki tuft, one braid, red kamzol, blue sky + soft snow; hold until reviewed (current icon.png stays)",
+  "prompt_raw": "Pixel art mobile game app icon, close-up portrait: the face of a cute little 10-year-old Kazakh girl with child proportions - a round face, big dark eyes, rosy cheeks and a small happy smile. On her head she wears a round red velvet skullcap (taqiya) decorated with golden ornament, and a small upright tuft of white owl feathers sticks straight up from the very top of the cap. One long black braid falls over her shoulder. She wears a red kamzol vest with golden trim. Plain clear blue sky background with a few soft snowflakes. Simple bold shapes readable at small size, clean dark outlines, flat colors, retro 16-bit game art. No other feathers around the head, no beads, no earrings, no circles or symbols, no text.",
   "reject": [
    549063803,
    549063804,
@@ -68,6 +70,19 @@
   "model": "Z-Image-Turbo",
   "n_per_request": 2,
   "prompt_raw": "Pixel art character portrait bust of a cute 10-year-old Kazakh girl with a brave smile, wearing a round red embroidered taqiya cap topped with a plume of fluffy white feathers, a red vest with golden ornament over a white shirt, one long black braid over her shoulder. Head and shoulders, facing the viewer, warm lighting. Plain white background, retro 16-bit game portrait, clean dark outlines, flat colors. No text."
+ },
+ "bg_aul": {
+  "more": 2,
+  "negative_raw": "log cabin, wooden house, chalet, cottage, church, castle, text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, characters, people",
+  "note": "log cabins instead of yurts",
+  "prompt": "pixel art game background, wide panorama of a kazakh nomad camp at winter night: several round white felt yurts with domed roofs covered in snow, thin smoke rising from the roof openings, wooden carts, a frozen river, snowy steppe and distant mountains under blue moonlight",
+  "reject": [
+   333167244
+  ]
+ },
+ "bg_yurt": {
+  "accept": true,
+  "choose": 547032758
  },
  "bulaq_ruhy": {
   "accept": true,

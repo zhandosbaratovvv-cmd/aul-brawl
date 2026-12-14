@@ -2160,13 +2160,17 @@
    },
    {
     "seed": 977292431,
-    "gen_seed": null,
+    "gen_seed": "977292431",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "edge:lr",
+     "multi",
+     "busybg"
+    ],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
   "chosen": 977292429,
@@ -2217,7 +2221,7 @@
     "seed": 264596484,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -2227,7 +2231,7 @@
     "seed": 264596485,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -7286,8 +7290,8 @@
   "kind": "appicon",
   "out": "assets/ui/icon.png",
   "group": "08",
-  "prompt": "Pixel art mobile game app icon: the head and shoulders of a cute little 10-year-old Kazakh girl with a round friendly face, big dark eyes and rosy cheeks, smiling. She wears a small round red embroidered skullcap (taqiya) with golden ornament and a tall tuft of fluffy white feathers sticking up from its top, and two long dark braids. She wears a red vest with golden trim over a white shirt. Bright sky-blue plain background. Centered, bold shapes, clean dark outlines, retro 16-bit game art. No text.",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+  "prompt": "Pixel art mobile game app icon, close-up portrait: the face of a cute little 10-year-old Kazakh girl with child proportions - a round face, big dark eyes, rosy cheeks and a small happy smile. On her head she wears a round red velvet skullcap (taqiya) decorated with golden ornament, and a small upright tuft of white owl feathers sticks straight up from the very top of the cap. One long black braid falls over her shoulder. She wears a red kamzol vest with golden trim. Plain clear blue sky background with a few soft snowflakes. Simple bold shapes readable at small size, clean dark outlines, flat colors, retro 16-bit game art. No other feathers around the head, no beads, no earrings, no circles or symbols, no text.",
+  "negative": "native american, headdress, war bonnet, dreamcatcher, beads, feathers around the head, earrings, knitted hat, beanie, adult woman, text, letters, watermark, signature, logo, frame, border, blurry",
   "model": "Z-Image-Turbo",
   "params": {
    "steps": 9,
@@ -7356,7 +7360,7 @@
   "chosen": null,
   "chosen_by": null,
   "status": "generating",
-  "note": "knitted beanie teen, not taqiya child -> Z-Image matching hero"
+  "note": "coordinator: Kazakh not Native American; child face, red velvet taqiya + small upright white uki tuft, one braid, red kamzol, blue sky + soft snow; hold until reviewed (current icon.png stays)"
  },
  {
   "id": "bg_yurt",
@@ -7391,8 +7395,8 @@
    }
   ],
   "chosen": 547032758,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen_by": "manual",
+  "status": "accepted",
   "size": [
    960,
    360
@@ -7403,8 +7407,8 @@
   "kind": "bg",
   "out": "assets/bg/aul.png",
   "group": "08",
-  "prompt": "pixel art game background, kazakh village aul in winter night with yurts covered in snow, frozen, blue moonlight, wide panoramic side-scrolling game background, rich colors, clear depth layers",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud",
+  "prompt": "pixel art game background, wide panorama of a kazakh nomad camp at winter night: several round white felt yurts with domed roofs covered in snow, thin smoke rising from the roof openings, wooden carts, a frozen river, snowy steppe and distant mountains under blue moonlight, wide panoramic side-scrolling game background, rich colors, clear depth layers",
+  "negative": "log cabin, wooden house, chalet, cottage, church, castle, text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, characters, people",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
    "steps": 30,
@@ -7413,7 +7417,7 @@
    "karras": true,
    "width": 1536,
    "height": 576,
-   "seed": "333167244",
+   "seed": "333167246",
    "n": 1
   },
   "base_seed": 333167244,
@@ -7421,9 +7425,29 @@
   "seeds": [
    {
     "seed": 333167244,
+    "gen_seed": "333167244",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": true,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 333167245,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   },
+   {
+    "seed": 333167246,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -7432,7 +7456,8 @@
   ],
   "chosen": null,
   "chosen_by": null,
-  "status": "generating"
+  "status": "generating",
+  "note": "log cabins instead of yurts"
  },
  {
   "id": "bg_passage",
@@ -7459,7 +7484,7 @@
     "seed": 886432037,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,

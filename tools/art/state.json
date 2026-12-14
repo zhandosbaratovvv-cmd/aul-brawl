@@ -4041,10 +4041,40 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "947d644b-4559-4811-aeb8-d272ff65b427",
      "tries": 0,
-     "t_sub": 1797209561.5955284
+     "t_sub": 1797209561.5955284,
+     "worker": "Simebone",
+     "gen_seed": "977292431",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209878.25136,
+     "raw": "tools/cache/raw/prop_spikes__977292431.webp",
+     "cut": "tools/cache/cut/prop_spikes__977292431.png",
+     "cut_size": [
+      512,
+      434
+     ],
+     "proc": "tools/cache/proc/prop_spikes__977292431.png",
+     "size": [
+      14,
+      12
+     ],
+     "flags": [
+      "edge:lr",
+      "multi",
+      "busybg"
+     ],
+     "hard": true,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.621,
+      "method": "rembg",
+      "fg_frac": 0.1799,
+      "ncomp": 6,
+      "second": 0.993
+     },
+     "score": 0.25
     }
    ],
    "chosen": 977292429,
@@ -4102,9 +4132,10 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "f4af556d-d5fb-41ea-9167-d292342aaf9e",
+     "tries": 0,
+     "t_sub": 1797209879.4431758
     },
     {
      "k": 2,
@@ -4115,9 +4146,10 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "f4af556d-d5fb-41ea-9167-d292342aaf9e",
+     "tries": 0,
+     "t_sub": 1797209879.4431758
     }
    ],
    "chosen": null,
@@ -6112,7 +6144,7 @@
     }
    ],
    "chosen": 547032758,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 547032758
   },
   "bg_passage": {
@@ -6126,9 +6158,10 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "78a8d2ce-55b8-4403-950c-eb54aaf2e659",
+     "tries": 0,
+     "t_sub": 1797209946.491109
     }
    ],
    "chosen": null,
@@ -6146,15 +6179,55 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "f021ee2b-3aa5-4d80-9d90-f52b16a6a00c",
      "tries": 0,
-     "t_sub": 1797209574.3174028
+     "t_sub": 1797209574.3174028,
+     "worker": "Simebone",
+     "gen_seed": "333167244",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209944.545951,
+     "raw": "tools/cache/raw/bg_aul__333167244.webp",
+     "proc": "tools/cache/proc/bg_aul__333167244.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0
+    },
+    {
+     "k": 1,
+     "seed": 333167245,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game background, wide panorama of a kazakh nomad camp at winter night: several round white felt yurts with domed roofs covered in snow, thin smoke rising from the roof openings, wooden carts, a frozen river, snowy steppe and distant mountains under blue moonlight, wide panoramic side-scrolling game background, rich colors, clear depth layers",
+     "negative": "log cabin, wooden house, chalet, cottage, church, castle, text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, characters, people",
+     "w": 1536,
+     "h": 576,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 2,
+     "seed": 333167246,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game background, wide panorama of a kazakh nomad camp at winter night: several round white felt yurts with domed roofs covered in snow, thin smoke rising from the roof openings, wooden carts, a frozen river, snowy steppe and distant mountains under blue moonlight, wide panoramic side-scrolling game background, rich colors, clear depth layers",
+     "negative": "log cabin, wooden house, chalet, cottage, church, castle, text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, characters, people",
+     "w": 1536,
+     "h": 576,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": 333167244
   },
   "title": {
    "attempts": [
@@ -6316,8 +6389,8 @@
      "k": 3,
      "seed": 549063806,
      "model": "Z-Image-Turbo",
-     "prompt": "Pixel art mobile game app icon: the head and shoulders of a cute little 10-year-old Kazakh girl with a round friendly face, big dark eyes and rosy cheeks, smiling. She wears a small round red embroidered skullcap (taqiya) with golden ornament and a tall tuft of fluffy white feathers sticking up from its top, and two long dark braids. She wears a red vest with golden trim over a white shirt. Bright sky-blue plain background. Centered, bold shapes, clean dark outlines, retro 16-bit game art. No text.",
-     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "prompt": "Pixel art mobile game app icon, close-up portrait: the face of a cute little 10-year-old Kazakh girl with child proportions - a round face, big dark eyes, rosy cheeks and a small happy smile. On her head she wears a round red velvet skullcap (taqiya) decorated with golden ornament, and a small upright tuft of white owl feathers sticks straight up from the very top of the cap. One long black braid falls over her shoulder. She wears a red kamzol vest with golden trim. Plain clear blue sky background with a few soft snowflakes. Simple bold shapes readable at small size, clean dark outlines, flat colors, retro 16-bit game art. No other feathers around the head, no beads, no earrings, no circles or symbols, no text.",
+     "negative": "native american, headdress, war bonnet, dreamcatcher, beads, feathers around the head, earrings, knitted hat, beanie, adult woman, text, letters, watermark, signature, logo, frame, border, blurry",
      "w": 1024,
      "h": 1024,
      "extra": {},
@@ -6329,8 +6402,8 @@
      "k": 4,
      "seed": 549063807,
      "model": "Z-Image-Turbo",
-     "prompt": "Pixel art mobile game app icon: the head and shoulders of a cute little 10-year-old Kazakh girl with a round friendly face, big dark eyes and rosy cheeks, smiling. She wears a small round red embroidered skullcap (taqiya) with golden ornament and a tall tuft of fluffy white feathers sticking up from its top, and two long dark braids. She wears a red vest with golden trim over a white shirt. Bright sky-blue plain background. Centered, bold shapes, clean dark outlines, retro 16-bit game art. No text.",
-     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "prompt": "Pixel art mobile game app icon, close-up portrait: the face of a cute little 10-year-old Kazakh girl with child proportions - a round face, big dark eyes, rosy cheeks and a small happy smile. On her head she wears a round red velvet skullcap (taqiya) decorated with golden ornament, and a small upright tuft of white owl feathers sticks straight up from the very top of the cap. One long black braid falls over her shoulder. She wears a red kamzol vest with golden trim. Plain clear blue sky background with a few soft snowflakes. Simple bold shapes readable at small size, clean dark outlines, flat colors, retro 16-bit game art. No other feathers around the head, no beads, no earrings, no circles or symbols, no text.",
+     "negative": "native american, headdress, war bonnet, dreamcatcher, beads, feathers around the head, earrings, knitted hat, beanie, adult woman, text, letters, watermark, signature, logo, frame, border, blurry",
      "w": 1024,
      "h": 1024,
      "extra": {},
@@ -9193,16 +9266,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797209405.0796056,
-   "t_check": 1797209872.5261478,
+   "t_check": 1797210003.0082872,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 464,
-    "queue_position": 175,
-    "eligible_workers": 3
+    "wait_time": 317,
+    "queue_position": 115,
+    "eligible_workers": 5
    }
   },
   "c66e01da-ec3a-46db-b342-7c5c6ff681a8": {
@@ -9212,15 +9285,15 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797209415.5235677,
-   "t_check": 1797209868.0874581,
+   "t_check": 1797210003.0082872,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 508,
-    "queue_position": 183,
+    "wait_time": 354,
+    "queue_position": 118,
     "eligible_workers": 4
    }
   },
@@ -9231,54 +9304,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797209486.022444,
-   "t_check": 1797209872.5261478,
+   "t_check": 1797210003.0082872,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 519,
-    "queue_position": 199,
-    "eligible_workers": 3
-   }
-  },
-  "947d644b-4559-4811-aeb8-d272ff65b427": {
-   "entry": "prop_spikes",
-   "ks": [
-    2
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797209561.5955284,
-   "t_check": 1797209835.1670728,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 615,
-    "queue_position": 247,
+    "wait_time": 366,
+    "queue_position": 136,
     "eligible_workers": 5
-   }
-  },
-  "f021ee2b-3aa5-4d80-9d90-f52b16a6a00c": {
-   "entry": "bg_aul",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797209574.3174028,
-   "t_check": 1797209855.0101924,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 605,
-    "queue_position": 248,
-    "eligible_workers": 4
    }
   },
   "0c735c7b-ade2-4f7a-9cf2-0249c96b48ed": {
@@ -9288,16 +9323,55 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797209782.1519363,
-   "t_check": 1797209845.3122015,
+   "t_check": 1797210012.500073,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 987,
-    "queue_position": 394,
+    "wait_time": 748,
+    "queue_position": 280,
+    "eligible_workers": 3
+   }
+  },
+  "f4af556d-d5fb-41ea-9167-d292342aaf9e": {
+   "entry": "prop_frozen_villager",
+   "ks": [
+    1,
+    2
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797209879.4431758,
+   "t_check": 1797209986.9856584,
+   "impossible": 0,
+   "last": {
+    "waiting": 2,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 992,
+    "queue_position": 357,
     "eligible_workers": 5
+   }
+  },
+  "78a8d2ce-55b8-4403-950c-eb54aaf2e659": {
+   "entry": "bg_passage",
+   "ks": [
+    0
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797209946.491109,
+   "t_check": 1797210008.6423392,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1043,
+    "queue_position": 400,
+    "eligible_workers": 3
    }
   }
  },
