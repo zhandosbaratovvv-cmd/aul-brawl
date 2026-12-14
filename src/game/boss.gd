@@ -146,7 +146,7 @@ func step(dt: float) -> void:
 		if flying:
 			# между атаками летающий страж снижается и подлетает ближе — окно для ближнего боя
 			if id == "zhalmauyz": _hover(dt, 60.0)
-			else: _hover(dt, 20.0, 46.0)
+			else: _hover(dt, 20.0, 46.0, 220.0)
 		else:
 			_phys(dt, tv)
 		if idle_t <= 0.0: _pick_move()
@@ -438,13 +438,17 @@ func _slam_fx(x: float, power := 9.0) -> void:
 	level.fx.ring(Vector2(x, _floor_y() - 2.0), 8, 70, Color("f4f6fb"), 0.35, 3.0)
 
 ## Парение летающих боссов над героиней.
-func _hover(dt: float, lift := 46.0, off := 90.0) -> void:
+func _hover(dt: float, lift := 46.0, off := 90.0, spd := 130.0) -> void:
 	## lift — высота «ног» босса над полом: в прыжке героиня достаёт до него; off — дистанция до неё
 	var p: Player = level.player
 	var tgt := Vector2(clampf(p.position.x - facing * off, arena.position.x + hw, arena.end.x - hw),
 		_floor_y() - lift + sin(anim_t * 1.5) * 12.0)
-	vel = vel.lerp((tgt - position).limit_length(130.0), clampf(2.5 * dt, 0.0, 1.0))
+	vel = vel.lerp((tgt - position).limit_length(spd), clampf((2.5 if spd <= 130.0 else 5.0) * dt, 0.0, 1.0))
 	move_body(dt)
+
+## Летающий страж после выпущенной атаки снижается к героине — окно для ответа ближним боем
+func _hover_punish(dt: float) -> void:
+	_hover(dt, 24.0, 52.0, 220.0)
 
 # ------------------------------------------------------------------ Дәу — великан соляных копей
 func _m_club(dt: float, p: Player) -> void:
@@ -802,8 +806,9 @@ func _m_wind(dt: float, p: Player) -> void:
 		if mt > 3.4: _end_move(1.0)
 
 func _m_spears(dt: float, p: Player) -> void:
-	## ледяные копья с неба: тени-метки на полу, затем падение
-	_hover(dt)
+	## ледяные копья с неба: тени-метки на полу, затем падение (после броска — снижается)
+	if ms == 2: _hover_punish(dt)
+	else: _hover(dt)
 	if ms == 0:
 		_telegraph(0.6)
 		ms = 1
@@ -824,8 +829,9 @@ func _tornado(x: float, dir: float) -> void:
 	Snd.play("whip_crack", -4.0, 0.5)
 
 func _m_tornado(dt: float, p: Player) -> void:
-	## смерч ползёт по полу за героиней
-	_hover(dt)
+	## смерч ползёт по полу за героиней (выпустив его, страж снижается)
+	if ms == 2: _hover_punish(dt)
+	else: _hover(dt)
 	if ms == 0:
 		_telegraph(0.7)
 		ms = 1
@@ -836,8 +842,9 @@ func _m_tornado(dt: float, p: Player) -> void:
 		_end_move(1.0)
 
 func _m_tornado2(dt: float, p: Player) -> void:
-	## ф.3: два смерча с краёв арены навстречу друг другу
-	_hover(dt)
+	## ф.3: два смерча с краёв арены навстречу друг другу (выпустив их, страж снижается)
+	if ms == 2: _hover_punish(dt)
+	else: _hover(dt)
 	if ms == 0:
 		_telegraph(0.8)
 		ms = 1
@@ -849,14 +856,14 @@ func _m_tornado2(dt: float, p: Player) -> void:
 		_end_move(1.0)
 
 func _m_whiteout(dt: float, p: Player) -> void:
-	## ф.2+: буран — видимость падает, из мглы летят снежки
-	_hover(dt, 80.0)
+	## ф.2+: буран — видимость падает, из мглы летят снежки (страж высоко, но в прыжке достать можно)
+	_hover(dt, 58.0, 70.0)
 	if ms == 0:
 		_telegraph(0.8)
 		ms = 1
 		Snd.play("boss_roar", -2.0, 1.1)
 	elif ms == 1 and mt > 0.8:
-		level.hud.whiteout = max(level.hud.whiteout, 6.0)
+		level.hud.whiteout = max(level.hud.whiteout, 5.0)
 		ms = 2
 		mt = 0.0
 	elif ms == 2:
@@ -864,7 +871,7 @@ func _m_whiteout(dt: float, p: Player) -> void:
 			var side := -1.0 if randf() < 0.5 else 1.0
 			var from := p.center() + Vector2(side * 200.0, -70.0 - randf() * 30.0)
 			_proj("snowball", from, _arc_to(from, p.center(), 500.0, 0.9), dmg * 0.6)
-		if mt > 5.5: _end_move(0.8)
+		if mt > 4.5: _end_move(0.8)
 
 # ------------------------------------------------------------------ Көкжал — вожак волков
 func _m_bite(dt: float, p: Player) -> void:

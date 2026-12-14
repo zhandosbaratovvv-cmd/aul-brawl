@@ -63,6 +63,10 @@
   "choose": 260732687,
   "reprocess": 1
  },
+ "aq_qasqyr": {
+  "accept": true,
+  "choose": 61787786800
+ },
  "aqqala": {
   "accept": true,
   "choose": 531867562,
@@ -81,6 +85,14 @@
  "arbakesh": {
   "accept": true,
   "choose": 84358044701
+ },
+ "arbalgan_shopan": {
+  "accept": true,
+  "choose": 103791023001
+ },
+ "ayaz_mergen": {
+  "accept": true,
+  "choose": 32743748403
  },
  "ayazshy": {
   "accept": true,
@@ -261,6 +273,13 @@
   "accept": true,
   "choose": 547032758
  },
+ "boran_quiyny": {
+  "note": "из листа вышел снежный волк, а не вихрь",
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, centered, isolated on plain flat white background, bold readable silhouette, vibrant colors, monster: a small spinning snow tornado spirit, a swirling funnel of white snow and pale blue icy wind, two glowing cyan eyes inside the swirl, snowflakes flying around it, it is not an animal and has no legs, winter creature, menacing but stylized",
+  "reject": [
+   32743748400
+  ]
+ },
  "bulaq_ruhy": {
   "accept": true,
   "choose": 199599329
@@ -269,6 +288,10 @@
   "accept": true,
   "choose": 739665340,
   "reprocess": 2
+ },
+ "diirmen_tasy": {
+  "accept": true,
+  "choose": 89908715200
  },
  "domalaq": {
   "accept": true,
@@ -451,15 +474,27 @@
   "accept": true,
   "choose": 31943003602
  },
+ "muz_ayu": {
+  "accept": true,
+  "choose": 61787786801
+ },
  "muz_kenshi": {
   "accept": true,
   "choose": 72570205301
+ },
+ "muz_shabandoz": {
+  "accept": true,
+  "choose": 17702018202
  },
  "muz_tasbaqa": {
   "accept": true,
   "choose": 947566864,
   "flip": true,
   "reprocess": 1
+ },
+ "muz_zhylan": {
+  "accept": true,
+  "choose": 103791023002
  },
  "muzbalyq": {
   "accept": true,
@@ -584,6 +619,10 @@
   "accept": true,
   "choose": 39185245700
  },
+ "qar_tulki": {
+  "accept": true,
+  "choose": 32743748402
+ },
  "qara_qarga": {
   "accept": true,
   "choose": 74866138602,
@@ -599,6 +638,16 @@
  "qaskunem": {
   "accept": true,
   "choose": 74866138600
+ },
+ "qorgan_ruhy": {
+  "accept": true,
+  "choose": 17702018200
+ },
+ "quzgyn": {
+  "lift": {
+   "mean_target": 85
+  },
+  "reprocess": 1
  },
  "rune_baishesh": {
   "accept": true,
@@ -623,6 +672,14 @@
  "rune_tulpar": {
   "accept": true,
   "choose": 6219366909
+ },
+ "sengir": {
+  "accept": true,
+  "choose": 17702018201
+ },
+ "sham_zhyn": {
+  "accept": true,
+  "choose": 89908715202
  },
  "sheet_icons_01": {
   "map": {
@@ -880,6 +937,18 @@
    897460225
   ]
  },
+ "tas_atqysh": {
+  "accept": true,
+  "choose": 103791023000
+ },
+ "tas_balbal": {
+  "accept": true,
+  "choose": 32743748401
+ },
+ "tau_teke": {
+  "accept": true,
+  "choose": 61787786802
+ },
  "tex_bulaq": {
   "accept": true,
   "choose": 338186573
@@ -946,6 +1015,10 @@
  "tuz_tukirgish": {
   "accept": true,
   "choose": 84358044702
+ },
+ "tyshqan": {
+  "accept": true,
+  "choose": 89908715201
  },
  "un_ruhy": {
   "accept": true,
@@ -1173,12 +1246,13 @@
   "choose": 72570205303
  },
  "zheztyrnaq": {
-  "choose": 161687353,
+  "accept": true,
+  "choose": 161687356,
   "lift": {
-   "mean_target": 70
+   "mean_target": 88
   },
   "more": 2,
   "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, huge boss monster: terrifying witch woman with very long shiny copper metal claws on her fingers, long wild black hair, pale grey-blue skin, tattered crimson red robe with copper ornaments, glowing yellow eyes, bright readable colors, epic, detailed",
-  "reprocess": 3
+  "reprocess": 4
  }
 }

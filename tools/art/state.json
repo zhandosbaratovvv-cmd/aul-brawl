@@ -10934,8 +10934,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, little kazakh girl with owl feather taqiya and red vest standing on a snowy hill looking at a distant ice palace, steppe, aurora, spring flowers breaking through the snow. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -10947,8 +10947,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, little kazakh girl with owl feather taqiya and red vest standing on a snowy hill looking at a distant ice palace, steppe, aurora, spring flowers breaking through the snow. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -10960,8 +10960,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, little kazakh girl with owl feather taqiya and red vest standing on a snowy hill looking at a distant ice palace, steppe, aurora, spring flowers breaking through the snow. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -11812,11 +11812,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 89908715200,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: living round millstone with carved angry face rolling, frost on edges. Center: small frost mouse with blue glowing eyes. Right: old oil lantern imp with legs and blue cold flame inside, about to explode. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_diirmen_2",
+     "sheet_key": "sheet_enemy_diirmen_2:899087152",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_diirmen_2__899087152.webp",
+     "gen_seed": "899087152",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221046.5000775,
+     "status": "processed",
+     "proc": "tools/cache/proc/diirmen_tasy__89908715200.png",
+     "cut": "tools/cache/cut/diirmen_tasy__89908715200.png",
+     "cut_size": [
+      304,
+      298
+     ],
+     "size": [
+      33,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221049.536
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 89908715200,
+   "chosen_by": "manual",
+   "exported": 89908715200,
+   "exported_t": 1797221049.536
   },
   "tyshqan": {
    "attempts": [
@@ -11832,11 +11870,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 89908715201,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: living round millstone with carved angry face rolling, frost on edges. Center: small frost mouse with blue glowing eyes. Right: old oil lantern imp with legs and blue cold flame inside, about to explode. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_diirmen_2",
+     "sheet_key": "sheet_enemy_diirmen_2:899087152",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_diirmen_2__899087152.webp",
+     "gen_seed": "899087152",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221046.5000775,
+     "status": "processed",
+     "proc": "tools/cache/proc/tyshqan__89908715201.png",
+     "cut": "tools/cache/cut/tyshqan__89908715201.png",
+     "cut_size": [
+      426,
+      243
+     ],
+     "size": [
+      23,
+      14
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221049.569
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 89908715201,
+   "chosen_by": "manual",
+   "exported": 89908715201,
+   "exported_t": 1797221049.569
   },
   "sham_zhyn": {
    "attempts": [
@@ -11852,11 +11928,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 89908715202,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: living round millstone with carved angry face rolling, frost on edges. Center: small frost mouse with blue glowing eyes. Right: old oil lantern imp with legs and blue cold flame inside, about to explode. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_diirmen_2",
+     "sheet_key": "sheet_enemy_diirmen_2:899087152",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_diirmen_2__899087152.webp",
+     "gen_seed": "899087152",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221046.5000775,
+     "status": "processed",
+     "proc": "tools/cache/proc/sham_zhyn__89908715202.png",
+     "cut": "tools/cache/cut/sham_zhyn__89908715202.png",
+     "cut_size": [
+      194,
+      390
+     ],
+     "size": [
+      12,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221049.61
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 89908715202,
+   "chosen_by": "manual",
+   "exported": 89908715202,
+   "exported_t": 1797221049.61
   },
   "boran_quiyny": {
    "attempts": [
@@ -11872,11 +11986,62 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 32743748400,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: small snow whirlwind spirit with glowing eyes, swirling snow tornado. Top right: ancient turkic stone balbal statue come to life, carved face, holding a cup, frost covered. Bottom left: white arctic fox with icy blue eyes, pouncing. Bottom right: undead frozen steppe archer in fur hat and old armor, blue icy skin, bow. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_dala_1",
+     "sheet_key": "sheet_enemy_dala_1:327437484",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_dala_1__327437484.webp",
+     "gen_seed": "327437484",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221059.6823752,
+     "status": "processed",
+     "proc": "tools/cache/proc/boran_quiyny__32743748400.png",
+     "cut": "tools/cache/cut/boran_quiyny__32743748400.png",
+     "cut_size": [
+      377,
+      256
+     ],
+     "size": [
+      46,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221077.129
+    },
+    {
+     "k": 2,
+     "seed": 724396209,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art game sprite, 16-bit style, side view, full body, centered, isolated on a plain flat solid bright green background, bold readable silhouette, vibrant colors, monster: a small spinning snow tornado spirit, a swirling funnel of white snow and pale blue icy wind, two glowing cyan eyes inside the swirl, snowflakes flying around it, it is not an animal and has no legs, winter creature, menacing but stylized, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": 32743748400,
+   "exported_t": 1797221077.129
   },
   "tas_balbal": {
    "attempts": [
@@ -11892,11 +12057,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 32743748401,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: small snow whirlwind spirit with glowing eyes, swirling snow tornado. Top right: ancient turkic stone balbal statue come to life, carved face, holding a cup, frost covered. Bottom left: white arctic fox with icy blue eyes, pouncing. Bottom right: undead frozen steppe archer in fur hat and old armor, blue icy skin, bow. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_dala_1",
+     "sheet_key": "sheet_enemy_dala_1:327437484",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_dala_1__327437484.webp",
+     "gen_seed": "327437484",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221059.6823752,
+     "status": "processed",
+     "proc": "tools/cache/proc/tas_balbal__32743748401.png",
+     "cut": "tools/cache/cut/tas_balbal__32743748401.png",
+     "cut_size": [
+      316,
+      364
+     ],
+     "size": [
+      40,
+      46
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221077.194
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 32743748401,
+   "chosen_by": "manual",
+   "exported": 32743748401,
+   "exported_t": 1797221077.194
   },
   "qar_tulki": {
    "attempts": [
@@ -11912,11 +12115,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 32743748402,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: small snow whirlwind spirit with glowing eyes, swirling snow tornado. Top right: ancient turkic stone balbal statue come to life, carved face, holding a cup, frost covered. Bottom left: white arctic fox with icy blue eyes, pouncing. Bottom right: undead frozen steppe archer in fur hat and old armor, blue icy skin, bow. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_dala_1",
+     "sheet_key": "sheet_enemy_dala_1:327437484",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_dala_1__327437484.webp",
+     "gen_seed": "327437484",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221059.6823752,
+     "status": "processed",
+     "proc": "tools/cache/proc/qar_tulki__32743748402.png",
+     "cut": "tools/cache/cut/qar_tulki__32743748402.png",
+     "cut_size": [
+      405,
+      228
+     ],
+     "size": [
+      38,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221077.228
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 32743748402,
+   "chosen_by": "manual",
+   "exported": 32743748402,
+   "exported_t": 1797221077.228
   },
   "ayaz_mergen": {
    "attempts": [
@@ -11932,11 +12173,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 32743748403,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: small snow whirlwind spirit with glowing eyes, swirling snow tornado. Top right: ancient turkic stone balbal statue come to life, carved face, holding a cup, frost covered. Bottom left: white arctic fox with icy blue eyes, pouncing. Bottom right: undead frozen steppe archer in fur hat and old armor, blue icy skin, bow. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_dala_1",
+     "sheet_key": "sheet_enemy_dala_1:327437484",
+     "cell": 3,
+     "raw": "tools/cache/raw/sheet_enemy_dala_1__327437484.webp",
+     "gen_seed": "327437484",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221059.6823752,
+     "status": "processed",
+     "proc": "tools/cache/proc/ayaz_mergen__32743748403.png",
+     "cut": "tools/cache/cut/ayaz_mergen__32743748403.png",
+     "cut_size": [
+      398,
+      369
+     ],
+     "size": [
+      34,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221077.287
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 32743748403,
+   "chosen_by": "manual",
+   "exported": 32743748403,
+   "exported_t": 1797221077.287
   },
   "qorgan_ruhy": {
    "attempts": [
@@ -11952,11 +12231,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 17702018200,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: ghost of an ancient warrior chief from a burial mound, translucent, golden helmet, floating. Center: creature of sharp ice spikes bursting from the ground with one eye. Right: ghostly ice horse rider warrior charging with a lance, made of ice and snow. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_dala_2",
+     "sheet_key": "sheet_enemy_dala_2:177020182",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_dala_2__177020182.webp",
+     "gen_seed": "177020182",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221061.1540039,
+     "status": "processed",
+     "proc": "tools/cache/proc/qorgan_ruhy__17702018200.png",
+     "cut": "tools/cache/cut/qorgan_ruhy__17702018200.png",
+     "cut_size": [
+      301,
+      364
+     ],
+     "size": [
+      27,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221077.597
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 17702018200,
+   "chosen_by": "manual",
+   "exported": 17702018200,
+   "exported_t": 1797221077.597
   },
   "sengir": {
    "attempts": [
@@ -11972,11 +12289,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 17702018201,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: ghost of an ancient warrior chief from a burial mound, translucent, golden helmet, floating. Center: creature of sharp ice spikes bursting from the ground with one eye. Right: ghostly ice horse rider warrior charging with a lance, made of ice and snow. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_dala_2",
+     "sheet_key": "sheet_enemy_dala_2:177020182",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_dala_2__177020182.webp",
+     "gen_seed": "177020182",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221061.1540039,
+     "status": "processed",
+     "proc": "tools/cache/proc/sengir__17702018201.png",
+     "cut": "tools/cache/cut/sengir__17702018201.png",
+     "cut_size": [
+      401,
+      346
+     ],
+     "size": [
+      37,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221077.662
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 17702018201,
+   "chosen_by": "manual",
+   "exported": 17702018201,
+   "exported_t": 1797221077.662
   },
   "muz_shabandoz": {
    "attempts": [
@@ -11992,11 +12347,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 17702018202,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: ghost of an ancient warrior chief from a burial mound, translucent, golden helmet, floating. Center: creature of sharp ice spikes bursting from the ground with one eye. Right: ghostly ice horse rider warrior charging with a lance, made of ice and snow. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_dala_2",
+     "sheet_key": "sheet_enemy_dala_2:177020182",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_dala_2__177020182.webp",
+     "gen_seed": "177020182",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221061.1540039,
+     "status": "processed",
+     "proc": "tools/cache/proc/muz_shabandoz__17702018202.png",
+     "cut": "tools/cache/cut/muz_shabandoz__17702018202.png",
+     "cut_size": [
+      422,
+      330
+     ],
+     "size": [
+      58,
+      46
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221077.729
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 17702018202,
+   "chosen_by": "manual",
+   "exported": 17702018202,
+   "exported_t": 1797221077.729
   },
   "aq_qasqyr": {
    "attempts": [
@@ -12012,11 +12405,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 61787786800,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: white frost wolf with icy fur and glowing blue eyes, snarling. Top right: huge ice bear with crystal spikes on its back standing up. Bottom left: mountain ibex goat with huge curved icy horns, frost fur. Bottom right: big dark raven with ice crystal beak flying. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_shatqal_1",
+     "sheet_key": "sheet_enemy_shatqal_1:617877868",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_shatqal_1__617877868.webp",
+     "gen_seed": "617877868",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221062.7207022,
+     "status": "processed",
+     "proc": "tools/cache/proc/aq_qasqyr__61787786800.png",
+     "cut": "tools/cache/cut/aq_qasqyr__61787786800.png",
+     "cut_size": [
+      408,
+      261
+     ],
+     "size": [
+      49,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221397.176
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 61787786800,
+   "chosen_by": "manual",
+   "exported": 61787786800,
+   "exported_t": 1797221397.176
   },
   "muz_ayu": {
    "attempts": [
@@ -12032,11 +12463,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 61787786801,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: white frost wolf with icy fur and glowing blue eyes, snarling. Top right: huge ice bear with crystal spikes on its back standing up. Bottom left: mountain ibex goat with huge curved icy horns, frost fur. Bottom right: big dark raven with ice crystal beak flying. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_shatqal_1",
+     "sheet_key": "sheet_enemy_shatqal_1:617877868",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_shatqal_1__617877868.webp",
+     "gen_seed": "617877868",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221062.7207022,
+     "status": "processed",
+     "proc": "tools/cache/proc/muz_ayu__61787786801.png",
+     "cut": "tools/cache/cut/muz_ayu__61787786801.png",
+     "cut_size": [
+      439,
+      337
+     ],
+     "size": [
+      59,
+      46
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221397.264
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 61787786801,
+   "chosen_by": "manual",
+   "exported": 61787786801,
+   "exported_t": 1797221397.264
   },
   "tau_teke": {
    "attempts": [
@@ -12052,11 +12521,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 61787786802,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: white frost wolf with icy fur and glowing blue eyes, snarling. Top right: huge ice bear with crystal spikes on its back standing up. Bottom left: mountain ibex goat with huge curved icy horns, frost fur. Bottom right: big dark raven with ice crystal beak flying. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_shatqal_1",
+     "sheet_key": "sheet_enemy_shatqal_1:617877868",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_shatqal_1__617877868.webp",
+     "gen_seed": "617877868",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221062.7207022,
+     "status": "processed",
+     "proc": "tools/cache/proc/tau_teke__61787786802.png",
+     "cut": "tools/cache/cut/tau_teke__61787786802.png",
+     "cut_size": [
+      338,
+      386
+     ],
+     "size": [
+      28,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221397.315
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 61787786802,
+   "chosen_by": "manual",
+   "exported": 61787786802,
+   "exported_t": 1797221397.315
   },
   "quzgyn": {
    "attempts": [
@@ -12072,11 +12579,50 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 61787786803,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: white frost wolf with icy fur and glowing blue eyes, snarling. Top right: huge ice bear with crystal spikes on its back standing up. Bottom left: mountain ibex goat with huge curved icy horns, frost fur. Bottom right: big dark raven with ice crystal beak flying. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_shatqal_1",
+     "sheet_key": "sheet_enemy_shatqal_1:617877868",
+     "cell": 3,
+     "raw": "tools/cache/raw/sheet_enemy_shatqal_1__617877868.webp",
+     "gen_seed": "617877868",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797221062.7207022,
+     "status": "processed",
+     "proc": "tools/cache/proc/quzgyn__61787786803.png",
+     "cut": "tools/cache/cut/quzgyn__61787786803.png",
+     "cut_size": [
+      416,
+      358
+     ],
+     "size": [
+      25,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221397.4
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 61787786803,
+   "chosen_by": "auto",
+   "exported": 61787786803,
+   "exported_t": 1797221397.4,
+   "reprocess": 1
   },
   "tas_atqysh": {
    "attempts": [
@@ -12092,11 +12638,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 103791023000,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: stocky rock and ice troll throwing boulders. Center: bewitched old shepherd with frozen beard, sheepskin coat and crook staff, glowing blue eyes. Right: ice serpent snake rising up, crystal scales. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_shatqal_2",
+     "sheet_key": "sheet_enemy_shatqal_2:1037910230",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_shatqal_2__1037910230.webp",
+     "gen_seed": "1037910230",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797221167.4976661,
+     "status": "processed",
+     "proc": "tools/cache/proc/tas_atqysh__103791023000.png",
+     "cut": "tools/cache/cut/tas_atqysh__103791023000.png",
+     "cut_size": [
+      436,
+      322
+     ],
+     "size": [
+      43,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221179.273
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 103791023000,
+   "chosen_by": "manual",
+   "exported": 103791023000,
+   "exported_t": 1797221179.273
   },
   "arbalgan_shopan": {
    "attempts": [
@@ -12112,11 +12696,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 103791023001,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: stocky rock and ice troll throwing boulders. Center: bewitched old shepherd with frozen beard, sheepskin coat and crook staff, glowing blue eyes. Right: ice serpent snake rising up, crystal scales. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_shatqal_2",
+     "sheet_key": "sheet_enemy_shatqal_2:1037910230",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_shatqal_2__1037910230.webp",
+     "gen_seed": "1037910230",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797221167.4976661,
+     "status": "processed",
+     "proc": "tools/cache/proc/arbalgan_shopan__103791023001.png",
+     "cut": "tools/cache/cut/arbalgan_shopan__103791023001.png",
+     "cut_size": [
+      317,
+      277
+     ],
+     "size": [
+      36,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221179.32
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 103791023001,
+   "chosen_by": "manual",
+   "exported": 103791023001,
+   "exported_t": 1797221179.32
   },
   "muz_zhylan": {
    "attempts": [
@@ -12132,11 +12754,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 103791023002,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: stocky rock and ice troll throwing boulders. Center: bewitched old shepherd with frozen beard, sheepskin coat and crook staff, glowing blue eyes. Right: ice serpent snake rising up, crystal scales. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_shatqal_2",
+     "sheet_key": "sheet_enemy_shatqal_2:1037910230",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_shatqal_2__1037910230.webp",
+     "gen_seed": "1037910230",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797221167.4976661,
+     "status": "processed",
+     "proc": "tools/cache/proc/muz_zhylan__103791023002.png",
+     "cut": "tools/cache/cut/muz_zhylan__103791023002.png",
+     "cut_size": [
+      357,
+      281
+     ],
+     "size": [
+      40,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221179.364
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 103791023002,
+   "chosen_by": "manual",
+   "exported": 103791023002,
+   "exported_t": 1797221179.364
   },
   "bult_qozy": {
    "attempts": [
@@ -12546,15 +13206,15 @@
       "lift": {
        "lo": 0.7,
        "hi": 145.4,
-       "gamma": 0.357,
-       "mean": 87.6,
-       "p90": 120.8
+       "gamma": 0.338,
+       "mean": 92.5,
+       "p90": 125.8
       },
       "ncomp": 1,
       "second": 0.0
      },
      "score": 1.0,
-     "t_proc": 1797220580.348
+     "t_proc": 1797221084.892
     },
     {
      "k": 1,
@@ -12593,15 +13253,15 @@
       "lift": {
        "lo": 5.6,
        "hi": 154.6,
-       "gamma": 0.418,
-       "mean": 88.2,
-       "p90": 107.2
+       "gamma": 0.341,
+       "mean": 106.6,
+       "p90": 125.7
       },
       "ncomp": 1,
       "second": 0.0
      },
      "score": 1.0,
-     "t_proc": 1797220581.009
+     "t_proc": 1797221085.507
     },
     {
      "k": 2,
@@ -12612,10 +13272,43 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "db6d2d62-f3c8-4a67-8cd8-c034c4cfcebe",
      "tries": 0,
-     "t_sub": 1797220101.4784346
+     "t_sub": 1797220101.4784346,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "161687355",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221014.435005,
+     "raw": "tools/cache/raw/zheztyrnaq__161687355.webp",
+     "cut": "tools/cache/cut/zheztyrnaq__161687355.png",
+     "cut_size": [
+      342,
+      512
+     ],
+     "proc": "tools/cache/proc/zheztyrnaq__161687355.png",
+     "size": [
+      81,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.215,
+      "lift": {
+       "lo": 1.4,
+       "hi": 174.6,
+       "gamma": 0.642,
+       "mean": 92.2,
+       "p90": 128.5
+      },
+      "ncomp": 2,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797221085.988
     },
     {
      "k": 3,
@@ -12626,17 +13319,50 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "db6d2d62-f3c8-4a67-8cd8-c034c4cfcebe",
      "tries": 0,
-     "t_sub": 1797220101.4784346
+     "t_sub": 1797220101.4784346,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "161687356",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221015.02634,
+     "raw": "tools/cache/raw/zheztyrnaq__161687356.webp",
+     "cut": "tools/cache/cut/zheztyrnaq__161687356.png",
+     "cut_size": [
+      478,
+      512
+     ],
+     "proc": "tools/cache/proc/zheztyrnaq__161687356.png",
+     "size": [
+      112,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.3121,
+      "lift": {
+       "lo": 0.2,
+       "hi": 226.8,
+       "gamma": 0.486,
+       "mean": 88.0,
+       "p90": 140.4
+      },
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797221086.602
     }
    ],
-   "chosen": 161687353,
+   "chosen": 161687356,
    "chosen_by": "manual",
-   "exported": 161687353,
-   "exported_t": 1797220580.348,
-   "reprocess": 3
+   "exported": 161687356,
+   "exported_t": 1797221086.602,
+   "reprocess": 4
   },
   "aq_boran": {
    "attempts": [
@@ -13283,10 +14009,10 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
+     "status": "submitted",
+     "req": "cade5a1c-e158-4d6b-bd6a-768e0ee7e169",
      "tries": 0,
-     "t_sub": 1797218050.64592
+     "t_sub": 1797221075.1483626
     }
    ],
    "chosen": null,
@@ -13428,10 +14154,10 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
+     "status": "submitted",
+     "req": "53dd9dc7-c884-439a-ba4e-865c1eecc915",
      "tries": 0,
-     "t_sub": 1797218197.9756474
+     "t_sub": 1797221177.4379172
     }
    ],
    "chosen": null,
@@ -15693,8 +16419,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, night before Nauryz, kazakh village with yurts, a terrible old witch with glowing purple eyes flying over and stealing seven glowing ingredients. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15706,8 +16432,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, night before Nauryz, kazakh village with yurts, a terrible old witch with glowing purple eyes flying over and stealing seven glowing ingredients. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15726,8 +16452,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the steppe frozen in eternal winter, people of the village frozen in ice, blizzard, blue night. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15739,8 +16465,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the steppe frozen in eternal winter, people of the village frozen in ice, blizzard, blue night. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15759,8 +16485,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a little kazakh girl in a red vest and taqiya cap with white owl feathers waking up, the owl feather glowing warmly protecting her from frost, inside a yurt. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15772,8 +16498,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a little kazakh girl in a red vest and taqiya cap with white owl feathers waking up, the owl feather glowing warmly protecting her from frost, inside a yurt. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15792,8 +16518,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the little girl stepping out of the yurt into the frozen steppe, old wise man with white beard and staff pointing to the far mountains. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15805,8 +16531,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the little girl stepping out of the yurt into the frozen steppe, old wise man with white beard and staff pointing to the far mountains. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15825,8 +16551,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding a glowing bowl of spring water, ice cave melting behind her. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15838,8 +16564,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding a glowing bowl of spring water, ice cave melting behind her. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15858,8 +16584,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding glowing salt crystals, defeated giant sleeping in salt mine. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15871,8 +16597,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding glowing salt crystals, defeated giant sleeping in salt mine. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15891,8 +16617,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl with a sack of flour leaving an old village with a windmill at dawn. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15904,8 +16630,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl with a sack of flour leaving an old village with a windmill at dawn. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15924,8 +16650,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding golden wheat on snowy steppe with stone balbal statues, blizzard calming. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15937,8 +16663,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding golden wheat on snowy steppe with stone balbal statues, blizzard calming. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15957,8 +16683,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl and a great blue wolf standing together on a mountain, friendship. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15970,8 +16696,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl and a great blue wolf standing together on a mountain, friendship. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -15990,8 +16716,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding a bowl of milk on a plateau above clouds with white mares. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -16003,8 +16729,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding a bowl of milk on a plateau above clouds with white mares. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -16023,8 +16749,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the witch defeated, ice palace shattering into spring light, the girl holding golden butter. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -16036,8 +16762,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the witch defeated, ice palace shattering into spring light, the girl holding golden butter. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -16056,8 +16782,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the kazakh village waking up, ice melting, people hugging, first spring flowers on the steppe, sunrise. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -16069,8 +16795,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the kazakh village waking up, ice melting, people hugging, first spring flowers on the steppe, sunrise. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -16089,8 +16815,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, big cauldron of nauryz kozhe soup, villagers gathering around, bowls, steam, festive. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -16102,8 +16828,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, big cauldron of nauryz kozhe soup, villagers gathering around, bowls, steam, festive. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -16122,8 +16848,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, children swinging on altybakan swing, festive kazakh yurts, colorful ribbons, spring. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -16135,8 +16861,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, children swinging on altybakan swing, festive kazakh yurts, colorful ribbons, spring. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -16155,8 +16881,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, old man playing dombra by the yurt, the girl dancing, sunrise over spring steppe, celebration of Nauryz. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -16168,8 +16894,8 @@
      "model": "Z-Image-Turbo",
      "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, old man playing dombra by the yurt, the girl dancing, sunrise over spring steppe, celebration of Nauryz. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-     "w": 1280,
-     "h": 720,
+     "w": 1344,
+     "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
@@ -17093,10 +17819,33 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "918a855c-918f-455e-af56-3ecfc4b5c28e",
      "tries": 0,
-     "t_sub": 1797220261.1089911
+     "t_sub": 1797220261.1089911,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "899087152",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221046.5000775,
+     "raw": "tools/cache/raw/sheet_enemy_diirmen_2__899087152.webp",
+     "proc": "tools/cache/proc/sheet_enemy_diirmen_2__899087152.png",
+     "size": [
+      1536,
+      512
+     ],
+     "flags": [
+      "found:3/3"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.2097,
+      "found": 3,
+      "groups": 3,
+      "major": 3,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -17114,10 +17863,33 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "bfc60659-fd0f-4e59-93fd-89e7d2400ce3",
      "tries": 0,
-     "t_sub": 1797220312.915543
+     "t_sub": 1797220312.915543,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "327437484",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221059.6823752,
+     "raw": "tools/cache/raw/sheet_enemy_dala_1__327437484.webp",
+     "proc": "tools/cache/proc/sheet_enemy_dala_1__327437484.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "flags": [
+      "found:4/4"
+     ],
+     "hard": false,
+     "info": {
+      "method": "grid",
+      "fg_frac": 0.2612,
+      "extra": 0,
+      "found": 4,
+      "groups": 5,
+      "major": 5
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -17135,10 +17907,33 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "269f6293-e154-472a-8e91-bcc8c10a19e2",
      "tries": 0,
-     "t_sub": 1797220334.839058
+     "t_sub": 1797220334.839058,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "177020182",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221061.1540039,
+     "raw": "tools/cache/raw/sheet_enemy_dala_2__177020182.webp",
+     "proc": "tools/cache/proc/sheet_enemy_dala_2__177020182.png",
+     "size": [
+      1536,
+      512
+     ],
+     "flags": [
+      "found:3/3"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.241,
+      "found": 3,
+      "groups": 3,
+      "major": 3,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -17176,10 +17971,33 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "a2d8df7b-2b5d-4747-9b05-d525618deef9",
      "tries": 0,
-     "t_sub": 1797220337.0905085
+     "t_sub": 1797220337.0905085,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "617877868",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221062.7207022,
+     "raw": "tools/cache/raw/sheet_enemy_shatqal_1__617877868.webp",
+     "proc": "tools/cache/proc/sheet_enemy_shatqal_1__617877868.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "flags": [
+      "found:4/4"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.2722,
+      "found": 4,
+      "groups": 4,
+      "major": 4,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -17197,10 +18015,33 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "73b6ce4a-c230-41d8-9e36-7387059e3b6a",
      "tries": 0,
-     "t_sub": 1797220368.9826496
+     "t_sub": 1797220368.9826496,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "1037910230",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221167.4976661,
+     "raw": "tools/cache/raw/sheet_enemy_shatqal_2__1037910230.webp",
+     "proc": "tools/cache/proc/sheet_enemy_shatqal_2__1037910230.png",
+     "size": [
+      1536,
+      512
+     ],
+     "flags": [
+      "found:3/3"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.2165,
+      "found": 3,
+      "groups": 3,
+      "major": 3,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -17218,9 +18059,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "6b496df2-faf9-4a46-b65c-79b8d60f21e3",
+     "tries": 0,
+     "t_sub": 1797221019.2638366
     }
    ],
    "chosen": null,
@@ -17238,9 +18080,10 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "777b7de1-89c3-47ac-a3a3-a92e5376a57d",
+     "tries": 0,
+     "t_sub": 1797221047.7300363
     }
    ],
    "chosen": null,
@@ -17258,9 +18101,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "8592ac1e-3587-4c2d-89d5-83447645c977",
+     "tries": 0,
+     "t_sub": 1797221064.3813567
     }
    ],
    "chosen": null,
@@ -17278,9 +18122,10 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "bf423782-efde-4ee8-bec9-21a3f0a1091c",
+     "tries": 0,
+     "t_sub": 1797221066.7962873
     }
    ],
    "chosen": null,
@@ -17456,119 +18301,118 @@
   }
  },
  "requests": {
-  "db6d2d62-f3c8-4a67-8cd8-c034c4cfcebe": {
-   "entry": "zheztyrnaq",
-   "ks": [
-    2,
-    3
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797220101.4784346,
-   "t_check": 1797220795.5411863,
-   "impossible": 0,
-   "last": {
-    "waiting": 2,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 437,
-    "queue_position": 129,
-    "eligible_workers": 2
-   }
-  },
-  "918a855c-918f-455e-af56-3ecfc4b5c28e": {
-   "entry": "sheet_enemy_diirmen_2",
+  "6b496df2-faf9-4a46-b65c-79b8d60f21e3": {
+   "entry": "sheet_enemy_zhailau_1",
    "ks": [
     0
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797220261.1089911,
-   "t_check": 1797220785.4782927,
+   "t_sub": 1797221019.2638366,
+   "t_check": 1797221376.265933,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 737,
-    "queue_position": 208,
-    "eligible_workers": 3
+    "wait_time": 1518,
+    "queue_position": 431,
+    "eligible_workers": 5
    }
   },
-  "bfc60659-fd0f-4e59-93fd-89e7d2400ce3": {
-   "entry": "sheet_enemy_dala_1",
+  "777b7de1-89c3-47ac-a3a3-a92e5376a57d": {
+   "entry": "sheet_enemy_zhailau_2",
    "ks": [
     0
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797220312.915543,
-   "t_check": 1797220759.4338062,
+   "t_sub": 1797221047.7300363,
+   "t_check": 1797221376.265933,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 908,
-    "queue_position": 259,
-    "eligible_workers": 3
+    "wait_time": 1544,
+    "queue_position": 451,
+    "eligible_workers": 5
    }
   },
-  "269f6293-e154-472a-8e91-bcc8c10a19e2": {
-   "entry": "sheet_enemy_dala_2",
+  "8592ac1e-3587-4c2d-89d5-83447645c977": {
+   "entry": "sheet_enemy_saray_1",
    "ks": [
     0
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797220334.839058,
-   "t_check": 1797220780.4746082,
+   "t_sub": 1797221064.3813567,
+   "t_check": 1797221393.463177,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 893,
-    "queue_position": 257,
-    "eligible_workers": 2
+    "wait_time": 1563,
+    "queue_position": 462,
+    "eligible_workers": 5
    }
   },
-  "a2d8df7b-2b5d-4747-9b05-d525618deef9": {
-   "entry": "sheet_enemy_shatqal_1",
+  "bf423782-efde-4ee8-bec9-21a3f0a1091c": {
+   "entry": "sheet_enemy_saray_2",
    "ks": [
     0
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797220337.0905085,
-   "t_check": 1797220780.4746082,
+   "t_sub": 1797221066.7962873,
+   "t_check": 1797221393.463177,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 890,
-    "queue_position": 258,
-    "eligible_workers": 2
+    "wait_time": 1561,
+    "queue_position": 462,
+    "eligible_workers": 5
    }
   },
-  "73b6ce4a-c230-41d8-9e36-7387059e3b6a": {
-   "entry": "sheet_enemy_shatqal_2",
+  "cade5a1c-e158-4d6b-bd6a-768e0ee7e169": {
+   "entry": "mid_tuz",
    "ks": [
     0
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797220368.9826496,
-   "t_check": 1797220766.5297256,
+   "t_sub": 1797221075.1483626,
+   "t_check": 1797221393.463177,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1043,
-    "queue_position": 295,
-    "eligible_workers": 2
+    "wait_time": 1637,
+    "queue_position": 466,
+    "eligible_workers": 5
+   }
+  },
+  "53dd9dc7-c884-439a-ba4e-865c1eecc915": {
+   "entry": "mid_diirmen",
+   "ks": [
+    0
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797221177.4379172,
+   "t_check": 1797221406.510819,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1787,
+    "queue_position": 533,
+    "eligible_workers": 5
    }
   }
  },

@@ -385,14 +385,22 @@ func _tour(dt: float) -> void:
 		if frame % 90 == 45: Input.action_press("heal")
 		if frame % 70 == 10: Input.action_press("roll")
 
+var boss_reported := false
+var boss_t0 := -1
+
 func _fight(dt: float) -> void:
 	var p := level.player
+	# победа над стражем — одной строкой со временем боя (дальше бот добивает обычных врагов рядом)
+	if level.boss and is_instance_valid(level.boss) and boss_t0 < 0: boss_t0 = frame
+	if level.boss_done and not boss_reported:
+		boss_reported = true
+		print("FIGHT boss_done=true frame=%d fight_s=%.1f" % [frame, float(frame - max(boss_t0, 0)) / 60.0])
 	var e: Enemy = level.boss if level.boss and is_instance_valid(level.boss) and not level.boss.dead else level.nearest_enemy(p.center(), 2000.0, false)
 	if e == null:
 		if frame % 60 == 0: print("FIGHT no enemies; boss_done=", level.boss_done)
 		return
 	if frame % 60 == 0 and e is Boss:
-		print("FIGHT boss hp=%.0f/%.0f phase=%d move=%s pstate=%d php=%.0f" % [e.hp, e.max_hp, (e as Boss).phase, str((e as Boss).move), p.state, p.hp])
+		print("FIGHT boss hp=%.0f/%.0f phase=%d move=%s pstate=%d php=%.0f bpos=(%.0f,%.0f) ppos=(%.0f,%.0f)" % [e.hp, e.max_hp, (e as Boss).phase, str((e as Boss).move), p.state, p.hp, e.position.x, e.position.y, p.position.x, p.position.y])
 	var dx := e.position.x - p.position.x
 	var dist: float = abs(dx)
 	if e.estate == Enemy.E_WIND and dist < 120 and frame % 4 == 0:

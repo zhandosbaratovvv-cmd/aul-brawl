@@ -54,7 +54,8 @@ if [ "$MODE" = "full" ]; then
   for b in 0 1 2 3 4 5 6; do
     last=$(grep "FIGHT boss" "$LOG/boss_$b.log" | tail -1)
     if grep -q "SCRIPT ERROR" "$LOG/boss_$b.log"; then fail "страж $b" "$LOG/boss_$b.log";
-    elif grep -q "boss_done=true" "$LOG/boss_$b.log"; then pass "страж $b побеждён";
+    elif grep -q "boss_done=true" "$LOG/boss_$b.log"; then
+      pass "страж $b побеждён ($(grep -m1 -o 'fight_s=[0-9.]*' "$LOG/boss_$b.log" | sed 's/fight_s=/бой /;s/$/ с/'))";
     else pass "страж $b: ошибок нет, не добит за 15000 кадров ($last)"; fi
   done
   echo "== DPS оружия на манекене (замер в игре) → docs/BALANCE.md"
