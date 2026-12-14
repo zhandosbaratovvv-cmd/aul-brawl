@@ -67,6 +67,10 @@
   "accept": true,
   "choose": 61787786800
  },
+ "aq_tuman": {
+  "accept": true,
+  "choose": 101872377402
+ },
  "aqqala": {
   "accept": true,
   "choose": 531867562,
@@ -99,6 +103,10 @@
   "choose": 773465117,
   "flip": true,
   "reprocess": 1
+ },
+ "ayna_zhyn": {
+  "accept": true,
+  "choose": 64962249601
  },
  "back_bulaq": {
   "accept": true,
@@ -212,8 +220,10 @@
  },
  "bata_tuyaq": {
   "accept": true,
-  "choose": 75262467503,
-  "note": "лист fix3 дал целого коня вместо копыта; принято временно, переделать в конце, если останется время"
+  "choose": 85096486400,
+  "largest": true,
+  "note": "лист fix3 дал целого коня вместо копыта; принято временно, переделать в конце, если останется время",
+  "reprocess": 1
  },
  "bata_tynymsyz": {
   "accept": true,
@@ -274,15 +284,34 @@
   "choose": 547032758
  },
  "boran_quiyny": {
+  "accept": true,
+  "choose": 724396209,
+  "crop": {
+   "724396209": [
+    0,
+    0,
+    1,
+    0.7
+   ]
+  },
   "note": "из листа вышел снежный волк, а не вихрь",
   "prompt": "pixel art game sprite, 16-bit style, side view, full body, centered, isolated on plain flat white background, bold readable silhouette, vibrant colors, monster: a small spinning snow tornado spirit, a swirling funnel of white snow and pale blue icy wind, two glowing cyan eyes inside the swirl, snowflakes flying around it, it is not an animal and has no legs, winter creature, menacing but stylized",
   "reject": [
    32743748400
-  ]
+  ],
+  "reprocess": 1
  },
  "bulaq_ruhy": {
   "accept": true,
   "choose": 199599329
+ },
+ "bult_alyp": {
+  "accept": true,
+  "choose": 63236813201
+ },
+ "bult_qozy": {
+  "accept": true,
+  "choose": 101872377400
  },
  "dau": {
   "accept": true,
@@ -419,6 +448,10 @@
   "accept": true,
   "choose": 6219366903
  },
+ "kempir_quyrshagy": {
+  "accept": true,
+  "choose": 64962249603
+ },
  "kokzhal": {
   "accept": true,
   "choose": 960074055,
@@ -445,6 +478,14 @@
    597313172
   ],
   "reprocess": 1
+ },
+ "mid_diirmen": {
+  "accept": true,
+  "choose": 656782378
+ },
+ "mid_tuz": {
+  "accept": true,
+  "choose": 373995437
  },
  "misc_bag": {
   "accept": true,
@@ -482,6 +523,22 @@
   "accept": true,
   "choose": 72570205301
  },
+ "muz_munara": {
+  "accept": true,
+  "choose": 106857327401
+ },
+ "muz_peri": {
+  "accept": true,
+  "choose": 64962249602
+ },
+ "muz_qus": {
+  "accept": true,
+  "choose": 101872377403
+ },
+ "muz_qylyshker": {
+  "accept": true,
+  "choose": 106857327400
+ },
  "muz_shabandoz": {
   "accept": true,
   "choose": 17702018202
@@ -501,6 +558,16 @@
   "choose": 41926194,
   "flip": true,
   "reprocess": 1
+ },
+ "nayzagay_shar": {
+  "accept": true,
+  "choose": 1000892729,
+  "more": 1,
+  "prompt": "pixel art game sprite, 16-bit style, side view, centered, isolated on plain flat white background, bold readable silhouette, vibrant colors, monster: a floating round sphere of crackling electric blue ball lightning with a small angry face in its center, little lightning bolts and sparks around the sphere, it has no body, no arms and no legs, winter storm spirit, menacing but stylized"
+ },
+ "nayzager": {
+  "accept": true,
+  "choose": 101872377401
  },
  "ornament": {
   "accept": true,
@@ -674,6 +741,92 @@
  "rune_tulpar": {
   "accept": true,
   "choose": 6219366909
+ },
+ "saray_saqshysy": {
+  "accept": true,
+  "choose": 64962249600
+ },
+ "scene_final1": {
+  "more": 2,
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, inside a huge ice palace that is shattering into bright spring light, an ugly old woman witch (old woman, female, hag, no beard) with a long crooked nose, long grey hair, a hunched back, a purple robe and a crown of ice, defeated and dissolving into snowflakes, and Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, holding up a small golden pot of butter"
+ },
+ "scene_final2": {
+  "more": 2,
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a kazakh aul of round white felt kazakh yurts only (no houses, no wooden buildings) waking up at sunrise, the ice on the river melting, people in kazakh clothes hugging each other, the first red tulips on the green spring steppe"
+ },
+ "scene_final3": {
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a big black cauldron of nauryz kozhe soup steaming in the middle of a kazakh aul of round white felt kazakh yurts only (no houses, no wooden buildings), villagers in festive clothes gathering around with bowls, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, serving the soup with a ladle, spring"
+ },
+ "scene_final4": {
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, kazakh children swinging on an altybakan swing (two tall wooden A-frame posts joined by a top beam with a rope swing hanging in the middle), festive white yurts, colorful ribbons, green spring steppe, sunny day"
+ },
+ "scene_final5": {
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, an old man with a white beard playing the dombra (a two-stringed kazakh lute) by a white yurt, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, dancing happily, villagers clapping, sunrise over the green spring steppe, celebration of Nauryz"
+ },
+ "scene_intro1": {
+  "accept": true,
+  "choose": 111455433
+ },
+ "scene_intro2": {
+  "accept": true,
+  "choose": 531496309,
+  "more": 2,
+  "note": "рамка; деревянные избы и гуляющие люди вместо замёрзшего аула",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, night, a kazakh village of white yurts in a howling blizzard, the villagers standing frozen solid inside blocks of blue ice like statues, thick frost on the yurts, an evil eternal winter, eerie blue light, nobody is moving",
+  "reject": [
+   531496306,
+   531496307
+  ]
+ },
+ "scene_intro3": {
+  "accept": true,
+  "choose": 682282470,
+  "more": 6,
+  "note": "взрослая девушка вместо 10-летней, живая сова вместо пера",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, inside a cozy kazakh yurt at night, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, sitting up in her bed and waking up; the white feathers on her cap glow with warm golden light that protects her from the frost, while frost and ice cover everything else in the yurt",
+  "reject": [
+   682282468,
+   682282469
+  ]
+ },
+ "scene_intro4": {
+  "accept": true,
+  "choose": 919492682,
+  "more": 2,
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, morning, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, stepping out of a white kazakh yurt into the frozen snowy steppe; next to her stands Kydyr ata, a kind old man with a long white beard, a white felt kalpak hat and a brown chapan robe, holding a wooden staff, pointing with the staff toward distant snowy mountains"
+ },
+ "scene_trans1": {
+  "accept": true,
+  "choose": 141584362,
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding a glowing bowl of clear spring water in front of a frozen ice cave whose icicles are melting, a defeated giant snowman melting behind her"
+ },
+ "scene_trans2": {
+  "accept": true,
+  "choose": 293156432,
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding glowing pink salt crystals in a salt mine cave, a defeated huge stone giant sleeping on the ground behind her"
+ },
+ "scene_trans3": {
+  "accept": true,
+  "choose": 645793478,
+  "more": 2,
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, carrying a small white sack of flour on her shoulder and walking away from an old abandoned village with a wooden windmill at dawn"
+ },
+ "scene_trans4": {
+  "accept": true,
+  "choose": 941265765,
+  "more": 2,
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, holding a bundle of golden wheat on the snowy steppe among ancient carved stone balbal statues, the blizzard calming and the sky clearing"
+ },
+ "scene_trans5": {
+  "accept": true,
+  "choose": 253600756,
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, standing together with a huge friendly blue wolf on a snowy mountain ridge, the wolf gently lowering its head to her, friendship, snowy peaks"
+ },
+ "scene_trans6": {
+  "accept": true,
+  "choose": 370471497,
+  "more": 2,
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, holding a bowl of white milk on a high green plateau above the clouds, white mares grazing around her, soft morning light"
  },
  "sengir": {
   "accept": true,
@@ -1002,6 +1155,9 @@
   "choose": 105436729,
   "prompt": "seamless tileable texture, pixel art, solid white and light blue fluffy cloud stone with soft round puffs, top down flat, game tileset"
  },
+ "title": {
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, standing on a snowy hill and looking at a distant ice palace on the horizon, the wide winter steppe, a green aurora in the night sky, spring flowers breaking through the snow, a large empty sky in the upper part of the picture"
+ },
  "tuz_kristal": {
   "accept": true,
   "choose": 84358044700
@@ -1103,6 +1259,10 @@
  "weapons_kun_qalqany": {
   "accept": true,
   "choose": 8131484411
+ },
+ "weapons_laqtyru_nayza": {
+  "accept": true,
+  "choose": 85096486401
  },
  "weapons_mergen_sadaq": {
   "accept": true,
@@ -1238,6 +1398,15 @@
   "accept": true,
   "choose": 743619880
  },
+ "zhalmauyz_iti": {
+  "accept": true,
+  "choose": 106857327402,
+  "lift": {
+   "mean_target": 55,
+   "p90_min": 100
+  },
+  "reprocess": 3
+ },
  "zhalmauyz_p2": {
   "accept": true,
   "choose": 373631118,
@@ -1246,6 +1415,10 @@
  "zharqanat": {
   "accept": true,
   "choose": 72570205303
+ },
+ "zhel_perisi": {
+  "accept": true,
+  "choose": 63236813202
  },
  "zheztyrnaq": {
   "accept": true,

@@ -318,6 +318,24 @@ def crop_alpha(rgba, pad=0):
     return rgba.crop((max(0, x0 - pad), max(0, y0 - pad), min(rgba.width, x1 + pad), min(rgba.height, y1 + pad)))
 
 
+def keep_largest(rgba, rel_gap=0.04):
+    """Оставляет в вырезке только самый крупный объект (с мелочью в пределах rel_gap от него):
+    для ячейки листа, куда модель нарисовала два предмета вместо одного."""
+    a = np.asarray(rgba.getchannel("A")) > 127
+    if not a.any():
+        return rgba
+    r = max(1, int(rel_gap * max(a.shape)))
+    lab, n = ndi.label(ndi.binary_dilation(a, iterations=r))
+    if n <= 1:
+        return rgba
+    sizes = ndi.sum(a, lab, index=list(range(1, n + 1)))
+    m = (lab == int(np.argmax(sizes)) + 1) & a
+    arr = np.asarray(rgba.convert("RGBA")).copy()
+    arr[~m, 3] = 0
+    ys, xs = np.nonzero(m)
+    return Image.fromarray(arr[ys.min():ys.max() + 1, xs.min():xs.max() + 1], "RGBA")
+
+
 def touches_edge(rgba, margin=2):
     a = np.asarray(rgba.getchannel("A")) > 127
     return {"top": bool(a[:margin].any()), "bottom": bool(a[-margin:].any()),

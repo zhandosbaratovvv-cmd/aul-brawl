@@ -194,6 +194,13 @@ FIX_SHEETS = [
                 "skills_uly_tiken": "a small cluster of sharp green thorny spikes (caltrops) dripping purple poison",
                 "skills_qobyz_saryny": "a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it",
                 "bata_tuyaq": "a brown horse hoof with a shiny iron horseshoe nailed to its bottom"}),
+    # в fix3 вместо копыта вышла целая лошадь; метательное копьё из первого листа пёстрое, как ракета
+    dict(id="sheet_icons_fix4", item_kind="icon", rows=1, cols=2, w=1024, h=512,
+         items=["bata_tuyaq", "weapons_laqtyru_nayza"],
+         texts={"bata_tuyaq": "one single horse leg below the knee with a brown hoof and a shiny iron horseshoe, "
+                              "kicking, only the lower leg and hoof, no horse body",
+                "weapons_laqtyru_nayza": "a short wooden throwing javelin with a steel leaf-shaped tip and a red "
+                                         "cloth ribbon tied below the tip, lying diagonally"}),
 ]
 
 ENEMY_SHEET_GROUPS = {2: "tuz", 3: "diirmen", 4: "dala", 5: "shatqal", 6: "zhailau", 7: "saray"}  # биом -> имя листа
@@ -351,18 +358,20 @@ def priority_groups(manifest):
     for i in ids:
         if kind[i] == "scene" and i != "title":
             put(i, "14")
-    # 15: средние слои параллакса
-    for n in range(2, 8):
-        put(f"mid_{biomes[n - 1]['id']}", "15")
-    # 16: пропсы (хаб, биомы, финал) и снаряды
+    # 4-е указание координатора (07:06): сцены -> пропсы -> снаряды -> средние слои -> титул
+    # 15: пропсы (хаб, биомы, финал)
     for i in PROP_HUB + list(PROP_BIOME) + PROP_FINAL:
-        put(i, "16")
+        put(i, "15")
+    # 16: снаряды
     for i in ids:
         if kind[i] == "proj":
             put(i, "16")
-    # 17: титул; иконка приложения (уже готова)
-    put("title", "17")
-    put("app_icon", "17")
+    # 17: средние слои параллакса
+    for n in range(2, 8):
+        put(f"mid_{biomes[n - 1]['id']}", "17")
+    # 18: титул; иконка приложения (уже готова)
+    put("title", "18")
+    put("app_icon", "18")
     for i in ids:
         put(i, "99")
     return {i: (groups[i], n) for n, i in enumerate(seq)}

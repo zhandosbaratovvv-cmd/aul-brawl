@@ -679,6 +679,10 @@ class Pipeline:
             if self.ov(it).get("flip"):
                 from PIL import Image
                 cut = cut.transpose(Image.FLIP_LEFT_RIGHT)
+            if self.ov(it).get("largest"):
+                # в ячейке два предмета — берём только самый крупный
+                cut = P.keep_largest(cut)
+                cinfo = dict(cinfo, multi=False)
             fl = []
             if cinfo.get("oversize"):
                 fl.append("oversize")

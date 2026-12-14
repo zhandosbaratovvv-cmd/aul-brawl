@@ -5145,13 +5145,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797216556.899
+     "t_proc": 1797232215.087
     }
    ],
    "chosen": 4733467100,
    "chosen_by": "manual",
    "exported": 4733467100,
-   "exported_t": 1797216556.899
+   "exported_t": 1797232215.087
   },
   "weapons_ayyr": {
    "attempts": [
@@ -5687,13 +5687,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797216556.928
+     "t_proc": 1797232215.12
     }
    ],
    "chosen": 4733467105,
    "chosen_by": "manual",
    "exported": 4733467105,
-   "exported_t": 1797216556.928
+   "exported_t": 1797232215.12
   },
   "weapons_ozhau": {
    "attempts": [
@@ -6086,14 +6086,14 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797216556.912
+     "t_proc": 1797232215.101
     }
    ],
    "chosen": 4733467102,
    "chosen_by": "manual",
    "exported": 4733467102,
    "reprocess": 1,
-   "exported_t": 1797216556.912
+   "exported_t": 1797232215.101
   },
   "weapons_altyn_balta": {
    "attempts": [
@@ -6372,14 +6372,14 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797216556.965
+     "t_proc": 1797232215.167
     }
    ],
    "chosen": 4733467112,
    "chosen_by": "manual",
    "exported": 4733467112,
    "reprocess": 1,
-   "exported_t": 1797216556.965
+   "exported_t": 1797232215.167
   },
   "weapons_ush_zhebe": {
    "attempts": [
@@ -6471,13 +6471,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797216556.942
+     "t_proc": 1797232215.137
     }
    ],
    "chosen": 4733467110,
    "chosen_by": "manual",
    "exported": 4733467110,
-   "exported_t": 1797216556.942
+   "exported_t": 1797232215.137
   },
   "weapons_shapshan_sadaq": {
    "attempts": [
@@ -6571,14 +6571,14 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797216556.988
+     "t_proc": 1797232215.196
     }
    ],
    "chosen": 4733467113,
    "chosen_by": "manual",
    "exported": 4733467113,
    "reprocess": 1,
-   "exported_t": 1797216556.988
+   "exported_t": 1797232215.196
   },
   "weapons_arbalet": {
    "attempts": [
@@ -6980,11 +6980,49 @@
       "second": 0.0
      },
      "score": 1.0
+    },
+    {
+     "k": 4,
+     "seed": 85096486401,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 2 different pixel art game item icons arranged in a 2x1 grid (1 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Left to right: one single horse leg below the knee with a brown hoof and a shiny iron horseshoe, kicking, only the lower leg and hoof, no horse body; a short wooden throwing javelin with a steel leaf-shaped tip and a red cloth ribbon tied below the tip, lying diagonally. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_icons_fix4",
+     "sheet_key": "sheet_icons_fix4:850964864",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_icons_fix4__850964864.webp",
+     "gen_seed": "850964864",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797225139.8331227,
+     "status": "processed",
+     "proc": "tools/cache/proc/weapons_laqtyru_nayza__85096486401.png",
+     "cut": "tools/cache/cut/weapons_laqtyru_nayza__85096486401.png",
+     "cut_size": [
+      379,
+      383
+     ],
+     "size": [
+      24,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232219.296
     }
    ],
-   "chosen": 1009565835,
-   "chosen_by": "auto",
-   "exported": 1009565835
+   "chosen": 85096486401,
+   "chosen_by": "manual",
+   "exported": 85096486401,
+   "exported_t": 1797232219.296
   },
   "weapons_dombyra": {
    "attempts": [
@@ -8032,13 +8070,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797217119.41
+     "t_proc": 1797232216.507
     }
    ],
    "chosen": 75262467500,
    "chosen_by": "manual",
    "exported": 75262467500,
-   "exported_t": 1797217119.41
+   "exported_t": 1797232216.507
   },
   "skills_otty_tas": {
    "attempts": [
@@ -8651,13 +8689,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797217119.519
+     "t_proc": 1797232216.602
     }
    ],
    "chosen": 75262467502,
    "chosen_by": "manual",
    "exported": 75262467502,
-   "exported_t": 1797217119.519
+   "exported_t": 1797232216.602
   },
   "skills_shashu": {
    "attempts": [
@@ -8953,13 +8991,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797217119.481
+     "t_proc": 1797232216.568
     }
    ],
    "chosen": 75262467501,
    "chosen_by": "manual",
    "exported": 75262467501,
-   "exported_t": 1797217119.481
+   "exported_t": 1797232216.568
   },
   "skills_oshaq": {
    "attempts": [
@@ -9234,12 +9272,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.028
     }
    ],
    "chosen": 76725482500,
    "chosen_by": "manual",
-   "exported": 76725482500
+   "exported": 76725482500,
+   "exported_t": 1797232218.028
   },
   "rune_baishesh": {
    "attempts": [
@@ -10932,7 +10972,7 @@
      "k": 0,
      "seed": 724990059,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, little kazakh girl with owl feather taqiya and red vest standing on a snowy hill looking at a distant ice palace, steppe, aurora, spring flowers breaking through the snow. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, standing on a snowy hill and looking at a distant ice palace on the horizon, the wide winter steppe, a green aurora in the night sky, spring flowers breaking through the snow, a large empty sky in the upper part of the picture. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
@@ -10945,7 +10985,7 @@
      "k": 1,
      "seed": 724990060,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, little kazakh girl with owl feather taqiya and red vest standing on a snowy hill looking at a distant ice palace, steppe, aurora, spring flowers breaking through the snow. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, standing on a snowy hill and looking at a distant ice palace on the horizon, the wide winter steppe, a green aurora in the night sky, spring flowers breaking through the snow, a large empty sky in the upper part of the picture. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
@@ -10958,7 +10998,7 @@
      "k": 2,
      "seed": 724990061,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, little kazakh girl with owl feather taqiya and red vest standing on a snowy hill looking at a distant ice palace, steppe, aurora, spring flowers breaking through the snow. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, standing on a snowy hill and looking at a distant ice palace on the horizon, the wide winter steppe, a green aurora in the night sky, spring flowers breaking through the snow, a large empty sky in the upper part of the picture. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
@@ -12022,7 +12062,7 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797221077.129
+     "t_proc": 1797222616.983
     },
     {
      "k": 2,
@@ -12033,15 +12073,45 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "2630210d-8700-4b47-ad6c-387120322d1f",
+     "tries": 0,
+     "t_sub": 1797221782.0999734,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "724396209",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797222564.783753,
+     "raw": "tools/cache/raw/boran_quiyny__724396209.webp",
+     "cut": "tools/cache/cut/boran_quiyny__724396209.png",
+     "cut_size": [
+      477,
+      423
+     ],
+     "proc": "tools/cache/proc/boran_quiyny__724396209.png",
+     "size": [
+      36,
+      32
+     ],
+     "flags": [
+      "edge:b"
+     ],
+     "hard": false,
+     "info": {
+      "border_uniform": 0.961,
+      "method": "chroma",
+      "fg_frac": 0.3271,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 0.85,
+     "t_proc": 1797222617.287
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 32743748400,
-   "exported_t": 1797221077.129
+   "chosen": 724396209,
+   "chosen_by": "manual",
+   "exported": 724396209,
+   "exported_t": 1797222617.287,
+   "reprocess": 1
   },
   "tas_balbal": {
    "attempts": [
@@ -12093,13 +12163,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797221077.194
+     "t_proc": 1797222617.046
     }
    ],
    "chosen": 32743748401,
    "chosen_by": "manual",
    "exported": 32743748401,
-   "exported_t": 1797221077.194
+   "exported_t": 1797222617.046
   },
   "qar_tulki": {
    "attempts": [
@@ -12151,13 +12221,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797221077.228
+     "t_proc": 1797222617.082
     }
    ],
    "chosen": 32743748402,
    "chosen_by": "manual",
    "exported": 32743748402,
-   "exported_t": 1797221077.228
+   "exported_t": 1797222617.082
   },
   "ayaz_mergen": {
    "attempts": [
@@ -12209,13 +12279,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797221077.287
+     "t_proc": 1797222617.144
     }
    ],
    "chosen": 32743748403,
    "chosen_by": "manual",
    "exported": 32743748403,
-   "exported_t": 1797221077.287
+   "exported_t": 1797222617.144
   },
   "qorgan_ruhy": {
    "attempts": [
@@ -12812,11 +12882,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 101872377400,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: tiny fluffy cloud lamb with angry face. Top right: cloud warrior with lightning spear, white armor, storm cloud cape. Bottom left: white mist phantom with long arms and blank glowing eyes, floating. Bottom right: elegant ice bird with crystal tail feathers flying. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_zhailau_1",
+     "sheet_key": "sheet_enemy_zhailau_1:1018723774",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_zhailau_1__1018723774.webp",
+     "gen_seed": "1018723774",
+     "worker": "Wanabeelee 4090N",
+     "t_done": 1797221779.4927537,
+     "status": "processed",
+     "proc": "tools/cache/proc/bult_qozy__101872377400.png",
+     "cut": "tools/cache/cut/bult_qozy__101872377400.png",
+     "cut_size": [
+      369,
+      355
+     ],
+     "size": [
+      14,
+      14
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221786.224
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 101872377400,
+   "chosen_by": "manual",
+   "exported": 101872377400,
+   "exported_t": 1797221786.224
   },
   "nayzager": {
    "attempts": [
@@ -12832,11 +12940,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 101872377401,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: tiny fluffy cloud lamb with angry face. Top right: cloud warrior with lightning spear, white armor, storm cloud cape. Bottom left: white mist phantom with long arms and blank glowing eyes, floating. Bottom right: elegant ice bird with crystal tail feathers flying. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_zhailau_1",
+     "sheet_key": "sheet_enemy_zhailau_1:1018723774",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_zhailau_1__1018723774.webp",
+     "gen_seed": "1018723774",
+     "worker": "Wanabeelee 4090N",
+     "t_done": 1797221779.4927537,
+     "status": "processed",
+     "proc": "tools/cache/proc/nayzager__101872377401.png",
+     "cut": "tools/cache/cut/nayzager__101872377401.png",
+     "cut_size": [
+      382,
+      361
+     ],
+     "size": [
+      34,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221786.291
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 101872377401,
+   "chosen_by": "manual",
+   "exported": 101872377401,
+   "exported_t": 1797221786.291
   },
   "aq_tuman": {
    "attempts": [
@@ -12852,11 +12998,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 101872377402,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: tiny fluffy cloud lamb with angry face. Top right: cloud warrior with lightning spear, white armor, storm cloud cape. Bottom left: white mist phantom with long arms and blank glowing eyes, floating. Bottom right: elegant ice bird with crystal tail feathers flying. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_zhailau_1",
+     "sheet_key": "sheet_enemy_zhailau_1:1018723774",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_zhailau_1__1018723774.webp",
+     "gen_seed": "1018723774",
+     "worker": "Wanabeelee 4090N",
+     "t_done": 1797221779.4927537,
+     "status": "processed",
+     "proc": "tools/cache/proc/aq_tuman__101872377402.png",
+     "cut": "tools/cache/cut/aq_tuman__101872377402.png",
+     "cut_size": [
+      336,
+      362
+     ],
+     "size": [
+      30,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221786.335
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 101872377402,
+   "chosen_by": "manual",
+   "exported": 101872377402,
+   "exported_t": 1797221786.335
   },
   "muz_qus": {
    "attempts": [
@@ -12872,11 +13056,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 101872377403,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: tiny fluffy cloud lamb with angry face. Top right: cloud warrior with lightning spear, white armor, storm cloud cape. Bottom left: white mist phantom with long arms and blank glowing eyes, floating. Bottom right: elegant ice bird with crystal tail feathers flying. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_zhailau_1",
+     "sheet_key": "sheet_enemy_zhailau_1:1018723774",
+     "cell": 3,
+     "raw": "tools/cache/raw/sheet_enemy_zhailau_1__1018723774.webp",
+     "gen_seed": "1018723774",
+     "worker": "Wanabeelee 4090N",
+     "t_done": 1797221779.4927537,
+     "status": "processed",
+     "proc": "tools/cache/proc/muz_qus__101872377403.png",
+     "cut": "tools/cache/cut/muz_qus__101872377403.png",
+     "cut_size": [
+      345,
+      354
+     ],
+     "size": [
+      31,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221786.384
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 101872377403,
+   "chosen_by": "manual",
+   "exported": 101872377403,
+   "exported_t": 1797221786.384
   },
   "nayzagay_shar": {
    "attempts": [
@@ -12892,11 +13114,89 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 63236813200,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: crackling ball lightning spirit with small face, electric blue. Center: huge cloud giant with storm cloud body and big fists. Right: small wind fairy with swirling air wings, pale blue, mischievous. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_zhailau_2",
+     "sheet_key": "sheet_enemy_zhailau_2:632368132",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_zhailau_2__632368132.webp",
+     "gen_seed": "632368132",
+     "worker": "Wanabeelee 4090N",
+     "t_done": 1797221780.925586,
+     "status": "processed",
+     "proc": "tools/cache/proc/nayzagay_shar__63236813200.png",
+     "cut": "tools/cache/cut/nayzagay_shar__63236813200.png",
+     "cut_size": [
+      242,
+      325
+     ],
+     "size": [
+      17,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221786.694
+    },
+    {
+     "k": 2,
+     "seed": 1000892729,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art game sprite, 16-bit style, side view, centered, isolated on a plain flat solid bright green background, bold readable silhouette, vibrant colors, monster: a floating round sphere of crackling electric blue ball lightning with a small angry face in its center, little lightning bolts and sparks around the sphere, it has no body, no arms and no legs, winter storm spirit, menacing but stylized, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "processed",
+     "req": "320d640d-7d49-424c-a01f-67c25ca8e7fa",
+     "tries": 0,
+     "t_sub": 1797221855.586552,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "1000892729",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797222707.3422925,
+     "raw": "tools/cache/raw/nayzagay_shar__1000892729.webp",
+     "cut": "tools/cache/cut/nayzagay_shar__1000892729.png",
+     "cut_size": [
+      394,
+      404
+     ],
+     "proc": "tools/cache/proc/nayzagay_shar__1000892729.png",
+     "size": [
+      22,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.1412,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797222710.253
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 1000892729,
+   "chosen_by": "manual",
+   "exported": 1000892729,
+   "exported_t": 1797222710.253
   },
   "bult_alyp": {
    "attempts": [
@@ -12912,11 +13212,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 63236813201,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: crackling ball lightning spirit with small face, electric blue. Center: huge cloud giant with storm cloud body and big fists. Right: small wind fairy with swirling air wings, pale blue, mischievous. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_zhailau_2",
+     "sheet_key": "sheet_enemy_zhailau_2:632368132",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_zhailau_2__632368132.webp",
+     "gen_seed": "632368132",
+     "worker": "Wanabeelee 4090N",
+     "t_done": 1797221780.925586,
+     "status": "processed",
+     "proc": "tools/cache/proc/bult_alyp__63236813201.png",
+     "cut": "tools/cache/cut/bult_alyp__63236813201.png",
+     "cut_size": [
+      393,
+      406
+     ],
+     "size": [
+      45,
+      46
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221786.768
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 63236813201,
+   "chosen_by": "manual",
+   "exported": 63236813201,
+   "exported_t": 1797221786.768
   },
   "zhel_perisi": {
    "attempts": [
@@ -12932,11 +13270,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 63236813202,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: crackling ball lightning spirit with small face, electric blue. Center: huge cloud giant with storm cloud body and big fists. Right: small wind fairy with swirling air wings, pale blue, mischievous. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_zhailau_2",
+     "sheet_key": "sheet_enemy_zhailau_2:632368132",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_zhailau_2__632368132.webp",
+     "gen_seed": "632368132",
+     "worker": "Wanabeelee 4090N",
+     "t_done": 1797221780.925586,
+     "status": "processed",
+     "proc": "tools/cache/proc/zhel_perisi__63236813202.png",
+     "cut": "tools/cache/cut/zhel_perisi__63236813202.png",
+     "cut_size": [
+      252,
+      324
+     ],
+     "size": [
+      18,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221786.801
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 63236813202,
+   "chosen_by": "manual",
+   "exported": 63236813202,
+   "exported_t": 1797221786.801
   },
   "saray_saqshysy": {
    "attempts": [
@@ -12952,11 +13328,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 64962249600,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: ice palace guard knight made of blue ice with tower shield and halberd. Top right: demon made of shattered mirror ice shards with purple eyes, floating. Bottom left: evil ice fairy with sharp crystal wings, purple and blue. Bottom right: creepy rag doll of a witch with button eyes and purple cloth, stitched. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_saray_1",
+     "sheet_key": "sheet_enemy_saray_1:649622496",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_saray_1__649622496.webp",
+     "gen_seed": "649622496",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797221835.5523932,
+     "status": "processed",
+     "proc": "tools/cache/proc/saray_saqshysy__64962249600.png",
+     "cut": "tools/cache/cut/saray_saqshysy__64962249600.png",
+     "cut_size": [
+      340,
+      387
+     ],
+     "size": [
+      41,
+      46
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221838.876
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 64962249600,
+   "chosen_by": "manual",
+   "exported": 64962249600,
+   "exported_t": 1797221838.876
   },
   "ayna_zhyn": {
    "attempts": [
@@ -12972,11 +13386,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 64962249601,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: ice palace guard knight made of blue ice with tower shield and halberd. Top right: demon made of shattered mirror ice shards with purple eyes, floating. Bottom left: evil ice fairy with sharp crystal wings, purple and blue. Bottom right: creepy rag doll of a witch with button eyes and purple cloth, stitched. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_saray_1",
+     "sheet_key": "sheet_enemy_saray_1:649622496",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_saray_1__649622496.webp",
+     "gen_seed": "649622496",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797221835.5523932,
+     "status": "processed",
+     "proc": "tools/cache/proc/ayna_zhyn__64962249601.png",
+     "cut": "tools/cache/cut/ayna_zhyn__64962249601.png",
+     "cut_size": [
+      322,
+      361
+     ],
+     "size": [
+      29,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221838.934
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 64962249601,
+   "chosen_by": "manual",
+   "exported": 64962249601,
+   "exported_t": 1797221838.934
   },
   "muz_peri": {
    "attempts": [
@@ -12992,11 +13444,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 64962249602,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: ice palace guard knight made of blue ice with tower shield and halberd. Top right: demon made of shattered mirror ice shards with purple eyes, floating. Bottom left: evil ice fairy with sharp crystal wings, purple and blue. Bottom right: creepy rag doll of a witch with button eyes and purple cloth, stitched. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_saray_1",
+     "sheet_key": "sheet_enemy_saray_1:649622496",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_saray_1__649622496.webp",
+     "gen_seed": "649622496",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797221835.5523932,
+     "status": "processed",
+     "proc": "tools/cache/proc/muz_peri__64962249602.png",
+     "cut": "tools/cache/cut/muz_peri__64962249602.png",
+     "cut_size": [
+      334,
+      380
+     ],
+     "size": [
+      20,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221839.001
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 64962249602,
+   "chosen_by": "manual",
+   "exported": 64962249602,
+   "exported_t": 1797221839.001
   },
   "kempir_quyrshagy": {
    "attempts": [
@@ -13012,11 +13502,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 64962249603,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: ice palace guard knight made of blue ice with tower shield and halberd. Top right: demon made of shattered mirror ice shards with purple eyes, floating. Bottom left: evil ice fairy with sharp crystal wings, purple and blue. Bottom right: creepy rag doll of a witch with button eyes and purple cloth, stitched. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_saray_1",
+     "sheet_key": "sheet_enemy_saray_1:649622496",
+     "cell": 3,
+     "raw": "tools/cache/raw/sheet_enemy_saray_1__649622496.webp",
+     "gen_seed": "649622496",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797221835.5523932,
+     "status": "processed",
+     "proc": "tools/cache/proc/kempir_quyrshagy__64962249603.png",
+     "cut": "tools/cache/cut/kempir_quyrshagy__64962249603.png",
+     "cut_size": [
+      298,
+      377
+     ],
+     "size": [
+      26,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797221839.048
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 64962249603,
+   "chosen_by": "manual",
+   "exported": 64962249603,
+   "exported_t": 1797221839.048
   },
   "muz_qylyshker": {
    "attempts": [
@@ -13032,11 +13560,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 106857327400,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: ice swordsman warrior with crystal curved sword, armor of ice. Center: small ice tower turret with purple crystal eye on top. Right: witch hound dog made of dark ice with purple glowing eyes and spiky back. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_saray_2",
+     "sheet_key": "sheet_enemy_saray_2:1068573274",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_saray_2__1068573274.webp",
+     "gen_seed": "1068573274",
+     "worker": "Wanabeelee 4090N",
+     "t_done": 1797221795.7326195,
+     "status": "processed",
+     "proc": "tools/cache/proc/muz_qylyshker__106857327400.png",
+     "cut": "tools/cache/cut/muz_qylyshker__106857327400.png",
+     "cut_size": [
+      375,
+      278
+     ],
+     "size": [
+      42,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797222498.168
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 106857327400,
+   "chosen_by": "manual",
+   "exported": 106857327400,
+   "exported_t": 1797222498.168
   },
   "muz_munara": {
    "attempts": [
@@ -13052,11 +13618,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 106857327401,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: ice swordsman warrior with crystal curved sword, armor of ice. Center: small ice tower turret with purple crystal eye on top. Right: witch hound dog made of dark ice with purple glowing eyes and spiky back. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_saray_2",
+     "sheet_key": "sheet_enemy_saray_2:1068573274",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_saray_2__1068573274.webp",
+     "gen_seed": "1068573274",
+     "worker": "Wanabeelee 4090N",
+     "t_done": 1797221795.7326195,
+     "status": "processed",
+     "proc": "tools/cache/proc/muz_munara__106857327401.png",
+     "cut": "tools/cache/cut/muz_munara__106857327401.png",
+     "cut_size": [
+      352,
+      396
+     ],
+     "size": [
+      29,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797222498.222
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 106857327401,
+   "chosen_by": "manual",
+   "exported": 106857327401,
+   "exported_t": 1797222498.222
   },
   "zhalmauyz_iti": {
    "attempts": [
@@ -13072,11 +13676,50 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 106857327402,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: ice swordsman warrior with crystal curved sword, armor of ice. Center: small ice tower turret with purple crystal eye on top. Right: witch hound dog made of dark ice with purple glowing eyes and spiky back. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_saray_2",
+     "sheet_key": "sheet_enemy_saray_2:1068573274",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_saray_2__1068573274.webp",
+     "gen_seed": "1068573274",
+     "worker": "Wanabeelee 4090N",
+     "t_done": 1797221795.7326195,
+     "status": "processed",
+     "proc": "tools/cache/proc/zhalmauyz_iti__106857327402.png",
+     "cut": "tools/cache/cut/zhalmauyz_iti__106857327402.png",
+     "cut_size": [
+      426,
+      296
+     ],
+     "size": [
+      45,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797222498.291
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 106857327402,
+   "chosen_by": "manual",
+   "exported": 106857327402,
+   "exported_t": 1797222498.291,
+   "reprocess": 3
   },
   "dau": {
    "attempts": [
@@ -14009,15 +14652,34 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "cade5a1c-e158-4d6b-bd6a-768e0ee7e169",
      "tries": 0,
-     "t_sub": 1797221075.1483626
+     "t_sub": 1797221075.1483626,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "373995437",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221797.2440448,
+     "raw": "tools/cache/raw/mid_tuz__373995437.webp",
+     "proc": "tools/cache/proc/mid_tuz__373995437.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "method": "key-white",
+      "fg_frac": 0.2529
+     },
+     "score": 1.0,
+     "t_proc": 1797221803.35
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 373995437,
+   "chosen_by": "manual",
+   "exported": 373995437,
+   "exported_t": 1797221803.35
   },
   "tex_diirmen": {
    "attempts": [
@@ -14154,15 +14816,34 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "53dd9dc7-c884-439a-ba4e-865c1eecc915",
      "tries": 0,
-     "t_sub": 1797221177.4379172
+     "t_sub": 1797221177.4379172,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "656782378",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221854.2682405,
+     "raw": "tools/cache/raw/mid_diirmen__656782378.webp",
+     "proc": "tools/cache/proc/mid_diirmen__656782378.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "method": "key-white",
+      "fg_frac": 0.2698
+     },
+     "score": 1.0,
+     "t_proc": 1797221857.973
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 656782378,
+   "chosen_by": "manual",
+   "exported": 656782378,
+   "exported_t": 1797221857.973
   },
   "tex_dala": {
    "attempts": [
@@ -14359,8 +15040,8 @@
      "extra": {},
      "status": "new",
      "req": null,
-     "tries": 0,
-     "t_sub": 1797218207.7715616
+     "tries": 1,
+     "t_sub": 1797225164.65225
     }
    ],
    "chosen": null,
@@ -14502,8 +15183,8 @@
      "extra": {},
      "status": "new",
      "req": null,
-     "tries": 0,
-     "t_sub": 1797218342.5996232
+     "tries": 1,
+     "t_sub": 1797225176.1777341
     }
    ],
    "chosen": null,
@@ -14675,7 +15356,8 @@
      "extra": {},
      "status": "new",
      "req": null,
-     "tries": 0
+     "tries": 1,
+     "t_sub": 1797225178.3636827
     }
    ],
    "chosen": null,
@@ -14872,12 +15554,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.055
     }
    ],
    "chosen": 76725482501,
    "chosen_by": "manual",
-   "exported": 76725482501
+   "exported": 76725482501,
+   "exported_t": 1797232218.055
   },
   "bata_kek": {
    "attempts": [
@@ -14928,12 +15612,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.084
     }
    ],
    "chosen": 76725482502,
    "chosen_by": "manual",
-   "exported": 76725482502
+   "exported": 76725482502,
+   "exported_t": 1797232218.084
   },
   "bata_tauekel": {
    "attempts": [
@@ -14984,12 +15670,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.103
     }
    ],
    "chosen": 76725482503,
    "chosen_by": "manual",
-   "exported": 76725482503
+   "exported": 76725482503,
+   "exported_t": 1797232218.103
   },
   "bata_toqtyq": {
    "attempts": [
@@ -15040,12 +15728,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.123
     }
    ],
    "chosen": 76725482504,
    "chosen_by": "manual",
-   "exported": 76725482504
+   "exported": 76725482504,
+   "exported_t": 1797232218.123
   },
   "bata_yrys": {
    "attempts": [
@@ -15096,12 +15786,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.145
     }
    ],
    "chosen": 76725482505,
    "chosen_by": "manual",
-   "exported": 76725482505
+   "exported": 76725482505,
+   "exported_t": 1797232218.145
   },
   "bata_shydam": {
    "attempts": [
@@ -15152,12 +15844,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.166
     }
    ],
    "chosen": 76725482506,
    "chosen_by": "manual",
-   "exported": 76725482506
+   "exported": 76725482506,
+   "exported_t": 1797232218.166
   },
   "bata_sabyr": {
    "attempts": [
@@ -15208,12 +15902,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.19
     }
    ],
    "chosen": 76725482507,
    "chosen_by": "manual",
-   "exported": 76725482507
+   "exported": 76725482507,
+   "exported_t": 1797232218.19
   },
   "bata_shapshan": {
    "attempts": [
@@ -15264,12 +15960,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.207
     }
    ],
    "chosen": 76725482508,
    "chosen_by": "manual",
-   "exported": 76725482508
+   "exported": 76725482508,
+   "exported_t": 1797232218.207
   },
   "bata_tuyaq": {
    "attempts": [
@@ -15395,13 +16093,51 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797217119.567
+     "t_proc": 1797232216.646
+    },
+    {
+     "k": 4,
+     "seed": 85096486400,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 2 different pixel art game item icons arranged in a 2x1 grid (1 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Left to right: one single horse leg below the knee with a brown hoof and a shiny iron horseshoe, kicking, only the lower leg and hoof, no horse body; a short wooden throwing javelin with a steel leaf-shaped tip and a red cloth ribbon tied below the tip, lying diagonally. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_icons_fix4",
+     "sheet_key": "sheet_icons_fix4:850964864",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_icons_fix4__850964864.webp",
+     "gen_seed": "850964864",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797225139.8331227,
+     "status": "processed",
+     "proc": "tools/cache/proc/bata_tuyaq__85096486400.png",
+     "cut": "tools/cache/cut/bata_tuyaq__85096486400.png",
+     "cut_size": [
+      144,
+      147
+     ],
+     "size": [
+      24,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 2
+     },
+     "t_proc": 1797232219.257
     }
    ],
-   "chosen": 75262467503,
+   "chosen": 85096486400,
    "chosen_by": "manual",
-   "exported": 75262467503,
-   "exported_t": 1797217119.567
+   "exported": 85096486400,
+   "exported_t": 1797232219.257,
+   "reprocess": 1
   },
   "bata_ystyq_qan": {
    "attempts": [
@@ -15452,12 +16188,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.225
     }
    ],
    "chosen": 76725482510,
    "chosen_by": "manual",
-   "exported": 76725482510
+   "exported": 76725482510,
+   "exported_t": 1797232218.225
   },
   "bata_zhyly_qol": {
    "attempts": [
@@ -15508,12 +16246,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.246
     }
    ],
    "chosen": 76725482511,
    "chosen_by": "manual",
-   "exported": 76725482511
+   "exported": 76725482511,
+   "exported_t": 1797232218.246
   },
   "bata_mergendik": {
    "attempts": [
@@ -15564,12 +16304,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.27
     }
    ],
    "chosen": 76725482512,
    "chosen_by": "manual",
-   "exported": 76725482512
+   "exported": 76725482512,
+   "exported_t": 1797232218.27
   },
   "bata_qairat": {
    "attempts": [
@@ -15620,12 +16362,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.29
     }
    ],
    "chosen": 76725482513,
    "chosen_by": "manual",
-   "exported": 76725482513
+   "exported": 76725482513,
+   "exported_t": 1797232218.29
   },
   "bata_aqyl": {
    "attempts": [
@@ -15676,12 +16420,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.309
     }
    ],
    "chosen": 76725482514,
    "chosen_by": "manual",
-   "exported": 76725482514
+   "exported": 76725482514,
+   "exported_t": 1797232218.309
   },
   "bata_saqtyq": {
    "attempts": [
@@ -15732,12 +16478,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797232218.329
     }
    ],
    "chosen": 76725482515,
    "chosen_by": "manual",
-   "exported": 76725482515
+   "exported": 76725482515,
+   "exported_t": 1797232218.329
   },
   "bata_qaita_turu": {
    "attempts": [
@@ -16422,9 +17170,25 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "2fd29342-1266-44ef-8b91-e017a030cffb",
+     "tries": 0,
+     "t_sub": 1797221784.2257915,
+     "worker": "Neon_Nexus_3090_5070ti",
+     "gen_seed": "111455432",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797222630.9281626,
+     "raw": "tools/cache/raw/scene_intro1__111455432.webp",
+     "proc": "tools/cache/proc/scene_intro1__111455432.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797222635.17
     },
     {
      "k": 1,
@@ -16435,14 +17199,31 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "2fd29342-1266-44ef-8b91-e017a030cffb",
+     "tries": 0,
+     "t_sub": 1797221784.2257915,
+     "worker": "Neon_Nexus_3090_5070ti",
+     "gen_seed": "111455433",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797222630.330319,
+     "raw": "tools/cache/raw/scene_intro1__111455433.webp",
+     "proc": "tools/cache/proc/scene_intro1__111455433.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797222635.813
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 111455433,
+   "chosen_by": "manual",
+   "exported": 111455433,
+   "exported_t": 1797222635.813
   },
   "scene_intro2": {
    "attempts": [
@@ -16455,9 +17236,25 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "fe133dc1-592d-4d54-9bb9-da709b5ca03e",
+     "tries": 0,
+     "t_sub": 1797221798.430731,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "531496306",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797222671.2394705,
+     "raw": "tools/cache/raw/scene_intro2__531496306.webp",
+     "proc": "tools/cache/proc/scene_intro2__531496306.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797222679.816
     },
     {
      "k": 1,
@@ -16468,14 +17265,89 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "fe133dc1-592d-4d54-9bb9-da709b5ca03e",
+     "tries": 0,
+     "t_sub": 1797221798.430731,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "531496307",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797222670.6664944,
+     "raw": "tools/cache/raw/scene_intro2__531496307.webp",
+     "proc": "tools/cache/proc/scene_intro2__531496307.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797222680.446
+    },
+    {
+     "k": 2,
+     "seed": 531496308,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, night, a kazakh village of white yurts in a howling blizzard, the villagers standing frozen solid inside blocks of blue ice like statues, thick frost on the yurts, an evil eternal winter, eerie blue light, nobody is moving. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "processed",
+     "req": "4d5226b0-b2ef-4acd-8d36-762945ad0c23",
+     "tries": 0,
+     "t_sub": 1797222803.067846,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "531496308",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797223957.1084766,
+     "raw": "tools/cache/raw/scene_intro2__531496308.webp",
+     "proc": "tools/cache/proc/scene_intro2__531496308.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797223960.886
+    },
+    {
+     "k": 3,
+     "seed": 531496309,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, night, a kazakh village of white yurts in a howling blizzard, the villagers standing frozen solid inside blocks of blue ice like statues, thick frost on the yurts, an evil eternal winter, eerie blue light, nobody is moving. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "processed",
+     "req": "4d5226b0-b2ef-4acd-8d36-762945ad0c23",
+     "tries": 0,
+     "t_sub": 1797222803.067846,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "531496309",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797223956.5265362,
+     "raw": "tools/cache/raw/scene_intro2__531496309.webp",
+     "proc": "tools/cache/proc/scene_intro2__531496309.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797223961.533
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 531496309,
+   "chosen_by": "manual",
+   "exported": 531496309,
+   "exported_t": 1797223961.533
   },
   "scene_intro3": {
    "attempts": [
@@ -16488,9 +17360,25 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "07b11af1-83aa-49b0-bcf6-e744c63ae721",
+     "tries": 0,
+     "t_sub": 1797221800.5615993,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "682282468",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797222672.84322,
+     "raw": "tools/cache/raw/scene_intro3__682282468.webp",
+     "proc": "tools/cache/proc/scene_intro3__682282468.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797222681.08
     },
     {
      "k": 1,
@@ -16501,14 +17389,143 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "processed",
+     "req": "07b11af1-83aa-49b0-bcf6-e744c63ae721",
+     "tries": 0,
+     "t_sub": 1797221800.5615993,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "682282469",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797222673.3598514,
+     "raw": "tools/cache/raw/scene_intro3__682282469.webp",
+     "proc": "tools/cache/proc/scene_intro3__682282469.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797222681.715
+    },
+    {
+     "k": 2,
+     "seed": 682282470,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, inside a cozy kazakh yurt at night, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, sitting up in her bed and waking up; the white owl feathers on her cap glow with warm golden light that protects her from the frost, while frost and ice cover everything else in the yurt; there is no owl bird in the picture, only the feathers on her cap. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "processed",
+     "req": "dbf5ddce-1c30-4076-9181-3ee72a891956",
+     "tries": 0,
+     "t_sub": 1797222805.2666385,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "682282470",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797223965.5708745,
+     "raw": "tools/cache/raw/scene_intro3__682282470.webp",
+     "proc": "tools/cache/proc/scene_intro3__682282470.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797223978.083
+    },
+    {
+     "k": 3,
+     "seed": 682282471,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, inside a cozy kazakh yurt at night, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, sitting up in her bed and waking up; the white owl feathers on her cap glow with warm golden light that protects her from the frost, while frost and ice cover everything else in the yurt; there is no owl bird in the picture, only the feathers on her cap. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "processed",
+     "req": "dbf5ddce-1c30-4076-9181-3ee72a891956",
+     "tries": 0,
+     "t_sub": 1797222805.2666385,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "682282471",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797223966.2401078,
+     "raw": "tools/cache/raw/scene_intro3__682282471.webp",
+     "proc": "tools/cache/proc/scene_intro3__682282471.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797223978.731
+    },
+    {
+     "k": 4,
+     "seed": 682282472,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, inside a cozy kazakh yurt at night, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, sitting up in her bed and waking up; the white feathers on her cap glow with warm golden light that protects her from the frost, while frost and ice cover everything else in the yurt. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "submitted",
+     "req": "917c673a-0cac-4085-8600-b8de7fbb49d2",
+     "tries": 0,
+     "t_sub": 1797232123.0936625
+    },
+    {
+     "k": 5,
+     "seed": 682282473,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, inside a cozy kazakh yurt at night, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, sitting up in her bed and waking up; the white feathers on her cap glow with warm golden light that protects her from the frost, while frost and ice cover everything else in the yurt. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "submitted",
+     "req": "917c673a-0cac-4085-8600-b8de7fbb49d2",
+     "tries": 0,
+     "t_sub": 1797232123.0936625
+    },
+    {
+     "k": 6,
+     "seed": 682282474,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, inside a cozy kazakh yurt at night, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, sitting up in her bed and waking up; the white feathers on her cap glow with warm golden light that protects her from the frost, while frost and ice cover everything else in the yurt. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "skipped",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 7,
+     "seed": 682282475,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, inside a cozy kazakh yurt at night, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, sitting up in her bed and waking up; the white feathers on her cap glow with warm golden light that protects her from the frost, while frost and ice cover everything else in the yurt. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 682282470,
+   "chosen_by": "manual",
+   "exported": 682282470,
+   "exported_t": 1797223978.083
   },
   "scene_intro4": {
    "attempts": [
@@ -16521,9 +17538,25 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "b22c8c20-b791-4ea7-83b3-467b9c6a2924",
+     "tries": 0,
+     "t_sub": 1797221836.8440347,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "919492679",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797222689.7449474,
+     "raw": "tools/cache/raw/scene_intro4__919492679.webp",
+     "proc": "tools/cache/proc/scene_intro4__919492679.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797222693.776
     },
     {
      "k": 1,
@@ -16534,14 +17567,89 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "b22c8c20-b791-4ea7-83b3-467b9c6a2924",
+     "tries": 0,
+     "t_sub": 1797221836.8440347,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "919492680",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797222690.4459522,
+     "raw": "tools/cache/raw/scene_intro4__919492680.webp",
+     "proc": "tools/cache/proc/scene_intro4__919492680.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797222694.405
+    },
+    {
+     "k": 2,
+     "seed": 919492681,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, morning, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, stepping out of a white kazakh yurt into the frozen snowy steppe; next to her stands Kydyr ata, a kind old man with a long white beard, a white felt kalpak hat and a brown chapan robe, holding a wooden staff, pointing with the staff toward distant snowy mountains. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "processed",
+     "req": "db634857-0519-4884-b9f7-362fa1a0a03f",
+     "tries": 0,
+     "t_sub": 1797222807.3783915,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "919492681",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797223967.80082,
+     "raw": "tools/cache/raw/scene_intro4__919492681.webp",
+     "proc": "tools/cache/proc/scene_intro4__919492681.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797223979.387
+    },
+    {
+     "k": 3,
+     "seed": 919492682,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, morning, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, stepping out of a white kazakh yurt into the frozen snowy steppe; next to her stands Kydyr ata, a kind old man with a long white beard, a white felt kalpak hat and a brown chapan robe, holding a wooden staff, pointing with the staff toward distant snowy mountains. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "processed",
+     "req": "db634857-0519-4884-b9f7-362fa1a0a03f",
+     "tries": 0,
+     "t_sub": 1797222807.3783915,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "919492682",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797223968.3660583,
+     "raw": "tools/cache/raw/scene_intro4__919492682.webp",
+     "proc": "tools/cache/proc/scene_intro4__919492682.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797223980.042
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 919492682,
+   "chosen_by": "manual",
+   "exported": 919492682,
+   "exported_t": 1797223980.042
   },
   "scene_trans1": {
    "attempts": [
@@ -16549,32 +17657,65 @@
      "k": 0,
      "seed": 141584362,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding a glowing bowl of spring water, ice cave melting behind her. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding a glowing bowl of clear spring water in front of a frozen ice cave whose icicles are melting, a defeated giant snowman melting behind her. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "cd24b344-9550-42f5-88df-f7535ca48c4e",
+     "tries": 0,
+     "t_sub": 1797222809.5174193,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "141584362",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797224005.3749669,
+     "raw": "tools/cache/raw/scene_trans1__141584362.webp",
+     "proc": "tools/cache/proc/scene_trans1__141584362.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797224009.003
     },
     {
      "k": 1,
      "seed": 141584363,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding a glowing bowl of spring water, ice cave melting behind her. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding a glowing bowl of clear spring water in front of a frozen ice cave whose icicles are melting, a defeated giant snowman melting behind her. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "cd24b344-9550-42f5-88df-f7535ca48c4e",
+     "tries": 0,
+     "t_sub": 1797222809.5174193,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "141584363",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797224005.8387861,
+     "raw": "tools/cache/raw/scene_trans1__141584363.webp",
+     "proc": "tools/cache/proc/scene_trans1__141584363.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797224009.662
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 141584362,
+   "chosen_by": "manual",
+   "exported": 141584362,
+   "exported_t": 1797224009.003
   },
   "scene_trans2": {
    "attempts": [
@@ -16582,32 +17723,65 @@
      "k": 0,
      "seed": 293156432,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding glowing salt crystals, defeated giant sleeping in salt mine. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding glowing pink salt crystals in a salt mine cave, a defeated huge stone giant sleeping on the ground behind her. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "c6fff3e6-6380-4226-a341-c1979478be50",
+     "tries": 0,
+     "t_sub": 1797222811.4684565,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "293156432",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797223970.4973843,
+     "raw": "tools/cache/raw/scene_trans2__293156432.webp",
+     "proc": "tools/cache/proc/scene_trans2__293156432.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797223989.906
     },
     {
      "k": 1,
      "seed": 293156433,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding glowing salt crystals, defeated giant sleeping in salt mine. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding glowing pink salt crystals in a salt mine cave, a defeated huge stone giant sleeping on the ground behind her. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "c6fff3e6-6380-4226-a341-c1979478be50",
+     "tries": 0,
+     "t_sub": 1797222811.4684565,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "293156433",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797223969.8827052,
+     "raw": "tools/cache/raw/scene_trans2__293156433.webp",
+     "proc": "tools/cache/proc/scene_trans2__293156433.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797223990.572
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 293156432,
+   "chosen_by": "manual",
+   "exported": 293156432,
+   "exported_t": 1797223989.906
   },
   "scene_trans3": {
    "attempts": [
@@ -16615,32 +17789,93 @@
      "k": 0,
      "seed": 645793478,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl with a sack of flour leaving an old village with a windmill at dawn. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, carrying a small white sack of flour on her shoulder and walking away from an old abandoned village with a wooden windmill at dawn. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "8b71a42a-04b5-471e-ae7f-eb0a914cc82d",
+     "tries": 0,
+     "t_sub": 1797222813.6598635,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "645793478",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797223984.9356484,
+     "raw": "tools/cache/raw/scene_trans3__645793478.webp",
+     "proc": "tools/cache/proc/scene_trans3__645793478.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797223991.23
     },
     {
      "k": 1,
      "seed": 645793479,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl with a sack of flour leaving an old village with a windmill at dawn. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, carrying a small white sack of flour on her shoulder and walking away from an old abandoned village with a wooden windmill at dawn. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "8b71a42a-04b5-471e-ae7f-eb0a914cc82d",
+     "tries": 0,
+     "t_sub": 1797222813.6598635,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "645793479",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797223985.5551271,
+     "raw": "tools/cache/raw/scene_trans3__645793479.webp",
+     "proc": "tools/cache/proc/scene_trans3__645793479.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797223991.891
+    },
+    {
+     "k": 2,
+     "seed": 645793480,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, carrying a small white sack of flour on her shoulder and walking away from an old abandoned village with a wooden windmill at dawn. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "submitted",
+     "req": "0e700932-22ee-49a8-98ee-31c4f6ea1234",
+     "tries": 0,
+     "t_sub": 1797232125.2270072
+    },
+    {
+     "k": 3,
+     "seed": 645793481,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, carrying a small white sack of flour on her shoulder and walking away from an old abandoned village with a wooden windmill at dawn. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "submitted",
+     "req": "0e700932-22ee-49a8-98ee-31c4f6ea1234",
+     "tries": 0,
+     "t_sub": 1797232125.2270072
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 645793478,
+   "chosen_by": "manual",
+   "exported": 645793478,
+   "exported_t": 1797223991.23
   },
   "scene_trans4": {
    "attempts": [
@@ -16648,32 +17883,91 @@
      "k": 0,
      "seed": 941265765,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding golden wheat on snowy steppe with stone balbal statues, blizzard calming. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding a bundle of golden wheat on the snowy steppe among ancient carved stone balbal statues, the blizzard calming and the sky clearing. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "af52b31f-9ae9-457b-86b0-ac0af1ef8bf7",
+     "tries": 0,
+     "t_sub": 1797223971.7017808,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "941265765",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797225130.1172748,
+     "raw": "tools/cache/raw/scene_trans4__941265765.webp",
+     "proc": "tools/cache/proc/scene_trans4__941265765.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797225135.123
     },
     {
      "k": 1,
      "seed": 941265766,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding golden wheat on snowy steppe with stone balbal statues, blizzard calming. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding a bundle of golden wheat on the snowy steppe among ancient carved stone balbal statues, the blizzard calming and the sky clearing. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "processed",
+     "req": "af52b31f-9ae9-457b-86b0-ac0af1ef8bf7",
+     "tries": 0,
+     "t_sub": 1797223971.7017808,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "941265766",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797225130.7135203,
+     "raw": "tools/cache/raw/scene_trans4__941265766.webp",
+     "proc": "tools/cache/proc/scene_trans4__941265766.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797225135.879
+    },
+    {
+     "k": 2,
+     "seed": 941265767,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, holding a bundle of golden wheat on the snowy steppe among ancient carved stone balbal statues, the blizzard calming and the sky clearing. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "skipped",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 3,
+     "seed": 941265768,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, holding a bundle of golden wheat on the snowy steppe among ancient carved stone balbal statues, the blizzard calming and the sky clearing. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 941265765,
+   "chosen_by": "manual",
+   "exported": 941265765,
+   "exported_t": 1797225135.123
   },
   "scene_trans5": {
    "attempts": [
@@ -16681,32 +17975,65 @@
      "k": 0,
      "seed": 253600755,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl and a great blue wolf standing together on a mountain, friendship. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, standing together with a huge friendly blue wolf on a snowy mountain ridge, the wolf gently lowering its head to her, friendship, snowy peaks. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "c682b319-f42c-42a2-9c30-45c6d8bb4a81",
+     "tries": 0,
+     "t_sub": 1797223973.9072542,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "253600755",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797225150.9824586,
+     "raw": "tools/cache/raw/scene_trans5__253600755.webp",
+     "proc": "tools/cache/proc/scene_trans5__253600755.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797225157.094
     },
     {
      "k": 1,
      "seed": 253600756,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl and a great blue wolf standing together on a mountain, friendship. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, standing together with a huge friendly blue wolf on a snowy mountain ridge, the wolf gently lowering its head to her, friendship, snowy peaks. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "c682b319-f42c-42a2-9c30-45c6d8bb4a81",
+     "tries": 0,
+     "t_sub": 1797223973.9072542,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "253600756",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797225151.5092883,
+     "raw": "tools/cache/raw/scene_trans5__253600756.webp",
+     "proc": "tools/cache/proc/scene_trans5__253600756.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797225157.753
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 253600756,
+   "chosen_by": "manual",
+   "exported": 253600756,
+   "exported_t": 1797225157.753
   },
   "scene_trans6": {
    "attempts": [
@@ -16714,32 +18041,91 @@
      "k": 0,
      "seed": 370471497,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding a bowl of milk on a plateau above clouds with white mares. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding a bowl of white milk on a high green plateau above the clouds, white mares grazing around her, soft morning light. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "0cf3b5ff-07c8-4482-8d1c-f4274daa065a",
+     "tries": 0,
+     "t_sub": 1797223975.9098594,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "370471497",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797225161.7365124,
+     "raw": "tools/cache/raw/scene_trans6__370471497.webp",
+     "proc": "tools/cache/proc/scene_trans6__370471497.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797225166.827
     },
     {
      "k": 1,
      "seed": 370471498,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the girl holding a bowl of milk on a plateau above clouds with white mares. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding a bowl of white milk on a high green plateau above the clouds, white mares grazing around her, soft morning light. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
+     "status": "processed",
+     "req": "0cf3b5ff-07c8-4482-8d1c-f4274daa065a",
+     "tries": 0,
+     "t_sub": 1797223975.9098594,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "370471498",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797225162.2841506,
+     "raw": "tools/cache/raw/scene_trans6__370471498.webp",
+     "proc": "tools/cache/proc/scene_trans6__370471498.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797225167.531
+    },
+    {
+     "k": 2,
+     "seed": 370471499,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, holding a bowl of white milk on a high green plateau above the clouds, white mares grazing around her, soft morning light. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "skipped",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 3,
+     "seed": 370471500,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, holding a bowl of white milk on a high green plateau above the clouds, white mares grazing around her, soft morning light. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "skipped",
      "req": null,
      "tries": 0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 370471497,
+   "chosen_by": "manual",
+   "exported": 370471497,
+   "exported_t": 1797225166.827
   },
   "scene_final1": {
    "attempts": [
@@ -16747,7 +18133,65 @@
      "k": 0,
      "seed": 255539996,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the witch defeated, ice palace shattering into spring light, the girl holding golden butter. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a huge ice palace shattering into bright spring light, an old hunchbacked witch with a long nose, a purple robe and a crown of ice, defeated and fading away, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding up a small golden pot of butter. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "processed",
+     "req": "2ed864f3-2f5e-4831-b180-e3e3ba9301f2",
+     "tries": 0,
+     "t_sub": 1797223987.7402842,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "255539996",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797225171.551913,
+     "raw": "tools/cache/raw/scene_final1__255539996.webp",
+     "proc": "tools/cache/proc/scene_final1__255539996.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797225180.522
+    },
+    {
+     "k": 1,
+     "seed": 255539997,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a huge ice palace shattering into bright spring light, an old hunchbacked witch with a long nose, a purple robe and a crown of ice, defeated and fading away, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap topped with a tuft of white owl feathers, holding up a small golden pot of butter. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "processed",
+     "req": "2ed864f3-2f5e-4831-b180-e3e3ba9301f2",
+     "tries": 0,
+     "t_sub": 1797223987.7402842,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "255539997",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797225172.05763,
+     "raw": "tools/cache/raw/scene_final1__255539997.webp",
+     "proc": "tools/cache/proc/scene_final1__255539997.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797225181.18
+    },
+    {
+     "k": 2,
+     "seed": 255539998,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, inside a huge ice palace that is shattering into bright spring light, an ugly old woman witch (old woman, female, hag, no beard) with a long crooked nose, long grey hair, a hunched back, a purple robe and a crown of ice, defeated and dissolving into snowflakes, and Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, holding up a small golden pot of butter. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
@@ -16757,10 +18201,10 @@
      "tries": 0
     },
     {
-     "k": 1,
-     "seed": 255539997,
+     "k": 3,
+     "seed": 255539999,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, the witch defeated, ice palace shattering into spring light, the girl holding golden butter. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, inside a huge ice palace that is shattering into bright spring light, an ugly old woman witch (old woman, female, hag, no beard) with a long crooked nose, long grey hair, a hunched back, a purple robe and a crown of ice, defeated and dissolving into snowflakes, and Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, holding up a small golden pot of butter. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
@@ -16770,9 +18214,10 @@
      "tries": 0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 255539996,
+   "chosen_by": "auto",
+   "exported": 255539996,
+   "exported_t": 1797225180.522
   },
   "scene_final2": {
    "attempts": [
@@ -16785,9 +18230,25 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "8601fa15-abac-4420-993d-0cdfd2c4b90c",
+     "tries": 0,
+     "t_sub": 1797224006.8453708,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "372402854",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797225173.5708122,
+     "raw": "tools/cache/raw/scene_final2__372402854.webp",
+     "proc": "tools/cache/proc/scene_final2__372402854.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797225181.822
     },
     {
      "k": 1,
@@ -16798,22 +18259,31 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
-    }
-   ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
-  },
-  "scene_final3": {
-   "attempts": [
+     "status": "processed",
+     "req": "8601fa15-abac-4420-993d-0cdfd2c4b90c",
+     "tries": 0,
+     "t_sub": 1797224006.8453708,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "372402855",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797225174.1353483,
+     "raw": "tools/cache/raw/scene_final2__372402855.webp",
+     "proc": "tools/cache/proc/scene_final2__372402855.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797225182.483
+    },
     {
-     "k": 0,
-     "seed": 557144624,
+     "k": 2,
+     "seed": 372402856,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, big cauldron of nauryz kozhe soup, villagers gathering around, bowls, steam, festive. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a kazakh aul of round white felt kazakh yurts only (no houses, no wooden buildings) waking up at sunrise, the ice on the river melting, people in kazakh clothes hugging each other, the first red tulips on the green spring steppe. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
@@ -16823,10 +18293,10 @@
      "tries": 0
     },
     {
-     "k": 1,
-     "seed": 557144625,
+     "k": 3,
+     "seed": 372402857,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, big cauldron of nauryz kozhe soup, villagers gathering around, bowls, steam, festive. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a kazakh aul of round white felt kazakh yurts only (no houses, no wooden buildings) waking up at sunrise, the ice on the river melting, people in kazakh clothes hugging each other, the first red tulips on the green spring steppe. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
@@ -16834,6 +18304,42 @@
      "status": "new",
      "req": null,
      "tries": 0
+    }
+   ],
+   "chosen": 372402854,
+   "chosen_by": "auto",
+   "exported": 372402854,
+   "exported_t": 1797225181.822
+  },
+  "scene_final3": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 557144624,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a big black cauldron of nauryz kozhe soup steaming in the middle of a kazakh aul of round white felt kazakh yurts only (no houses, no wooden buildings), villagers in festive clothes gathering around with bowls, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, serving the soup with a ladle, spring. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0,
+     "t_sub": 1797232027.9069989
+    },
+    {
+     "k": 1,
+     "seed": 557144625,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a big black cauldron of nauryz kozhe soup steaming in the middle of a kazakh aul of round white felt kazakh yurts only (no houses, no wooden buildings), villagers in festive clothes gathering around with bowls, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, serving the soup with a ladle, spring. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1344,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0,
+     "t_sub": 1797232027.9069989
     }
    ],
    "chosen": null,
@@ -16846,27 +18352,29 @@
      "k": 0,
      "seed": 1062326163,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, children swinging on altybakan swing, festive kazakh yurts, colorful ribbons, spring. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, kazakh children swinging on an altybakan swing (two tall wooden A-frame posts joined by a top beam with a rope swing hanging in the middle), festive white yurts, colorful ribbons, green spring steppe, sunny day. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "2c424b6b-9918-4217-9822-38ba2e8fcbdc",
+     "tries": 1,
+     "t_sub": 1797232030.0449722
     },
     {
      "k": 1,
      "seed": 1062326164,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, children swinging on altybakan swing, festive kazakh yurts, colorful ribbons, spring. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, kazakh children swinging on an altybakan swing (two tall wooden A-frame posts joined by a top beam with a rope swing hanging in the middle), festive white yurts, colorful ribbons, green spring steppe, sunny day. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "2c424b6b-9918-4217-9822-38ba2e8fcbdc",
+     "tries": 1,
+     "t_sub": 1797232030.0449722
     }
    ],
    "chosen": null,
@@ -16879,27 +18387,29 @@
      "k": 0,
      "seed": 139919109,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, old man playing dombra by the yurt, the girl dancing, sunrise over spring steppe, celebration of Nauryz. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, an old man with a white beard playing the dombra (a two-stringed kazakh lute) by a white yurt, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, dancing happily, villagers clapping, sunrise over the green spring steppe, celebration of Nauryz. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
-     "tries": 0
+     "tries": 0,
+     "t_sub": 1797232032.1464937
     },
     {
      "k": 1,
      "seed": 139919110,
      "model": "Z-Image-Turbo",
-     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, old man playing dombra by the yurt, the girl dancing, sunrise over spring steppe, celebration of Nauryz. No text, no letters, no watermark, no border.",
+     "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, an old man with a white beard playing the dombra (a two-stringed kazakh lute) by a white yurt, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, dancing happily, villagers clapping, sunrise over the green spring steppe, celebration of Nauryz. No text, no letters, no watermark, no border.",
      "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
      "w": 1344,
      "h": 768,
      "extra": {},
      "status": "new",
      "req": null,
-     "tries": 0
+     "tries": 0,
+     "t_sub": 1797232032.1464937
     }
    ],
    "chosen": null,
@@ -17311,9 +18821,10 @@
      "w": 1280,
      "h": 640,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "87813ed4-3dff-4c50-8b7e-4bd7d6c5b00e",
+     "tries": 0,
+     "t_sub": 1797232038.5995023
     }
    ],
    "chosen": null,
@@ -17951,9 +19462,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "e71aa256-0687-440e-bc1c-369adecdb487",
+     "tries": 0,
+     "t_sub": 1797232034.2981513
     }
    ],
    "chosen": null,
@@ -18059,10 +19571,33 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "6b496df2-faf9-4a46-b65c-79b8d60f21e3",
      "tries": 0,
-     "t_sub": 1797221019.2638366
+     "t_sub": 1797221019.2638366,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "1018723774",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221779.4927537,
+     "raw": "tools/cache/raw/sheet_enemy_zhailau_1__1018723774.webp",
+     "proc": "tools/cache/proc/sheet_enemy_zhailau_1__1018723774.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "flags": [
+      "found:4/4"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.3023,
+      "found": 4,
+      "groups": 4,
+      "major": 4,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -18080,10 +19615,33 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "777b7de1-89c3-47ac-a3a3-a92e5376a57d",
      "tries": 0,
-     "t_sub": 1797221047.7300363
+     "t_sub": 1797221047.7300363,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "632368132",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221780.925586,
+     "raw": "tools/cache/raw/sheet_enemy_zhailau_2__632368132.webp",
+     "proc": "tools/cache/proc/sheet_enemy_zhailau_2__632368132.png",
+     "size": [
+      1536,
+      512
+     ],
+     "flags": [
+      "found:3/3"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.2564,
+      "found": 3,
+      "groups": 3,
+      "major": 3,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -18101,10 +19659,33 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "8592ac1e-3587-4c2d-89d5-83447645c977",
      "tries": 0,
-     "t_sub": 1797221064.3813567
+     "t_sub": 1797221064.3813567,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "649622496",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221835.5523932,
+     "raw": "tools/cache/raw/sheet_enemy_saray_1__649622496.webp",
+     "proc": "tools/cache/proc/sheet_enemy_saray_1__649622496.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "flags": [
+      "found:4/4"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.2853,
+      "found": 4,
+      "groups": 4,
+      "major": 4,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -18122,10 +19703,33 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "bf423782-efde-4ee8-bec9-21a3f0a1091c",
      "tries": 0,
-     "t_sub": 1797221066.7962873
+     "t_sub": 1797221066.7962873,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "1068573274",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797221795.7326195,
+     "raw": "tools/cache/raw/sheet_enemy_saray_2__1068573274.webp",
+     "proc": "tools/cache/proc/sheet_enemy_saray_2__1068573274.png",
+     "size": [
+      1536,
+      512
+     ],
+     "flags": [
+      "found:3/3"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.2278,
+      "found": 3,
+      "groups": 3,
+      "major": 3,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -18143,9 +19747,10 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "4f744289-6d1a-4fad-ae4d-69ae05fca529",
+     "tries": 0,
+     "t_sub": 1797232036.475703
     }
    ],
    "chosen": null,
@@ -18298,120 +19903,167 @@
    "chosen": null,
    "chosen_by": null,
    "exported": null
+  },
+  "sheet_icons_fix4": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 850964864,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 2 different pixel art game item icons arranged in a 2x1 grid (1 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Left to right: one single horse leg below the knee with a brown hoof and a shiny iron horseshoe, kicking, only the lower leg and hoof, no horse body; a short wooden throwing javelin with a steel leaf-shaped tip and a red cloth ribbon tied below the tip, lying diagonally. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 512,
+     "extra": {},
+     "status": "processed",
+     "req": "44d1adc1-7f08-4400-ab1d-d19199239a3e",
+     "tries": 0,
+     "t_sub": 1797223958.4164507,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "850964864",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797225139.8331227,
+     "raw": "tools/cache/raw/sheet_icons_fix4__850964864.webp",
+     "proc": "tools/cache/proc/sheet_icons_fix4__850964864.png",
+     "size": [
+      1024,
+      512
+     ],
+     "flags": [
+      "found:2/2"
+     ],
+     "hard": false,
+     "info": {
+      "method": "grid",
+      "fg_frac": 0.0765,
+      "extra": 0,
+      "found": 2,
+      "groups": 3,
+      "major": 3
+     },
+     "score": 1.0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
   }
  },
  "requests": {
-  "6b496df2-faf9-4a46-b65c-79b8d60f21e3": {
-   "entry": "sheet_enemy_zhailau_1",
+  "2c424b6b-9918-4217-9822-38ba2e8fcbdc": {
+   "entry": "scene_final4",
+   "ks": [
+    0,
+    1
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797232030.0449722,
+   "t_check": 1797232222.3207712,
+   "impossible": 0,
+   "last": {
+    "waiting": 2,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1552,
+    "queue_position": 346,
+    "eligible_workers": 3
+   }
+  },
+  "e71aa256-0687-440e-bc1c-369adecdb487": {
+   "entry": "sheet_props_02",
    "ks": [
     0
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797221019.2638366,
-   "t_check": 1797221669.7964163,
+   "t_sub": 1797232034.2981513,
+   "t_check": 1797232226.4268007,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 625,
-    "queue_position": 214,
+    "wait_time": 1548,
+    "queue_position": 347,
     "eligible_workers": 4
    }
   },
-  "777b7de1-89c3-47ac-a3a3-a92e5376a57d": {
-   "entry": "sheet_enemy_zhailau_2",
+  "4f744289-6d1a-4fad-ae4d-69ae05fca529": {
+   "entry": "sheet_props_03",
    "ks": [
     0
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797221047.7300363,
-   "t_check": 1797221669.7964163,
+   "t_sub": 1797232036.475703,
+   "t_check": 1797232226.4268007,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 650,
-    "queue_position": 235,
+    "wait_time": 1577,
+    "queue_position": 358,
     "eligible_workers": 4
    }
   },
-  "8592ac1e-3587-4c2d-89d5-83447645c977": {
-   "entry": "sheet_enemy_saray_1",
+  "87813ed4-3dff-4c50-8b7e-4bd7d6c5b00e": {
+   "entry": "sheet_proj_01",
    "ks": [
-    0
+    1
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797221064.3813567,
-   "t_check": 1797221644.7868052,
+   "t_sub": 1797232038.5995023,
+   "t_check": 1797232231.640551,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 730,
-    "queue_position": 270,
-    "eligible_workers": 3
+    "wait_time": 1575,
+    "queue_position": 357,
+    "eligible_workers": 4
    }
   },
-  "bf423782-efde-4ee8-bec9-21a3f0a1091c": {
-   "entry": "sheet_enemy_saray_2",
+  "917c673a-0cac-4085-8600-b8de7fbb49d2": {
+   "entry": "scene_intro3",
    "ks": [
-    0
+    4,
+    5
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797221066.7962873,
-   "t_check": 1797221644.7868052,
+   "t_sub": 1797232123.0936625,
+   "t_check": 1797232231.640551,
    "impossible": 0,
    "last": {
-    "waiting": 1,
+    "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 730,
-    "queue_position": 271,
-    "eligible_workers": 3
+    "wait_time": 1856,
+    "queue_position": 467,
+    "eligible_workers": 4
    }
   },
-  "cade5a1c-e158-4d6b-bd6a-768e0ee7e169": {
-   "entry": "mid_tuz",
+  "0e700932-22ee-49a8-98ee-31c4f6ea1234": {
+   "entry": "scene_trans3",
    "ks": [
-    0
+    2,
+    3
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797221075.1483626,
-   "t_check": 1797221644.7868052,
+   "t_sub": 1797232125.2270072,
+   "t_check": 1797232231.640551,
    "impossible": 0,
    "last": {
-    "waiting": 1,
+    "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 794,
-    "queue_position": 275,
-    "eligible_workers": 3
-   }
-  },
-  "53dd9dc7-c884-439a-ba4e-865c1eecc915": {
-   "entry": "mid_diirmen",
-   "ks": [
-    0
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797221177.4379172,
-   "t_check": 1797221659.5254924,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 887,
-    "queue_position": 320,
+    "wait_time": 1861,
+    "queue_position": 470,
     "eligible_workers": 4
    }
   }
