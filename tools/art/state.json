@@ -2916,10 +2916,36 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "a7b83516-5e1c-47f3-bae7-8af96e7fb7c6",
      "tries": 0,
-     "t_sub": 1797208433.9201484
+     "t_sub": 1797208433.9201484,
+     "worker": "Simebone",
+     "gen_seed": "730077097",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797208900.1887355,
+     "raw": "tools/cache/raw/prop_chest_cursed__730077097.webp",
+     "cut": "tools/cache/cut/prop_chest_cursed__730077097.png",
+     "cut_size": [
+      512,
+      455
+     ],
+     "proc": "tools/cache/proc/prop_chest_cursed__730077097.png",
+     "size": [
+      22,
+      20
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.3146,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
    "chosen": 730077096,
@@ -3025,9 +3051,10 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "33600b4b-3145-4bdb-8557-b8fc4f68a613",
+     "tries": 0,
+     "t_sub": 1797208903.4504058
     },
     {
      "k": 2,
@@ -3038,9 +3065,10 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "33600b4b-3145-4bdb-8557-b8fc4f68a613",
+     "tries": 0,
+     "t_sub": 1797208903.4504058
     }
    ],
    "chosen": null,
@@ -8447,25 +8475,6 @@
   }
  },
  "requests": {
-  "a7b83516-5e1c-47f3-bae7-8af96e7fb7c6": {
-   "entry": "prop_chest_cursed",
-   "ks": [
-    1
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797208433.9201484,
-   "t_check": 1797208832.9048004,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 340,
-    "queue_position": 97,
-    "eligible_workers": 4
-   }
-  },
   "3d40796e-31e3-42bb-afeb-077d133ec34b": {
    "entry": "prop_pedestal",
    "ks": [
@@ -8473,16 +8482,16 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797208435.957966,
-   "t_check": 1797208832.9048004,
+   "t_check": 1797208899.0967855,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 350,
-    "queue_position": 104,
-    "eligible_workers": 4
+    "wait_time": 264,
+    "queue_position": 93,
+    "eligible_workers": 6
    }
   },
   "3a2d0c3b-2e79-47ea-a4a1-022f34629277": {
@@ -8492,16 +8501,16 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797208437.8760202,
-   "t_check": 1797208832.9048004,
+   "t_check": 1797208899.0967855,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 360,
-    "queue_position": 111,
-    "eligible_workers": 5
+    "wait_time": 273,
+    "queue_position": 100,
+    "eligible_workers": 6
    }
   },
   "faf46808-619d-42b4-875f-7bf8404a7eb4": {
@@ -8511,16 +8520,16 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797208497.55692,
-   "t_check": 1797208838.7834587,
+   "t_check": 1797208908.9827852,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 527,
-    "queue_position": 166,
-    "eligible_workers": 5
+    "wait_time": 440,
+    "queue_position": 152,
+    "eligible_workers": 6
    }
   },
   "9262ed78-e4b9-456d-b825-d90a69d3b6ad": {
@@ -8531,16 +8540,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797208586.5707653,
-   "t_check": 1797208819.8998249,
+   "t_check": 1797208908.9827852,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 630,
-    "queue_position": 211,
-    "eligible_workers": 2
+    "wait_time": 501,
+    "queue_position": 192,
+    "eligible_workers": 5
    }
   },
   "866bd3fb-049c-414e-a513-44ace3958ce0": {
@@ -8551,17 +8560,29 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797208782.8532038,
-   "t_check": 1797208803.2884474,
+   "t_check": 1797208889.1930082,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1060,
-    "queue_position": 318,
-    "eligible_workers": 2
+    "wait_time": 894,
+    "queue_position": 290,
+    "eligible_workers": 5
    }
+  },
+  "33600b4b-3145-4bdb-8557-b8fc4f68a613": {
+   "entry": "prop_forge",
+   "ks": [
+    1,
+    2
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797208903.4504058,
+   "t_check": 1797208903.4504058,
+   "impossible": 0,
+   "last": {}
   }
  },
  "meta": {}
