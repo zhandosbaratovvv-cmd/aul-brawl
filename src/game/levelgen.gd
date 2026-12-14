@@ -447,6 +447,7 @@ static func _compose(placed: Array, opts: Dictionary, rng: RandomNumberGenerator
 					"l": ents.append({"t": "lore", "x": wx, "y": wy, "room": ri})
 					"q": ents.append({"t": "challenge", "x": wx, "y": wy, "room": ri})
 					"o": ents.append({"t": "light", "x": wx, "y": wy - 8.0, "room": ri})
+					"s": ents.append({"t": "sandyq", "x": wx, "y": wy, "room": ri})
 					"n": ents.append({"t": "deco", "x": wx, "y": wy, "room": ri})
 					"i": ents.append({"t": "ingredient", "x": wx, "y": wy, "room": ri})
 					"B": ents.append({"t": "food_wall", "x": wx, "y": wy, "room": ri})

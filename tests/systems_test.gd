@@ -1,0 +1,216 @@
+extends Node
+## Тест систем забега и мета-прогрессии (этап 2): сохранение и продолжение, магазин, ұста,
+## Қыдыр ата (бата, улучшения, өрнек), сандық, тұмар, проклятие, смерть и банк теңге.
+## Запуск: godot --headless --path . -- --scene=systems
+## Печатает SYS_OK/SYS_FAIL на каждую проверку и SYS_DONE ok=N fail=M в конце.
+
+var oks := 0
+var fails := 0
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_run.call_deferred()
+
+func ok(name: String, cond: bool, info := "") -> void:
+	if cond:
+		oks += 1
+		print("SYS_OK ", name)
+	else:
+		fails += 1
+		print("SYS_FAIL ", name, " ", info)
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+func lv() -> Level:
+	return G.current_scene as Level
+
+func _buttons(n: Node, out: Array) -> void:
+	if n is Button: out.append(n)
+	for c in n.get_children(): _buttons(c, out)
+
+## Нажимает первую видимую кнопку окна, текст которой начинается с prefix (или содержит
+## подстроку sub). Кнопки старого окна, ожидающие удаления, пропускаются.
+func press(prefix: String, sub := "") -> bool:
+	var l := lv()
+	if l == null: return false
+	var bs: Array = []
+	_buttons(l.hud, bs)
+	for b in bs:
+		var bb: Button = b
+		if bb.is_queued_for_deletion() or not bb.is_visible_in_tree() or bb.disabled: continue
+		var anc: Node = bb
+		var dying := false
+		while anc != null:
+			if anc.is_queued_for_deletion(): dying = true
+			anc = anc.get_parent()
+		if dying: continue
+		if (sub == "" and bb.text.begins_with(prefix)) or (sub != "" and sub in bb.text):
+			bb.pressed.emit()
+			return true
+	return false
+
+func _goto_level(kind: String) -> void:
+	G.goto("level", {"kind": kind})
+	await frames(20)
+
+func _run() -> void:
+	var meta_backup: Dictionary = G.meta.duplicate(true)
+	# ---------------------------------------------------------------- мета
+	G.meta["kills"] = 4242
+	G.save_meta()
+	G.meta["kills"] = 0
+	G.load_meta()
+	ok("meta_roundtrip", int(G.meta["kills"]) == 4242)
+	G.meta["upgrades"] = {"flask": 0, "usta": 0, "keep": 0, "start_choice": 0, "reroll": 0}
+	# ---------------------------------------------------------------- юрта и сандық
+	G.clear_run_save()
+	G.new_run()
+	await _goto_level("hub")
+	ok("hub_loaded", lv() != null and lv().kind == "hub")
+	ok("hub_saved", FileAccess.file_exists(G.SAVE_RUN))
+	var sandyq: Obj = null
+	for o in lv().objs:
+		if o.kind == "sandyq": sandyq = o
+	ok("sandyq_exists", sandyq != null)
+	if sandyq:
+		sandyq.interact(lv().player)
+		ok("sandyq_locked", lv().hud.modal_title() == "Әженің сандығы" and not press("→"), lv().hud.modal_title())
+		lv().hud.close_modal()
+		G.meta["upgrades"]["start_choice"] = 1
+		var w0: String = G.run["weapons"][0]["id"]
+		sandyq.interact(lv().player)
+		var pressed := press("", "→ слот 1")
+		ok("sandyq_pick", pressed and G.run["weapons"][0]["id"] != w0 and G.run.get("start_pick_w0", false), "w0=%s now=%s" % [w0, G.run["weapons"][0]["id"]])
+		lv().hud.close_modal()
+		G.meta["upgrades"]["start_choice"] = 0
+	# ---------------------------------------------------------------- вход в биом, сворачивание
+	G.run["seed"] = 1234
+	G.run["biome"] = 0
+	await _goto_level("biome")
+	ok("biome_loaded", lv() != null and lv().kind == "biome")
+	var saved0 = JSON.parse_string(FileAccess.get_file_as_string(G.SAVE_RUN))
+	ok("save_at_entrance", saved0 is Dictionary and saved0["phase"] == "biome" and int(saved0["seed"]) == 1234)
+	var entr_tenge := int(G.run["tenge"])
+	G.run["tenge"] = entr_tenge + 500
+	G._system_pause()
+	await frames(2)
+	ok("pause_on_minimize", get_tree().paused)
+	var saved = JSON.parse_string(FileAccess.get_file_as_string(G.SAVE_RUN))
+	ok("minimize_keeps_entrance_state", saved is Dictionary and int(saved["tenge"]) == entr_tenge, str(saved["tenge"]) if saved is Dictionary else "?")
+	get_tree().paused = false
+	lv().hud.close_modal()
+	# продолжение с титульного экрана
+	G.run = {}
+	G.goto("title")
+	await frames(5)
+	ok("title_has_continue", G.current_scene != null and G.current_scene.has_method("_continue"))
+	G.current_scene._continue()
+	await frames(20)
+	ok("continue_restores_run", lv() != null and lv().kind == "biome" and int(G.run["seed"]) == 1234 and int(G.run["tenge"]) == entr_tenge)
+	# ---------------------------------------------------------------- магазин
+	var l := lv()
+	var p := l.player
+	var item := G.make_item("nayza", 1, 0)
+	var so := Obj.make("shop_item", {"item": item, "price": 100})
+	l.add_obj(so, p.position + Vector2(24, 0))
+	await frames(2)
+	G.run["tenge"] = 50
+	so.interact(p)
+	ok("shop_not_enough", int(G.run["tenge"]) == 50 and not so.removed)
+	G.run["tenge"] = 150
+	so.interact(p)
+	await frames(2)
+	ok("shop_buy", int(G.run["tenge"]) == 50 and so.removed)
+	ok("shop_item_popup", l.hud.modal_title().begins_with(G.item_name(item)), l.hud.modal_title())
+	ok("equip_slot1", press("→ В слот 1") and G.run["weapons"][0]["id"] == "nayza")
+	var old_drop := false
+	for o in l.objs:
+		if o.kind == "item_drop" and not o.removed: old_drop = true
+	ok("old_weapon_dropped", old_drop)
+	# ---------------------------------------------------------------- тұмар
+	var hp0 := G.max_hp()
+	var tm := Obj.make("tumar", {})
+	l.add_obj(tm, p.position)
+	await frames(1)
+	tm._take_tumar(p, "t")
+	ok("tumar_t", int(G.run["stats"]["t"]) == 1 and G.max_hp() > hp0 and is_equal_approx(p.max_hp, G.max_hp()))
+	# ---------------------------------------------------------------- проклятие
+	var cu := Obj.make("cursed", {"tier": 1})
+	l.add_obj(cu, p.position + Vector2(40, 0))
+	await frames(1)
+	cu._open_cursed(p)
+	ok("curse_set", int(G.run["curse"]) == 10)
+	var kills0 := int(G.run["curse"])
+	# убийство врага снимает 1 заряд проклятия
+	var e: Node = null
+	for en in l.enemies:
+		if is_instance_valid(en) and not en.dead:
+			e = en
+			break
+	if e:
+		e.take_hit(99999.0, false, Vector2.ZERO, {})
+		await frames(3)
+		ok("curse_kill_decrements", int(G.run["curse"]) == kills0 - 1, "curse=%d" % int(G.run["curse"]))
+	G.run["curse"] = 0
+	# ---------------------------------------------------------------- стоянка: ұста и Қыдыр ата
+	G.run["biome"] = 2
+	G.run["bata_pending"] = true
+	await _goto_level("passage")
+	l = lv()
+	ok("passage_loaded", l != null and l.kind == "passage")
+	G.run["weapons"][0] = G.make_item("ata_qylyshy", 1, 1)
+	G.run["tenge"] = 5000
+	Usta.open(l.hud, l)
+	var aff0: Array = G.run["weapons"][0]["affixes"] if G.run["weapons"][0].has("affixes") else []
+	ok("usta_reforge", press("Перековать") and int(G.run["tenge"]) == 5000 - 60)
+	ok("usta_upgrade", press("До ур. 3") and int(G.run["weapons"][0]["tier"]) == 3 and int(G.run["tenge"]) == 5000 - 60 - 330, "tenge=%d tier=%d" % [int(G.run["tenge"]), int(G.run["weapons"][0]["tier"])])
+	l.hud.close_modal()
+	Kydyr.open(l.hud, l)
+	ok("kydyr_bata_menu", press("Бата"))
+	var nb := (G.run["batas"] as Array).size()
+	var offers := Kydyr._offers(l)
+	ok("kydyr_offers3", offers.size() == 3)
+	var first_bata: String = G.batas[offers[0]]["name"]
+	ok("kydyr_take_bata", press(first_bata) and (G.run["batas"] as Array).size() == nb + 1 and not G.run.get("bata_pending", true))
+	G.run["nur"] = 1000
+	ok("kydyr_upgrades_menu", press("Улучшения за нұр"))
+	var fl0 := int(G.run["flask"])
+	ok("kydyr_buy_flask", press("Әженің шайы") and int(G.meta["upgrades"]["flask"]) == 1 and int(G.run["nur"]) == 920 and int(G.run["flask"]) == fl0 + 1)
+	var meta_disk = JSON.parse_string(FileAccess.get_file_as_string(G.SAVE_META))
+	ok("upgrade_saved_to_disk", meta_disk is Dictionary and int(meta_disk["upgrades"]["flask"]) == 1)
+	l.hud.close_modal()
+	# өрнек: чертёж открывает предмет
+	var locked_id := ""
+	for id in G.weapons:
+		if not G.is_unlocked(id):
+			locked_id = id
+			break
+	if locked_id != "":
+		G.meta["blueprints"] = [locked_id]
+		G.run["nur"] = 5000
+		Kydyr.open(l.hud, l)
+		ok("blueprint_menu", press("Өрнек"))
+		ok("blueprint_unlock", press(G.weapons[locked_id]["name"]) and G.is_unlocked(locked_id))
+		l.hud.close_modal()
+	# ---------------------------------------------------------------- смерть: банк теңге, нұр сгорает
+	G.meta["upgrades"]["keep"] = 2
+	G.run["tenge"] = 1000
+	G.run["nur"] = 77
+	var deaths0 := int(G.meta["deaths"])
+	l.on_player_dead()
+	await frames(3)
+	ok("death_bank_tenge", int(G.meta["bank_tenge"]) == 200, str(G.meta["bank_tenge"]))
+	ok("death_counted", int(G.meta["deaths"]) == deaths0 + 1)
+	ok("death_clears_save", not FileAccess.file_exists(G.SAVE_RUN))
+	G._system_pause()
+	ok("ended_run_not_resaved", not FileAccess.file_exists(G.SAVE_RUN))
+	G.new_run()
+	ok("new_run_gets_bank", int(G.run["tenge"]) == 200 and int(G.run["nur"]) == 0 and int(G.meta["bank_tenge"]) == 0)
+	# ---------------------------------------------------------------- итог
+	G.meta = meta_backup
+	G.save_meta()
+	G.clear_run_save()
+	print("SYS_DONE ok=%d fail=%d" % [oks, fails])
+	get_tree().quit()

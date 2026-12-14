@@ -1536,13 +1536,13 @@
    },
    {
     "seed": 730077097,
-    "gen_seed": null,
+    "gen_seed": "730077097",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
   "chosen": 730077096,
@@ -1639,7 +1639,7 @@
     "seed": 650866579,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -1649,7 +1649,7 @@
     "seed": 650866580,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -1821,18 +1821,27 @@
   "seeds": [
    {
     "seed": 8827748,
-    "gen_seed": null,
+    "gen_seed": "8827748",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 8827748,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_pedestal.png",
+  "src_size": [
+   380,
+   512
+  ],
+  "size": [
+   12,
+   16
+  ]
  },
  {
   "id": "prop_torch",
@@ -1857,18 +1866,27 @@
   "seeds": [
    {
     "seed": 641077961,
-    "gen_seed": null,
+    "gen_seed": "641077961",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 641077961,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_torch.png",
+  "src_size": [
+   326,
+   512
+  ],
+  "size": [
+   13,
+   20
+  ]
  },
  {
   "id": "prop_lantern",
@@ -1893,18 +1911,29 @@
   "seeds": [
    {
     "seed": 291933058,
-    "gen_seed": null,
+    "gen_seed": "291933058",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "edge:t"
+    ],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 291933058,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_lantern.png",
+  "src_size": [
+   261,
+   512
+  ],
+  "size": [
+   10,
+   18
+  ]
  },
  {
   "id": "prop_ice_crystals",
@@ -1931,7 +1960,7 @@
     "seed": 462859077,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -1967,7 +1996,7 @@
     "seed": 748765754,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -2003,7 +2032,7 @@
     "seed": 1001714768,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,

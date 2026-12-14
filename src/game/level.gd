@@ -83,13 +83,15 @@ func _ready() -> void:
 		_: Snd.music(bdata["music"])
 	if kind == "biome" or kind == "alt":
 		G.run["phase"] = kind
-		G.save_run()
+		G.mark_level_entry()
 		hud.title_card(bdata["name"] if kind == "biome" else bdata["alt"]["name"], "%d · %s" % [bi + 1, bdata["ingredient"]])
 	elif kind == "passage":
 		G.run["phase"] = "passage"
-		G.save_run()
+		G.mark_level_entry()
 		hud.title_card("Тоқтау", "Стоянка Қыдыр ата")
 	else:
+		G.run["phase"] = "hub"
+		G.mark_level_entry()
 		hud.title_card("Киіз үй", "Родная юрта Балаусы")
 
 # ------------------------------------------------------------------ построение
@@ -458,6 +460,7 @@ func _spawn_entities() -> void:
 			"shop": _spawn_shop(pos)
 			"kydyr": add_obj(Obj.make("kydyr", {}), pos)
 			"usta": add_obj(Obj.make("usta", {}), pos)
+			"sandyq": add_obj(Obj.make("sandyq", {}), pos)
 			"exit": add_obj(Obj.make("exit", {}), pos)
 			"altexit": add_obj(Obj.make("altexit", {}), pos)
 			"boss":
@@ -791,9 +794,9 @@ func on_back() -> void:
 	toggle_pause()
 
 func on_system_pause() -> void:
+	# снимок забега уже записан на входе в уровень (G.mark_level_entry) — его не трогаем
 	if not finished and G.has_run():
-		G.run["hp"] = player.hp
-		G.save_run()
+		G.save_run_entry()
 	if not get_tree().paused:
 		toggle_pause()
 

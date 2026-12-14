@@ -3229,15 +3229,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "3d40796e-31e3-42bb-afeb-077d133ec34b",
      "tries": 0,
-     "t_sub": 1797208435.957966
+     "t_sub": 1797208435.957966,
+     "worker": "Simebone",
+     "gen_seed": "8827748",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797208962.8154488,
+     "raw": "tools/cache/raw/prop_pedestal__8827748.webp",
+     "cut": "tools/cache/cut/prop_pedestal__8827748.png",
+     "cut_size": [
+      380,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_pedestal__8827748.png",
+     "size": [
+      12,
+      16
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.279,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 8827748,
+   "chosen_by": "auto",
+   "exported": 8827748
   },
   "prop_balbal": {
    "attempts": [
@@ -3350,15 +3376,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "3a2d0c3b-2e79-47ea-a4a1-022f34629277",
      "tries": 0,
-     "t_sub": 1797208437.8760202
+     "t_sub": 1797208437.8760202,
+     "worker": "Simebone",
+     "gen_seed": "641077961",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209006.5403178,
+     "raw": "tools/cache/raw/prop_torch__641077961.webp",
+     "cut": "tools/cache/cut/prop_torch__641077961.png",
+     "cut_size": [
+      326,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_torch__641077961.png",
+     "size": [
+      13,
+      20
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.1074,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 641077961,
+   "chosen_by": "auto",
+   "exported": 641077961
   },
   "prop_lantern": {
    "attempts": [
@@ -3371,15 +3423,56 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "faf46808-619d-42b4-875f-7bf8404a7eb4",
      "tries": 0,
-     "t_sub": 1797208497.55692
+     "t_sub": 1797208497.55692,
+     "worker": "Simebone",
+     "gen_seed": "291933058",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209152.889429,
+     "raw": "tools/cache/raw/prop_lantern__291933058.webp",
+     "cut": "tools/cache/cut/prop_lantern__291933058.png",
+     "cut_size": [
+      261,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_lantern__291933058.png",
+     "size": [
+      10,
+      18
+     ],
+     "flags": [
+      "edge:t"
+     ],
+     "hard": true,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.992,
+      "method": "rembg+key",
+      "fg_frac": 0.2927,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 0.4
+    },
+    {
+     "k": 1,
+     "seed": 291933059,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game prop sprite, hanging oil lantern, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 291933058,
+   "chosen_by": "auto",
+   "exported": 291933058
   },
   "prop_ice_crystals": {
    "attempts": [
@@ -3392,9 +3485,10 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "1259c0cb-ccb3-4b98-85ed-7308d75ed950",
+     "tries": 0,
+     "t_sub": 1797208965.2794402
     }
    ],
    "chosen": null,
@@ -3512,9 +3606,10 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "dd752bd8-9b67-43b8-ae74-b333c5469dc3",
+     "tries": 0,
+     "t_sub": 1797209007.723527
     }
    ],
    "chosen": null,
@@ -3532,9 +3627,10 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "01e829d8-e92d-4c40-bc10-db7c4810e24e",
+     "tries": 0,
+     "t_sub": 1797209154.9160197
     }
    ],
    "chosen": null,
@@ -8475,63 +8571,6 @@
   }
  },
  "requests": {
-  "3d40796e-31e3-42bb-afeb-077d133ec34b": {
-   "entry": "prop_pedestal",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797208435.957966,
-   "t_check": 1797208899.0967855,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 264,
-    "queue_position": 93,
-    "eligible_workers": 6
-   }
-  },
-  "3a2d0c3b-2e79-47ea-a4a1-022f34629277": {
-   "entry": "prop_torch",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797208437.8760202,
-   "t_check": 1797208899.0967855,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 273,
-    "queue_position": 100,
-    "eligible_workers": 6
-   }
-  },
-  "faf46808-619d-42b4-875f-7bf8404a7eb4": {
-   "entry": "prop_lantern",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797208497.55692,
-   "t_check": 1797208908.9827852,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 440,
-    "queue_position": 152,
-    "eligible_workers": 6
-   }
-  },
   "9262ed78-e4b9-456d-b825-d90a69d3b6ad": {
    "entry": "mid_bulaq",
    "ks": [
@@ -8540,16 +8579,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797208586.5707653,
-   "t_check": 1797208908.9827852,
+   "t_check": 1797209173.1469712,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 501,
-    "queue_position": 192,
-    "eligible_workers": 5
+    "wait_time": 161,
+    "queue_position": 75,
+    "eligible_workers": 4
    }
   },
   "866bd3fb-049c-414e-a513-44ace3958ce0": {
@@ -8560,16 +8599,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797208782.8532038,
-   "t_check": 1797208889.1930082,
+   "t_check": 1797209161.1968687,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 894,
-    "queue_position": 290,
-    "eligible_workers": 5
+    "wait_time": 517,
+    "queue_position": 163,
+    "eligible_workers": 4
    }
   },
   "33600b4b-3145-4bdb-8557-b8fc4f68a613": {
@@ -8580,7 +8619,64 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797208903.4504058,
-   "t_check": 1797208903.4504058,
+   "t_check": 1797209134.9354124,
+   "impossible": 0,
+   "last": {
+    "waiting": 2,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 649,
+    "queue_position": 247,
+    "eligible_workers": 4
+   }
+  },
+  "1259c0cb-ccb3-4b98-85ed-7308d75ed950": {
+   "entry": "prop_ice_crystals",
+   "ks": [
+    0
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797208965.2794402,
+   "t_check": 1797209161.1968687,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 729,
+    "queue_position": 288,
+    "eligible_workers": 5
+   }
+  },
+  "dd752bd8-9b67-43b8-ae74-b333c5469dc3": {
+   "entry": "prop_shanyraq_tp",
+   "ks": [
+    0
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797209007.723527,
+   "t_check": 1797209161.1968687,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 751,
+    "queue_position": 316,
+    "eligible_workers": 4
+   }
+  },
+  "01e829d8-e92d-4c40-bc10-db7c4810e24e": {
+   "entry": "prop_vine",
+   "ks": [
+    0
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797209154.9160197,
+   "t_check": 1797209154.9160197,
    "impossible": 0,
    "last": {}
   }

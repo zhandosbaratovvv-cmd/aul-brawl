@@ -60,6 +60,10 @@ func _ready() -> void:
 		"summary":
 			G.new_run()
 			G.goto("summary", {"won": false})
+		"systems":
+			var st: Node = load("res://tests/systems_test.gd").new()
+			add_child(st)
+			frames = 1000000
 		"rig":
 			G.new_run()
 			var gal: Node = load("res://tests/rig_gallery.gd").new()

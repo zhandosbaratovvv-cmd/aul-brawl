@@ -275,8 +275,24 @@ func has_bata(id: String) -> bool:
 	return not run.is_empty() and id in run["batas"]
 
 func save_run() -> void:
-	if run.is_empty(): return
+	if run.is_empty() or run.get("ended", false): return
 	_write_user(SAVE_RUN, run)
+
+## Сохранение «на входе в уровень»: запоминаем снимок забега и пишем его на диск.
+## Выход/сворачивание посреди уровня не переписывает снимок — забег продолжится с начала
+## уровня с тем же снаряжением (как в жанре; иначе уровень можно «фармить» перезапуском).
+var run_entry := {}
+
+func mark_level_entry() -> void:
+	if run.is_empty(): return
+	run_entry = run.duplicate(true)
+	save_run()
+
+func save_run_entry() -> void:
+	if run_entry.is_empty() or run_entry.get("ended", false):
+		save_run()
+		return
+	_write_user(SAVE_RUN, run_entry)
 
 func load_run() -> bool:
 	var d = _read_user(SAVE_RUN)
@@ -296,6 +312,8 @@ func end_run(won: bool, cause := "") -> void:
 	if run.is_empty(): return
 	run["won"] = won
 	run["cause"] = cause
+	run["ended"] = true
+	run_entry = {}
 	if won:
 		meta["wins"] = int(meta["wins"]) + 1
 		var z := int(run["zhuldyz"])

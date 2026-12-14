@@ -481,10 +481,10 @@ func open_pause() -> void:
 	vb.add_child(UI.button("Настройки", func(): open_settings(), 260))
 	if level.kind != "hub":
 		vb.add_child(UI.button("Сохранить и выйти", func():
-			G.run["hp"] = level.player.hp
-			G.save_run()
-			close_modal()
-			G.goto("title"), 260))
+			confirm("Сохранить и выйти?", "Забег продолжится с начала этого уровня — с тем снаряжением, с которым ты сюда вошла.", func():
+				G.save_run_entry()
+				close_modal()
+				G.goto("title")), 260))
 		vb.add_child(UI.button("Сдаться", func():
 			confirm("Сдаться?", "Забег закончится, несохранённый нұр пропадёт.", func():
 				close_modal()

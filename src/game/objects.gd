@@ -96,6 +96,9 @@ func _ready() -> void:
 	match kind:
 		"chest":
 			spr = _sprite("res://assets/props/chest.png")
+		"sandyq":
+			spr = _sprite("res://assets/props/chest.png")
+			spr.modulate = Color(1.0, 0.86, 0.8)
 		"cursed":
 			spr = _sprite("res://assets/props/chest_cursed.png")
 			_add_glow(Color("9550a8"), 0.9)
@@ -246,6 +249,7 @@ func rect() -> Rect2:
 func can_interact() -> bool:
 	if used or removed: return false
 	match kind:
+		"sandyq": return true
 		"chest", "cursed", "tumar", "shop_item", "shop_food", "item_drop", "kydyr", "usta", "aldar", "exit", "altexit", "lore", "challenge":
 			return true
 		"teleport": return G.has_rune("shanyraq")
@@ -256,6 +260,7 @@ func can_interact() -> bool:
 func prompt() -> String:
 	match kind:
 		"chest": return "Открыть сундук"
+		"sandyq": return "Әженің сандығы"
 		"cursed": return "Проклятый сундук"
 		"tumar": return "Взять тұмар"
 		"shop_item": return "%s — %d ₸" % [G.item_name(data["item"]), int(data["price"])]
@@ -277,6 +282,7 @@ func prompt() -> String:
 func interact(p: Player) -> void:
 	match kind:
 		"chest": _open_chest(p)
+		"sandyq": _open_sandyq()
 		"cursed":
 			level.hud.confirm("Проклятый сундук", "Внутри — ценная вещь. Но на нём қарғыс: пока не победишь 10 врагов, любой удар смертелен.\nОткрыть?", func(): _open_cursed(p))
 		"tumar":
@@ -353,6 +359,43 @@ func _open_chest(p: Player) -> void:
 		level.add_obj(Obj.make("coin", {"v": 4 + tier * 3}), position + Vector2(0, -12))
 	if r.randf() < 0.3:
 		level.add_obj(Obj.make_food(["bauyrsaq", "qurt", "qazy"][r.randi() % 3]), position + Vector2(0, -12))
+
+## Бабушкин сундук в юрте: выбор стартового оружия (открывает улучшение Қыдыр ата).
+const SECONDARY_ARCH := ["shield", "bow", "charge_bow", "rapid_bow", "crossbow", "sling", "javelin",
+	"dombra", "kobyz", "flute", "ring", "drum", "fireball", "staff_bolt", "boomerang"]
+
+func _open_sandyq() -> void:
+	if int(G.meta["upgrades"].get("start_choice", 0)) < 1:
+		level.hud.message("Әженің сандығы", "Бабушкин сундук заперт. Қыдыр ата знает, как его открыть: улучшение «Стартовое оружие на выбор» за нұр на стоянке.")
+		return
+	var r := RandomNumberGenerator.new()
+	r.seed = hash([int(G.run["seed"]), "sandyq"])
+	var main_ids := []
+	var sec_ids := []
+	for i in 80:
+		var id := G.random_item_id("w", r)
+		if id == "ata_qylyshy": continue
+		var sec: bool = str(G.weapons[id].get("arch", "")) in SECONDARY_ARCH
+		if sec and sec_ids.size() < 2 and not (id in sec_ids): sec_ids.append(id)
+		elif not sec and main_ids.size() < 2 and not (id in main_ids): main_ids.append(id)
+	var vb: VBoxContainer = level.hud._open("Әженің сандығы", 440)
+	vb.add_child(UI.wrap_label("«Возьми, балам, что по руке». Можно сменить основное и второе оружие — по разу.", 420, UI.DIM))
+	for pair in [[main_ids, 0, "w0"], [sec_ids, 1, "w1"]]:
+		var slot: int = pair[1]
+		var flag: String = "start_pick_" + str(pair[2])
+		for id in pair[0]:
+			var b := UI.button("%s → слот %d (%s)" % [G.weapons[id]["name"], slot + 1, G.weapons[id].get("ru", "")], func():
+				var it := G.make_item(id, 1, 0)
+				G.run["weapons"][slot] = it
+				G.run[flag] = true
+				if slot == 0: level.player._set_weapon_sprite(it)
+				Snd.play("pickup_item")
+				level.hud.close_modal()
+				level.hud.toast("%s — в руке!" % G.weapons[id]["name"]), 420)
+			b.disabled = G.run.get(flag, false)
+			vb.add_child(b)
+	vb.add_child(UI.button("Закрыть", level.hud.close_modal, 420))
+	UI.focus_first(vb)
 
 func _open_cursed(p: Player) -> void:
 	used = true
