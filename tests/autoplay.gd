@@ -168,6 +168,28 @@ func _bot(dt: float) -> void:
 			else:
 				level.hud.close_modal()
 		return
+	if frame == 1200 and args.has("dbg_tiles"):
+		var cx := int(p.position.x / 16)
+		var cy := int((p.position.y - 1) / 16)
+		print("DBG player tile ", cx, ",", cy, " path0..5=", path.slice(0, 6))
+		for yy in range(cy - 8, cy + 2):
+			var row := ""
+			for xx in range(cx - 6, cx + 7):
+				var t2: int = level.tile(xx, yy)
+				var ch := "?"
+				match t2:
+					LevelGen.T_EMPTY: ch = "."
+					LevelGen.T_SOLID: ch = "#"
+					LevelGen.T_LADDER: ch = "H"
+					LevelGen.T_PLAT: ch = "-"
+					LevelGen.T_VINE: ch = "V"
+					_: ch = str(t2)
+				if xx == cx and yy == cy: ch = "@"
+				row += ch
+			print("DBG ", yy, " ", row)
+	if frame % 600 == 0 and args.has("dbg_enemy"):
+		var ne := level.nearest_enemy(p.center(), 90.0, true)
+		if ne: print("DBG_NE id=%s hp=%.0f/%.0f est=%d pos=%s inv=%s elite=%s" % [ne.id, ne.hp, ne.max_hp, ne.estate, str(ne.position), str(ne.get("invuln")), str(ne.elite)])
 	if frame % 120 == 0:
 		print("F%d pos=(%d,%d) st=%d hp=%.0f room=%d kills=%d path=%d/%d" % [frame, p.position.x, p.position.y, p.state, p.hp, level.cur_room, int(G.run.get("kills", 0)), path_i, path.size()])
 	if bot == "tour":
@@ -199,8 +221,19 @@ func _bot(dt: float) -> void:
 	if abs(d.x) > 3.0:
 		Input.action_press("right" if d.x > 0 else "left")
 	if d.y < -10.0:
-		if p.state == Player.S_LADDER or level.tile(int(p.position.x / 16), int((p.position.y - 8) / 16)) == LevelGen.T_LADDER:
+		var ptx := int(p.position.x / 16)
+		var lad_col := -999
+		for dx in [0, -1, 1]:
+			for yy in [p.position.y - 2.0, p.position.y - 8.0, p.position.y - p.hh * 0.5, p.position.y - p.hh]:
+				var tt: int = level.tile(ptx + dx, int(yy / 16))
+				if (tt == LevelGen.T_LADDER or tt == LevelGen.T_VINE) and lad_col == -999: lad_col = ptx + dx
+		if p.state == Player.S_LADDER or lad_col == ptx:
 			Input.action_press("up")
+		elif lad_col != -999 and p.on_floor:
+			# лестница в соседней колонке — встаём на неё
+			Input.action_release("left")
+			Input.action_release("right")
+			Input.action_press("right" if lad_col * 16 + 8 > p.position.x else "left")
 		elif p.on_floor or p.state == Player.S_HANG:
 			Input.action_press("jump")
 		elif p.vel.y < 0:
