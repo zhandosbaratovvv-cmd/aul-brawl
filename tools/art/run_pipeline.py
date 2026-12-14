@@ -508,6 +508,11 @@ class Pipeline:
         img = Image.open(ab(a["raw"]))
         img.load()
         img = img.convert("RGB")
+        # ручное кадрирование конкретной картинки (доли ширины/высоты), например один предмет из нескольких
+        crop = (self.ov(i).get("crop") or {}).get(str(a["seed"]))
+        if crop:
+            W0, H0 = img.size
+            img = img.crop((int(crop[0] * W0), int(crop[1] * H0), int(crop[2] * W0), int(crop[3] * H0)))
         if self.ov(i).get("flip"):
             img = img.transpose(Image.FLIP_LEFT_RIGHT)
         br = P.blank_reason(img)

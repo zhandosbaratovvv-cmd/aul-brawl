@@ -115,8 +115,17 @@ def main():
         elif cmd == "choose":
             d.setdefault(a[0], {})["choose"] = int(a[1])
         elif cmd == "accept":
+            # принятие закрепляет текущий выбор, чтобы поздние попытки его не перебили
+            try:
+                stt = json.load(open(os.path.join(HERE, "state.json")))
+            except Exception:  # noqa
+                stt = {"entries": {}}
             for i in a:
-                d.setdefault(i, {})["accept"] = True
+                o = d.setdefault(i, {})
+                o["accept"] = True
+                ch = stt["entries"].get(i, {}).get("chosen")
+                if ch is not None and o.get("choose") is None:
+                    o["choose"] = int(ch)
         elif cmd == "more":
             o = d.setdefault(a[0], {})
             o["more"] = int(o.get("more", 0)) + int(a[1])
@@ -146,7 +155,7 @@ def main():
             for kv in a:
                 k, v = kv.split("=", 1)
                 o[k] = json.loads(v)
-            if any(kv.split("=")[0] in ("flip", "rembg", "key_tol", "seed_flip", "hole_max") for kv in a):
+            if any(kv.split("=")[0] in ("flip", "rembg", "key_tol", "seed_flip", "hole_max", "crop") for kv in a):
                 bump(o)
         elif cmd == "reprocess":
             for i in a:

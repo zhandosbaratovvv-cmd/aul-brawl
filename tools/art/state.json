@@ -1880,7 +1880,7 @@
     }
    ],
    "chosen": 433496680,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 433496680
   },
   "muzbalyq": {
@@ -1927,7 +1927,7 @@
     }
    ],
    "chosen": 41926194,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 41926194,
    "reprocess": 1
   },
@@ -2055,7 +2055,7 @@
     }
    ],
    "chosen": 897460226,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 897460226
   },
   "ayazshy": {
@@ -2102,7 +2102,7 @@
     }
    ],
    "chosen": 773465117,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 773465117,
    "reprocess": 1
   },
@@ -2142,7 +2142,7 @@
       "rembg": "isnet-general-use",
       "border_uniform": 1.0,
       "method": "rembg+key",
-      "fg_frac": 0.4537,
+      "fg_frac": 0.4647,
       "ncomp": 1,
       "second": 0.0
      },
@@ -2227,11 +2227,40 @@
       "second": 0.0
      },
      "score": 1.0
+    },
+    {
+     "k": 3,
+     "seed": 589693080,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art sprite of a small enemy monster for a 2D side-scrolling game: Domalaq, a rolling snowball monster - a perfectly round ball of packed white snow with an angry face (frowning eyes and a wide mouth with sharp icy teeth), small grey rocks and blue ice shards stuck in the snow. Side view facing right, floating in the air, no ground, no shadow, no snow pile underneath. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "submitted",
+     "req": "866bd3fb-049c-414e-a513-44ace3958ce0",
+     "tries": 0,
+     "t_sub": 1797208782.8532038
+    },
+    {
+     "k": 4,
+     "seed": 589693081,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art sprite of a small enemy monster for a 2D side-scrolling game: Domalaq, a rolling snowball monster - a perfectly round ball of packed white snow with an angry face (frowning eyes and a wide mouth with sharp icy teeth), small grey rocks and blue ice shards stuck in the snow. Side view facing right, floating in the air, no ground, no shadow, no snow pile underneath. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "submitted",
+     "req": "866bd3fb-049c-414e-a513-44ace3958ce0",
+     "tries": 0,
+     "t_sub": 1797208782.8532038
     }
    ],
    "chosen": 589693078,
    "chosen_by": "auto",
-   "exported": 589693078
+   "exported": 589693078,
+   "reprocess": 1
   },
   "bulaq_ruhy": {
    "attempts": [
@@ -2277,7 +2306,7 @@
     }
    ],
    "chosen": 199599329,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 199599329
   },
   "muz_tasbaqa": {
@@ -2324,7 +2353,7 @@
     }
    ],
    "chosen": 947566864,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 947566864,
    "reprocess": 1
   },
@@ -2533,7 +2562,7 @@
     }
    ],
    "chosen": 338186573,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 338186573
   },
   "back_bulaq": {
@@ -2574,7 +2603,7 @@
     }
    ],
    "chosen": 850882866,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 850882866
   },
   "far_bulaq": {
@@ -2609,7 +2638,7 @@
     }
    ],
    "chosen": 908356110,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 908356110
   },
   "mid_bulaq": {
@@ -2786,7 +2815,7 @@
     }
    ],
    "chosen": 341652198,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 341652198
   },
   "prop_chest": {
@@ -2833,7 +2862,7 @@
     }
    ],
    "chosen": 780900873,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 780900873
   },
   "prop_chest_cursed": {
@@ -2858,27 +2887,25 @@
      "raw": "tools/cache/raw/prop_chest_cursed__730077096.webp",
      "cut": "tools/cache/cut/prop_chest_cursed__730077096.png",
      "cut_size": [
-      512,
-      511
+      241,
+      284
      ],
      "proc": "tools/cache/proc/prop_chest_cursed__730077096.png",
      "size": [
-      20,
+      17,
       20
      ],
-     "flags": [
-      "multi"
-     ],
-     "hard": true,
+     "flags": [],
+     "hard": false,
      "info": {
       "rembg": "isnet-general-use",
       "border_uniform": 1.0,
       "method": "rembg+key",
-      "fg_frac": 0.4358,
-      "ncomp": 4,
-      "second": 0.877
+      "fg_frac": 0.3646,
+      "ncomp": 1,
+      "second": 0.0
      },
-     "score": 0.4
+     "score": 1.0
     },
     {
      "k": 1,
@@ -2896,8 +2923,9 @@
     }
    ],
    "chosen": 730077096,
-   "chosen_by": "auto",
-   "exported": 730077096
+   "chosen_by": "manual",
+   "exported": 730077096,
+   "reprocess": 2
   },
   "prop_shop": {
    "attempts": [
@@ -2943,7 +2971,7 @@
     }
    ],
    "chosen": 963558399,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 963558399
   },
   "prop_forge": {
@@ -2987,10 +3015,36 @@
       "second": 0.0
      },
      "score": 1.0
+    },
+    {
+     "k": 1,
+     "seed": 650866579,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game prop sprite, heavy black iron blacksmith anvil standing on a thick wooden tree stump, a hammer resting on top, a few glowing orange sparks, side view, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 2,
+     "seed": 650866580,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game prop sprite, heavy black iron blacksmith anvil standing on a thick wooden tree stump, a hammer resting on top, a few glowing orange sparks, side view, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
-   "chosen": 650866578,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 650866578
   },
   "prop_exit_gate": {
@@ -3037,7 +3091,7 @@
     }
    ],
    "chosen": 158820543,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 158820543
   },
   "prop_tan_door": {
@@ -3086,7 +3140,7 @@
     }
    ],
    "chosen": 62400918,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 62400918
   },
   "prop_tan_door_closed": {
@@ -3100,15 +3154,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "4ec70100-fa06-4a00-83ae-2aa778a745ba",
      "tries": 0,
-     "t_sub": 1797208411.5330875
+     "t_sub": 1797208411.5330875,
+     "worker": "Simebone",
+     "gen_seed": "352370594",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797208781.707948,
+     "raw": "tools/cache/raw/prop_tan_door_closed__352370594.webp",
+     "cut": "tools/cache/cut/prop_tan_door_closed__352370594.png",
+     "cut_size": [
+      478,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_tan_door_closed__352370594.png",
+     "size": [
+      45,
+      48
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.2327,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 352370594,
+   "chosen_by": "auto",
+   "exported": 352370594
   },
   "prop_pedestal": {
    "attempts": [
@@ -8367,25 +8447,6 @@
   }
  },
  "requests": {
-  "4ec70100-fa06-4a00-83ae-2aa778a745ba": {
-   "entry": "prop_tan_door_closed",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797208411.5330875,
-   "t_check": 1797208609.4113781,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 620,
-    "queue_position": 184,
-    "eligible_workers": 3
-   }
-  },
   "a7b83516-5e1c-47f3-bae7-8af96e7fb7c6": {
    "entry": "prop_chest_cursed",
    "ks": [
@@ -8393,16 +8454,16 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797208433.9201484,
-   "t_check": 1797208593.7735631,
+   "t_check": 1797208832.9048004,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 681,
-    "queue_position": 210,
-    "eligible_workers": 5
+    "wait_time": 340,
+    "queue_position": 97,
+    "eligible_workers": 4
    }
   },
   "3d40796e-31e3-42bb-afeb-077d133ec34b": {
@@ -8412,16 +8473,16 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797208435.957966,
-   "t_check": 1797208593.7735631,
+   "t_check": 1797208832.9048004,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 692,
-    "queue_position": 217,
-    "eligible_workers": 5
+    "wait_time": 350,
+    "queue_position": 104,
+    "eligible_workers": 4
    }
   },
   "3a2d0c3b-2e79-47ea-a4a1-022f34629277": {
@@ -8431,15 +8492,15 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797208437.8760202,
-   "t_check": 1797208593.7735631,
+   "t_check": 1797208832.9048004,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 702,
-    "queue_position": 224,
+    "wait_time": 360,
+    "queue_position": 111,
     "eligible_workers": 5
    }
   },
@@ -8450,16 +8511,16 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797208497.55692,
-   "t_check": 1797208605.4630666,
+   "t_check": 1797208838.7834587,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 874,
-    "queue_position": 297,
-    "eligible_workers": 4
+    "wait_time": 527,
+    "queue_position": 166,
+    "eligible_workers": 5
    }
   },
   "9262ed78-e4b9-456d-b825-d90a69d3b6ad": {
@@ -8470,16 +8531,36 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797208586.5707653,
-   "t_check": 1797208609.4113781,
+   "t_check": 1797208819.8998249,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 937,
-    "queue_position": 352,
-    "eligible_workers": 3
+    "wait_time": 630,
+    "queue_position": 211,
+    "eligible_workers": 2
+   }
+  },
+  "866bd3fb-049c-414e-a513-44ace3958ce0": {
+   "entry": "domalaq",
+   "ks": [
+    3,
+    4
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797208782.8532038,
+   "t_check": 1797208803.2884474,
+   "impossible": 0,
+   "last": {
+    "waiting": 2,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1060,
+    "queue_position": 318,
+    "eligible_workers": 2
    }
   }
  },

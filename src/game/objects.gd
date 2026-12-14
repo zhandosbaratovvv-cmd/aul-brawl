@@ -60,8 +60,8 @@ func _sprite(path: String, sc := 1.0, bottom := true) -> Sprite2D:
 	if tx and bottom:
 		s.offset = Vector2(0, -tx.get_height() * 0.5)
 	add_child(s)
-	if tx == null:
-		# заглушка до прихода картинки: пустой спрайт + подпись
+	if tx == null and OS.is_debug_build():
+		# заглушка до прихода картинки (только в отладочной сборке): пустой спрайт + подпись
 		var lb := Label.new()
 		lb.text = kind
 		lb.add_theme_font_size_override("font_size", 8)

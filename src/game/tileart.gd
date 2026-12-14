@@ -88,8 +88,7 @@ static func _edges(t: Image, m: int, back: bool) -> void:
 			if m & 4 and T - 1 - y < d: d = T - 1 - y; top = false
 			if m & 8 and x < d: d = x; top = false
 			if back:
-				if d == 0: c = c.darkened(0.55)
-				elif d == 1: c = c.darkened(0.3)
+				pass
 			elif d == 0:
 				c = OUTLINE
 			elif top and d <= 2:
@@ -101,16 +100,52 @@ static func _edges(t: Image, m: int, back: bool) -> void:
 			t.set_pixel(x, y, c)
 
 static func _back_atlas(back: Image, dark: float) -> Image:
-	# 16 вариантов × 16 масок (края «окон» в задней стене)
+	# 16 вариантов × 16 масок (края «окон» в задней стене).
+	# Задник — фон, а не игровое поле: снижаем контраст (к среднему цвету) и затемняем,
+	# края окон — мягкий градиент и рваная кромка, чтобы проёмы не читались прямоугольниками.
+	var mean := _mean(back)
 	var at := Image.create(16 * T, 16 * T, false, Image.FORMAT_RGBA8)
 	for v in 16:
 		var base := _sub(back, v % 4, v / 4)
-		_darken(base, dark)
+		for y in T:
+			for x in T:
+				base.set_pixel(x, y, base.get_pixel(x, y).lerp(mean, 0.4).darkened(dark))
 		for m in 16:
 			var tile := base.duplicate()
-			_edges(tile, m, true)
+			_back_edges(tile, m, v)
 			at.blit_rect(tile, Rect2i(0, 0, T, T), Vector2i(v * T, m * T))
 	return at
+
+static func _mean(img: Image) -> Color:
+	var r := 0.0
+	var g := 0.0
+	var b := 0.0
+	var n := 0
+	for y in range(0, img.get_height(), 2):
+		for x in range(0, img.get_width(), 2):
+			var c := img.get_pixel(x, y)
+			r += c.r
+			g += c.g
+			b += c.b
+			n += 1
+	return Color(r / n, g / n, b / n, 1.0)
+
+static func _back_edges(t: Image, m: int, v: int) -> void:
+	if m == 0: return
+	for y in T:
+		for x in T:
+			var d := 99
+			if m & 1: d = min(d, y)
+			if m & 2: d = min(d, T - 1 - x)
+			if m & 4: d = min(d, T - 1 - y)
+			if m & 8: d = min(d, x)
+			if d > 4: continue
+			var h := int(abs((x * 92837111) ^ (y * 689287499) ^ (v * 283923481) ^ (m * 1299709))) % 100
+			var c := t.get_pixel(x, y)
+			if d == 0 and h < 45: c = Color(0, 0, 0, 0)
+			elif d == 1 and h < 12: c = Color(0, 0, 0, 0)
+			else: c = c.darkened([0.62, 0.45, 0.3, 0.18, 0.08][d])
+			t.set_pixel(x, y, c)
 
 static func _platform_atlas(wood: Image) -> Image:
 	# доска: верхние 6 пикселей текстуры дерева, обводка, прозрачный низ

@@ -42,11 +42,13 @@
  },
  "ayazshy": {
   "accept": true,
+  "choose": 773465117,
   "flip": true,
   "reprocess": 1
  },
  "back_bulaq": {
-  "accept": true
+  "accept": true,
+  "choose": 850882866
  },
  "balausa_portrait": {
   "accept": true,
@@ -56,18 +58,25 @@
   "prompt_raw": "Pixel art character portrait bust of a cute 10-year-old Kazakh girl with a brave smile, wearing a round red embroidered taqiya cap topped with a plume of fluffy white feathers, a red vest with golden ornament over a white shirt, one long black braid over her shoulder. Head and shoulders, facing the viewer, warm lighting. Plain white background, retro 16-bit game portrait, clean dark outlines, flat colors. No text."
  },
  "bulaq_ruhy": {
-  "accept": true
+  "accept": true,
+  "choose": 199599329
  },
  "domalaq": {
-  "more": 2,
-  "note": "first try was a furry beast, not a snowball",
+  "hole_max": 1.0,
+  "model": "Z-Image-Turbo",
+  "more": 4,
+  "n_per_request": 2,
+  "note": "AlbedoBase 078 ok but sits on a snow pile; Z-Image clean ball",
   "prompt": "pixel art game sprite, 16-bit style, side view, rolling snowball monster: a big round ball of packed white snow with an angry face, small rocks and ice shards stuck in it, no arms, no legs, isolated on plain flat white background",
+  "prompt_raw": "Pixel art sprite of a small enemy monster for a 2D side-scrolling game: Domalaq, a rolling snowball monster - a perfectly round ball of packed white snow with an angry face (frowning eyes and a wide mouth with sharp icy teeth), small grey rocks and blue ice shards stuck in the snow. Side view facing right, floating in the air, no ground, no shadow, no snow pile underneath. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
   "reject": [
    589693077
-  ]
+  ],
+  "reprocess": 1
  },
  "far_bulaq": {
-  "accept": true
+  "accept": true,
+  "choose": 908356110
  },
  "hero": {
   "accept": true,
@@ -116,21 +125,61 @@
  },
  "muz_tasbaqa": {
   "accept": true,
+  "choose": 947566864,
   "flip": true,
   "reprocess": 1
  },
  "muzbalyq": {
   "accept": true,
+  "choose": 41926194,
   "flip": true,
   "reprocess": 1
  },
  "prop_chest": {
-  "accept": true
+  "accept": true,
+  "choose": 780900873
+ },
+ "prop_chest_cursed": {
+  "accept": true,
+  "choose": 730077096,
+  "crop": {
+   "730077096": [
+    0.0,
+    0.0,
+    0.5,
+    0.5
+   ]
+  },
+  "note": "raw had 4 chests; cropped top-left one",
+  "reprocess": 2
+ },
+ "prop_exit_gate": {
+  "accept": true,
+  "choose": 158820543
+ },
+ "prop_forge": {
+  "more": 2,
+  "note": "weird T-shaped pole; anvil on stump prompt",
+  "prompt": "pixel art game prop sprite, heavy black iron blacksmith anvil standing on a thick wooden tree stump, a hammer resting on top, a few glowing orange sparks, side view, isolated on plain flat white background",
+  "reject": [
+   650866578
+  ]
+ },
+ "prop_shop": {
+  "accept": true,
+  "choose": 963558399
+ },
+ "prop_tan_door": {
+  "accept": true,
+  "choose": 62400918
  },
  "qarpyq": {
-  "accept": true
+  "accept": true,
+  "choose": 433496680
  },
  "sumelek": {
+  "accept": true,
+  "choose": 897460226,
   "more": 2,
   "note": "first try was a winged man, not an icicle spirit",
   "prompt": "pixel art game sprite, 16-bit style, side view, facing right, flying icicle spirit: a sharp blue icicle-shaped ghost floating in the air with an angry face and two small frosty wings, no legs, no arms, made of ice, isolated on plain flat white background",
@@ -139,10 +188,12 @@
   ]
  },
  "tex_bulaq": {
-  "accept": true
+  "accept": true,
+  "choose": 338186573
  },
  "tex_wood": {
-  "accept": true
+  "accept": true,
+  "choose": 341652198
  },
  "usta": {
   "accept": true,
