@@ -17464,15 +17464,15 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797220101.4784346,
-   "t_check": 1797220668.550927,
+   "t_check": 1797220773.4278524,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 716,
-    "queue_position": 221,
+    "wait_time": 478,
+    "queue_position": 140,
     "eligible_workers": 2
    }
   },
@@ -17483,16 +17483,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797220261.1089911,
-   "t_check": 1797220658.5737827,
+   "t_check": 1797220785.4782927,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1025,
-    "queue_position": 305,
-    "eligible_workers": 2
+    "wait_time": 737,
+    "queue_position": 208,
+    "eligible_workers": 3
    }
   },
   "bfc60659-fd0f-4e59-93fd-89e7d2400ce3": {
@@ -17502,15 +17502,15 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797220312.915543,
-   "t_check": 1797220675.4576838,
+   "t_check": 1797220759.4338062,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1122,
-    "queue_position": 330,
+    "wait_time": 908,
+    "queue_position": 259,
     "eligible_workers": 3
    }
   },
@@ -17521,15 +17521,15 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797220334.839058,
-   "t_check": 1797220653.863191,
+   "t_check": 1797220780.4746082,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1204,
-    "queue_position": 357,
+    "wait_time": 893,
+    "queue_position": 257,
     "eligible_workers": 2
    }
   },
@@ -17540,15 +17540,15 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797220337.0905085,
-   "t_check": 1797220653.863191,
+   "t_check": 1797220780.4746082,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1205,
-    "queue_position": 359,
+    "wait_time": 890,
+    "queue_position": 258,
     "eligible_workers": 2
    }
   },
@@ -17559,16 +17559,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797220368.9826496,
-   "t_check": 1797220682.4665778,
+   "t_check": 1797220766.5297256,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1258,
-    "queue_position": 366,
-    "eligible_workers": 1
+    "wait_time": 1043,
+    "queue_position": 295,
+    "eligible_workers": 2
    }
   }
  },
