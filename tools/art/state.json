@@ -17464,15 +17464,15 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797220101.4784346,
-   "t_check": 1797220773.4278524,
+   "t_check": 1797220795.5411863,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 478,
-    "queue_position": 140,
+    "wait_time": 437,
+    "queue_position": 129,
     "eligible_workers": 2
    }
   },
