@@ -3609,10 +3609,38 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "b475cc14-895b-4ee9-921a-e2a4be11c980",
      "tries": 0,
-     "t_sub": 1797209291.4759405
+     "t_sub": 1797209291.4759405,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "291933059",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209402.7106194,
+     "raw": "tools/cache/raw/prop_lantern__291933059.webp",
+     "cut": "tools/cache/cut/prop_lantern__291933059.png",
+     "cut_size": [
+      188,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_lantern__291933059.png",
+     "size": [
+      8,
+      18
+     ],
+     "flags": [
+      "edge:t"
+     ],
+     "hard": true,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.994,
+      "method": "rembg+key",
+      "fg_frac": 0.1532,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 0.4
     }
    ],
    "chosen": 291933058,
@@ -3674,15 +3702,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "dce2ec12-f29f-4c1e-9555-543a9c967280",
      "tries": 0,
-     "t_sub": 1797209378.0484095
+     "t_sub": 1797209378.0484095,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "462859078",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209483.962776,
+     "raw": "tools/cache/raw/prop_ice_crystals__462859078.webp",
+     "cut": "tools/cache/cut/prop_ice_crystals__462859078.png",
+     "cut_size": [
+      463,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_ice_crystals__462859078.png",
+     "size": [
+      22,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.3155,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": 462859077,
+   "chosen": 462859078,
    "chosen_by": "auto",
-   "exported": 462859077
+   "exported": 462859078
   },
   "prop_frozen_tree": {
    "attempts": [
@@ -3842,15 +3896,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "01e829d8-e92d-4c40-bc10-db7c4810e24e",
      "tries": 0,
-     "t_sub": 1797209154.9160197
+     "t_sub": 1797209154.9160197,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "1001714768",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209394.2587302,
+     "raw": "tools/cache/raw/prop_vine__1001714768.webp",
+     "cut": "tools/cache/cut/prop_vine__1001714768.png",
+     "cut_size": [
+      210,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_vine__1001714768.png",
+     "size": [
+      21,
+      48
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.1174,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 1001714768,
+   "chosen_by": "auto",
+   "exported": 1001714768
   },
   "prop_spikes": {
    "attempts": [
@@ -3863,15 +3943,99 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "61694376-8e76-4f63-8ebf-cb5a863cef49",
      "tries": 0,
-     "t_sub": 1797209307.2700875
+     "t_sub": 1797209307.2700875,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "977292429",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209412.484462,
+     "raw": "tools/cache/raw/prop_spikes__977292429.webp",
+     "cut": "tools/cache/cut/prop_spikes__977292429.png",
+     "cut_size": [
+      512,
+      494
+     ],
+     "proc": "tools/cache/proc/prop_spikes__977292429.png",
+     "size": [
+      12,
+      12
+     ],
+     "flags": [
+      "multi"
+     ],
+     "hard": true,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.1914,
+      "ncomp": 9,
+      "second": 0.712
+     },
+     "score": 0.4
+    },
+    {
+     "k": 1,
+     "seed": 977292430,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game prop sprite, row of sharp icicle spikes pointing up, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "processed",
+     "req": "7d4f6afa-5c0e-4096-9279-d927e959ba63",
+     "tries": 0,
+     "t_sub": 1797209476.4769752,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "977292430",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209546.3076398,
+     "raw": "tools/cache/raw/prop_spikes__977292430.webp",
+     "cut": "tools/cache/cut/prop_spikes__977292430.png",
+     "cut_size": [
+      385,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_spikes__977292430.png",
+     "size": [
+      10,
+      12
+     ],
+     "flags": [
+      "multi"
+     ],
+     "hard": true,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.1478,
+      "ncomp": 4,
+      "second": 0.895
+     },
+     "score": 0.4
+    },
+    {
+     "k": 2,
+     "seed": 977292431,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game prop sprite, row of sharp icicle spikes pointing up, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "submitted",
+     "req": "947d644b-4559-4811-aeb8-d272ff65b427",
+     "tries": 0,
+     "t_sub": 1797209561.5955284
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 977292429,
+   "chosen_by": "auto",
+   "exported": 977292429
   },
   "prop_frozen_villager": {
    "attempts": [
@@ -3884,15 +4048,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "4bce20ef-7947-4805-921d-cadfd717d276",
      "tries": 0,
-     "t_sub": 1797209340.6840048
+     "t_sub": 1797209340.6840048,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "264596483",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209475.3237941,
+     "raw": "tools/cache/raw/prop_frozen_villager__264596483.webp",
+     "cut": "tools/cache/cut/prop_frozen_villager__264596483.png",
+     "cut_size": [
+      507,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_frozen_villager__264596483.png",
+     "size": [
+      44,
+      44
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.3145,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 264596483,
+   "chosen_by": "auto",
+   "exported": 264596483
   },
   "prop_ladder": {
    "attempts": [
@@ -3905,15 +4095,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "0e16d1dc-7191-41f3-b00b-83c410719af7",
      "tries": 0,
-     "t_sub": 1797209342.7111099
+     "t_sub": 1797209342.7111099,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "460451207",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209496.5231736,
+     "raw": "tools/cache/raw/prop_ladder__460451207.webp",
+     "cut": "tools/cache/cut/prop_ladder__460451207.png",
+     "cut_size": [
+      252,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_ladder__460451207.png",
+     "size": [
+      25,
+      48
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.1648,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 460451207,
+   "chosen_by": "auto",
+   "exported": 460451207
   },
   "prop_breakable": {
    "attempts": [
@@ -3926,14 +4142,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "6b54b919-c326-49a9-8f59-79d3e32d58dd",
+     "tries": 0,
+     "t_sub": 1797209395.3262818,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "435849080",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209505.0459418,
+     "raw": "tools/cache/raw/prop_breakable__435849080.webp",
+     "cut": "tools/cache/cut/prop_breakable__435849080.png",
+     "cut_size": [
+      507,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_breakable__435849080.png",
+     "size": [
+      16,
+      16
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.5214,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 435849080,
+   "chosen_by": "auto",
+   "exported": 435849080
   },
   "prop_kokzhal_ally": {
    "attempts": [
@@ -5808,9 +6051,10 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "30e01b45-3687-4cbb-953d-809a39659fd1",
+     "tries": 0,
+     "t_sub": 1797209547.5169525
     }
    ],
    "chosen": null,
@@ -5848,9 +6092,10 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "f021ee2b-3aa5-4d80-9d90-f52b16a6a00c",
+     "tries": 0,
+     "t_sub": 1797209574.3174028
     }
    ],
    "chosen": null,
@@ -5914,9 +6159,32 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "8d1dc1fd-f4ae-4eb9-b6de-9b595b860ba3",
+     "tries": 0,
+     "t_sub": 1797209497.6770663,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "549063804",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209560.2667391,
+     "raw": "tools/cache/raw/app_icon__549063803.webp",
+     "proc_fg": "tools/cache/proc/app_icon__549063803_fg.png",
+     "proc_bg": "tools/cache/proc/app_icon__549063803_bg.png",
+     "proc": "tools/cache/proc/app_icon__549063803.png",
+     "size": [
+      512,
+      512
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.186,
+      "method": "rembg",
+      "fg_frac": 0.8281,
+      "bg_color": "2c84a8"
+     },
+     "score": 1.0
     },
     {
      "k": 1,
@@ -5927,9 +6195,32 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "8d1dc1fd-f4ae-4eb9-b6de-9b595b860ba3",
+     "tries": 0,
+     "t_sub": 1797209497.6770663,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "549063804",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209559.5663311,
+     "raw": "tools/cache/raw/app_icon__549063804.webp",
+     "proc_fg": "tools/cache/proc/app_icon__549063804_fg.png",
+     "proc_bg": "tools/cache/proc/app_icon__549063804_bg.png",
+     "proc": "tools/cache/proc/app_icon__549063804.png",
+     "size": [
+      512,
+      512
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.018,
+      "method": "rembg",
+      "fg_frac": 0.583,
+      "bg_color": "c93a3e"
+     },
+     "score": 1.0
     },
     {
      "k": 2,
@@ -5940,14 +6231,37 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "fec59601-2d1c-480c-9d07-582c9529ca9d",
+     "tries": 0,
+     "t_sub": 1797209507.1535466,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "549063805",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209572.0039184,
+     "raw": "tools/cache/raw/app_icon__549063805.webp",
+     "proc_fg": "tools/cache/proc/app_icon__549063805_fg.png",
+     "proc_bg": "tools/cache/proc/app_icon__549063805_bg.png",
+     "proc": "tools/cache/proc/app_icon__549063805.png",
+     "size": [
+      512,
+      512
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.266,
+      "method": "rembg",
+      "fg_frac": 0.6705,
+      "bg_color": "1e6082"
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 549063803,
+   "chosen_by": "auto",
+   "exported": 549063803
   },
   "tuz_qurt": {
    "attempts": [
@@ -8570,9 +8884,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "292ae8b3-288a-4403-bd26-60836ca413f3",
+     "tries": 0,
+     "t_sub": 1797209405.0796056
     }
    ],
    "chosen": null,
@@ -8590,9 +8905,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "c66e01da-ec3a-46db-b342-7c5c6ff681a8",
+     "tries": 0,
+     "t_sub": 1797209415.5235677
     }
    ],
    "chosen": null,
@@ -8610,9 +8926,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "d15d3ad4-62aa-4d73-8041-6e0c1dbf956a",
+     "tries": 0,
+     "t_sub": 1797209486.022444
     }
    ],
    "chosen": null,
@@ -8789,109 +9106,109 @@
   }
  },
  "requests": {
-  "01e829d8-e92d-4c40-bc10-db7c4810e24e": {
-   "entry": "prop_vine",
+  "292ae8b3-288a-4403-bd26-60836ca413f3": {
+   "entry": "sheet_icons_01",
+   "ks": [
+    0
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797209405.0796056,
+   "t_check": 1797209553.7787848,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 932,
+    "queue_position": 328,
+    "eligible_workers": 5
+   }
+  },
+  "c66e01da-ec3a-46db-b342-7c5c6ff681a8": {
+   "entry": "sheet_icons_02",
+   "ks": [
+    0
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797209415.5235677,
+   "t_check": 1797209570.156187,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 961,
+    "queue_position": 326,
+    "eligible_workers": 5
+   }
+  },
+  "d15d3ad4-62aa-4d73-8041-6e0c1dbf956a": {
+   "entry": "sheet_icons_03",
+   "ks": [
+    0
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797209486.022444,
+   "t_check": 1797209553.7787848,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1002,
+    "queue_position": 360,
+    "eligible_workers": 5
+   }
+  },
+  "30e01b45-3687-4cbb-953d-809a39659fd1": {
+   "entry": "bg_yurt",
    "ks": [
     0
    ],
    "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797209154.9160197,
-   "t_check": 1797209351.49665,
+   "t_sub": 1797209547.5169525,
+   "t_check": 1797209570.156187,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 692,
-    "queue_position": 259,
+    "wait_time": 1077,
+    "queue_position": 378,
     "eligible_workers": 5
    }
   },
-  "b475cc14-895b-4ee9-921a-e2a4be11c980": {
-   "entry": "prop_lantern",
-   "ks": [
-    1
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797209291.4759405,
-   "t_check": 1797209359.4524074,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 917,
-    "queue_position": 356,
-    "eligible_workers": 5
-   }
-  },
-  "61694376-8e76-4f63-8ebf-cb5a863cef49": {
+  "947d644b-4559-4811-aeb8-d272ff65b427": {
    "entry": "prop_spikes",
    "ks": [
-    0
+    2
    ],
    "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797209307.2700875,
-   "t_check": 1797209371.2456853,
+   "t_sub": 1797209561.5955284,
+   "t_check": 1797209583.862998,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 915,
-    "queue_position": 357,
-    "eligible_workers": 6
-   }
-  },
-  "4bce20ef-7947-4805-921d-cadfd717d276": {
-   "entry": "prop_frozen_villager",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797209340.6840048,
-   "t_check": 1797209363.3076105,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 988,
-    "queue_position": 395,
+    "wait_time": 1086,
+    "queue_position": 377,
     "eligible_workers": 4
    }
   },
-  "0e16d1dc-7191-41f3-b00b-83c410719af7": {
-   "entry": "prop_ladder",
+  "f021ee2b-3aa5-4d80-9d90-f52b16a6a00c": {
+   "entry": "bg_aul",
    "ks": [
     0
    ],
    "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797209342.7111099,
-   "t_check": 1797209363.3076105,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 988,
-    "queue_position": 393,
-    "eligible_workers": 4
-   }
-  },
-  "dce2ec12-f29f-4c1e-9555-543a9c967280": {
-   "entry": "prop_ice_crystals",
-   "ks": [
-    1
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797209378.0484095,
-   "t_check": 1797209378.0484095,
+   "t_sub": 1797209574.3174028,
+   "t_check": 1797209574.3174028,
    "impossible": 0,
    "last": {}
   }

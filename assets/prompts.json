@@ -1938,13 +1938,15 @@
    },
    {
     "seed": 291933059,
-    "gen_seed": null,
+    "gen_seed": "291933059",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "edge:t"
+    ],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    }
   ],
   "chosen": 291933058,
@@ -1975,7 +1977,7 @@
    "karras": true,
    "width": 768,
    "height": 768,
-   "seed": "462859077",
+   "seed": "462859078",
    "n": 1
   },
   "base_seed": 462859077,
@@ -1997,25 +1999,25 @@
    },
    {
     "seed": 462859078,
-    "gen_seed": null,
+    "gen_seed": "462859078",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    }
   ],
-  "chosen": 462859077,
+  "chosen": 462859078,
   "chosen_by": "auto",
-  "status": "done+generating",
+  "status": "done",
   "src": "assets/_src/prop_ice_crystals.png",
   "src_size": [
-   512,
+   463,
    512
   ],
   "size": [
-   24,
+   22,
    24
   ]
  },
@@ -2087,18 +2089,27 @@
   "seeds": [
    {
     "seed": 1001714768,
-    "gen_seed": null,
+    "gen_seed": "1001714768",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 1001714768,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_vine.png",
+  "src_size": [
+   210,
+   512
+  ],
+  "size": [
+   21,
+   48
+  ]
  },
  {
   "id": "prop_spikes",
@@ -2123,6 +2134,30 @@
   "seeds": [
    {
     "seed": 977292429,
+    "gen_seed": "977292429",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [
+     "multi"
+    ],
+    "err": null,
+    "rejected": false,
+    "worker": "Wanabeelee-N"
+   },
+   {
+    "seed": 977292430,
+    "gen_seed": "977292430",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [
+     "multi"
+    ],
+    "err": null,
+    "rejected": false,
+    "worker": "Wanabeelee-N"
+   },
+   {
+    "seed": 977292431,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
     "status": "submitted",
@@ -2132,9 +2167,18 @@
     "worker": null
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 977292429,
+  "chosen_by": "auto",
+  "status": "done+generating",
+  "src": "assets/_src/prop_spikes.png",
+  "src_size": [
+   512,
+   494
+  ],
+  "size": [
+   12,
+   12
+  ]
  },
  {
   "id": "prop_frozen_villager",
@@ -2159,18 +2203,27 @@
   "seeds": [
    {
     "seed": 264596483,
-    "gen_seed": null,
+    "gen_seed": "264596483",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 264596483,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_frozen_villager.png",
+  "src_size": [
+   507,
+   512
+  ],
+  "size": [
+   44,
+   44
+  ]
  },
  {
   "id": "prop_ladder",
@@ -2195,18 +2248,27 @@
   "seeds": [
    {
     "seed": 460451207,
-    "gen_seed": null,
+    "gen_seed": "460451207",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 460451207,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_ladder.png",
+  "src_size": [
+   252,
+   512
+  ],
+  "size": [
+   25,
+   48
+  ]
  },
  {
   "id": "prop_breakable",
@@ -2231,18 +2293,27 @@
   "seeds": [
    {
     "seed": 435849080,
-    "gen_seed": null,
+    "gen_seed": "435849080",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 435849080,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_breakable.png",
+  "src_size": [
+   507,
+   512
+  ],
+  "size": [
+   16,
+   16
+  ]
  },
  {
   "id": "sheet_icons_01",
@@ -2269,7 +2340,7 @@
     "seed": 718710064,
     "gen_seed": null,
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -2903,7 +2974,7 @@
     "seed": 870315146,
     "gen_seed": null,
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -3537,7 +3608,7 @@
     "seed": 81314844,
     "gen_seed": null,
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -7211,7 +7282,7 @@
    "karras": true,
    "width": 1024,
    "height": 1024,
-   "seed": "549063805",
+   "seed": "549063803",
    "n": 1
   },
   "base_seed": 549063803,
@@ -7219,38 +7290,42 @@
   "seeds": [
    {
     "seed": 549063803,
-    "gen_seed": null,
+    "gen_seed": "549063804",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    },
    {
     "seed": 549063804,
-    "gen_seed": null,
+    "gen_seed": "549063804",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    },
    {
     "seed": 549063805,
-    "gen_seed": null,
+    "gen_seed": "549063805",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 549063803,
+  "chosen_by": "auto",
+  "status": "done",
+  "size": [
+   512,
+   512
+  ]
  },
  {
   "id": "bg_yurt",
@@ -7277,7 +7352,7 @@
     "seed": 547032758,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -7313,7 +7388,7 @@
     "seed": 333167244,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,

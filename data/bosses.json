@@ -1,9 +1,9 @@
 {
-"aqqala":{"name":"Аққала","ru":"гигантский снеговик","biome":1,"hp":900,"dmg":16,"art":"giant evil snowman boss with coal eyes, icicle teeth, carrot nose, stick arms, bucket helmet, huge"},
-"dau":{"name":"Дәу","ru":"великан соляных копей","biome":2,"hp":1500,"dmg":20,"art":"giant ogre made of salt and frost with a huge club, one eye, fur loincloth, crystal on shoulders"},
-"zheztyrnaq":{"name":"Жезтырнақ","ru":"ведьма с медными когтями","biome":3,"hp":2100,"dmg":22,"art":"terrifying witch woman with long copper metal claws, wild hair, tattered dark robe, glowing eyes"},
-"aq_boran":{"name":"Ақ Боран","ru":"дух бурана","biome":4,"hp":2900,"dmg":24,"art":"huge ghostly blizzard spirit with long white beard made of snow storm, icy eyes, swirling wind body"},
-"kokzhal":{"name":"Көкжал","ru":"вожак волков","biome":5,"hp":3800,"dmg":27,"art":"huge enchanted grey blue wolf leader with ice crystals on back, glowing eyes, scar"},
-"aidahar":{"name":"Айдаһар","ru":"облачный дракон","biome":6,"hp":5200,"dmg":30,"art":"white eastern cloud dragon with icy scales, long body, frost breath"},
-"zhalmauyz":{"name":"Жалмауыз кемпір","ru":"ведьма зимы","biome":7,"hp":7500,"dmg":32,"art":"evil old witch hag with long nose, purple and black robes, ice crown, crooked staff, glowing purple eyes"}
+"aqqala":{"name":"Аққала","ru":"гигантский снеговик","biome":1,"hp":1150,"dmg":16,"art":"giant evil snowman boss with coal eyes, icicle teeth, carrot nose, stick arms, bucket helmet, huge"},
+"dau":{"name":"Дәу","ru":"великан соляных копей","biome":2,"hp":1950,"dmg":20,"art":"giant ogre made of salt and frost with a huge club, one eye, fur loincloth, crystal on shoulders"},
+"zheztyrnaq":{"name":"Жезтырнақ","ru":"ведьма с медными когтями","biome":3,"hp":2750,"dmg":22,"art":"terrifying witch woman with long copper metal claws, wild hair, tattered dark robe, glowing eyes"},
+"aq_boran":{"name":"Ақ Боран","ru":"дух бурана","biome":4,"hp":3750,"dmg":24,"art":"huge ghostly blizzard spirit with long white beard made of snow storm, icy eyes, swirling wind body"},
+"kokzhal":{"name":"Көкжал","ru":"вожак волков","biome":5,"hp":4950,"dmg":27,"art":"huge enchanted grey blue wolf leader with ice crystals on back, glowing eyes, scar"},
+"aidahar":{"name":"Айдаһар","ru":"облачный дракон","biome":6,"hp":6750,"dmg":30,"art":"white eastern cloud dragon with icy scales, long body, frost breath"},
+"zhalmauyz":{"name":"Жалмауыз кемпір","ru":"ведьма зимы","biome":7,"hp":8500,"dmg":32,"art":"evil old witch hag with long nose, purple and black robes, ice crown, crooked staff, glowing purple eyes"}
 }
