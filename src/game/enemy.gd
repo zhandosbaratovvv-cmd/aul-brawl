@@ -54,6 +54,13 @@ var body: Node2D
 var top: Sprite2D
 var bot: Sprite2D
 var tex: Texture2D
+## Запасные картинки по типу поведения (враги биома 1) и подкраска по биомам.
+const FALLBACK_SPRITE := {"walker": "qarpyq", "jumper": "muzbalyq", "flyer": "sumelek", "swarm": "sumelek",
+	"shooter": "ayazshy", "lobber": "ayazshy", "turret": "ayazshy", "spear": "ayazshy",
+	"charger": "domalaq", "burrower": "domalaq", "exploder": "domalaq",
+	"caster": "bulaq_ruhy", "summoner": "bulaq_ruhy", "shielder": "muz_tasbaqa"}
+const FALLBACK_TINT := [Color.WHITE, Color(1.0, 0.86, 0.9), Color(0.92, 0.8, 0.62), Color(1.0, 0.92, 0.66),
+	Color(0.72, 0.78, 0.9), Color(0.96, 0.9, 1.0), Color(0.75, 0.85, 1.0)]
 var vis_h := 32.0
 var anim_t := 0.0
 var lean := 0.0
@@ -105,6 +112,12 @@ func _ready() -> void:
 	body = Node2D.new()
 	add_child(body)
 	tex = G.tex("res://assets/sprites/enemies/%s.png" % id)
+	var fallback_tint := Color.WHITE
+	if tex == null:
+		# картинки нет (нейросеть ещё не дорисовала) — берём врага того же поведения из биома 1
+		# и подкрашиваем в цвет биома
+		tex = G.tex("res://assets/sprites/enemies/%s.png" % FALLBACK_SPRITE.get(ai, "qarpyq"))
+		fallback_tint = FALLBACK_TINT[clampi(bi, 0, FALLBACK_TINT.size() - 1)]
 	var vscale := 1.25 if elite else 1.0
 	if tex:
 		var w := tex.get_width()
@@ -130,6 +143,7 @@ func _ready() -> void:
 			bot.offset = Vector2(-w * 0.5, -(h - split))
 			bot.scale = Vector2(k, k)
 			body.add_child(bot)
+		if fallback_tint != Color.WHITE: body.modulate = fallback_tint
 	else:
 		# заглушка для разработки до прихода картинок нейросети
 		var pg := Polygon2D.new()
