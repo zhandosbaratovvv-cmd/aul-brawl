@@ -25,7 +25,7 @@ var drag_id := -1
 var _t := 0.0
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	enabled = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") or G.settings.get("force_touch", false)

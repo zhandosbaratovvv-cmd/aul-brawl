@@ -4,25 +4,32 @@ extends Control
 var vb: VBoxContainer
 var bg: TextureRect
 var modal_root: Control = null
+var deco: Control
 var _t := 0.0
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = UI.theme()
 	Snd.music("menu")
 	bg = TextureRect.new()
 	bg.texture = G.tex("res://assets/ui/title.png")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	if bg.texture == null: bg.texture = G.tex("res://assets/bg/aul.png")
+	if bg.texture == null: bg.texture = G.tex("res://assets/bg/bulaq_far.png")
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	add_child(bg)
 	var shade := ColorRect.new()
 	shade.color = Color(0.04, 0.03, 0.1, 0.35)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
+	deco = Control.new()
+	deco.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	deco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	deco.draw.connect(_draw_deco)
+	add_child(deco)
 	var box := VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_CENTER_LEFT)
-	box.position = Vector2(40, 120)
+	box.position = Vector2(40, 112)
 	box.add_theme_constant_override("separation", 4)
 	add_child(box)
 	vb = box
@@ -47,26 +54,26 @@ func _build() -> void:
 
 func _process(dt: float) -> void:
 	_t += dt
-	queue_redraw()
+	deco.queue_redraw()
 
-func _draw() -> void:
+## Заголовок, ингредиенты и версия — поверх фона (дочерние узлы рисуются после _draw родителя).
+func _draw_deco() -> void:
 	var vs := get_viewport_rect().size
 	var title := "Наурыз: Жеті дәм"
-	var w := G.font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x
 	var pos := Vector2(40, 70)
-	draw_string_outline(G.font, pos, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 32, 6, Color("1b1a2e"))
-	draw_string(G.font, pos, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Color("fff0a0"))
+	deco.draw_string_outline(G.font, pos, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 32, 6, Color("1b1a2e"))
+	deco.draw_string(G.font, pos, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Color("fff0a0"))
 	var sub := "Семь вкусов весны"
-	draw_string_outline(G.font, pos + Vector2(2, 22), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 3, Color("1b1a2e"))
-	draw_string(G.font, pos + Vector2(2, 22), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("c8d0e8"))
+	deco.draw_string_outline(G.font, pos + Vector2(2, 22), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 3, Color("1b1a2e"))
+	deco.draw_string(G.font, pos + Vector2(2, 22), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("c8d0e8"))
 	var ings: Array = G.meta.get("ingredients_ever", [])
 	var x := vs.x - 30.0 - 7 * 26.0
 	for i in 7:
 		var tx: Texture2D = G.icon_for("i", G.ING_IDS[i])
 		var got: bool = G.ING_IDS[i] in ings
-		if tx: draw_texture_rect(tx, Rect2(x + i * 26, vs.y - 40, 24, 24), false, Color(1, 1, 1, 1) if got else Color(0.2, 0.2, 0.3, 0.6))
-	var v := "v" + G.VERSION
-	draw_string(G.font, Vector2(vs.x - 60, 20), v, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1, 0.4))
+		if tx: deco.draw_texture_rect(tx, Rect2(x + i * 26, vs.y - 40, 24, 24), false, Color(1, 1, 1, 1) if got else Color(0.2, 0.2, 0.3, 0.6))
+	var v := "v" + str(ProjectSettings.get_setting("application/config/version", G.VERSION))
+	deco.draw_string(G.font, Vector2(vs.x - 60, 20), v, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1, 0.4))
 
 func _continue() -> void:
 	if G.load_run():

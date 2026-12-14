@@ -5,13 +5,13 @@ var params := {}
 
 func _ready() -> void:
 	params = get_meta("params", {})
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = UI.theme()
 	var won: bool = params.get("won", G.run.get("won", false))
 	Snd.music("victory" if won else "yurt")
 	var bg := TextureRect.new()
 	bg.texture = G.tex("res://assets/bg/yurt_in.png" if not won else "res://assets/scenes/final5.png")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.modulate = Color(0.5, 0.5, 0.6)

@@ -4,10 +4,10 @@ extends Control
 const TEXT := "Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі — Наурыз: Жеті дәм. Ұлыс оң болсын! Қыдыр ата, Алдар Көсе, ұста, үкі, Жалмауыз кемпір, Көкжал, Айдаһар, тұмар, бата, нұр, теңге, өрнек"
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var bg := ColorRect.new()
 	bg.color = Color("12101f")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var lb := Label.new()
 	lb.text = TEXT

@@ -24,6 +24,7 @@ open(f,"w").write(s)
 PY
 done
 sed -i "s/^version\/code=.*/version\/code=$VC/; s/^version\/name=.*/version\/name=\"$VN\"/" export_presets.cfg
+sed -i "s/^config\/version=.*/config\/version=\"$VN\"/" project.godot
 mkdir -p "$(dirname "$OUT")"
 /opt/tools/godot --headless --import >/dev/null 2>&1 || true
 /opt/tools/godot --headless --export-release "Android" "$OUT" 2>&1 | grep -v "^$" | tail -25
