@@ -52,7 +52,24 @@ def border_stats(rgb):
 
 
 # ---------------------------------------------------------------- удаление фона
-def remove_bg(img, model="isnet-general-use", tol=42.0):
+def fill_mask_holes(fg, bgl, hole_max):
+    """Дырки маски объекта: не цвета фона — всегда часть объекта (фон однородный); цвета фона —
+    часть объекта, если меньше hole_max площади объекта (белый рукав, перо, снег); крупные
+    (просвет лука, арки, качелей) остаются дырами. Возвращает (маска, число залитых дырок)."""
+    holes = ndi.binary_fill_holes(fg) & ~fg
+    hl, hn = ndi.label(holes)
+    if not hn:
+        return fg, 0
+    tot = float((fg | holes).sum())
+    sizes = ndi.sum(holes, hl, range(1, hn + 1))
+    bgs = ndi.sum(bgl & holes, hl, range(1, hn + 1))
+    keep = [k + 1 for k in range(hn) if sizes[k] >= 4 and (bgs[k] < 0.5 * sizes[k] or sizes[k] < hole_max * tot)]
+    if not keep:
+        return fg, 0
+    return fg | np.isin(hl, keep), len(keep)
+
+
+def remove_bg(img, model="isnet-general-use", tol=42.0, hole_max=0.2):
     """RGB -> (RGBA с бинарной альфой, info). rembg + ключ по цвету фона от краёв."""
     rgb = img.convert("RGB")
     a = np.asarray(rgb, dtype=np.float32)
@@ -93,6 +110,14 @@ def remove_bg(img, model="isnet-general-use", tol=42.0):
             if fg.sum() < 0.67 * rem_fg.sum():
                 fg = rem_fg & ~(bgl & (m_rem < 0.6))
                 info["method"] = "rembg(key-guard)"
+            # белое на белом: замкнутые обводкой области цвета фона (белый рукав, перо, снег) rembg
+            # часто считает фоном. Дырки маски: не цвета фона — всегда часть объекта (фон однородный);
+            # цвета фона — часть объекта, если небольшие (< hole_max площади объекта); крупные
+            # (просвет лука, арки, качелей) остаются дырами. hole_max=1 — заливать всё (снеговик).
+            if hole_max and hole_max > 0:
+                fg, nf = fill_mask_holes(fg, bgl, hole_max)
+                if nf:
+                    info["holes_filled"] = nf
         else:
             fg = ~flood
             info["method"] = "key"
@@ -463,14 +488,30 @@ def palette_ok(img):
 
 
 # ---------------------------------------------------------------- листы (несколько предметов на одной картинке)
-def slice_sheet(img, rows, cols, n_items, tol=40.0):
+def _row_sizes(rows, cols, n_items):
+    sizes = []
+    left = n_items
+    for _ in range(rows):
+        if left <= 0:
+            break
+        sizes.append(min(cols, left))
+        left -= cols
+    return sizes
+
+
+def slice_sheet(img, rows, cols, n_items, tol=40.0, hole_max=0.15):
     """Режет лист rows×cols на предметы: маска (rembg+ключ) -> связные компоненты (части одного
-    предмета склеиваются небольшим расширением) -> ячейка сетки по центру масс; если число групп
-    равно числу предметов, а по сетке что-то не сошлось — порядок чтения (строки по y, внутри по x).
-    Возвращает ({индекс_предмета: RGBA-вырезка}, info)."""
-    rgba, info = remove_bg(img, model="isnet-general-use", tol=tol)
+    предмета склеиваются небольшим расширением) -> крупные группы («предметы») и мелочь (искры, тени,
+    отколовшиеся части — приклеиваются к ближайшему предмету или выбрасываются) -> раскладка:
+    1) если крупных групп ровно n — порядок чтения: строки по разрывам по y, размеры строк должны
+       совпасть с ожидаемыми (например, 4/4/4/4 или 2/2/2/1), внутри строки — по x;
+    2) иначе — сетка по центрам масс в пределах общего прямоугольника всех предметов.
+    Возвращает ({индекс_предмета: (RGBA-вырезка, {parts, oversize, multi})}, info)."""
+    rgba, info = remove_bg(img, model="isnet-general-use", tol=tol, hole_max=0)
     a = np.asarray(rgba.getchannel("A")) > 127
     H, W = a.shape
+    rgbf = np.asarray(img.convert("RGB"), dtype=np.float32)
+    bgl = np.sqrt(((rgbf - np.array(info.get("bg", [255, 255, 255]), dtype=np.float32)) ** 2).sum(2)) < tol
     r = max(2, int(0.010 * max(H, W)))
     merged = ndi.binary_dilation(a, iterations=r)
     lab, n = ndi.label(merged)
@@ -480,55 +521,86 @@ def slice_sheet(img, rows, cols, n_items, tol=40.0):
             continue
         comp = (lab[sl] == li) & a[sl]
         area = int(comp.sum())
-        if area < 0.0005 * H * W:
+        if area < 0.0003 * H * W:
             continue
         ys, xs = np.nonzero(comp)
         groups.append(dict(label=li, area=area, cy=float(ys.mean() + sl[0].start), cx=float(xs.mean() + sl[1].start),
-                           y0=sl[0].start, y1=sl[0].stop, x0=sl[1].start, x1=sl[1].stop))
+                           y0=sl[0].start, y1=sl[0].stop, x0=sl[1].start, x1=sl[1].stop, parts=[li]))
     chh, cww = H / rows, W / cols
-    cells = {}
-    for g in groups:
-        rr = min(rows - 1, int(g["cy"] // chh))
-        cc = min(cols - 1, int(g["cx"] // cww))
-        cells.setdefault(rr * cols + cc, []).append(g)
-    assign = {}
-    for idx in range(min(n_items, rows * cols)):
-        gs = sorted(cells.get(idx, []), key=lambda g: -g["area"])
-        if gs:
-            assign[idx] = [g for g in gs if g["area"] >= 0.25 * gs[0]["area"]]
-    method = "grid"
-    if len(assign) < n_items and len(groups) == n_items:
-        # порядок чтения
-        gs = sorted(groups, key=lambda g: g["cy"])
+    groups.sort(key=lambda g: -g["area"])
+    if groups:
+        top = [g["area"] for g in groups[:n_items]]
+        ref = float(np.median(top))
+    else:
+        ref = 1.0
+    major = [g for g in groups if g["area"] >= 0.12 * ref]
+    minor = [g for g in groups if g["area"] < 0.12 * ref]
+    # мелочь — к ближайшему предмету, если рядом (зазор < четверти ячейки)
+    for g in minor:
+        best, bd = None, 1e9
+        for m in major:
+            dx = max(0, max(m["x0"], g["x0"]) - min(m["x1"], g["x1"]))
+            dy = max(0, max(m["y0"], g["y0"]) - min(m["y1"], g["y1"]))
+            d = max(dx, dy)
+            if d < bd:
+                best, bd = m, d
+        if best is not None and bd < 0.25 * min(chh, cww):
+            best["parts"].append(g["label"])
+            best["y0"], best["y1"] = min(best["y0"], g["y0"]), max(best["y1"], g["y1"])
+            best["x0"], best["x1"] = min(best["x0"], g["x0"]), max(best["x1"], g["x1"])
+    assign, method = {}, "grid"
+    want = _row_sizes(rows, cols, n_items)
+    if len(major) == n_items and len(want) > 0:
+        gs = sorted(major, key=lambda g: g["cy"])
         ys = [g["cy"] for g in gs]
-        gaps = sorted(range(1, len(ys)), key=lambda k: -(ys[k] - ys[k - 1]))[:rows - 1]
-        cuts = sorted(gaps)
+        k = len(want) - 1
+        cuts = sorted(sorted(range(1, len(ys)), key=lambda j: -(ys[j] - ys[j - 1]))[:k])
         rows_l, prev = [], 0
         for c in cuts + [len(gs)]:
             rows_l.append(sorted(gs[prev:c], key=lambda g: g["cx"]))
             prev = c
-        flat = [g for row in rows_l for g in row]
-        assign = {k: [g] for k, g in enumerate(flat[:n_items])}
-        method = "reading-order"
+        if [len(x) for x in rows_l] == want:
+            flat = [g for row in rows_l for g in row]
+            assign = {j: [g] for j, g in enumerate(flat)}
+            method = "reading-order"
+    if not assign and major:
+        # сетка в пределах общего прямоугольника предметов (поля листа бывают неравными)
+        X0 = min(g["x0"] for g in major); X1 = max(g["x1"] for g in major)
+        Y0 = min(g["y0"] for g in major); Y1 = max(g["y1"] for g in major)
+        gw, gh = max(1.0, (X1 - X0) / cols), max(1.0, (Y1 - Y0) / rows)
+        cells = {}
+        for g in major:
+            rr = min(rows - 1, max(0, int((g["cy"] - Y0) // gh)))
+            cc = min(cols - 1, max(0, int((g["cx"] - X0) // gw)))
+            cells.setdefault(rr * cols + cc, []).append(g)
+        for idx in range(min(n_items, rows * cols)):
+            gs = sorted(cells.get(idx, []), key=lambda g: -g["area"])
+            if gs:
+                assign[idx] = gs[:1] + [g for g in gs[1:] if g["area"] >= 0.6 * gs[0]["area"]]
+        info["extra"] = sum(len(v) for kk, v in cells.items() if kk >= n_items)
     out = {}
+    arr0 = np.asarray(rgba)
     for idx, gs in assign.items():
         mask = np.zeros_like(a)
         for g in gs:
-            mask[g["y0"]:g["y1"], g["x0"]:g["x1"]] |= (lab[g["y0"]:g["y1"], g["x0"]:g["x1"]] == g["label"])
+            sl = (slice(g["y0"], g["y1"]), slice(g["x0"], g["x1"]))
+            mask[sl] |= np.isin(lab[sl], g["parts"])
         mask &= a
         if not mask.any():
             continue
+        if hole_max and hole_max > 0:
+            mask, _ = fill_mask_holes(mask, bgl, hole_max)
         ys, xs = np.nonzero(mask)
         y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-        arr = np.asarray(rgba).copy()
+        arr = arr0.copy()
+        arr[..., 3] = 255
         arr[~mask, 3] = 0
         cut = Image.fromarray(arr[y0:y1, x0:x1], "RGBA")
-        # предмет, вылезающий далеко за свою ячейку, — подозрителен
-        rr, cc = idx // cols, idx % cols
+        # предмет, вылезающий далеко за размер ячейки, — подозрителен (слипшиеся предметы)
         over = max(0, (x1 - x0) - 1.35 * cww) + max(0, (y1 - y0) - 1.35 * chh)
-        out[idx] = (cut, {"parts": len(gs), "oversize": bool(over > 0)})
-    extra = sum(1 for k in cells if k >= n_items)
-    info.update(found=len(out), groups=len(groups), extra=extra, method=method)
+        out[idx] = (cut, {"parts": sum(len(g["parts"]) for g in gs), "oversize": bool(over > 0), "multi": len(gs) > 1})
+    info.update(found=len(out), groups=len(groups), major=len(major), method=method)
+    info.setdefault("extra", max(0, len(major) - n_items))
     return out, info
 
 

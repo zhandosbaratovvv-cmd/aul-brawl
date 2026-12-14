@@ -122,6 +122,8 @@ const ANIMS := {
 }
 
 func _ready() -> void:
+	# части имеют z от -3 до +3 относительно рига; поднимаем весь риг над тайлами и фоном
+	z_index = 10
 	body = Node2D.new()
 	body.name = "Body"
 	add_child(body)

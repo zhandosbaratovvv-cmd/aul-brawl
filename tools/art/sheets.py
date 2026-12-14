@@ -31,7 +31,8 @@ def select(st, man, key):
     ids = sorted(man, key=lambda i: order[i][1])
     if key == "all":
         return ids
-    if key in ("a", "b", "c", "d", "e", "f", "g", "h"):
+    groups = {order[i][0] for i in ids}
+    if key in groups:
         return [i for i in ids if order[i][0] == key]
     kinds = {e["kind"] for e in man.values()}
     if key in kinds:

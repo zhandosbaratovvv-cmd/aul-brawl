@@ -23,18 +23,22 @@
   "seeds": [
    {
     "seed": 338186573,
-    "gen_seed": null,
+    "gen_seed": "338186573",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 338186573,
+  "chosen_by": "auto",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "back_bulaq",
@@ -60,18 +64,22 @@
   "seeds": [
    {
     "seed": 850882866,
-    "gen_seed": null,
+    "gen_seed": "850882866",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 850882866,
+  "chosen_by": "auto",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "far_bulaq",
@@ -96,35 +104,39 @@
   "seeds": [
    {
     "seed": 908356110,
-    "gen_seed": null,
+    "gen_seed": "908356110",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 908356110,
+  "chosen_by": "auto",
+  "status": "accepted",
+  "size": [
+   960,
+   360
+  ]
  },
  {
   "id": "mid_bulaq",
   "kind": "bg_mid",
   "out": "assets/bg/bulaq_mid.png",
   "group": "02",
-  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for frozen spring in ice caves, waterfalls frozen into icicles, glowing blue crystals, dark cave background, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
-  "model": "AlbedoBase XL (SDXL)",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark navy-blue ice cave rocks along the bottom edge with stalagmites, frozen waterfall columns and clusters of light blue ice crystals, a few long icicles hanging down from the top edge, the middle of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
    "width": 1536,
    "height": 576,
-   "seed": "597313170",
+   "seed": "597313174",
    "n": 1
   },
   "base_seed": 597313170,
@@ -132,8 +144,50 @@
   "seeds": [
    {
     "seed": 597313170,
-    "gen_seed": null,
+    "gen_seed": "597313170",
     "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": true,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 597313171,
+    "gen_seed": "597313171",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": true,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 597313172,
+    "gen_seed": "597313172",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [
+     "mask"
+    ],
+    "err": null,
+    "rejected": true,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 597313173,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "submitted",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   },
+   {
+    "seed": 597313174,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
     "status": "submitted",
     "flags": [],
     "err": null,
@@ -143,24 +197,25 @@
   ],
   "chosen": null,
   "chosen_by": null,
-  "status": "generating"
+  "status": "generating",
+  "note": "AlbedoBase full scenes again -> Z-Image"
  },
  {
   "id": "hero",
   "kind": "char",
   "out": "assets/sprites/hero/hero.png",
   "group": "03",
-  "prompt": "Pixel art sprite of a 2D side-scrolling platformer heroine: a cute 10-year-old Kazakh girl shown in strict side profile, facing right, full body from cap to boots, standing in a calm neutral pose with her arms held slightly away from her body and her legs slightly apart. She wears a round red embroidered taqiya cap topped with a tall plume of fluffy white feathers, a red kamzol vest with golden ornament over a long white shirt, dark blue trousers and red boots. One long black braid hangs down her back. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+  "prompt": "Pixel art sprite of a 2D side-scrolling platformer heroine: a cute little 10-year-old Kazakh girl with child proportions, a big head and a small body about four heads tall, shown in strict side profile facing right, full body from cap to boots. She stands in a relaxed ready pose: her near arm is held slightly forward and away from her body with a small gap between arm and torso, and her legs are slightly apart so both boots are visible. She wears a small round red embroidered skullcap (taqiya) with a tuft of fluffy white feathers sticking up from its top, a red kamzol vest with golden Kazakh ornament over a long-sleeved white shirt, dark trousers and red leather boots. One long dark braid hangs down her back to her waist. No wings, no Santa hat, not an adult. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
   "negative": "adult, woman, mature female, teenager, tall, long legs, breasts, makeup, lipstick, front view, from front, facing viewer, three-quarter view, back view, multiple characters, two braids, twin braids, weapon, ground shadow, dark background, gradient background, scenery, text, letters, watermark, signature, logo, frame, border, cropped, cut off, out of frame, blurry, 3d render, photo",
-  "model": "Flux.1-Schnell fp8 (Compact)",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 6,
+   "steps": 9,
    "cfg_scale": 1.0,
    "sampler_name": "k_euler",
-   "karras": true,
+   "scheduler": "simple",
    "width": 832,
    "height": 1216,
-   "seed": "298741391",
+   "seed": "298741403",
    "n": 1
   },
   "base_seed": 298741382,
@@ -340,98 +395,110 @@
    },
    {
     "seed": 298741398,
-    "gen_seed": null,
+    "gen_seed": "298741398",
     "model": "Flux.1-Schnell fp8 (Compact)",
-    "status": "submitted",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "busybg"
+    ],
     "err": null,
-    "rejected": false,
-    "worker": null
+    "rejected": true,
+    "worker": "Wanabeelee 4090N"
    },
    {
     "seed": 298741399,
-    "gen_seed": null,
+    "gen_seed": "298741399",
     "model": "Flux.1-Schnell fp8 (Compact)",
-    "status": "submitted",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "busybg"
+    ],
     "err": null,
-    "rejected": false,
-    "worker": null
+    "rejected": true,
+    "worker": "Wanabeelee 4090N"
    },
    {
     "seed": 298741400,
-    "gen_seed": null,
+    "gen_seed": "298741400",
     "model": "Flux.1-Schnell fp8 (Compact)",
-    "status": "submitted",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "edge:r",
+     "busybg",
+     "wide"
+    ],
     "err": null,
-    "rejected": false,
-    "worker": null
+    "rejected": true,
+    "worker": "Wanabeelee 4090N"
    },
    {
     "seed": 298741401,
-    "gen_seed": null,
+    "gen_seed": "298741401",
     "model": "Flux.1-Schnell fp8 (Compact)",
-    "status": "submitted",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "busybg"
+    ],
     "err": null,
-    "rejected": false,
-    "worker": null
+    "rejected": true,
+    "worker": "Wanabeelee 4090N"
    },
    {
     "seed": 298741402,
-    "gen_seed": null,
+    "gen_seed": "298741402",
     "model": "Z-Image-Turbo",
-    "status": "new",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "busybg"
+    ],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee 4090N"
    },
    {
     "seed": 298741403,
-    "gen_seed": null,
+    "gen_seed": "298741403",
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "tazlin-larger-machine-2"
    },
    {
     "seed": 298741404,
-    "gen_seed": null,
+    "gen_seed": "298741404",
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee 4090N"
    },
    {
     "seed": 298741405,
-    "gen_seed": null,
+    "gen_seed": "298741405",
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee 4090N"
    }
   ],
-  "chosen": 298741391,
+  "chosen": 298741403,
   "chosen_by": "manual",
-  "status": "done+generating",
+  "status": "accepted",
   "src": "assets/_src/hero.png",
   "src_size": [
-   113,
+   220,
    512
   ],
   "size": [
-   11,
+   20,
    44
   ],
-  "note": "AlbedoBase: adult woman, 3/4 view - rejected; Flux/Z-Image follow side view + child"
+  "note": "Z-Image child proportions v2 (403): walking stance, white sleeve+feather restored by hole filling"
  },
  {
   "id": "balausa_portrait",
@@ -448,7 +515,7 @@
    "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "609724424",
+   "seed": "609724425",
    "n": 1
   },
   "base_seed": 609724424,
@@ -475,12 +542,12 @@
     "worker": "Neon_Nexus_3090_5070ti"
    }
   ],
-  "chosen": 609724424,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen": 609724425,
+  "chosen_by": "manual",
+  "status": "accepted",
   "src": "assets/_src/balausa_portrait.png",
   "src_size": [
-   290,
+   304,
    512
   ],
   "size": [
@@ -931,7 +998,7 @@
   ],
   "chosen": 433496680,
   "chosen_by": "auto",
-  "status": "done",
+  "status": "accepted",
   "src": "assets/_src/qarpyq.png",
   "src_size": [
    512,
@@ -976,11 +1043,11 @@
   ],
   "chosen": 41926194,
   "chosen_by": "auto",
-  "status": "done",
+  "status": "accepted",
   "src": "assets/_src/muzbalyq.png",
   "src_size": [
    512,
-   410
+   416
   ],
   "size": [
    27,
@@ -992,7 +1059,7 @@
   "kind": "enemy",
   "out": "assets/sprites/enemies/sumelek.png",
   "group": "04",
-  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: flying icicle spirit with angry face and small frosty wings, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+  "prompt": "pixel art game sprite, 16-bit style, side view, facing right, flying icicle spirit: a sharp blue icicle-shaped ghost floating in the air with an angry face and two small frosty wings, no legs, no arms, made of ice, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
@@ -1000,9 +1067,9 @@
    "cfg_scale": 6.0,
    "sampler_name": "k_dpmpp_2m",
    "karras": true,
-   "width": 1024,
-   "height": 1024,
-   "seed": "897460225",
+   "width": 768,
+   "height": 768,
+   "seed": "897460226",
    "n": 1
   },
   "base_seed": 897460225,
@@ -1015,22 +1082,43 @@
     "status": "processed",
     "flags": [],
     "err": null,
+    "rejected": true,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 897460226,
+    "gen_seed": "897460226",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 897460227,
+    "gen_seed": "897460227",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [],
+    "err": null,
     "rejected": false,
     "worker": "Simebone"
    }
   ],
-  "chosen": 897460225,
+  "chosen": 897460226,
   "chosen_by": "auto",
   "status": "done",
   "src": "assets/_src/sumelek.png",
   "src_size": [
-   512,
-   503
+   496,
+   512
   ],
   "size": [
-   22,
+   21,
    22
-  ]
+  ],
+  "note": "first try was a winged man, not an icicle spirit"
  },
  {
   "id": "ayazshy",
@@ -1066,10 +1154,10 @@
   ],
   "chosen": 773465117,
   "chosen_by": "auto",
-  "status": "done",
+  "status": "accepted",
   "src": "assets/_src/ayazshy.png",
   "src_size": [
-   460,
+   459,
    512
   ],
   "size": [
@@ -1082,7 +1170,7 @@
   "kind": "enemy",
   "out": "assets/sprites/enemies/domalaq.png",
   "group": "04",
-  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, monster: rolling snowball monster with angry face, rocks and ice shards stuck in it, winter creature made of snow and ice, menacing but stylized, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+  "prompt": "pixel art game sprite, 16-bit style, side view, rolling snowball monster: a big round ball of packed white snow with an angry face, small rocks and ice shards stuck in it, no arms, no legs, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
@@ -1090,9 +1178,9 @@
    "cfg_scale": 6.0,
    "sampler_name": "k_dpmpp_2m",
    "karras": true,
-   "width": 1024,
-   "height": 1024,
-   "seed": "589693077",
+   "width": 768,
+   "height": 768,
+   "seed": "589693078",
    "n": 1
   },
   "base_seed": 589693077,
@@ -1105,22 +1193,43 @@
     "status": "processed",
     "flags": [],
     "err": null,
+    "rejected": true,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 589693078,
+    "gen_seed": "589693078",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 589693079,
+    "gen_seed": "589693079",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [],
+    "err": null,
     "rejected": false,
     "worker": "Simebone"
    }
   ],
-  "chosen": 589693077,
+  "chosen": 589693078,
   "chosen_by": "auto",
   "status": "done",
   "src": "assets/_src/domalaq.png",
   "src_size": [
    512,
-   499
+   472
   ],
   "size": [
-   33,
+   35,
    32
-  ]
+  ],
+  "note": "first try was a furry beast, not a snowball"
  },
  {
   "id": "bulaq_ruhy",
@@ -1156,7 +1265,7 @@
   ],
   "chosen": 199599329,
   "chosen_by": "auto",
-  "status": "done",
+  "status": "accepted",
   "src": "assets/_src/bulaq_ruhy.png",
   "src_size": [
    512,
@@ -1201,7 +1310,7 @@
   ],
   "chosen": 947566864,
   "chosen_by": "auto",
-  "status": "done",
+  "status": "accepted",
   "src": "assets/_src/muz_tasbaqa.png",
   "src_size": [
    491,
@@ -1217,17 +1326,17 @@
   "kind": "boss",
   "out": "assets/sprites/bosses/aqqala.png",
   "group": "05",
-  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, huge boss monster: giant evil snowman boss with coal eyes, icicle teeth, carrot nose, stick arms, bucket helmet, huge, epic, detailed, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+  "prompt": "Pixel art sprite of a huge boss monster for a 2D side-scrolling game: Aqqala, a giant evil snowman made of three stacked balls of dirty white snow, with glowing black coal eyes, a long orange carrot nose, a wide mouth full of sharp icicle teeth, two long bare tree-branch arms with twig fingers, and an old dented metal bucket on its head like a helmet. Full body, side view facing right, menacing pose. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-  "model": "AlbedoBase XL (SDXL)",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "531867561",
+   "seed": "531867562",
    "n": 1
   },
   "base_seed": 531867560,
@@ -1235,28 +1344,58 @@
   "seeds": [
    {
     "seed": 531867560,
-    "gen_seed": null,
+    "gen_seed": "531867560",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
-    "rejected": false,
-    "worker": null
+    "rejected": true,
+    "worker": "Simebone"
    },
    {
     "seed": 531867561,
-    "gen_seed": null,
+    "gen_seed": "531867561",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": true,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 531867562,
+    "gen_seed": "531867562",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee 4090N"
+   },
+   {
+    "seed": 531867563,
+    "gen_seed": "531867563",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Wanabeelee 4090N"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 531867562,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "src": "assets/_src/aqqala.png",
+  "src_size": [
+   478,
+   512
+  ],
+  "size": [
+   112,
+   120
+  ],
+  "note": "AlbedoBase drew robot/ogre, not a snowman -> Z-Image"
  },
  {
   "id": "tex_wood",
@@ -1282,18 +1421,22 @@
   "seeds": [
    {
     "seed": 341652198,
-    "gen_seed": null,
+    "gen_seed": "341652198",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 341652198,
+  "chosen_by": "auto",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "prop_chest",
@@ -1318,18 +1461,27 @@
   "seeds": [
    {
     "seed": 780900873,
-    "gen_seed": null,
+    "gen_seed": "780900873",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 780900873,
+  "chosen_by": "auto",
+  "status": "accepted",
+  "src": "assets/_src/prop_chest.png",
+  "src_size": [
+   512,
+   433
+  ],
+  "size": [
+   23,
+   20
+  ]
  },
  {
   "id": "prop_chest_cursed",
@@ -1354,18 +1506,39 @@
   "seeds": [
    {
     "seed": 730077096,
+    "gen_seed": "730077096",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [
+     "multi"
+    ],
+    "err": null,
+    "rejected": false,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 730077097,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
     "worker": null
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 730077096,
+  "chosen_by": "auto",
+  "status": "done+generating",
+  "src": "assets/_src/prop_chest_cursed.png",
+  "src_size": [
+   512,
+   511
+  ],
+  "size": [
+   20,
+   20
+  ]
  },
  {
   "id": "prop_shop",
@@ -1390,18 +1563,27 @@
   "seeds": [
    {
     "seed": 963558399,
-    "gen_seed": null,
+    "gen_seed": "963558399",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 963558399,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_shop.png",
+  "src_size": [
+   448,
+   512
+  ],
+  "size": [
+   42,
+   48
+  ]
  },
  {
   "id": "prop_forge",
@@ -1426,18 +1608,27 @@
   "seeds": [
    {
     "seed": 650866578,
-    "gen_seed": null,
+    "gen_seed": "650866578",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 650866578,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_forge.png",
+  "src_size": [
+   382,
+   512
+  ],
+  "size": [
+   24,
+   32
+  ]
  },
  {
   "id": "prop_exit_gate",
@@ -1462,18 +1653,27 @@
   "seeds": [
    {
     "seed": 158820543,
-    "gen_seed": null,
+    "gen_seed": "158820543",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 158820543,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_exit_gate.png",
+  "src_size": [
+   436,
+   512
+  ],
+  "size": [
+   55,
+   64
+  ]
  },
  {
   "id": "prop_tan_door",
@@ -1498,18 +1698,29 @@
   "seeds": [
    {
     "seed": 62400918,
-    "gen_seed": null,
+    "gen_seed": "62400918",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "busybg"
+    ],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 62400918,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_tan_door.png",
+  "src_size": [
+   408,
+   512
+  ],
+  "size": [
+   39,
+   48
+  ]
  },
  {
   "id": "prop_tan_door_closed",
@@ -1536,7 +1747,7 @@
     "seed": 352370594,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -1572,7 +1783,7 @@
     "seed": 8827748,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -1608,7 +1819,7 @@
     "seed": 641077961,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -1644,7 +1855,7 @@
     "seed": 291933058,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -6578,7 +6789,7 @@
   "kind": "sheet",
   "out": null,
   "group": "07",
-  "prompt": "A sprite sheet of 7 different pixel art game projectiles arranged in a grid of 4 rows and 2 columns on a plain white background. Each projectile is shown from the side, lying horizontally and pointing to the right, a single separate object centered in its own cell with plenty of empty white space around it; nothing touches or overlaps. Row 1, left to right: wooden arrow with feather fletching; short crossbow bolt with metal tip. Row 2, left to right: small round grey sling stone; arrow made of blue ice crystal. Row 3, left to right: round white snowball; sharp blue icicle with its point to the right. Row 4, left to right: glowing light blue musical note with a small sound wave; the rest of this row is empty white space. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "prompt": "A sprite sheet of 8 different pixel art game projectiles arranged in a grid of 4 rows and 2 columns on a plain white background. Each projectile is shown from the side, lying horizontally and pointing to the right, a single separate object centered in its own cell with plenty of empty white space around it; nothing touches or overlaps. Row 1, left to right: wooden arrow with feather fletching; short crossbow bolt with metal tip. Row 2, left to right: small round grey sling stone; arrow made of blue ice crystal. Row 3, left to right: round white snowball; sharp blue icicle with its point to the right. Row 4, left to right: glowing light blue musical note with a small sound wave; curved copper witch claw blade with its sharp point to the right. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
   "model": "Z-Image-Turbo",
   "params": {
@@ -6615,7 +6826,8 @@
    "proj_ice_arrow",
    "proj_snowball",
    "proj_icicle",
-   "proj_note"
+   "proj_note",
+   "proj_claw"
   ],
   "grid": [
    4,
@@ -6791,6 +7003,31 @@
    "n": 1
   },
   "base_seed": 955526324,
+  "variants": 1,
+  "seeds": [],
+  "chosen": null,
+  "chosen_by": null,
+  "status": "pending"
+ },
+ {
+  "id": "proj_claw",
+  "kind": "proj",
+  "out": "assets/sprites/proj/claw.png",
+  "group": "07",
+  "prompt": "pixel art game projectile sprite, side view, lying horizontally and pointing to the right, isolated on plain flat white background, curved copper witch claw blade with its sharp point to the right",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "model": "AlbedoBase XL (SDXL)",
+  "params": {
+   "steps": 30,
+   "cfg_scale": 6.0,
+   "sampler_name": "k_dpmpp_2m",
+   "karras": true,
+   "width": 768,
+   "height": 768,
+   "seed": "215276908",
+   "n": 1
+  },
+  "base_seed": 215276908,
   "variants": 1,
   "seeds": [],
   "chosen": null,
@@ -7185,14 +7422,14 @@
   "kind": "bg_mid",
   "out": "assets/bg/tuz_mid.png",
   "group": "12",
-  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for salt mine caverns with pink and white salt crystals, wooden mine supports, distant salt lake, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
-  "model": "AlbedoBase XL (SDXL)",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark plum-purple salt cave rocks along the bottom edge with wooden mine support beams, a mine cart on rails and clusters of pale pink salt crystals, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
    "width": 1536,
    "height": 576,
    "seed": "373995437",
@@ -7204,7 +7441,7 @@
    {
     "seed": 373995437,
     "gen_seed": null,
-    "model": "AlbedoBase XL (SDXL)",
+    "model": "Z-Image-Turbo",
     "status": "new",
     "flags": [],
     "err": null,
@@ -7629,14 +7866,14 @@
   "kind": "bg_mid",
   "out": "assets/bg/diirmen_mid.png",
   "group": "13",
-  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for abandoned winter village at night with old wooden windmill, broken adobe houses, snow, moon, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
-  "model": "AlbedoBase XL (SDXL)",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark indigo silhouettes along the bottom edge: ruined adobe village houses with snowy roofs, broken wooden fences, a bare leafless tree and an old wooden windmill, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
    "width": 1536,
    "height": 576,
    "seed": "656782378",
@@ -7648,7 +7885,7 @@
    {
     "seed": 656782378,
     "gen_seed": null,
-    "model": "AlbedoBase XL (SDXL)",
+    "model": "Z-Image-Turbo",
     "status": "new",
     "flags": [],
     "err": null,
@@ -8181,14 +8418,14 @@
   "kind": "bg_mid",
   "out": "assets/bg/dala_mid.png",
   "group": "14",
-  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for vast snowy kazakh steppe with burial mounds kurgans and ancient stone balbal statues, blizzard sky, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
-  "model": "AlbedoBase XL (SDXL)",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark slate-blue silhouettes along the bottom edge: low snowy burial mounds, ancient stone statues standing on the steppe and tufts of dry steppe grass, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
    "width": 1536,
    "height": 576,
    "seed": "392741445",
@@ -8200,7 +8437,7 @@
    {
     "seed": 392741445,
     "gen_seed": null,
-    "model": "AlbedoBase XL (SDXL)",
+    "model": "Z-Image-Turbo",
     "status": "new",
     "flags": [],
     "err": null,
@@ -8697,14 +8934,14 @@
   "kind": "bg_mid",
   "out": "assets/bg/shatqal_mid.png",
   "group": "15",
-  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for snowy mountain gorge with pine trees and shepherd winter hut, wolves howling at moon, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
-  "model": "AlbedoBase XL (SDXL)",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark blue-green silhouettes along the bottom edge: snowy pine trees, jagged rocks and a small wooden shepherd hut, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
    "width": 1536,
    "height": 576,
    "seed": "71643118",
@@ -8716,7 +8953,7 @@
    {
     "seed": 71643118,
     "gen_seed": null,
-    "model": "AlbedoBase XL (SDXL)",
+    "model": "Z-Image-Turbo",
     "status": "new",
     "flags": [],
     "err": null,
@@ -9177,14 +9414,14 @@
   "kind": "bg_mid",
   "out": "assets/bg/zhailau_mid.png",
   "group": "16",
-  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for plateau above clouds with white mares grazing, pastel sky, floating cloud islands, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
-  "model": "AlbedoBase XL (SDXL)",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark lilac silhouettes along the bottom edge: soft rounded cloud banks, small floating grassy islands and grazing horses, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
    "width": 1536,
    "height": 576,
    "seed": "54230428",
@@ -9196,7 +9433,7 @@
    {
     "seed": 54230428,
     "gen_seed": null,
-    "model": "AlbedoBase XL (SDXL)",
+    "model": "Z-Image-Turbo",
     "status": "new",
     "flags": [],
     "err": null,
@@ -9657,14 +9894,14 @@
   "kind": "bg_mid",
   "out": "assets/bg/saray_mid.png",
   "group": "17",
-  "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for grand evil ice palace hall with purple crystal pillars and frozen chandeliers, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
-  "model": "AlbedoBase XL (SDXL)",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A row of tall dark purple ice palace pillars and crystal spires along the bottom edge, frozen chandeliers hanging down from the top edge, the middle of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
    "width": 1536,
    "height": 576,
    "seed": "956448288",
@@ -9676,7 +9913,7 @@
    {
     "seed": 956448288,
     "gen_seed": null,
-    "model": "AlbedoBase XL (SDXL)",
+    "model": "Z-Image-Turbo",
     "status": "new",
     "flags": [],
     "err": null,

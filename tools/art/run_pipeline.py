@@ -29,6 +29,8 @@ for d in (CACHE, RAW, PROC, CUT, SRC):
 
 MAX_INFLIGHT = int(os.environ.get("ART_MAX_INFLIGHT", "6"))
 POLL_S = 20
+# доля площади объекта, до которой замкнутые области цвета фона считаются частью объекта (белое на белом)
+HOLE_MAX = {"char": 0.2, "enemy": 0.2, "boss": 0.2, "portrait": 0.2, "prop": 0.15, "icon": 0.15, "proj": 0.9}
 SLOW_MODELS = {"Z-Image-Turbo", "Flux.1-Schnell fp8 (Compact)", "Qwen-Image_fp8"}
 MAX_SLOW = int(os.environ.get("ART_MAX_SLOW", "3"))
 REQ_TIMEOUT_S = 100 * 60
@@ -519,7 +521,8 @@ class Pipeline:
         if kind == "sheet":
             return self.process_sheet(i, a, img)
         if kind == "proj":
-            rgba, info = P.remove_bg(img, model="isnet-general-use")
+            rgba, info = P.remove_bg(img, model="isnet-general-use",
+                                     hole_max=float(self.ov(i).get("hole_max", HOLE_MAX["proj"])))
             cut = P.crop_alpha(rgba)
             out = P.sprite_fit(cut, int(e["box_w"]), int(e["box_h"]))
             src = P.src_image(cut)
@@ -532,7 +535,8 @@ class Pipeline:
             ovm = self.ov(i).get("rembg")
             if ovm:
                 model = ovm
-            rgba, info = P.remove_bg(img, model=model, tol=float(self.ov(i).get("key_tol", 42)))
+            rgba, info = P.remove_bg(img, model=model, tol=float(self.ov(i).get("key_tol", 42)),
+                                     hole_max=float(self.ov(i).get("hole_max", HOLE_MAX.get(kind, 0.2))))
             edges = P.touches_edge(rgba, margin=3)
             cut = P.crop_alpha(rgba)
             ncomp, second = P.components_info(cut)
@@ -610,7 +614,8 @@ class Pipeline:
         P = self.P()
         sh = self.man[sid]
         items = sh["items"]
-        cuts, info = P.slice_sheet(img, sh["rows"], sh["cols"], len(items))
+        cuts, info = P.slice_sheet(img, sh["rows"], sh["cols"], len(items),
+                                   hole_max=float(self.ov(sid).get("hole_max", HOLE_MAX.get(sh["item_kind"], 0.15))))
         prev = img.copy()
         prev.thumbnail((768, 768))
         pp = f"{PROC}/{sid}__{a['seed']}.png"
@@ -635,6 +640,8 @@ class Pipeline:
             fl = []
             if cinfo.get("oversize"):
                 fl.append("oversize")
+            if cinfo.get("multi"):
+                fl.append("multi")
             if ie["kind"] == "proj":
                 out = P.sprite_fit(cut, int(ie["box_w"]), int(ie["box_h"]))
             else:
@@ -652,10 +659,10 @@ class Pipeline:
         found = info.get("found", 0)
         a["flags"] = [f"found:{found}/{len(items)}"] + ([f"extra:{info['extra']}"] if info.get("extra") else [])
         a["hard"] = found < len(items) / 2
-        a["info"] = {k: v for k, v in info.items() if k in ("method", "found", "groups", "extra", "fg_frac")}
+        a["info"] = {k: v for k, v in info.items() if k in ("method", "found", "groups", "major", "extra", "fg_frac")}
         a["score"] = round(found / len(items), 3)
         a["status"] = "processed"
-        log(f"processed sheet {sid} seed={a['seed']} found={found}/{len(items)} method={info.get('method')} groups={info.get('groups')}")
+        log(f"processed sheet {sid} seed={a['seed']} found={found}/{len(items)} method={info.get('method')} groups={info.get('groups')} major={info.get('major')}")
 
     # ------------------------------------------------------------ выбор и экспорт
     def choose(self, i):

@@ -14,7 +14,7 @@ KIND_MODEL = {
     "icon": "AlbedoBase XL (SDXL)",
     "tex": "AlbedoBase XL (SDXL)",     # SD-модели умеют tiling=true (настоящая бесшовность)
     "bg": "AlbedoBase XL (SDXL)",
-    "bg_mid": "AlbedoBase XL (SDXL)",
+    "bg_mid": "Z-Image-Turbo",         # AlbedoBase рисует цельную тёмную сцену вместо силуэтов на белом
     "scene": "AlbedoBase XL (SDXL)",
     "appicon": "AlbedoBase XL (SDXL)",
     "proj": "AlbedoBase XL (SDXL)",
@@ -201,6 +201,28 @@ def priority_groups(manifest):
     return {i: (groups[i], n) for n, i in enumerate(seq)}
 
 
+# Средние слои параллакса: манифестный промпт («тёмный фон пещеры … на белом фоне») противоречив,
+# AlbedoBase рисует цельную сцену на тёмном фоне. Явно описываем силуэты у нижнего края на белом.
+MID_PROMPTS = {
+    "mid_bulaq": "a continuous row of dark navy-blue ice cave rocks along the bottom edge with stalagmites, frozen "
+                 "waterfall columns and clusters of light blue ice crystals, a few long icicles hanging down from the "
+                 "top edge, the middle of the image is pure white",
+    "mid_tuz": "a continuous row of dark plum-purple salt cave rocks along the bottom edge with wooden mine support "
+               "beams, a mine cart on rails and clusters of pale pink salt crystals, the top half of the image is pure white",
+    "mid_diirmen": "a continuous row of dark indigo silhouettes along the bottom edge: ruined adobe village houses with "
+                   "snowy roofs, broken wooden fences, a bare leafless tree and an old wooden windmill, the top half of "
+                   "the image is pure white",
+    "mid_dala": "a continuous row of dark slate-blue silhouettes along the bottom edge: low snowy burial mounds, ancient "
+                "stone statues standing on the steppe and tufts of dry steppe grass, the top half of the image is pure white",
+    "mid_shatqal": "a continuous row of dark blue-green silhouettes along the bottom edge: snowy pine trees, jagged "
+                   "rocks and a small wooden shepherd hut, the top half of the image is pure white",
+    "mid_zhailau": "a continuous row of dark lilac silhouettes along the bottom edge: soft rounded cloud banks, small "
+                   "floating grassy islands and grazing horses, the top half of the image is pure white",
+    "mid_saray": "a row of tall dark purple ice palace pillars and crystal spires along the bottom edge, frozen "
+                 "chandeliers hanging down from the top edge, the middle of the image is pure white",
+}
+
+
 def build_prompt(e, model):
     """Финальный промпт и негатив для записи манифеста под выбранную модель."""
     kind = e["kind"]
@@ -222,8 +244,15 @@ def build_prompt(e, model):
         p += ", wide panoramic side-scrolling game background, rich colors, clear depth layers"
         neg = f"{neg}, {NEG_EXTRA['bg']}"
     elif kind == "bg_mid":
-        p += ", flat dark silhouettes only, pure white empty sky above, side-scrolling game layer"
-        neg = f"{neg}, {NEG_EXTRA['bg']}, gradient sky, clouds, colorful sky"
+        if e["id"] in MID_PROMPTS:
+            p = ("Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. " +
+                 MID_PROMPTS[e["id"]][0].upper() + MID_PROMPTS[e["id"]][1:] +
+                 ". Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white "
+                 "background. Retro 16-bit game art, no characters")
+            neg = f"{neg}, {NEG_EXTRA['bg']}, gradient sky, colorful sky, dark background, filled background, full scene"
+        else:
+            p += ", flat dark silhouettes only, pure white empty sky above, side-scrolling game layer"
+            neg = f"{neg}, {NEG_EXTRA['bg']}, gradient sky, clouds, colorful sky"
     elif kind in ("scene", "appicon"):
         neg = f"{neg}, {NEG_EXTRA['scene']}"
     # у моделей с cfg=1 негатив не работает — переносим ключевые запреты в позитив

@@ -25,10 +25,28 @@
    18569765
   ]
  },
+ "aqqala": {
+  "accept": true,
+  "choose": 531867562,
+  "hole_max": 1.0,
+  "model": "Z-Image-Turbo",
+  "more": 2,
+  "n_per_request": 2,
+  "note": "AlbedoBase drew robot/ogre, not a snowman -> Z-Image",
+  "prompt_raw": "Pixel art sprite of a huge boss monster for a 2D side-scrolling game: Aqqala, a giant evil snowman made of three stacked balls of dirty white snow, with glowing black coal eyes, a long orange carrot nose, a wide mouth full of sharp icicle teeth, two long bare tree-branch arms with twig fingers, and an old dented metal bucket on its head like a helmet. Full body, side view facing right, menacing pose. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+  "reject": [
+   531867560,
+   531867561
+  ],
+  "reprocess": 2
+ },
  "ayazshy": {
   "accept": true,
   "flip": true,
   "reprocess": 1
+ },
+ "back_bulaq": {
+  "accept": true
  },
  "balausa_portrait": {
   "accept": true,
@@ -48,13 +66,17 @@
    589693077
   ]
  },
+ "far_bulaq": {
+  "accept": true
+ },
  "hero": {
-  "choose": 298741391,
+  "accept": true,
+  "choose": 298741403,
   "model": "Z-Image-Turbo",
   "more": 20,
   "n_per_request": 4,
   "negative_raw": "adult, woman, mature female, teenager, tall, long legs, breasts, makeup, lipstick, front view, from front, facing viewer, three-quarter view, back view, multiple characters, two braids, twin braids, weapon, ground shadow, dark background, gradient background, scenery, text, letters, watermark, signature, logo, frame, border, cropped, cut off, out of frame, blurry, 3d render, photo",
-  "note": "AlbedoBase: adult woman, 3/4 view - rejected; Flux/Z-Image follow side view + child",
+  "note": "Z-Image child proportions v2 (403): walking stance, white sleeve+feather restored by hole filling",
   "prompt": "pixel art, 2d side-scrolling platformer game character sprite, full body, side view profile facing right, a little kazakh girl about 10 years old with child proportions, round red embroidered taqiya cap with a tuft of white owl feathers on top, red kamzol vest with golden kazakh ornament over a long white shirt, dark blue trousers, red boots, one long black braid hanging down her back, standing in neutral pose, arms hanging slightly away from the body, legs slightly apart, isolated on plain flat white background",
   "prompt_raw": "Pixel art sprite of a 2D side-scrolling platformer heroine: a cute little 10-year-old Kazakh girl with child proportions, a big head and a small body about four heads tall, shown in strict side profile facing right, full body from cap to boots. She stands in a relaxed ready pose: her near arm is held slightly forward and away from her body with a small gap between arm and torso, and her legs are slightly apart so both boots are visible. She wears a small round red embroidered skullcap (taqiya) with a tuft of fluffy white feathers sticking up from its top, a red kamzol vest with golden Kazakh ornament over a long-sleeved white shirt, dark trousers and red leather boots. One long dark braid hangs down her back to her waist. No wings, no Santa hat, not an adult. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
   "reject": [
@@ -65,9 +87,13 @@
    298741386,
    298741387,
    298741388,
-   298741389
+   298741389,
+   298741398,
+   298741399,
+   298741400,
+   298741401
   ],
-  "reprocess": 2
+  "reprocess": 3
  },
  "kydyr": {
   "accept": true,
@@ -79,6 +105,15 @@
   "choose": 775008511,
   "reprocess": 1
  },
+ "mid_bulaq": {
+  "more": 4,
+  "note": "AlbedoBase full scenes again -> Z-Image",
+  "reject": [
+   597313170,
+   597313171,
+   597313172
+  ]
+ },
  "muz_tasbaqa": {
   "accept": true,
   "flip": true,
@@ -88,6 +123,9 @@
   "accept": true,
   "flip": true,
   "reprocess": 1
+ },
+ "prop_chest": {
+  "accept": true
  },
  "qarpyq": {
   "accept": true
@@ -99,6 +137,12 @@
   "reject": [
    897460225
   ]
+ },
+ "tex_bulaq": {
+  "accept": true
+ },
+ "tex_wood": {
+  "accept": true
  },
  "usta": {
   "accept": true,

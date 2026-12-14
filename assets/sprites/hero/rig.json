@@ -1,0 +1,193 @@
+{
+ "parts": {
+  "feather": {
+   "img": "parts/feather.png",
+   "pivot": [
+    6.41,
+    5.47
+   ],
+   "parent": "head",
+   "pos": [
+    -2.81,
+    -12.19
+   ],
+   "z": -1,
+   "dark": false
+  },
+  "braid2": {
+   "img": "parts/braid2.png",
+   "pivot": [
+    2.81,
+    0.86
+   ],
+   "parent": "braid1",
+   "pos": [
+    -1.72,
+    2.03
+   ],
+   "z": 0,
+   "dark": false
+  },
+  "braid1": {
+   "img": "parts/braid1.png",
+   "pivot": [
+    3.59,
+    1.41
+   ],
+   "parent": "head",
+   "pos": [
+    -6.09,
+    1.09
+   ],
+   "z": -3,
+   "dark": false
+  },
+  "arm_f": {
+   "img": "parts/arm_f.png",
+   "pivot": [
+    2.03,
+    0.86
+   ],
+   "parent": "torso",
+   "pos": [
+    -3.12,
+    -10.94
+   ],
+   "z": 2,
+   "dark": false
+  },
+  "fore_f": {
+   "img": "parts/fore_f.png",
+   "pivot": [
+    2.19,
+    -0.16
+   ],
+   "parent": "arm_f",
+   "pos": [
+    0.31,
+    4.84
+   ],
+   "z": 0,
+   "dark": false
+  },
+  "head": {
+   "img": "parts/head.png",
+   "pivot": [
+    8.12,
+    12.11
+   ],
+   "parent": "torso",
+   "pos": [
+    0.94,
+    -12.03
+   ],
+   "z": 1,
+   "dark": false
+  },
+  "torso": {
+   "img": "parts/torso.png",
+   "pivot": [
+    6.41,
+    11.8
+   ],
+   "parent": "root",
+   "pos": [
+    0.0,
+    -10.16
+   ],
+   "z": 0,
+   "dark": false
+  },
+  "shin_b": {
+   "img": "parts/shin_b.png",
+   "pivot": [
+    3.2,
+    0.23
+   ],
+   "parent": "leg_b",
+   "pos": [
+    -1.56,
+    4.69
+   ],
+   "z": 0,
+   "dark": true
+  },
+  "leg_b": {
+   "img": "parts/leg_b.png",
+   "pivot": [
+    5.23,
+    2.03
+   ],
+   "parent": "root",
+   "pos": [
+    -2.5,
+    -9.84
+   ],
+   "z": -2,
+   "dark": true
+  },
+  "shin_f": {
+   "img": "parts/shin_f.png",
+   "pivot": [
+    2.19,
+    0.16
+   ],
+   "parent": "leg_f",
+   "pos": [
+    0.62,
+    4.69
+   ],
+   "z": 0,
+   "dark": false
+  },
+  "leg_f": {
+   "img": "parts/leg_f.png",
+   "pivot": [
+    2.81,
+    1.72
+   ],
+   "parent": "root",
+   "pos": [
+    2.66,
+    -9.84
+   ],
+   "z": -1,
+   "dark": false
+  },
+  "arm_b": {
+   "img": "parts/arm_b.png",
+   "pivot": [
+    2.03,
+    0.86
+   ],
+   "parent": "torso",
+   "pos": [
+    -3.12,
+    -10.94
+   ],
+   "z": -3,
+   "dark": true
+  },
+  "fore_b": {
+   "img": "parts/fore_b.png",
+   "pivot": [
+    2.19,
+    -0.16
+   ],
+   "parent": "arm_b",
+   "pos": [
+    0.31,
+    4.84
+   ],
+   "z": 0,
+   "dark": true
+  }
+ },
+ "hand": "fore_f",
+ "scale": 1.0,
+ "src": "assets/_src/hero.png",
+ "hand_tip": [
+  0.58,
+  3.88
+ ]
+}

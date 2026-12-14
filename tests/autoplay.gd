@@ -36,6 +36,14 @@ func _ready() -> void:
 			G.new_run(false, int(args.get("zhuldyz", "0")))
 			G.run["seed"] = int(args.get("seed", "7"))
 			G.run["biome"] = int(args.get("biome", "0"))
+			# снаряжение «как к этому биому»: тир предметов и тұмары по прогрессии
+			var bn := int(G.run["biome"])
+			if args.get("gear", "auto") == "auto" and bn > 0:
+				G.run["stats"] = {"k": 2 * bn, "a": bn, "t": bn}
+				G.run["weapons"][0] = G.make_item("ata_qylyshy", bn + 1, 2)
+				G.run["weapons"][1] = G.make_item("sadaq", bn + 1, 1)
+				G.run["skills"][0] = G.make_item("asyq", bn + 1, 1)
+				G.run["skills"][1] = G.make_item("berkut", bn + 1, 1)
 			if args.get("runes", "") == "all":
 				G.meta["runes"] = G.RUNE_IDS.duplicate()
 			if args.has("weapons"):
@@ -52,6 +60,10 @@ func _ready() -> void:
 		"summary":
 			G.new_run()
 			G.goto("summary", {"won": false})
+		"rig":
+			G.new_run()
+			var gal: Node = load("res://tests/rig_gallery.gd").new()
+			get_tree().root.call_deferred("add_child", gal)
 		_:
 			G.goto(scene)
 

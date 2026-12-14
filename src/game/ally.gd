@@ -48,7 +48,7 @@ func _ready() -> void:
 		"berkut": path = "res://assets/icons/skills/berkut.png"
 		"qazan": path = "res://assets/props/kazan.png"
 		"tobet": path = "res://assets/icons/skills/tobet.png"
-		"kokzhal": path = "res://assets/props/kokzhal_ally.png"
+		"kokzhal": path = "res://assets/sprites/bosses/kokzhal.png"
 	var tx: Texture2D = G.tex(path)
 	if tx:
 		spr = Sprite2D.new()

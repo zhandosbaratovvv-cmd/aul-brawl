@@ -2265,5 +2265,14 @@
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
   "box_w": 12,
   "box_h": 12
+ },
+ {
+  "id": "proj_claw",
+  "kind": "proj",
+  "out": "assets/sprites/proj/claw.png",
+  "prompt": "pixel art game projectile sprite, side view, lying horizontally and pointing to the right, isolated on plain flat white background, curved copper witch claw blade with its sharp point to the right",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood",
+  "box_w": 12,
+  "box_h": 8
  }
 ]

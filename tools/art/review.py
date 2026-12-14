@@ -146,7 +146,7 @@ def main():
             for kv in a:
                 k, v = kv.split("=", 1)
                 o[k] = json.loads(v)
-            if any(kv.split("=")[0] in ("flip", "rembg", "key_tol", "seed_flip") for kv in a):
+            if any(kv.split("=")[0] in ("flip", "rembg", "key_tol", "seed_flip", "hole_max") for kv in a):
                 bump(o)
         elif cmd == "reprocess":
             for i in a:

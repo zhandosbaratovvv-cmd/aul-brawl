@@ -74,6 +74,7 @@ func _ready() -> void:
 	_spawn_player()
 	_spawn_entities()
 	_make_ui()
+	if G.run.get("ally", false): spawn_kokzhal()
 	cam_pos = player.position + Vector2(0, -30)
 	_update_camera(0.0, true)
 	match kind:
@@ -397,6 +398,16 @@ func add_proj(p: Node2D) -> void:
 	p.set("level", self)
 	layer_actors.add_child(p)
 	projs.append(p)
+
+## Призрачный Көкжал — союзник после победы над вожаком (в этом и следующих забегах).
+func spawn_kokzhal(announce := false) -> void:
+	if kind == "hub" or player == null: return
+	for a in allies:
+		if is_instance_valid(a) and a.kind == "kokzhal": return
+	var al := Ally.make("kokzhal", player, {}, 14.0 * float(G.BIOME_DMG[bi]), player.position + Vector2(-24, 0))
+	add_ally(al)
+	if announce:
+		hud.toast("Көкжал освобождён от чар — теперь он твой союзник!", 4.0)
 
 func add_ally(a: Node2D) -> void:
 	a.set("level", self)

@@ -113,7 +113,8 @@ PRJ = "pixel art game projectile sprite, side view, lying horizontally and point
 for id, a, bw, bh in [("arrow", "wooden arrow with feather fletching", 20, 7), ("bolt", "short crossbow bolt with metal tip", 16, 7),
                       ("stone", "small round grey sling stone", 8, 8), ("ice_arrow", "arrow made of blue ice crystal", 20, 7),
                       ("snowball", "round white snowball", 10, 10), ("icicle", "sharp blue icicle with its point to the right", 16, 7),
-                      ("note", "glowing light blue musical note with a small sound wave", 12, 12)]:
+                      ("note", "glowing light blue musical note with a small sound wave", 12, 12),
+                      ("claw", "curved copper witch claw blade with its sharp point to the right", 12, 8)]:
     add(f"proj_{id}", "proj", f"assets/sprites/proj/{id}.png", f"{PRJ}, {a}", box_w=bw, box_h=bh)
 json.dump(M, open(f"{R}/assets/art_manifest.json", "w"), ensure_ascii=False, indent=1)
 print(len(M), "entries")

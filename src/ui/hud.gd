@@ -14,6 +14,10 @@ var modal_root: Control = null
 var map_open := false
 var shown_hp := 100.0
 var _t := 0.0
+var whiteout := 0.0           # буран Ақ Борана: секунды плохой видимости
+var _wo_k := 0.0
+var spring_timer := -1.0      # финальный бой: обратный отсчёт до весны
+static var _fog_tex: GradientTexture2D = null
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -30,6 +34,8 @@ func step(dt: float) -> void:
 	card[2] = max(0.0, float(card[2]) - dt)
 	boss_shake = max(0.0, boss_shake - dt)
 	hurt_flash = max(0.0, hurt_flash - dt)
+	whiteout = max(0.0, whiteout - dt)
+	_wo_k = move_toward(_wo_k, 1.0 if whiteout > 0.0 else 0.0, dt * 1.5)
 	shown_hp = lerp(shown_hp, level.player.hp, clampf(8.0 * dt, 0.0, 1.0))
 	queue_redraw()
 
@@ -73,9 +79,36 @@ func _safe() -> Rect2:
 	var r := (ss.x - sa.end.x) * k
 	return Rect2(Vector2(max(l, 6.0), 6.0), Vector2(vs.x - max(l, 6.0) - max(r, 6.0), vs.y - 12.0))
 
+func _fog() -> Texture2D:
+	if _fog_tex == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.42, 1.0])
+		g.colors = PackedColorArray([Color(0.93, 0.96, 1.0, 0.0), Color(0.93, 0.96, 1.0, 0.0), Color(0.93, 0.96, 1.0, 1.0)])
+		_fog_tex = GradientTexture2D.new()
+		_fog_tex.gradient = g
+		_fog_tex.fill = GradientTexture2D.FILL_RADIAL
+		_fog_tex.fill_from = Vector2(0.5, 0.5)
+		_fog_tex.fill_to = Vector2(1.0, 0.5)
+		_fog_tex.width = 128
+		_fog_tex.height = 128
+	return _fog_tex
+
+func _draw_whiteout(p: Player) -> void:
+	var a := _wo_k * 0.92
+	var vs := _vs()
+	var c := p.get_global_transform_with_canvas().origin + Vector2(0, -14)
+	var r := 150.0
+	var fc := Color(0.93, 0.96, 1.0, a)
+	draw_texture_rect(_fog(), Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0), false, Color(1, 1, 1, a))
+	draw_rect(Rect2(0, 0, vs.x, max(0.0, c.y - r)), fc)
+	draw_rect(Rect2(0, c.y + r, vs.x, max(0.0, vs.y - c.y - r)), fc)
+	draw_rect(Rect2(0, c.y - r, max(0.0, c.x - r), r * 2.0), fc)
+	draw_rect(Rect2(c.x + r, c.y - r, max(0.0, vs.x - c.x - r), r * 2.0), fc)
+
 func _draw() -> void:
 	if level == null or level.player == null: return
 	var p: Player = level.player
+	if _wo_k > 0.0: _draw_whiteout(p)
 	var sr := _safe()
 	var x0 := sr.position.x
 	var y0 := sr.position.y
@@ -163,6 +196,11 @@ func _draw() -> void:
 	# таймер
 	if G.settings.get("show_timer", true) and level.kind in ["biome", "alt"]:
 		_text(Vector2(sr.end.x - 124, sr.position.y + 88), G.fmt_time(float(G.run.get("time", 0.0))), Color("c8d0e8"))
+	# отсчёт до весны (финальный бой)
+	if spring_timer >= 0.0 and boss != null:
+		var stc := Color("fff0a0") if spring_timer > 0.0 else Color("9fe870")
+		var stt := "До весны: %d" % int(ceil(spring_timer)) if spring_timer > 0.0 else "Весна близко — бей!"
+		_text_c(Vector2(_vs().x * 0.5, sr.position.y + 56), stt, stc)
 	# вспышка урона
 	if hurt_flash > 0.0:
 		var a3 := hurt_flash / 0.35 * 0.35

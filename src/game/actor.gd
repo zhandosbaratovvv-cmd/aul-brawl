@@ -17,6 +17,7 @@ var hit_ceiling := false
 var drop_timer := 0.0           # > 0 — проваливаемся сквозь платформы
 var facing := 1
 var ignore_platforms := false
+var push := Vector2.ZERO        # внешний снос (ветер босса), сбрасывается каждый шаг
 var collide_world := true
 
 # бой
@@ -45,11 +46,13 @@ func center() -> Vector2:
 func move_body(dt: float) -> void:
 	hit_ceiling = false
 	on_wall = 0
+	var pv := push
+	push = Vector2.ZERO
 	if not collide_world:
-		position += vel * dt
+		position += (vel + pv) * dt
 		return
-	var dx := vel.x * dt
-	var dy := vel.y * dt
+	var dx := (vel.x + pv.x) * dt
+	var dy := (vel.y + pv.y) * dt
 	# дробим большие шаги, чтобы не проскакивать тайлы
 	var steps := int(ceil(max(abs(dx), abs(dy)) / 7.0))
 	steps = clampi(steps, 1, 8)

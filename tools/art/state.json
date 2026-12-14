@@ -37,7 +37,7 @@
       "rembg": "isnet-general-use",
       "border_uniform": 1.0,
       "method": "rembg+key",
-      "fg_frac": 0.2566,
+      "fg_frac": 0.2588,
       "ncomp": 1,
       "second": 0.0
      },
@@ -154,16 +154,16 @@
      "flags": [
       "edge:b"
      ],
-     "hard": true,
+     "hard": false,
      "info": {
       "rembg": "isnet-general-use",
       "border_uniform": 0.995,
       "method": "rembg+key",
-      "fg_frac": 0.3635,
+      "fg_frac": 0.3673,
       "ncomp": 1,
       "second": 0.0
      },
-     "score": 0.4
+     "score": 0.85
     },
     {
      "k": 4,
@@ -238,16 +238,16 @@
      "flags": [
       "edge:b"
      ],
-     "hard": true,
+     "hard": false,
      "info": {
       "rembg": "isnet-general-use",
       "border_uniform": 0.992,
       "method": "rembg+key",
-      "fg_frac": 0.3047,
+      "fg_frac": 0.3281,
       "ncomp": 1,
       "second": 0.0
      },
-     "score": 0.4
+     "score": 0.85
     },
     {
      "k": 6,
@@ -283,9 +283,9 @@
       "rembg": "isnet-general-use",
       "border_uniform": 1.0,
       "method": "rembg+key",
-      "fg_frac": 0.2694,
+      "fg_frac": 0.2703,
       "ncomp": 4,
-      "second": 0.095
+      "second": 0.094
      },
      "score": 1.0
     },
@@ -523,7 +523,7 @@
       "rembg": "isnet-general-use",
       "border_uniform": 1.0,
       "method": "rembg+key",
-      "fg_frac": 0.1408,
+      "fg_frac": 0.184,
       "ncomp": 1,
       "second": 0.0
      },
@@ -664,10 +664,38 @@
      "w": 832,
      "h": 1216,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "c28c7d1f-9db9-46fb-898c-1d6d67c63569",
      "tries": 0,
-     "t_sub": 1797206437.2403061
+     "t_sub": 1797206437.2403061,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "298741398",
+     "model_used": "Flux.1-Schnell fp8 (Compact)",
+     "t_done": 1797207572.8291116,
+     "raw": "tools/cache/raw/hero__298741398.webp",
+     "cut": "tools/cache/cut/hero__298741398.png",
+     "cut_size": [
+      296,
+      512
+     ],
+     "proc": "tools/cache/proc/hero__298741398.png",
+     "size": [
+      26,
+      44
+     ],
+     "flags": [
+      "busybg"
+     ],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.535,
+      "method": "rembg",
+      "fg_frac": 0.2831,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 0.85
     },
     {
      "k": 17,
@@ -678,10 +706,38 @@
      "w": 832,
      "h": 1216,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "c28c7d1f-9db9-46fb-898c-1d6d67c63569",
      "tries": 0,
-     "t_sub": 1797206437.2403061
+     "t_sub": 1797206437.2403061,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "298741399",
+     "model_used": "Flux.1-Schnell fp8 (Compact)",
+     "t_done": 1797207573.4147344,
+     "raw": "tools/cache/raw/hero__298741399.webp",
+     "cut": "tools/cache/cut/hero__298741399.png",
+     "cut_size": [
+      359,
+      512
+     ],
+     "proc": "tools/cache/proc/hero__298741399.png",
+     "size": [
+      31,
+      44
+     ],
+     "flags": [
+      "busybg"
+     ],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.248,
+      "method": "rembg",
+      "fg_frac": 0.1842,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 0.85
     },
     {
      "k": 18,
@@ -692,10 +748,40 @@
      "w": 832,
      "h": 1216,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "c28c7d1f-9db9-46fb-898c-1d6d67c63569",
      "tries": 0,
-     "t_sub": 1797206437.2403061
+     "t_sub": 1797206437.2403061,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "298741400",
+     "model_used": "Flux.1-Schnell fp8 (Compact)",
+     "t_done": 1797207574.12623,
+     "raw": "tools/cache/raw/hero__298741400.webp",
+     "cut": "tools/cache/cut/hero__298741400.png",
+     "cut_size": [
+      497,
+      512
+     ],
+     "proc": "tools/cache/proc/hero__298741400.png",
+     "size": [
+      43,
+      44
+     ],
+     "flags": [
+      "edge:r",
+      "busybg",
+      "wide"
+     ],
+     "hard": true,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.457,
+      "method": "rembg",
+      "fg_frac": 0.2546,
+      "ncomp": 2,
+      "second": 0.037
+     },
+     "score": 0.1
     },
     {
      "k": 19,
@@ -706,10 +792,38 @@
      "w": 832,
      "h": 1216,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "c28c7d1f-9db9-46fb-898c-1d6d67c63569",
      "tries": 0,
-     "t_sub": 1797206437.2403061
+     "t_sub": 1797206437.2403061,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "298741401",
+     "model_used": "Flux.1-Schnell fp8 (Compact)",
+     "t_done": 1797207571.991088,
+     "raw": "tools/cache/raw/hero__298741401.webp",
+     "cut": "tools/cache/cut/hero__298741401.png",
+     "cut_size": [
+      274,
+      512
+     ],
+     "proc": "tools/cache/proc/hero__298741401.png",
+     "size": [
+      24,
+      44
+     ],
+     "flags": [
+      "busybg"
+     ],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.527,
+      "method": "rembg",
+      "fg_frac": 0.1063,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 0.85
     },
     {
      "k": 20,
@@ -720,9 +834,38 @@
      "w": 832,
      "h": 1216,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "5c147740-94b1-4fed-9753-456f82fea6e3",
+     "tries": 0,
+     "t_sub": 1797206919.2632744,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "298741402",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797207999.7532084,
+     "raw": "tools/cache/raw/hero__298741402.webp",
+     "cut": "tools/cache/cut/hero__298741402.png",
+     "cut_size": [
+      200,
+      512
+     ],
+     "proc": "tools/cache/proc/hero__298741402.png",
+     "size": [
+      18,
+      44
+     ],
+     "flags": [
+      "busybg"
+     ],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.772,
+      "method": "rembg",
+      "fg_frac": 0.2195,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 0.85
     },
     {
      "k": 21,
@@ -733,9 +876,36 @@
      "w": 832,
      "h": 1216,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "5c147740-94b1-4fed-9753-456f82fea6e3",
+     "tries": 0,
+     "t_sub": 1797206919.2632744,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "298741403",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797207999.1544733,
+     "raw": "tools/cache/raw/hero__298741403.webp",
+     "cut": "tools/cache/cut/hero__298741403.png",
+     "cut_size": [
+      220,
+      512
+     ],
+     "proc": "tools/cache/proc/hero__298741403.png",
+     "size": [
+      20,
+      44
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.2771,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     },
     {
      "k": 22,
@@ -746,9 +916,36 @@
      "w": 832,
      "h": 1216,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "5c147740-94b1-4fed-9753-456f82fea6e3",
+     "tries": 0,
+     "t_sub": 1797206919.2632744,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "298741404",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797207998.6097646,
+     "raw": "tools/cache/raw/hero__298741404.webp",
+     "cut": "tools/cache/cut/hero__298741404.png",
+     "cut_size": [
+      170,
+      512
+     ],
+     "proc": "tools/cache/proc/hero__298741404.png",
+     "size": [
+      16,
+      44
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.211,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     },
     {
      "k": 23,
@@ -759,15 +956,42 @@
      "w": 832,
      "h": 1216,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "5c147740-94b1-4fed-9753-456f82fea6e3",
+     "tries": 0,
+     "t_sub": 1797206919.2632744,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "298741405",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797208000.283932,
+     "raw": "tools/cache/raw/hero__298741405.webp",
+     "cut": "tools/cache/cut/hero__298741405.png",
+     "cut_size": [
+      151,
+      512
+     ],
+     "proc": "tools/cache/proc/hero__298741405.png",
+     "size": [
+      14,
+      44
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.2049,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": 298741391,
+   "chosen": 298741403,
    "chosen_by": "manual",
-   "exported": 298741391,
-   "reprocess": 2
+   "exported": 298741403,
+   "reprocess": 3
   },
   "kydyr": {
    "attempts": [
@@ -1758,9 +1982,36 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "cc95029c-45f8-424c-a785-567e352df591",
+     "tries": 0,
+     "t_sub": 1797206935.592917,
+     "worker": "Simebone",
+     "gen_seed": "897460226",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797207716.8871245,
+     "raw": "tools/cache/raw/sumelek__897460226.webp",
+     "cut": "tools/cache/cut/sumelek__897460226.png",
+     "cut_size": [
+      496,
+      512
+     ],
+     "proc": "tools/cache/proc/sumelek__897460226.png",
+     "size": [
+      21,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.229,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     },
     {
      "k": 2,
@@ -1771,14 +2022,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "cc95029c-45f8-424c-a785-567e352df591",
+     "tries": 0,
+     "t_sub": 1797206935.592917,
+     "worker": "Simebone",
+     "gen_seed": "897460227",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797207716.3438287,
+     "raw": "tools/cache/raw/sumelek__897460227.webp",
+     "cut": "tools/cache/cut/sumelek__897460227.png",
+     "cut_size": [
+      512,
+      512
+     ],
+     "proc": "tools/cache/proc/sumelek__897460227.png",
+     "size": [
+      22,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.3115,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 897460225
+   "chosen": 897460226,
+   "chosen_by": "auto",
+   "exported": 897460226
   },
   "ayazshy": {
    "attempts": [
@@ -1879,9 +2157,36 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "f65c329d-8783-4479-a743-fd5df1bf400c",
+     "tries": 0,
+     "t_sub": 1797206952.2313106,
+     "worker": "Simebone",
+     "gen_seed": "589693078",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797207737.9885542,
+     "raw": "tools/cache/raw/domalaq__589693078.webp",
+     "cut": "tools/cache/cut/domalaq__589693078.png",
+     "cut_size": [
+      512,
+      472
+     ],
+     "proc": "tools/cache/proc/domalaq__589693078.png",
+     "size": [
+      35,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.4747,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     },
     {
      "k": 2,
@@ -1892,14 +2197,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "f65c329d-8783-4479-a743-fd5df1bf400c",
+     "tries": 0,
+     "t_sub": 1797206952.2313106,
+     "worker": "Simebone",
+     "gen_seed": "589693079",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797207737.3567843,
+     "raw": "tools/cache/raw/domalaq__589693079.webp",
+     "cut": "tools/cache/cut/domalaq__589693079.png",
+     "cut_size": [
+      470,
+      512
+     ],
+     "proc": "tools/cache/proc/domalaq__589693079.png",
+     "size": [
+      30,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.4066,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 589693077
+   "chosen": 589693078,
+   "chosen_by": "auto",
+   "exported": 589693078
   },
   "bulaq_ruhy": {
    "attempts": [
@@ -2007,10 +2339,36 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "cceca586-aca3-45a1-bddc-cddcdc05b56d",
      "tries": 0,
-     "t_sub": 1797206449.00852
+     "t_sub": 1797206449.00852,
+     "worker": "Simebone",
+     "gen_seed": "531867560",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797206917.3078718,
+     "raw": "tools/cache/raw/aqqala__531867560.webp",
+     "cut": "tools/cache/cut/aqqala__531867560.png",
+     "cut_size": [
+      386,
+      512
+     ],
+     "proc": "tools/cache/proc/aqqala__531867560.png",
+     "size": [
+      91,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.3568,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     },
     {
      "k": 1,
@@ -2021,15 +2379,122 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "cceca586-aca3-45a1-bddc-cddcdc05b56d",
      "tries": 0,
-     "t_sub": 1797206449.00852
+     "t_sub": 1797206449.00852,
+     "worker": "Simebone",
+     "gen_seed": "531867561",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797206917.9392383,
+     "raw": "tools/cache/raw/aqqala__531867561.webp",
+     "cut": "tools/cache/cut/aqqala__531867561.png",
+     "cut_size": [
+      488,
+      512
+     ],
+     "proc": "tools/cache/proc/aqqala__531867561.png",
+     "size": [
+      114,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.45,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
+    },
+    {
+     "k": 2,
+     "seed": 531867562,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art sprite of a huge boss monster for a 2D side-scrolling game: Aqqala, a giant evil snowman made of three stacked balls of dirty white snow, with glowing black coal eyes, a long orange carrot nose, a wide mouth full of sharp icicle teeth, two long bare tree-branch arms with twig fingers, and an old dented metal bucket on its head like a helmet. Full body, side view facing right, menacing pose. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "processed",
+     "req": "1571b0cb-1cda-4686-bcc1-4b7d690ed60f",
+     "tries": 0,
+     "t_sub": 1797207575.3727162,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "531867562",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797208153.6978357,
+     "raw": "tools/cache/raw/aqqala__531867562.webp",
+     "cut": "tools/cache/cut/aqqala__531867562.png",
+     "cut_size": [
+      478,
+      512
+     ],
+     "proc": "tools/cache/proc/aqqala__531867562.png",
+     "size": [
+      112,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.3768,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
+    },
+    {
+     "k": 3,
+     "seed": 531867563,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art sprite of a huge boss monster for a 2D side-scrolling game: Aqqala, a giant evil snowman made of three stacked balls of dirty white snow, with glowing black coal eyes, a long orange carrot nose, a wide mouth full of sharp icicle teeth, two long bare tree-branch arms with twig fingers, and an old dented metal bucket on its head like a helmet. Full body, side view facing right, menacing pose. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "processed",
+     "req": "1571b0cb-1cda-4686-bcc1-4b7d690ed60f",
+     "tries": 0,
+     "t_sub": 1797207575.3727162,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "531867563",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797208153.1292322,
+     "raw": "tools/cache/raw/aqqala__531867563.webp",
+     "cut": "tools/cache/cut/aqqala__531867563.png",
+     "cut_size": [
+      479,
+      512
+     ],
+     "proc": "tools/cache/proc/aqqala__531867563.png",
+     "size": [
+      112,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.3869,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 531867562,
+   "chosen_by": "manual",
+   "exported": 531867562,
+   "reprocess": 2
   },
   "tex_bulaq": {
    "attempts": [
@@ -2044,15 +2509,32 @@
      "extra": {
       "tiling": true
      },
-     "status": "submitted",
+     "status": "processed",
      "req": "c07e1176-84cc-4785-a745-a906bbbf361e",
      "tries": 0,
-     "t_sub": 1797206451.1486316
+     "t_sub": 1797206451.1486316,
+     "worker": "Simebone",
+     "gen_seed": "338186573",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797206934.387621,
+     "raw": "tools/cache/raw/tex_bulaq__338186573.webp",
+     "proc": "tools/cache/proc/tex_bulaq__338186573.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 0.9,
+      "seam_final": 0.74
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 338186573,
+   "chosen_by": "auto",
+   "exported": 338186573
   },
   "back_bulaq": {
    "attempts": [
@@ -2067,15 +2549,33 @@
      "extra": {
       "tiling": true
      },
-     "status": "submitted",
+     "status": "processed",
      "req": "e1d62847-7c9e-426a-bacb-b4195b48262e",
      "tries": 0,
-     "t_sub": 1797206465.5308487
+     "t_sub": 1797206465.5308487,
+     "worker": "Simebone",
+     "gen_seed": "850882866",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797206949.1168926,
+     "raw": "tools/cache/raw/back_bulaq__850882866.webp",
+     "proc": "tools/cache/proc/back_bulaq__850882866.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.61,
+      "seam_fixed": true,
+      "seam_final": 1.55
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 850882866,
+   "chosen_by": "auto",
+   "exported": 850882866
   },
   "far_bulaq": {
    "attempts": [
@@ -2088,15 +2588,29 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "cd0097c8-7046-4bf6-819c-13f9b393dd14",
      "tries": 0,
-     "t_sub": 1797206633.3848755
+     "t_sub": 1797206633.3848755,
+     "worker": "Simebone",
+     "gen_seed": "908356110",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797206985.916341,
+     "raw": "tools/cache/raw/far_bulaq__908356110.webp",
+     "proc": "tools/cache/proc/far_bulaq__908356110.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 908356110,
+   "chosen_by": "auto",
+   "exported": 908356110
   },
   "mid_bulaq": {
    "attempts": [
@@ -2109,15 +2623,130 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "c0b4a222-89bc-40fe-8071-71b32e87f629",
      "tries": 0,
-     "t_sub": 1797206635.4875824
+     "t_sub": 1797206635.4875824,
+     "worker": "Simebone",
+     "gen_seed": "597313170",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797206994.5567389,
+     "raw": "tools/cache/raw/mid_bulaq__597313170.webp",
+     "proc": "tools/cache/proc/mid_bulaq__597313170.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.782,
+      "method": "rembg",
+      "fg_frac": 0.1142
+     },
+     "score": 1.0
+    },
+    {
+     "k": 1,
+     "seed": 597313171,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art side-scrolling game parallax foreground layer: a continuous row of dark navy-blue ice cave rocks along the bottom edge with stalagmites, frozen waterfall columns and clusters of light blue ice crystals, a few long icicles hanging down from the top edge, the middle of the image is pure white, flat silhouette shapes with a few small highlights, empty plain white background everywhere else, 16-bit retro game art",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+     "w": 1536,
+     "h": 576,
+     "extra": {},
+     "status": "processed",
+     "req": "d6eea22d-c7b2-4ae3-a8b9-7af80bdca808",
+     "tries": 0,
+     "t_sub": 1797208001.5227003,
+     "worker": "Simebone",
+     "gen_seed": "597313171",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797208494.9887378,
+     "raw": "tools/cache/raw/mid_bulaq__597313171.webp",
+     "proc": "tools/cache/proc/mid_bulaq__597313171.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.83,
+      "method": "rembg+key",
+      "fg_frac": 0.2639
+     },
+     "score": 1.0
+    },
+    {
+     "k": 2,
+     "seed": 597313172,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art side-scrolling game parallax foreground layer: a continuous row of dark navy-blue ice cave rocks along the bottom edge with stalagmites, frozen waterfall columns and clusters of light blue ice crystals, a few long icicles hanging down from the top edge, the middle of the image is pure white, flat silhouette shapes with a few small highlights, empty plain white background everywhere else, 16-bit retro game art",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+     "w": 1536,
+     "h": 576,
+     "extra": {},
+     "status": "processed",
+     "req": "d6eea22d-c7b2-4ae3-a8b9-7af80bdca808",
+     "tries": 0,
+     "t_sub": 1797208001.5227003,
+     "worker": "Simebone",
+     "gen_seed": "597313172",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797208495.566312,
+     "raw": "tools/cache/raw/mid_bulaq__597313172.webp",
+     "proc": "tools/cache/proc/mid_bulaq__597313172.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [
+      "mask"
+     ],
+     "hard": true,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.843,
+      "method": "rembg+key",
+      "fg_frac": 0.0007
+     },
+     "score": 0.4
+    },
+    {
+     "k": 3,
+     "seed": 597313173,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark navy-blue ice cave rocks along the bottom edge with stalagmites, frozen waterfall columns and clusters of light blue ice crystals, a few long icicles hanging down from the top edge, the middle of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+     "w": 1536,
+     "h": 576,
+     "extra": {},
+     "status": "submitted",
+     "req": "9262ed78-e4b9-456d-b825-d90a69d3b6ad",
+     "tries": 0,
+     "t_sub": 1797208586.5707653
+    },
+    {
+     "k": 4,
+     "seed": 597313174,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark navy-blue ice cave rocks along the bottom edge with stalagmites, frozen waterfall columns and clusters of light blue ice crystals, a few long icicles hanging down from the top edge, the middle of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+     "w": 1536,
+     "h": 576,
+     "extra": {},
+     "status": "submitted",
+     "req": "9262ed78-e4b9-456d-b825-d90a69d3b6ad",
+     "tries": 0,
+     "t_sub": 1797208586.5707653
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": 597313171
   },
   "tex_wood": {
    "attempts": [
@@ -2132,14 +2761,33 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "e61c909c-ecce-4629-b0f8-56d8f4451711",
+     "tries": 0,
+     "t_sub": 1797206987.1001718,
+     "worker": "Simebone",
+     "gen_seed": "341652198",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797207739.4269276,
+     "raw": "tools/cache/raw/tex_wood__341652198.webp",
+     "proc": "tools/cache/proc/tex_wood__341652198.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 5.11,
+      "seam_fixed": true,
+      "seam_final": 1.49
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 341652198,
+   "chosen_by": "auto",
+   "exported": 341652198
   },
   "prop_chest": {
    "attempts": [
@@ -2152,14 +2800,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "969462ec-cfa5-42a2-8dbb-e99ae5d4316f",
+     "tries": 0,
+     "t_sub": 1797206995.8245,
+     "worker": "Simebone",
+     "gen_seed": "780900873",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797207750.2801106,
+     "raw": "tools/cache/raw/prop_chest__780900873.webp",
+     "cut": "tools/cache/cut/prop_chest__780900873.png",
+     "cut_size": [
+      512,
+      433
+     ],
+     "proc": "tools/cache/proc/prop_chest__780900873.png",
+     "size": [
+      23,
+      20
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.5253,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 780900873,
+   "chosen_by": "auto",
+   "exported": 780900873
   },
   "prop_chest_cursed": {
    "attempts": [
@@ -2172,14 +2847,57 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "287977b2-7b96-41c1-acff-3278bfe195ad",
+     "tries": 0,
+     "t_sub": 1797207720.000214,
+     "worker": "Simebone",
+     "gen_seed": "730077096",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797208407.640181,
+     "raw": "tools/cache/raw/prop_chest_cursed__730077096.webp",
+     "cut": "tools/cache/cut/prop_chest_cursed__730077096.png",
+     "cut_size": [
+      512,
+      511
+     ],
+     "proc": "tools/cache/proc/prop_chest_cursed__730077096.png",
+     "size": [
+      20,
+      20
+     ],
+     "flags": [
+      "multi"
+     ],
+     "hard": true,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.4358,
+      "ncomp": 4,
+      "second": 0.877
+     },
+     "score": 0.4
+    },
+    {
+     "k": 1,
+     "seed": 730077097,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game prop sprite, wooden chest wrapped in purple glowing chains with a skull, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "submitted",
+     "req": "a7b83516-5e1c-47f3-bae7-8af96e7fb7c6",
+     "tries": 0,
+     "t_sub": 1797208433.9201484
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 730077096,
+   "chosen_by": "auto",
+   "exported": 730077096
   },
   "prop_shop": {
    "attempts": [
@@ -2192,14 +2910,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "6cfbd170-962a-461b-bcb9-9b0b46242462",
+     "tries": 0,
+     "t_sub": 1797207740.6308758,
+     "worker": "Simebone",
+     "gen_seed": "963558399",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797208429.6686008,
+     "raw": "tools/cache/raw/prop_shop__963558399.webp",
+     "cut": "tools/cache/cut/prop_shop__963558399.png",
+     "cut_size": [
+      448,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_shop__963558399.png",
+     "size": [
+      42,
+      48
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.4967,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 963558399,
+   "chosen_by": "auto",
+   "exported": 963558399
   },
   "prop_forge": {
    "attempts": [
@@ -2212,14 +2957,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "785407d2-fc6a-44f9-9eea-d9e39b5d7ec8",
+     "tries": 0,
+     "t_sub": 1797207742.6928275,
+     "worker": "Simebone",
+     "gen_seed": "650866578",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797208431.4267824,
+     "raw": "tools/cache/raw/prop_forge__650866578.webp",
+     "cut": "tools/cache/cut/prop_forge__650866578.png",
+     "cut_size": [
+      382,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_forge__650866578.png",
+     "size": [
+      24,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.2465,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 650866578,
+   "chosen_by": "auto",
+   "exported": 650866578
   },
   "prop_exit_gate": {
    "attempts": [
@@ -2232,14 +3004,41 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "b330f07f-b1a8-486a-831b-2d5dedbaaa6e",
+     "tries": 0,
+     "t_sub": 1797207752.1859436,
+     "worker": "Simebone",
+     "gen_seed": "158820543",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797208432.779563,
+     "raw": "tools/cache/raw/prop_exit_gate__158820543.webp",
+     "cut": "tools/cache/cut/prop_exit_gate__158820543.png",
+     "cut_size": [
+      436,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_exit_gate__158820543.png",
+     "size": [
+      55,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 1.0,
+      "method": "rembg+key",
+      "fg_frac": 0.3098,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 158820543,
+   "chosen_by": "auto",
+   "exported": 158820543
   },
   "prop_tan_door": {
    "attempts": [
@@ -2252,14 +3051,43 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "a8d2567c-ab97-4ef2-b5ca-0020c57013c0",
+     "tries": 0,
+     "t_sub": 1797208155.7216241,
+     "worker": "Simebone",
+     "gen_seed": "62400918",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797208585.3745024,
+     "raw": "tools/cache/raw/prop_tan_door__62400918.webp",
+     "cut": "tools/cache/cut/prop_tan_door__62400918.png",
+     "cut_size": [
+      408,
+      512
+     ],
+     "proc": "tools/cache/proc/prop_tan_door__62400918.png",
+     "size": [
+      39,
+      48
+     ],
+     "flags": [
+      "busybg"
+     ],
+     "hard": false,
+     "info": {
+      "rembg": "isnet-general-use",
+      "border_uniform": 0.633,
+      "method": "rembg",
+      "fg_frac": 0.3569,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 0.85
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 62400918,
+   "chosen_by": "auto",
+   "exported": 62400918
   },
   "prop_tan_door_closed": {
    "attempts": [
@@ -2272,9 +3100,10 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "4ec70100-fa06-4a00-83ae-2aa778a745ba",
+     "tries": 0,
+     "t_sub": 1797208411.5330875
     }
    ],
    "chosen": null,
@@ -2292,9 +3121,10 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "3d40796e-31e3-42bb-afeb-077d133ec34b",
+     "tries": 0,
+     "t_sub": 1797208435.957966
     }
    ],
    "chosen": null,
@@ -2412,9 +3242,10 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "3a2d0c3b-2e79-47ea-a4a1-022f34629277",
+     "tries": 0,
+     "t_sub": 1797208437.8760202
     }
    ],
    "chosen": null,
@@ -2432,9 +3263,10 @@
      "w": 768,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "faf46808-619d-42b4-875f-7bf8404a7eb4",
+     "tries": 0,
+     "t_sub": 1797208497.55692
     }
    ],
    "chosen": null,
@@ -5835,9 +6667,9 @@
     {
      "k": 0,
      "seed": 373995437,
-     "model": "AlbedoBase XL (SDXL)",
-     "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for salt mine caverns with pink and white salt crystals, wooden mine supports, distant salt lake, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark plum-purple salt cave rocks along the bottom edge with wooden mine support beams, a mine cart on rails and clusters of pale pink salt crystals, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
      "w": 1536,
      "h": 576,
      "extra": {},
@@ -5919,9 +6751,9 @@
     {
      "k": 0,
      "seed": 656782378,
-     "model": "AlbedoBase XL (SDXL)",
-     "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for abandoned winter village at night with old wooden windmill, broken adobe houses, snow, moon, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark indigo silhouettes along the bottom edge: ruined adobe village houses with snowy roofs, broken wooden fences, a bare leafless tree and an old wooden windmill, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
      "w": 1536,
      "h": 576,
      "extra": {},
@@ -6003,9 +6835,9 @@
     {
      "k": 0,
      "seed": 392741445,
-     "model": "AlbedoBase XL (SDXL)",
-     "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for vast snowy kazakh steppe with burial mounds kurgans and ancient stone balbal statues, blizzard sky, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark slate-blue silhouettes along the bottom edge: low snowy burial mounds, ancient stone statues standing on the steppe and tufts of dry steppe grass, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
      "w": 1536,
      "h": 576,
      "extra": {},
@@ -6087,9 +6919,9 @@
     {
      "k": 0,
      "seed": 71643118,
-     "model": "AlbedoBase XL (SDXL)",
-     "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for snowy mountain gorge with pine trees and shepherd winter hut, wolves howling at moon, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark blue-green silhouettes along the bottom edge: snowy pine trees, jagged rocks and a small wooden shepherd hut, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
      "w": 1536,
      "h": 576,
      "extra": {},
@@ -6171,9 +7003,9 @@
     {
      "k": 0,
      "seed": 54230428,
-     "model": "AlbedoBase XL (SDXL)",
-     "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for plateau above clouds with white mares grazing, pastel sky, floating cloud islands, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark lilac silhouettes along the bottom edge: soft rounded cloud banks, small floating grassy islands and grazing horses, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
      "w": 1536,
      "h": 576,
      "extra": {},
@@ -6255,9 +7087,9 @@
     {
      "k": 0,
      "seed": 956448288,
-     "model": "AlbedoBase XL (SDXL)",
-     "prompt": "pixel art game parallax layer, silhouettes of foreground scenery for grand evil ice palace hall with purple crystal pillars and frozen chandeliers, dark shapes at the bottom, isolated on plain flat white background, flat dark silhouettes only, pure white empty sky above, side-scrolling game layer",
-     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, clouds, colorful sky",
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A row of tall dark purple ice palace pillars and crystal spires along the bottom edge, frozen chandeliers hanging down from the top edge, the middle of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
      "w": 1536,
      "h": 576,
      "extra": {},
@@ -7471,7 +8303,7 @@
      "k": 0,
      "seed": 487792285,
      "model": "Z-Image-Turbo",
-     "prompt": "A sprite sheet of 7 different pixel art game projectiles arranged in a grid of 4 rows and 2 columns on a plain white background. Each projectile is shown from the side, lying horizontally and pointing to the right, a single separate object centered in its own cell with plenty of empty white space around it; nothing touches or overlaps. Row 1, left to right: wooden arrow with feather fletching; short crossbow bolt with metal tip. Row 2, left to right: small round grey sling stone; arrow made of blue ice crystal. Row 3, left to right: round white snowball; sharp blue icicle with its point to the right. Row 4, left to right: glowing light blue musical note with a small sound wave; the rest of this row is empty white space. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "prompt": "A sprite sheet of 8 different pixel art game projectiles arranged in a grid of 4 rows and 2 columns on a plain white background. Each projectile is shown from the side, lying horizontally and pointing to the right, a single separate object centered in its own cell with plenty of empty white space around it; nothing touches or overlaps. Row 1, left to right: wooden arrow with feather fletching; short crossbow bolt with metal tip. Row 2, left to right: small round grey sling stone; arrow made of blue ice crystal. Row 3, left to right: round white snowball; sharp blue icicle with its point to the right. Row 4, left to right: glowing light blue musical note with a small sound wave; curved copper witch claw blade with its sharp point to the right. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
      "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
      "w": 1024,
      "h": 1024,
@@ -7526,124 +8358,127 @@
    "chosen": null,
    "chosen_by": null,
    "exported": null
+  },
+  "proj_claw": {
+   "attempts": [],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
   }
  },
  "requests": {
-  "c28c7d1f-9db9-46fb-898c-1d6d67c63569": {
-   "entry": "hero",
+  "4ec70100-fa06-4a00-83ae-2aa778a745ba": {
+   "entry": "prop_tan_door_closed",
    "ks": [
-    16,
-    17,
-    18,
-    19
+    0
    ],
-   "model": "Flux.1-Schnell fp8 (Compact)",
-   "t_sub": 1797206437.2403061,
-   "t_check": 1797206883.3221676,
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797208411.5330875,
+   "t_check": 1797208609.4113781,
    "impossible": 0,
    "last": {
-    "waiting": 4,
+    "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 732,
-    "queue_position": 233,
-    "eligible_workers": 2
+    "wait_time": 620,
+    "queue_position": 184,
+    "eligible_workers": 3
    }
   },
-  "cceca586-aca3-45a1-bddc-cddcdc05b56d": {
-   "entry": "aqqala",
+  "a7b83516-5e1c-47f3-bae7-8af96e7fb7c6": {
+   "entry": "prop_chest_cursed",
    "ks": [
-    0,
     1
    ],
    "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797206449.00852,
-   "t_check": 1797206893.4100192,
-   "impossible": 0,
-   "last": {
-    "waiting": 0,
-    "processing": 1,
-    "finished": 1,
-    "done": false,
-    "wait_time": 13,
-    "queue_position": 0,
-    "eligible_workers": 4
-   }
-  },
-  "c07e1176-84cc-4785-a745-a906bbbf361e": {
-   "entry": "tex_bulaq",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797206451.1486316,
-   "t_check": 1797206893.4100192,
+   "t_sub": 1797208433.9201484,
+   "t_check": 1797208593.7735631,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 741,
-    "queue_position": 232,
+    "wait_time": 681,
+    "queue_position": 210,
     "eligible_workers": 5
    }
   },
-  "e1d62847-7c9e-426a-bacb-b4195b48262e": {
-   "entry": "back_bulaq",
+  "3d40796e-31e3-42bb-afeb-077d133ec34b": {
+   "entry": "prop_pedestal",
    "ks": [
     0
    ],
    "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797206465.5308487,
-   "t_check": 1797206908.1598,
+   "t_sub": 1797208435.957966,
+   "t_check": 1797208593.7735631,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 770,
-    "queue_position": 237,
-    "eligible_workers": 3
+    "wait_time": 692,
+    "queue_position": 217,
+    "eligible_workers": 5
    }
   },
-  "cd0097c8-7046-4bf6-819c-13f9b393dd14": {
-   "entry": "far_bulaq",
+  "3a2d0c3b-2e79-47ea-a4a1-022f34629277": {
+   "entry": "prop_torch",
    "ks": [
     0
    ],
    "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797206633.3848755,
-   "t_check": 1797206904.1113498,
+   "t_sub": 1797208437.8760202,
+   "t_check": 1797208593.7735631,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 946,
-    "queue_position": 284,
-    "eligible_workers": 3
+    "wait_time": 702,
+    "queue_position": 224,
+    "eligible_workers": 5
    }
   },
-  "c0b4a222-89bc-40fe-8071-71b32e87f629": {
+  "faf46808-619d-42b4-875f-7bf8404a7eb4": {
+   "entry": "prop_lantern",
+   "ks": [
+    0
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797208497.55692,
+   "t_check": 1797208605.4630666,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 874,
+    "queue_position": 297,
+    "eligible_workers": 4
+   }
+  },
+  "9262ed78-e4b9-456d-b825-d90a69d3b6ad": {
    "entry": "mid_bulaq",
    "ks": [
-    0
+    3,
+    4
    ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797206635.4875824,
-   "t_check": 1797206908.1598,
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797208586.5707653,
+   "t_check": 1797208609.4113781,
    "impossible": 0,
    "last": {
-    "waiting": 1,
+    "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 945,
-    "queue_position": 287,
+    "wait_time": 937,
+    "queue_position": 352,
     "eligible_workers": 3
    }
   }
