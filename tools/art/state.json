@@ -18308,15 +18308,15 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797221019.2638366,
-   "t_check": 1797221376.265933,
+   "t_check": 1797221416.5003896,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1518,
-    "queue_position": 431,
+    "wait_time": 1465,
+    "queue_position": 418,
     "eligible_workers": 5
    }
   },
@@ -18327,16 +18327,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797221047.7300363,
-   "t_check": 1797221376.265933,
+   "t_check": 1797221416.5003896,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1544,
-    "queue_position": 451,
-    "eligible_workers": 5
+    "wait_time": 1491,
+    "queue_position": 438,
+    "eligible_workers": 4
    }
   },
   "8592ac1e-3587-4c2d-89d5-83447645c977": {
@@ -18346,16 +18346,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797221064.3813567,
-   "t_check": 1797221393.463177,
+   "t_check": 1797221433.6113954,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1563,
-    "queue_position": 462,
-    "eligible_workers": 5
+    "wait_time": 1506,
+    "queue_position": 447,
+    "eligible_workers": 4
    }
   },
   "bf423782-efde-4ee8-bec9-21a3f0a1091c": {
@@ -18365,16 +18365,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797221066.7962873,
-   "t_check": 1797221393.463177,
+   "t_check": 1797221433.6113954,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1561,
-    "queue_position": 462,
-    "eligible_workers": 5
+    "wait_time": 1507,
+    "queue_position": 448,
+    "eligible_workers": 4
    }
   },
   "cade5a1c-e158-4d6b-bd6a-768e0ee7e169": {
@@ -18384,16 +18384,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797221075.1483626,
-   "t_check": 1797221393.463177,
+   "t_check": 1797221433.6113954,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1637,
-    "queue_position": 466,
-    "eligible_workers": 5
+    "wait_time": 1579,
+    "queue_position": 451,
+    "eligible_workers": 4
    }
   },
   "53dd9dc7-c884-439a-ba4e-865c1eecc915": {

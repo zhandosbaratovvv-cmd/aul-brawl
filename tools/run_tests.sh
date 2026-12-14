@@ -9,7 +9,7 @@ set -u
 cd "$(dirname "$0")/.."
 GODOT=${GODOT:-/opt/tools/godot}
 MODE=${1:-quick}
-LOG=builds/test-logs
+LOG=${LOG:-builds/test-logs}
 mkdir -p "$LOG"
 FAIL=0
 pass() { echo "  OK    $1"; }
