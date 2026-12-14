@@ -186,17 +186,22 @@ func _build_bg() -> void:
 			bg_layer.add_child(s)
 			(pair[1] as Array).append(s)
 
+## Юрта и стоянка Қыдыр ата — сцены-«диорамы» из одной картинки (без тайловой графики).
+func _diorama() -> bool:
+	return biome_id == "hub" or biome_id == "passage"
+
 func _update_bg() -> void:
 	var vs := get_viewport_rect().size
 	var cx := cam.get_screen_center_position()
-	if biome_id == "hub" and not bg_far.is_empty():
-		# юрта — «диорама»: одна картинка интерьера во весь экран, лёгкий сдвиг за героиней
+	if _diorama() and not bg_far.is_empty():
+		# юрта и стоянка — «диорама»: одна картинка во весь экран, пол — на земле картинки
 		var hs: Sprite2D = bg_far[1]
 		var hsc: float = max(vs.y / hs.texture.get_height(), vs.x / hs.texture.get_width())
 		hs.scale = Vector2(hsc, hsc)
 		var room_cx := float(W * T) * 0.5
 		var sw: float = hs.texture.get_width() * hsc
-		hs.position = Vector2(clampf(vs.x * 0.5 - sw * 0.5 - (cx.x - room_cx) * 0.12, vs.x - sw, 0.0), vs.y - hs.texture.get_height() * hsc)
+		var k := 0.12 if biome_id == "hub" else 0.8
+		hs.position = Vector2(clampf(vs.x * 0.5 - sw * 0.5 - (cx.x - room_cx) * k, vs.x - sw, 0.0), vs.y - hs.texture.get_height() * hsc)
 		bg_far[0].visible = false
 		bg_far[2].visible = false
 		return
@@ -264,8 +269,8 @@ func _paint(x: int, y: int) -> void:
 	var i := y * W + x
 	var t: int = cells[i]
 	var c := Vector2i(x, y)
-	if biome_id == "hub":
-		# юрта нарисована картинкой фона — тайлы только для столкновений
+	if _diorama():
+		# юрта и стоянка нарисованы картинкой фона — тайлы только для столкновений
 		layer_back.erase_cell(c)
 		layer_tiles.erase_cell(c)
 		return
@@ -654,11 +659,11 @@ func _update_camera(dt: float, instant := false) -> void:
 	var cp := cam_pos
 	cp.x = clampf(cp.x, vs.x * 0.5, max(vs.x * 0.5, lim_r))
 	cp.y = clampf(cp.y, vs.y * 0.5, max(vs.y * 0.5, lim_b))
-	if biome_id == "hub":
-		# пол юрты — на ковре картинки: ~82% высоты экрана
+	if _diorama():
+		# пол — на земле картинки (~82% высоты экрана); юрта почти не скроллится
 		if hub_floor_y == 0.0: hub_floor_y = player.position.y
 		cp.y = hub_floor_y - vs.y * 0.32
-		cp.x = clampf(cam_pos.x, float(W * T) * 0.5 - 40.0, float(W * T) * 0.5 + 40.0)
+		if biome_id == "hub": cp.x = clampf(cam_pos.x, float(W * T) * 0.5 - 40.0, float(W * T) * 0.5 + 40.0)
 	cam.position = cp.round()
 	if shake_amp > 0.05:
 		var s: float = shake_amp * float(G.settings.get("shake", 1.0))
