@@ -573,6 +573,10 @@
   "accept": true,
   "choose": 31943003605
  },
+ "prop_altybaqan": {
+  "accept": true,
+  "choose": 96189248502
+ },
  "prop_breakable": {
   "accept": true,
   "choose": 435849080
@@ -637,6 +641,14 @@
    462859077,
    462859078
   ]
+ },
+ "prop_ice_pillar": {
+  "accept": true,
+  "choose": 96189248500
+ },
+ "prop_kazan": {
+  "accept": true,
+  "choose": 96189248501
  },
  "prop_ladder": {
   "accept": true,
@@ -758,6 +770,8 @@
   "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, a big black cauldron of nauryz kozhe soup steaming in the middle of a kazakh aul of round white felt kazakh yurts only (no houses, no wooden buildings), villagers in festive clothes gathering around with bowls, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, serving the soup with a ladle, spring"
  },
  "scene_final4": {
+  "accept": true,
+  "choose": 1062326163,
   "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, kazakh children swinging on an altybakan swing (two tall wooden A-frame posts joined by a top beam with a rope swing hanging in the middle), festive white yurts, colorful ribbons, green spring steppe, sunny day"
  },
  "scene_final5": {
@@ -780,7 +794,7 @@
  },
  "scene_intro3": {
   "accept": true,
-  "choose": 682282470,
+  "choose": 682282472,
   "more": 6,
   "note": "взрослая девушка вместо 10-летней, живая сова вместо пера",
   "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, inside a cozy kazakh yurt at night, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, sitting up in her bed and waking up; the white feathers on her cap glow with warm golden light that protects her from the frost, while frost and ice cover everything else in the yurt",
@@ -807,7 +821,7 @@
  },
  "scene_trans3": {
   "accept": true,
-  "choose": 645793478,
+  "choose": 645793480,
   "more": 2,
   "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, Balausa, a small 10-year-old kazakh girl (a little child with a round face and big dark eyes, long black braid), wearing a red velvet vest with gold ornaments over a long white dress and a round red embroidered taqiya cap with a tall plume of fluffy white feathers standing upright on its top, carrying a small white sack of flour on her shoulder and walking away from an old abandoned village with a wooden windmill at dawn"
  },
@@ -987,16 +1001,43 @@
     null,
     null,
     null
+   ],
+   "487792286": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
    ]
   },
-  "note": "9 одинаковых кристаллов вместо снарядов",
+  "more": -2,
+  "note": "1) 9 одинаковых кристаллов; 2) патроны и самородки (слово ammunition). Заменён листами sheet_proj_02/03",
   "reject": [
-   487792285
+   487792285,
+   487792286
   ],
-  "reprocess": 1
+  "reprocess": 2
  },
  "sheet_props_01": {
   "reprocess": 3
+ },
+ "sheet_props_02": {
+  "map": {
+   "240279571": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "note": "белый фон и 4 бесформенных кубика вместо балбала, петроглифа, волка и облачной колонны",
+  "reject": [
+   240279571
+  ],
+  "reprocess": 1
  },
  "skills_arqan": {
   "accept": true,

@@ -3418,11 +3418,50 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 24027957100,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: an ancient turkic stone balbal statue: an upright grey stone slab carved with a stern face and two hands holding a cup. Top right: a large flat brown rock with ancient petroglyph carvings of deer and hunters. Bottom left: a friendly ghostly blue spirit wolf with small ice crystals along its back, running. Bottom right: a white marble pillar wrapped in soft white clouds. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_props_02",
+     "sheet_key": "sheet_props_02:240279571",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_props_02__240279571.webp",
+     "gen_seed": "240279571",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232359.1291232,
+     "status": "invalid",
+     "proc": "tools/cache/proc/prop_balbal__24027957100.png",
+     "cut": "tools/cache/cut/prop_balbal__24027957100.png",
+     "cut_size": [
+      233,
+      261
+     ],
+     "size": [
+      36,
+      40
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232368.098,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": 24027957100,
+   "exported_t": 1797232368.098
   },
   "prop_petroglyph": {
    "attempts": [
@@ -3438,11 +3477,50 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 24027957101,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: an ancient turkic stone balbal statue: an upright grey stone slab carved with a stern face and two hands holding a cup. Top right: a large flat brown rock with ancient petroglyph carvings of deer and hunters. Bottom left: a friendly ghostly blue spirit wolf with small ice crystals along its back, running. Bottom right: a white marble pillar wrapped in soft white clouds. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_props_02",
+     "sheet_key": "sheet_props_02:240279571",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_props_02__240279571.webp",
+     "gen_seed": "240279571",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232359.1291232,
+     "status": "invalid",
+     "proc": "tools/cache/proc/prop_petroglyph__24027957101.png",
+     "cut": "tools/cache/cut/prop_petroglyph__24027957101.png",
+     "cut_size": [
+      253,
+      248
+     ],
+     "size": [
+      37,
+      36
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232368.127,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": 24027957101,
+   "exported_t": 1797232368.127
   },
   "prop_yurt": {
    "attempts": [
@@ -3517,11 +3595,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 96189248501,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art game props (objects) for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Left: a tall purple ice palace pillar with a carved crystal top. Center: a big black iron cauldron kazan standing over a small campfire. Right: a kazakh altybakan swing: two tall wooden A-frame posts joined by a top beam, a rope swing seat hanging in the middle, decorated with colorful ribbons. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_props_03",
+     "sheet_key": "sheet_props_03:961892485",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_props_03__961892485.webp",
+     "gen_seed": "961892485",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232382.2913368,
+     "status": "processed",
+     "proc": "tools/cache/proc/prop_kazan__96189248501.png",
+     "cut": "tools/cache/cut/prop_kazan__96189248501.png",
+     "cut_size": [
+      272,
+      174
+     ],
+     "size": [
+      43,
+      28
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232385.392
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 96189248501,
+   "chosen_by": "manual",
+   "exported": 96189248501,
+   "exported_t": 1797232385.392
   },
   "prop_altybaqan": {
    "attempts": [
@@ -3537,11 +3653,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 96189248502,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art game props (objects) for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Left: a tall purple ice palace pillar with a carved crystal top. Center: a big black iron cauldron kazan standing over a small campfire. Right: a kazakh altybakan swing: two tall wooden A-frame posts joined by a top beam, a rope swing seat hanging in the middle, decorated with colorful ribbons. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_props_03",
+     "sheet_key": "sheet_props_03:961892485",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_props_03__961892485.webp",
+     "gen_seed": "961892485",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232382.2913368,
+     "status": "processed",
+     "proc": "tools/cache/proc/prop_altybaqan__96189248502.png",
+     "cut": "tools/cache/cut/prop_altybaqan__96189248502.png",
+     "cut_size": [
+      348,
+      392
+     ],
+     "size": [
+      57,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232385.463
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 96189248502,
+   "chosen_by": "manual",
+   "exported": 96189248502,
+   "exported_t": 1797232385.463
   },
   "prop_torch": {
    "attempts": [
@@ -4000,11 +4154,50 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 24027957103,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: an ancient turkic stone balbal statue: an upright grey stone slab carved with a stern face and two hands holding a cup. Top right: a large flat brown rock with ancient petroglyph carvings of deer and hunters. Bottom left: a friendly ghostly blue spirit wolf with small ice crystals along its back, running. Bottom right: a white marble pillar wrapped in soft white clouds. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_props_02",
+     "sheet_key": "sheet_props_02:240279571",
+     "cell": 3,
+     "raw": "tools/cache/raw/sheet_props_02__240279571.webp",
+     "gen_seed": "240279571",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232359.1291232,
+     "status": "invalid",
+     "proc": "tools/cache/proc/prop_cloud_pillar__24027957103.png",
+     "cut": "tools/cache/cut/prop_cloud_pillar__24027957103.png",
+     "cut_size": [
+      253,
+      244
+     ],
+     "size": [
+      66,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232368.197,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": 24027957103,
+   "exported_t": 1797232368.197
   },
   "prop_ice_pillar": {
    "attempts": [
@@ -4020,11 +4213,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 96189248500,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art game props (objects) for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Left: a tall purple ice palace pillar with a carved crystal top. Center: a big black iron cauldron kazan standing over a small campfire. Right: a kazakh altybakan swing: two tall wooden A-frame posts joined by a top beam, a rope swing seat hanging in the middle, decorated with colorful ribbons. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_props_03",
+     "sheet_key": "sheet_props_03:961892485",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_props_03__961892485.webp",
+     "gen_seed": "961892485",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232382.2913368,
+     "status": "processed",
+     "proc": "tools/cache/proc/prop_ice_pillar__96189248500.png",
+     "cut": "tools/cache/cut/prop_ice_pillar__96189248500.png",
+     "cut_size": [
+      183,
+      418
+     ],
+     "size": [
+      36,
+      80
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232385.361
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 96189248500,
+   "chosen_by": "manual",
+   "exported": 96189248500,
+   "exported_t": 1797232385.361
   },
   "prop_shanyraq_tp": {
    "attempts": [
@@ -4490,11 +4721,50 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 24027957102,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: an ancient turkic stone balbal statue: an upright grey stone slab carved with a stern face and two hands holding a cup. Top right: a large flat brown rock with ancient petroglyph carvings of deer and hunters. Bottom left: a friendly ghostly blue spirit wolf with small ice crystals along its back, running. Bottom right: a white marble pillar wrapped in soft white clouds. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_props_02",
+     "sheet_key": "sheet_props_02:240279571",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_props_02__240279571.webp",
+     "gen_seed": "240279571",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232359.1291232,
+     "status": "invalid",
+     "proc": "tools/cache/proc/prop_kokzhal_ally__24027957102.png",
+     "cut": "tools/cache/cut/prop_kokzhal_ally__24027957102.png",
+     "cut_size": [
+      256,
+      265
+     ],
+     "size": [
+      29,
+      30
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232368.153,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": 24027957102,
+   "exported_t": 1797232368.153
   },
   "weapons_ata_qylyshy": {
    "attempts": [
@@ -15038,10 +15308,10 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
+     "status": "submitted",
+     "req": "9e3b121b-0255-4491-9d8b-9cc23ebd7f45",
      "tries": 1,
-     "t_sub": 1797225164.65225
+     "t_sub": 1797232715.7211068
     }
    ],
    "chosen": null,
@@ -17476,10 +17746,25 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "917c673a-0cac-4085-8600-b8de7fbb49d2",
      "tries": 0,
-     "t_sub": 1797232123.0936625
+     "t_sub": 1797232123.0936625,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "682282472",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797232611.0355487,
+     "raw": "tools/cache/raw/scene_intro3__682282472.webp",
+     "proc": "tools/cache/proc/scene_intro3__682282472.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797232615.522
     },
     {
      "k": 5,
@@ -17490,10 +17775,25 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "917c673a-0cac-4085-8600-b8de7fbb49d2",
      "tries": 0,
-     "t_sub": 1797232123.0936625
+     "t_sub": 1797232123.0936625,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "682282473",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797232610.3864527,
+     "raw": "tools/cache/raw/scene_intro3__682282473.webp",
+     "proc": "tools/cache/proc/scene_intro3__682282473.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797232616.195
     },
     {
      "k": 6,
@@ -17522,10 +17822,10 @@
      "tries": 0
     }
    ],
-   "chosen": 682282470,
+   "chosen": 682282472,
    "chosen_by": "manual",
-   "exported": 682282470,
-   "exported_t": 1797223978.083
+   "exported": 682282472,
+   "exported_t": 1797232615.522
   },
   "scene_intro4": {
    "attempts": [
@@ -17852,10 +18152,25 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "0e700932-22ee-49a8-98ee-31c4f6ea1234",
      "tries": 0,
-     "t_sub": 1797232125.2270072
+     "t_sub": 1797232125.2270072,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "645793480",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797232714.4837286,
+     "raw": "tools/cache/raw/scene_trans3__645793480.webp",
+     "proc": "tools/cache/proc/scene_trans3__645793480.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797232717.87
     },
     {
      "k": 3,
@@ -17866,16 +18181,31 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "0e700932-22ee-49a8-98ee-31c4f6ea1234",
      "tries": 0,
-     "t_sub": 1797232125.2270072
+     "t_sub": 1797232125.2270072,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "645793481",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797232713.877979,
+     "raw": "tools/cache/raw/scene_trans3__645793481.webp",
+     "proc": "tools/cache/proc/scene_trans3__645793481.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797232718.524
     }
    ],
-   "chosen": 645793478,
+   "chosen": 645793480,
    "chosen_by": "manual",
-   "exported": 645793478,
-   "exported_t": 1797223991.23
+   "exported": 645793480,
+   "exported_t": 1797232717.87
   },
   "scene_trans4": {
    "attempts": [
@@ -18196,9 +18526,10 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "967346d9-beff-4110-b6d8-cefef5530e85",
+     "tries": 0,
+     "t_sub": 1797232352.5230215
     },
     {
      "k": 3,
@@ -18209,9 +18540,10 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "967346d9-beff-4110-b6d8-cefef5530e85",
+     "tries": 0,
+     "t_sub": 1797232352.5230215
     }
    ],
    "chosen": 255539996,
@@ -18288,9 +18620,10 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "bb9fd1d1-72e8-40a0-8198-bdea46321e9a",
+     "tries": 0,
+     "t_sub": 1797232363.9441414
     },
     {
      "k": 3,
@@ -18301,9 +18634,10 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "bb9fd1d1-72e8-40a0-8198-bdea46321e9a",
+     "tries": 0,
+     "t_sub": 1797232363.9441414
     }
    ],
    "chosen": 372402854,
@@ -18322,10 +18656,10 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
+     "status": "submitted",
+     "req": "2505f5dc-5a91-4dae-875d-9f4a05a20c15",
      "tries": 0,
-     "t_sub": 1797232027.9069989
+     "t_sub": 1797232383.533825
     },
     {
      "k": 1,
@@ -18336,10 +18670,10 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
+     "status": "submitted",
+     "req": "2505f5dc-5a91-4dae-875d-9f4a05a20c15",
      "tries": 0,
-     "t_sub": 1797232027.9069989
+     "t_sub": 1797232383.533825
     }
    ],
    "chosen": null,
@@ -18357,10 +18691,25 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "2c424b6b-9918-4217-9822-38ba2e8fcbdc",
      "tries": 1,
-     "t_sub": 1797232030.0449722
+     "t_sub": 1797232030.0449722,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "1062326163",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797232351.2226095,
+     "raw": "tools/cache/raw/scene_final4__1062326163.webp",
+     "proc": "tools/cache/proc/scene_final4__1062326163.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797232354.703
     },
     {
      "k": 1,
@@ -18371,15 +18720,31 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "2c424b6b-9918-4217-9822-38ba2e8fcbdc",
      "tries": 1,
-     "t_sub": 1797232030.0449722
+     "t_sub": 1797232030.0449722,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "1062326164",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797232350.602992,
+     "raw": "tools/cache/raw/scene_final4__1062326164.webp",
+     "proc": "tools/cache/proc/scene_final4__1062326164.png",
+     "size": [
+      640,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797232355.345
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 1062326163,
+   "chosen_by": "manual",
+   "exported": 1062326163,
+   "exported_t": 1797232354.703
   },
   "scene_final5": {
    "attempts": [
@@ -18392,10 +18757,10 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
+     "status": "submitted",
+     "req": "a057dd78-6661-40df-84fb-3d31399316e6",
      "tries": 0,
-     "t_sub": 1797232032.1464937
+     "t_sub": 1797232403.0962906
     },
     {
      "k": 1,
@@ -18406,10 +18771,10 @@
      "w": 1344,
      "h": 768,
      "extra": {},
-     "status": "new",
-     "req": null,
+     "status": "submitted",
+     "req": "a057dd78-6661-40df-84fb-3d31399316e6",
      "tries": 0,
-     "t_sub": 1797232032.1464937
+     "t_sub": 1797232403.0962906
     }
    ],
    "chosen": null,
@@ -18821,16 +19186,39 @@
      "w": 1280,
      "h": 640,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "87813ed4-3dff-4c50-8b7e-4bd7d6c5b00e",
      "tries": 0,
-     "t_sub": 1797232038.5995023
+     "t_sub": 1797232038.5995023,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "487792286",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797232399.6577206,
+     "raw": "tools/cache/raw/sheet_proj_01__487792286.webp",
+     "proc": "tools/cache/proc/sheet_proj_01__487792286.png",
+     "size": [
+      1280,
+      640
+     ],
+     "flags": [
+      "found:0/8"
+     ],
+     "hard": true,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.2199,
+      "found": 8,
+      "groups": 8,
+      "major": 8,
+      "extra": 0
+     },
+     "score": 0.0
     }
    ],
    "chosen": null,
    "chosen_by": null,
    "exported": null,
-   "reprocess": 1
+   "reprocess": 2
   },
   "proj_arrow": {
    "attempts": [
@@ -18870,11 +19258,50 @@
       "parts": 1
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 1,
+     "seed": 48779228600,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 8 different small pixel art game objects (ammunition and thrown things) arranged in 2 rows of 4 on a plain flat solid bright green background (chroma key green). Every long object lies horizontally and points to the right. Each one is a single separate object centered in its own cell with plenty of empty space around it; nothing touches or overlaps. Row 1, left to right: a long thin wooden arrow with grey feather fletching and a steel arrowhead; a short thick wooden crossbow bolt with a heavy iron tip; a small round grey pebble stone; a long thin arrow made of translucent light blue ice. Row 2, left to right: a round white snowball; a long sharp light blue icicle with its point to the right; a glowing light blue musical eighth note; a curved copper claw blade like a long witch fingernail, its sharp point to the right. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1280,
+     "h": 640,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_proj_01",
+     "sheet_key": "sheet_proj_01:487792286",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_proj_01__487792286.webp",
+     "gen_seed": "487792286",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232399.6577206,
+     "status": "invalid",
+     "proc": "tools/cache/proc/proj_arrow__48779228600.png",
+     "cut": "tools/cache/cut/proj_arrow__48779228600.png",
+     "cut_size": [
+      100,
+      229
+     ],
+     "size": [
+      4,
+      7
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232407.117,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": 48779228500
+   "exported": 48779228600,
+   "exported_t": 1797232407.117
   },
   "proj_bolt": {
    "attempts": [
@@ -18916,11 +19343,50 @@
       "parts": 2
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 1,
+     "seed": 48779228601,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 8 different small pixel art game objects (ammunition and thrown things) arranged in 2 rows of 4 on a plain flat solid bright green background (chroma key green). Every long object lies horizontally and points to the right. Each one is a single separate object centered in its own cell with plenty of empty space around it; nothing touches or overlaps. Row 1, left to right: a long thin wooden arrow with grey feather fletching and a steel arrowhead; a short thick wooden crossbow bolt with a heavy iron tip; a small round grey pebble stone; a long thin arrow made of translucent light blue ice. Row 2, left to right: a round white snowball; a long sharp light blue icicle with its point to the right; a glowing light blue musical eighth note; a curved copper claw blade like a long witch fingernail, its sharp point to the right. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1280,
+     "h": 640,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_proj_01",
+     "sheet_key": "sheet_proj_01:487792286",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_proj_01__487792286.webp",
+     "gen_seed": "487792286",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232399.6577206,
+     "status": "invalid",
+     "proc": "tools/cache/proc/proj_bolt__48779228601.png",
+     "cut": "tools/cache/cut/proj_bolt__48779228601.png",
+     "cut_size": [
+      99,
+      229
+     ],
+     "size": [
+      4,
+      7
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232407.126,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": 48779228501
+   "exported": 48779228601,
+   "exported_t": 1797232407.126
   },
   "proj_stone": {
    "attempts": [
@@ -18936,11 +19402,50 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 48779228602,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 8 different small pixel art game objects (ammunition and thrown things) arranged in 2 rows of 4 on a plain flat solid bright green background (chroma key green). Every long object lies horizontally and points to the right. Each one is a single separate object centered in its own cell with plenty of empty space around it; nothing touches or overlaps. Row 1, left to right: a long thin wooden arrow with grey feather fletching and a steel arrowhead; a short thick wooden crossbow bolt with a heavy iron tip; a small round grey pebble stone; a long thin arrow made of translucent light blue ice. Row 2, left to right: a round white snowball; a long sharp light blue icicle with its point to the right; a glowing light blue musical eighth note; a curved copper claw blade like a long witch fingernail, its sharp point to the right. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1280,
+     "h": 640,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_proj_01",
+     "sheet_key": "sheet_proj_01:487792286",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_proj_01__487792286.webp",
+     "gen_seed": "487792286",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232399.6577206,
+     "status": "invalid",
+     "proc": "tools/cache/proc/proj_stone__48779228602.png",
+     "cut": "tools/cache/cut/proj_stone__48779228602.png",
+     "cut_size": [
+      195,
+      195
+     ],
+     "size": [
+      8,
+      8
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232407.14,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": 48779228602,
+   "exported_t": 1797232407.14
   },
   "proj_ice_arrow": {
    "attempts": [
@@ -18956,11 +19461,50 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 48779228603,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 8 different small pixel art game objects (ammunition and thrown things) arranged in 2 rows of 4 on a plain flat solid bright green background (chroma key green). Every long object lies horizontally and points to the right. Each one is a single separate object centered in its own cell with plenty of empty space around it; nothing touches or overlaps. Row 1, left to right: a long thin wooden arrow with grey feather fletching and a steel arrowhead; a short thick wooden crossbow bolt with a heavy iron tip; a small round grey pebble stone; a long thin arrow made of translucent light blue ice. Row 2, left to right: a round white snowball; a long sharp light blue icicle with its point to the right; a glowing light blue musical eighth note; a curved copper claw blade like a long witch fingernail, its sharp point to the right. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1280,
+     "h": 640,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_proj_01",
+     "sheet_key": "sheet_proj_01:487792286",
+     "cell": 3,
+     "raw": "tools/cache/raw/sheet_proj_01__487792286.webp",
+     "gen_seed": "487792286",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232399.6577206,
+     "status": "invalid",
+     "proc": "tools/cache/proc/proj_ice_arrow__48779228603.png",
+     "cut": "tools/cache/cut/proj_ice_arrow__48779228603.png",
+     "cut_size": [
+      214,
+      213
+     ],
+     "size": [
+      7,
+      7
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232407.158,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": 48779228603,
+   "exported_t": 1797232407.158
   },
   "proj_snowball": {
    "attempts": [
@@ -19000,11 +19544,50 @@
       "parts": 1
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 1,
+     "seed": 48779228604,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 8 different small pixel art game objects (ammunition and thrown things) arranged in 2 rows of 4 on a plain flat solid bright green background (chroma key green). Every long object lies horizontally and points to the right. Each one is a single separate object centered in its own cell with plenty of empty space around it; nothing touches or overlaps. Row 1, left to right: a long thin wooden arrow with grey feather fletching and a steel arrowhead; a short thick wooden crossbow bolt with a heavy iron tip; a small round grey pebble stone; a long thin arrow made of translucent light blue ice. Row 2, left to right: a round white snowball; a long sharp light blue icicle with its point to the right; a glowing light blue musical eighth note; a curved copper claw blade like a long witch fingernail, its sharp point to the right. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1280,
+     "h": 640,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_proj_01",
+     "sheet_key": "sheet_proj_01:487792286",
+     "cell": 4,
+     "raw": "tools/cache/raw/sheet_proj_01__487792286.webp",
+     "gen_seed": "487792286",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232399.6577206,
+     "status": "invalid",
+     "proc": "tools/cache/proc/proj_snowball__48779228604.png",
+     "cut": "tools/cache/cut/proj_snowball__48779228604.png",
+     "cut_size": [
+      99,
+      220
+     ],
+     "size": [
+      6,
+      10
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232407.168,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": 48779228504
+   "exported": 48779228604,
+   "exported_t": 1797232407.168
   },
   "proj_icicle": {
    "attempts": [
@@ -19046,11 +19629,50 @@
       "parts": 2
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 1,
+     "seed": 48779228605,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 8 different small pixel art game objects (ammunition and thrown things) arranged in 2 rows of 4 on a plain flat solid bright green background (chroma key green). Every long object lies horizontally and points to the right. Each one is a single separate object centered in its own cell with plenty of empty space around it; nothing touches or overlaps. Row 1, left to right: a long thin wooden arrow with grey feather fletching and a steel arrowhead; a short thick wooden crossbow bolt with a heavy iron tip; a small round grey pebble stone; a long thin arrow made of translucent light blue ice. Row 2, left to right: a round white snowball; a long sharp light blue icicle with its point to the right; a glowing light blue musical eighth note; a curved copper claw blade like a long witch fingernail, its sharp point to the right. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1280,
+     "h": 640,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_proj_01",
+     "sheet_key": "sheet_proj_01:487792286",
+     "cell": 5,
+     "raw": "tools/cache/raw/sheet_proj_01__487792286.webp",
+     "gen_seed": "487792286",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232399.6577206,
+     "status": "invalid",
+     "proc": "tools/cache/proc/proj_icicle__48779228605.png",
+     "cut": "tools/cache/cut/proj_icicle__48779228605.png",
+     "cut_size": [
+      210,
+      204
+     ],
+     "size": [
+      7,
+      7
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232407.184,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": 48779228505
+   "exported": 48779228605,
+   "exported_t": 1797232407.184
   },
   "proj_note": {
    "attempts": [
@@ -19090,11 +19712,50 @@
       "parts": 1
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 1,
+     "seed": 48779228606,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 8 different small pixel art game objects (ammunition and thrown things) arranged in 2 rows of 4 on a plain flat solid bright green background (chroma key green). Every long object lies horizontally and points to the right. Each one is a single separate object centered in its own cell with plenty of empty space around it; nothing touches or overlaps. Row 1, left to right: a long thin wooden arrow with grey feather fletching and a steel arrowhead; a short thick wooden crossbow bolt with a heavy iron tip; a small round grey pebble stone; a long thin arrow made of translucent light blue ice. Row 2, left to right: a round white snowball; a long sharp light blue icicle with its point to the right; a glowing light blue musical eighth note; a curved copper claw blade like a long witch fingernail, its sharp point to the right. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1280,
+     "h": 640,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_proj_01",
+     "sheet_key": "sheet_proj_01:487792286",
+     "cell": 6,
+     "raw": "tools/cache/raw/sheet_proj_01__487792286.webp",
+     "gen_seed": "487792286",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232399.6577206,
+     "status": "invalid",
+     "proc": "tools/cache/proc/proj_note__48779228606.png",
+     "cut": "tools/cache/cut/proj_note__48779228606.png",
+     "cut_size": [
+      194,
+      176
+     ],
+     "size": [
+      12,
+      11
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232407.197,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": 48779228506
+   "exported": 48779228606,
+   "exported_t": 1797232407.197
   },
   "proj_claw": {
    "attempts": [
@@ -19136,11 +19797,50 @@
       "parts": 2
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 1,
+     "seed": 48779228607,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 8 different small pixel art game objects (ammunition and thrown things) arranged in 2 rows of 4 on a plain flat solid bright green background (chroma key green). Every long object lies horizontally and points to the right. Each one is a single separate object centered in its own cell with plenty of empty space around it; nothing touches or overlaps. Row 1, left to right: a long thin wooden arrow with grey feather fletching and a steel arrowhead; a short thick wooden crossbow bolt with a heavy iron tip; a small round grey pebble stone; a long thin arrow made of translucent light blue ice. Row 2, left to right: a round white snowball; a long sharp light blue icicle with its point to the right; a glowing light blue musical eighth note; a curved copper claw blade like a long witch fingernail, its sharp point to the right. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1280,
+     "h": 640,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_proj_01",
+     "sheet_key": "sheet_proj_01:487792286",
+     "cell": 7,
+     "raw": "tools/cache/raw/sheet_proj_01__487792286.webp",
+     "gen_seed": "487792286",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797232399.6577206,
+     "status": "invalid",
+     "proc": "tools/cache/proc/proj_claw__48779228607.png",
+     "cut": "tools/cache/cut/proj_claw__48779228607.png",
+     "cut_size": [
+      209,
+      202
+     ],
+     "size": [
+      8,
+      8
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797232407.213,
+     "err": "sheet: no cell"
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": 48779228507
+   "exported": 48779228607,
+   "exported_t": 1797232407.213
   },
   "sheet_props_01": {
    "attempts": [
@@ -19462,15 +20162,53 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "e71aa256-0687-440e-bc1c-369adecdb487",
      "tries": 0,
-     "t_sub": 1797232034.2981513
+     "t_sub": 1797232034.2981513,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "240279571",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797232359.1291232,
+     "raw": "tools/cache/raw/sheet_props_02__240279571.webp",
+     "proc": "tools/cache/proc/sheet_props_02__240279571.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "flags": [
+      "found:0/4"
+     ],
+     "hard": true,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.1964,
+      "found": 4,
+      "groups": 4,
+      "major": 4,
+      "extra": 0
+     },
+     "score": 0.0
+    },
+    {
+     "k": 1,
+     "seed": 240279572,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: an ancient turkic stone balbal statue: an upright grey stone slab carved with a stern face and two hands holding a cup. Top right: a large flat brown rock with ancient petroglyph carvings of deer and hunters. Bottom left: a friendly ghostly blue spirit wolf with small ice crystals along its back, running. Bottom right: a white marble pillar wrapped in soft white clouds. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "submitted",
+     "req": "31ab8233-0a93-4707-b2a5-76ea7e10d58d",
+     "tries": 0,
+     "t_sub": 1797232613.3347058
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": null,
+   "reprocess": 1
   },
   "sheet_enemy_shatqal_1": {
    "attempts": [
@@ -19747,10 +20485,33 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "4f744289-6d1a-4fad-ae4d-69ae05fca529",
      "tries": 0,
-     "t_sub": 1797232036.475703
+     "t_sub": 1797232036.475703,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "961892485",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797232382.2913368,
+     "raw": "tools/cache/raw/sheet_props_03__961892485.webp",
+     "proc": "tools/cache/proc/sheet_props_03__961892485.png",
+     "size": [
+      1536,
+      512
+     ],
+     "flags": [
+      "found:3/3"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.1496,
+      "found": 3,
+      "groups": 3,
+      "major": 3,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -19947,124 +20708,165 @@
    "chosen": null,
    "chosen_by": null,
    "exported": null
+  },
+  "sheet_proj_02": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 68833063,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game objects for a 2D side-scrolling game (things that are shot or thrown in battle), arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Every long object lies horizontally and points to the right. Each object is a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: a long thin wooden arrow lying horizontally, grey feather fletching on its left end and a steel arrowhead on its right end. Top right: a short thick wooden crossbow bolt lying horizontally, with a heavy iron tip on its right end. Bottom left: a small round grey pebble stone. Bottom right: a long thin arrow made of translucent light blue ice lying horizontally, its icy tip on the right end. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
+  },
+  "sheet_proj_03": {
+   "attempts": [
+    {
+     "k": 0,
+     "seed": 857571249,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game objects for a 2D side-scrolling game (things that are shot or thrown in battle), arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Every long object lies horizontally and points to the right. Each object is a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: a round white snowball. Top right: a long sharp light blue icicle lying horizontally with its point to the right. Bottom left: a glowing light blue musical eighth note. Bottom right: a curved copper claw blade like a long witch fingernail, lying horizontally with its sharp point to the right. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    }
+   ],
+   "chosen": null,
+   "chosen_by": null,
+   "exported": null
   }
  },
  "requests": {
-  "2c424b6b-9918-4217-9822-38ba2e8fcbdc": {
-   "entry": "scene_final4",
-   "ks": [
-    0,
-    1
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797232030.0449722,
-   "t_check": 1797232222.3207712,
-   "impossible": 0,
-   "last": {
-    "waiting": 2,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1552,
-    "queue_position": 346,
-    "eligible_workers": 3
-   }
-  },
-  "e71aa256-0687-440e-bc1c-369adecdb487": {
-   "entry": "sheet_props_02",
-   "ks": [
-    0
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797232034.2981513,
-   "t_check": 1797232226.4268007,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1548,
-    "queue_position": 347,
-    "eligible_workers": 4
-   }
-  },
-  "4f744289-6d1a-4fad-ae4d-69ae05fca529": {
-   "entry": "sheet_props_03",
-   "ks": [
-    0
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797232036.475703,
-   "t_check": 1797232226.4268007,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1577,
-    "queue_position": 358,
-    "eligible_workers": 4
-   }
-  },
-  "87813ed4-3dff-4c50-8b7e-4bd7d6c5b00e": {
-   "entry": "sheet_proj_01",
-   "ks": [
-    1
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797232038.5995023,
-   "t_check": 1797232231.640551,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1575,
-    "queue_position": 357,
-    "eligible_workers": 4
-   }
-  },
-  "917c673a-0cac-4085-8600-b8de7fbb49d2": {
-   "entry": "scene_intro3",
-   "ks": [
-    4,
-    5
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797232123.0936625,
-   "t_check": 1797232231.640551,
-   "impossible": 0,
-   "last": {
-    "waiting": 2,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1856,
-    "queue_position": 467,
-    "eligible_workers": 4
-   }
-  },
-  "0e700932-22ee-49a8-98ee-31c4f6ea1234": {
-   "entry": "scene_trans3",
+  "967346d9-beff-4110-b6d8-cefef5530e85": {
+   "entry": "scene_final1",
    "ks": [
     2,
     3
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797232125.2270072,
-   "t_check": 1797232231.640551,
+   "t_sub": 1797232352.5230215,
+   "t_check": 1797233184.7923496,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1861,
-    "queue_position": 470,
-    "eligible_workers": 4
+    "wait_time": 233,
+    "queue_position": 25,
+    "eligible_workers": 2
+   }
+  },
+  "bb9fd1d1-72e8-40a0-8198-bdea46321e9a": {
+   "entry": "scene_final2",
+   "ks": [
+    2,
+    3
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797232363.9441414,
+   "t_check": 1797233184.7923496,
+   "impossible": 0,
+   "last": {
+    "waiting": 2,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 239,
+    "queue_position": 28,
+    "eligible_workers": 1
+   }
+  },
+  "2505f5dc-5a91-4dae-875d-9f4a05a20c15": {
+   "entry": "scene_final3",
+   "ks": [
+    0,
+    1
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797232383.533825,
+   "t_check": 1797233189.9096441,
+   "impossible": 0,
+   "last": {
+    "waiting": 2,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 232,
+    "queue_position": 32,
+    "eligible_workers": 2
+   }
+  },
+  "a057dd78-6661-40df-84fb-3d31399316e6": {
+   "entry": "scene_final5",
+   "ks": [
+    0,
+    1
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797232403.0962906,
+   "t_check": 1797233189.9096441,
+   "impossible": 0,
+   "last": {
+    "waiting": 2,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 240,
+    "queue_position": 37,
+    "eligible_workers": 2
+   }
+  },
+  "31ab8233-0a93-4707-b2a5-76ea7e10d58d": {
+   "entry": "sheet_props_02",
+   "ks": [
+    1
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797232613.3347058,
+   "t_check": 1797233189.9096441,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 476,
+    "queue_position": 105,
+    "eligible_workers": 2
+   }
+  },
+  "9e3b121b-0255-4491-9d8b-9cc23ebd7f45": {
+   "entry": "mid_dala",
+   "ks": [
+    0
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797232715.7211068,
+   "t_check": 1797233198.6806018,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 599,
+    "queue_position": 156,
+    "eligible_workers": 2
    }
   }
  },

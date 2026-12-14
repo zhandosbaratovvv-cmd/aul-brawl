@@ -140,17 +140,18 @@ BG_PHRASE = {"white": "a plain white background",
              "magenta": "a plain flat solid bright magenta background (chroma key magenta)"}
 # первая попытка листа снарядов (4x2, слово «projectiles») дала 9 одинаковых кристаллов — описываем предметы явно
 PROJ_TEXTS = {
-    "proj_arrow": "a long thin wooden arrow with grey feather fletching and a steel arrowhead",
-    "proj_bolt": "a short thick wooden crossbow bolt with a heavy iron tip",
+    "proj_arrow": "a long thin wooden arrow lying horizontally, grey feather fletching on its left end and a steel arrowhead on its right end",
+    "proj_bolt": "a short thick wooden crossbow bolt lying horizontally, with a heavy iron tip on its right end",
     "proj_stone": "a small round grey pebble stone",
-    "proj_ice_arrow": "a long thin arrow made of translucent light blue ice",
+    "proj_ice_arrow": "a long thin arrow made of translucent light blue ice lying horizontally, its icy tip on the right end",
     "proj_snowball": "a round white snowball",
-    "proj_icicle": "a long sharp light blue icicle with its point to the right",
+    "proj_icicle": "a long sharp light blue icicle lying horizontally with its point to the right",
     "proj_note": "a glowing light blue musical eighth note",
-    "proj_claw": "a curved copper claw blade like a long witch fingernail, its sharp point to the right",
+    "proj_claw": "a curved copper claw blade like a long witch fingernail, lying horizontally with its sharp point to the right",
 }
 
-SHEET_BG = {"sheet_icons_06": "magenta", "sheet_icons_07": "magenta", "sheet_icons_08": "green", "sheet_proj_01": "green"}
+SHEET_BG = {"sheet_icons_06": "magenta", "sheet_icons_07": "magenta", "sheet_icons_08": "green", "sheet_proj_01": "green",
+            "sheet_proj_02": "green", "sheet_proj_03": "green"}
 
 
 def sheet_bg(sh):
@@ -194,6 +195,13 @@ FIX_SHEETS = [
                 "skills_uly_tiken": "a small cluster of sharp green thorny spikes (caltrops) dripping purple poison",
                 "skills_qobyz_saryny": "a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it",
                 "bata_tuyaq": "a brown horse hoof with a shiny iron horseshoe nailed to its bottom"}),
+    # снаряды: лист 4×2 дважды не получился (9 одинаковых кристаллов, потом патроны) — два листа 2×2
+    dict(id="sheet_proj_02", item_kind="proj", rows=2, cols=2, w=1024, h=1024,
+         items=["proj_arrow", "proj_bolt", "proj_stone", "proj_ice_arrow"],
+         texts={k: PROJ_TEXTS[k] for k in ["proj_arrow", "proj_bolt", "proj_stone", "proj_ice_arrow"]}),
+    dict(id="sheet_proj_03", item_kind="proj", rows=2, cols=2, w=1024, h=1024,
+         items=["proj_snowball", "proj_icicle", "proj_note", "proj_claw"],
+         texts={k: PROJ_TEXTS[k] for k in ["proj_snowball", "proj_icicle", "proj_note", "proj_claw"]}),
     # в fix3 вместо копыта вышла целая лошадь; метательное копьё из первого листа пёстрое, как ракета
     dict(id="sheet_icons_fix4", item_kind="icon", rows=1, cols=2, w=1024, h=512,
          items=["bata_tuyaq", "weapons_laqtyru_nayza"],
@@ -235,10 +243,12 @@ def sheet_prompt(sh, man):
                 f"object centered in its own cell with plenty of empty space around it; the objects do not touch "
                 f"or overlap, no ground, no shadows.")
     elif sh["item_kind"] == "proj":
-        head = (f"A sprite sheet of {n} different small pixel art game objects (ammunition and thrown things) arranged in "
-                f"{rows} rows of {cols} on {BG_PHRASE[sheet_bg(sh)]}. Every long object lies horizontally and points to the right. "
-                f"Each one is a single separate object centered in its own cell with plenty of empty space around it; "
-                f"nothing touches or overlaps.")
+        # слово «ammunition» Z-Image понимает как патроны (второй лист вышел из гильз) — не используем
+        grid = (f"arranged in a grid of {rows} rows and {cols} columns" if rows > 1 else f"lying side by side in one row")
+        head = (f"A sprite sheet of {n} different pixel art game objects for a 2D side-scrolling game (things that are "
+                f"shot or thrown in battle), {grid}, on {BG_PHRASE[sheet_bg(sh)]}. Every long object lies horizontally "
+                f"and points to the right. Each object is a single separate object centered in its own cell with plenty "
+                f"of empty space around it; the objects do not touch or overlap, no ground, no shadows.")
     else:
         head = (f"A sprite sheet of {n} different pixel art game item icons arranged in a {cols}x{rows} grid ({rows} rows of {cols}) "
                 f"on {BG_PHRASE[sheet_bg(sh)]}. Each icon is a single separate object centered in its own cell with plenty of empty "
@@ -247,7 +257,7 @@ def sheet_prompt(sh, man):
     if sh["item_kind"] == "enemy":
         items = [x.replace(MONSTER_TAIL, "") for x in items]
         head += " All of them are winter creatures made of snow and ice, menacing but stylized."
-    if sh["item_kind"] in ("enemy", "prop") and (rows, cols) in ((2, 2), (1, 3), (1, 2)):
+    if sh["item_kind"] in ("enemy", "prop", "proj") and (rows, cols) in ((2, 2), (1, 3), (1, 2)):
         names = {(2, 2): ["Top left", "Top right", "Bottom left", "Bottom right"],
                  (1, 3): ["Left", "Center", "Right"], (1, 2): ["Left", "Right"]}[(rows, cols)]
         for nm, it in zip(names, items):

@@ -84,13 +84,13 @@ class Pipeline:
         for sid, sh in self.sheets.items():
             self.man[sid] = dict(sh, out=None, prompt="", negative=C.SHEET_NEG)
             self.order[sid] = self.order[sh["items"][0]]
-            first[sh["items"][0]] = sid
+            # у нескольких листов может быть общий первый предмет (лист снарядов и его замены)
+            first.setdefault(sh["items"][0], []).append(sid)
             for it in sh["items"]:
                 self.sheet_of[it] = sid
         self.ids = []
         for i in base_ids:
-            if i in first:
-                self.ids.append(first[i])
+            self.ids.extend(first.get(i, []))
             self.ids.append(i)
         self.state = load_json(STATE, {"version": 1, "entries": {}, "requests": {}, "meta": {}})
         self.state.setdefault("meta", {})
