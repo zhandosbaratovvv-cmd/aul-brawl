@@ -52,6 +52,24 @@ def border_stats(rgb):
 
 
 # ---------------------------------------------------------------- удаление фона
+def light_color(c):
+    """Белый/светло-серый фон (в отличие от хромакея)."""
+    c = [float(x) for x in c]
+    return min(c) > 200 and max(c) - min(c) < 40
+
+
+def refill_cut(cut, bg, hole_max, tol=40.0):
+    """Заливка дырок у уже вырезанного предмета (RGB под прозрачными пикселями сохранён)."""
+    arr = np.asarray(cut).copy()
+    fg = arr[..., 3] > 127
+    d = np.sqrt(((arr[..., :3].astype(np.float32) - np.array(bg, dtype=np.float32)) ** 2).sum(2))
+    fg2, nf = fill_mask_holes(fg, d < tol, hole_max if light_color(bg) else 0.0)
+    if nf:
+        arr[..., 3] = np.where(fg2, 255, 0).astype(np.uint8)
+        return Image.fromarray(arr, "RGBA"), nf
+    return cut, 0
+
+
 def fill_mask_holes(fg, bgl, hole_max):
     """Дырки маски объекта: не цвета фона — всегда часть объекта (фон однородный); цвета фона —
     часть объекта, если меньше hole_max площади объекта (белый рукав, перо, снег); крупные
@@ -63,7 +81,8 @@ def fill_mask_holes(fg, bgl, hole_max):
     tot = float((fg | holes).sum())
     sizes = ndi.sum(holes, hl, range(1, hn + 1))
     bgs = ndi.sum(bgl & holes, hl, range(1, hn + 1))
-    keep = [k + 1 for k in range(hn) if sizes[k] >= 4 and (bgs[k] < 0.5 * sizes[k] or sizes[k] < hole_max * tot)]
+    hm = float(hole_max or 0.0)
+    keep = [k + 1 for k in range(hn) if sizes[k] >= 4 and (bgs[k] < 0.5 * sizes[k] or sizes[k] < hm * tot)]
     if not keep:
         return fg, 0
     return fg | np.isin(hl, keep), len(keep)
@@ -114,10 +133,12 @@ def remove_bg(img, model="isnet-general-use", tol=42.0, hole_max=0.2):
             # часто считает фоном. Дырки маски: не цвета фона — всегда часть объекта (фон однородный);
             # цвета фона — часть объекта, если небольшие (< hole_max площади объекта); крупные
             # (просвет лука, арки, качелей) остаются дырами. hole_max=1 — заливать всё (снеговик).
-            if hole_max and hole_max > 0:
-                fg, nf = fill_mask_holes(fg, bgl, hole_max)
-                if nf:
-                    info["holes_filled"] = nf
+            # на цветном фоне (хромакей) замкнутые области цвета фона — настоящие просветы, их не заливаем
+            if not light_color(bg):
+                hole_max = 0.0
+            fg, nf = fill_mask_holes(fg, bgl, hole_max)
+            if nf:
+                info["holes_filled"] = nf
         else:
             fg = ~flood
             info["method"] = "key"
@@ -129,9 +150,36 @@ def remove_bg(img, model="isnet-general-use", tol=42.0, hole_max=0.2):
         info["method"] = "none"
     fg = clean_mask(fg)
     rgba = rgb.convert("RGBA")
+    if frac > 0.80:
+        arr = despill(np.asarray(rgb).copy(), fg, bg)
+        if arr is not None:
+            rgba = Image.fromarray(arr, "RGB").convert("RGBA")
+            info["despill"] = True
     rgba.putalpha(Image.fromarray((fg * 255).astype(np.uint8)))
     info["fg_frac"] = round(float(fg.mean()), 4)
     return rgba, info
+
+
+def despill(arr, fg, bg, width=4):
+    """Убирает цветной ореол хромакея (зелёный/пурпурный) у края объекта. None — фон не хромакей."""
+    r, g, b = [float(x) for x in bg]
+    green = g > 150 and g > r + 60 and g > b + 60
+    magenta = r > 150 and b > 150 and r > g + 60 and b > g + 60
+    if not (green or magenta):
+        return None
+    ring = fg & ~ndi.binary_erosion(fg, iterations=width)
+    a = arr.astype(np.int16)
+    R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    if green:
+        lim = np.maximum(R, B)
+        m = ring & (G > lim)
+        G[m] = lim[m]
+    else:
+        lim = G + 10
+        m = ring & (np.minimum(R, B) > lim)
+        R[m] = np.minimum(R[m], (R[m] + lim[m]) // 2)
+        B[m] = np.minimum(B[m], (B[m] + lim[m]) // 2)
+    return np.clip(a, 0, 255).astype(np.uint8)
 
 
 def clean_mask(fg, min_rel=0.02):
@@ -400,8 +448,31 @@ def process_bg(img, w, h, dither=24.0):
     return Image.fromarray(PAL[idx].astype(np.uint8), "RGB")
 
 
+def key_white(img, tol=40.0):
+    """Ключ по белому (слой силуэтов просили на белом): всё не-белое — силуэт, связанное с краем белое — фон."""
+    rgb = img.convert("RGB")
+    a = np.asarray(rgb, dtype=np.float32)
+    d = np.sqrt(((a - 255.0) ** 2).sum(2))
+    bgl = d < tol
+    lab, n = ndi.label(bgl)
+    H, W = bgl.shape
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    flood = np.isin(lab, list(edge))
+    fg = clean_mask(~flood, min_rel=0.002)
+    rgba = rgb.convert("RGBA")
+    rgba.putalpha(Image.fromarray((fg * 255).astype(np.uint8)))
+    return rgba, {"method": "key-white", "fg_frac": round(float(fg.mean()), 4)}
+
+
 def process_bg_mid(img, w, h):
-    rgba, info = remove_bg(img, model="isnet-general-use", tol=36.0)
+    # если просили белый фон и он есть (много почти белых пикселей) — ключ по белому, иначе rembg+ключ
+    a = np.asarray(img.convert("RGB"), dtype=np.float32)
+    white_frac = float((np.sqrt(((a - 255.0) ** 2).sum(2)) < 40).mean())
+    if white_frac > 0.25:
+        rgba, info = key_white(img)
+        info["white_frac"] = round(white_frac, 3)
+    else:
+        rgba, info = remove_bg(img, model="isnet-general-use", tol=36.0)
     # слой привязан к низу: масштабируем по ширине, прижимаем к нижнему краю
     W, H = rgba.size
     s = w / W
@@ -499,7 +570,7 @@ def _row_sizes(rows, cols, n_items):
     return sizes
 
 
-def slice_sheet(img, rows, cols, n_items, tol=40.0, hole_max=0.15):
+def slice_sheet(img, rows, cols, n_items, tol=40.0, hole_max=0.0):
     """Режет лист rows×cols на предметы: маска (rembg+ключ) -> связные компоненты (части одного
     предмета склеиваются небольшим расширением) -> крупные группы («предметы») и мелочь (искры, тени,
     отколовшиеся части — приклеиваются к ближайшему предмету или выбрасываются) -> раскладка:
@@ -589,7 +660,7 @@ def slice_sheet(img, rows, cols, n_items, tol=40.0, hole_max=0.15):
         if not mask.any():
             continue
         if hole_max and hole_max > 0:
-            mask, _ = fill_mask_holes(mask, bgl, hole_max)
+            mask, _ = fill_mask_holes(mask, bgl, hole_max if light_color(info.get("bg", [255, 255, 255])) else 0.0)
         ys, xs = np.nonzero(mask)
         y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
         arr = arr0.copy()

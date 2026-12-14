@@ -30,7 +30,7 @@ for d in (CACHE, RAW, PROC, CUT, SRC):
 MAX_INFLIGHT = int(os.environ.get("ART_MAX_INFLIGHT", "6"))
 POLL_S = 20
 # доля площади объекта, до которой замкнутые области цвета фона считаются частью объекта (белое на белом)
-HOLE_MAX = {"char": 0.2, "enemy": 0.2, "boss": 0.2, "portrait": 0.2, "prop": 0.15, "icon": 0.15, "proj": 0.9}
+HOLE_MAX = {"char": 0.2, "enemy": 0.2, "boss": 0.2, "portrait": 0.2, "prop": 0.15, "icon": 0.3, "proj": 0.9}
 SLOW_MODELS = {"Z-Image-Turbo", "Flux.1-Schnell fp8 (Compact)", "Qwen-Image_fp8"}
 MAX_SLOW = int(os.environ.get("ART_MAX_SLOW", "3"))
 REQ_TIMEOUT_S = 100 * 60
@@ -290,6 +290,18 @@ class Pipeline:
             ent = self.state["entries"][i]
             new = [a for a in ent["attempts"] if a["status"] == "new"]
             if not new:
+                continue
+            # предмет ждёт свой лист (в т.ч. лист-исправление) — поштучно не отправляем
+            if i in self.sheet_of and self.sheet_pending(self.sheet_of[i]):
+                for a in new:
+                    a["status"] = "skipped"
+                self.dirty = True
+                continue
+            # принятое вручную — тоже не отправляем
+            if self.ov(i).get("accept") and ent.get("chosen") is not None:
+                for a in new:
+                    a["status"] = "skipped"
+                self.dirty = True
                 continue
             # медленные модели (длинная очередь) не должны занимать все слоты
             if new[0]["model"] in SLOW_MODELS:
@@ -619,8 +631,8 @@ class Pipeline:
         P = self.P()
         sh = self.man[sid]
         items = sh["items"]
-        cuts, info = P.slice_sheet(img, sh["rows"], sh["cols"], len(items),
-                                   hole_max=float(self.ov(sid).get("hole_max", HOLE_MAX.get(sh["item_kind"], 0.15))))
+        cuts, info = P.slice_sheet(img, sh["rows"], sh["cols"], len(items), hole_max=0.0)
+        sbg = info.get("bg", [255, 255, 255])
         prev = img.copy()
         prev.thumbnail((768, 768))
         pp = f"{PROC}/{sid}__{a['seed']}.png"
@@ -658,8 +670,13 @@ class Pipeline:
                 fl.append("oversize")
             if cinfo.get("multi"):
                 fl.append("multi")
+            # дырки (белое на белом) — по правилам самого предмета
+            hm = float(self.ov(it).get("hole_max", self.ov(sid).get("hole_max", HOLE_MAX.get(ie["kind"], 0.2))))
+            cut, nfill = P.refill_cut(cut, sbg, hm)
             if ie["kind"] == "proj":
                 out = P.sprite_fit(cut, int(ie["box_w"]), int(ie["box_h"]))
+            elif ie.get("target_h"):
+                out = P.sprite_from_cutout(cut, target_h=int(ie["target_h"]))
             else:
                 out = P.sprite_from_cutout(cut, box=int(ie["target"]), margin=1)
             if not P.palette_ok(out):

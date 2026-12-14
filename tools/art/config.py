@@ -8,14 +8,14 @@ DEFAULT_MODEL = "AlbedoBase XL (SDXL)"
 KIND_MODEL = {
     "char": "AlbedoBase XL (SDXL)",
     "portrait": "AlbedoBase XL (SDXL)",
-    "enemy": "AlbedoBase XL (SDXL)",
-    "boss": "AlbedoBase XL (SDXL)",
+    "enemy": "Z-Image-Turbo",          # AlbedoBase путал сюжет (сосулька/снежный ком); Z-Image точнее
+    "boss": "Z-Image-Turbo",           # AlbedoBase нарисовал робота/огра вместо снеговика
     "prop": "AlbedoBase XL (SDXL)",
     "icon": "AlbedoBase XL (SDXL)",
     "tex": "AlbedoBase XL (SDXL)",     # SD-модели умеют tiling=true (настоящая бесшовность)
     "bg": "AlbedoBase XL (SDXL)",
     "bg_mid": "Z-Image-Turbo",         # AlbedoBase рисует цельную тёмную сцену вместо силуэтов на белом
-    "scene": "AlbedoBase XL (SDXL)",
+    "scene": "Z-Image-Turbo",          # сюжетные сцены: нужна точность (Балауса, Жалмауыз, алтыбақан...)
     "appicon": "AlbedoBase XL (SDXL)",
     "proj": "AlbedoBase XL (SDXL)",
 }
@@ -32,7 +32,7 @@ FALLBACK = {
 GEN_SIZE = {
     "char": (832, 1216), "enemy": (768, 768), "boss": (1024, 1024), "prop": (768, 768),
     "portrait": (1024, 1024), "icon": (768, 768), "tex": (1024, 1024), "bg": (1536, 576),
-    "bg_mid": (1536, 576), "scene": (1344, 768), "appicon": (1024, 1024), "proj": (768, 768),
+    "bg_mid": (1536, 576), "scene": (1280, 720), "appicon": (1024, 1024), "proj": (768, 768),
 }
 # сколько картинок просить в одном запросе (seed, seed+1, …)
 N_PER_REQUEST = 2
@@ -57,11 +57,21 @@ ICO_PREFIX = "pixel art game item icon, single object centered, bold simple shap
 PRJ_PREFIX = "pixel art game projectile sprite, side view, lying horizontally and pointing to the right, isolated on plain flat white background, "
 
 
+PROP_PREFIX = "pixel art game prop sprite, "
+MONSTER_TAIL = ", winter creature made of snow and ice, menacing but stylized"
+WHITE_TAIL = ", isolated on plain flat white background"
+
+
 def item_text(e):
     p = e["prompt"]
     for pre in (ICO_PREFIX, PRJ_PREFIX):
         if p.startswith(pre):
             return p[len(pre):]
+    if "monster: " in p:
+        return p.split("monster: ", 1)[1]
+    if p.startswith(PROP_PREFIX):
+        p = p[len(PROP_PREFIX):]
+        return p.replace(WHITE_TAIL, "")
     return p
 
 
@@ -87,23 +97,136 @@ def build_sheets(manifest, order):
         sheets.append(dict(id=f"sheet_icons_{n // 16 + 1:02d}", kind="sheet", item_kind="icon", items=chunk,
                            rows=rows, cols=cols, w=w, h=h))
     if proj:
-        sheets.append(dict(id="sheet_proj_01", kind="sheet", item_kind="proj", items=proj, rows=4, cols=2, w=1024, h=1024))
+        sheets.append(dict(id="sheet_proj_01", kind="sheet", item_kind="proj", items=proj, rows=2, cols=4, w=1280, h=640,
+                           texts=PROJ_TEXTS))
+    # враги биомов 2–7 (биом 1 уже сделан поштучно): по 4 (2×2, 512 px на ячейку), остаток 3 -> 1×3, 2 -> 1×2
+    groups = {}
+    eb = {k: v.get("biome") for k, v in json.load(open(f"{R}/data/enemies.json")).items()}
+    for i in ids:
+        if kind[i] == "enemy" and eb.get(i) in ENEMY_SHEET_GROUPS:
+            groups.setdefault(eb[i], []).append(i)
+    for g in sorted(groups):
+        lst = groups[g]
+        n = 0
+        while n < len(lst):
+            rest = len(lst) - n
+            take = 4 if rest >= 4 and rest != 5 else (3 if rest >= 3 else rest)
+            chunk = lst[n:n + take]
+            if len(chunk) == 1:
+                break  # одиночка генерируется отдельно
+            rows, cols, w, h = {4: (2, 2, 1024, 1024), 3: (1, 3, 1536, 512), 2: (1, 2, 1024, 512)}[len(chunk)]
+            sheets.append(dict(id=f"sheet_enemy_{ENEMY_SHEET_GROUPS[g]}_{n // 4 + 1}", kind="sheet", item_kind="enemy",
+                               items=chunk, rows=rows, cols=cols, w=w, h=h))
+            n += take
+    # листы-исправления: предметы, которые не получились на основных листах, с более явными описаниями
+    for fx in FIX_SHEETS:
+        its = [i for i in fx["items"] if i in kind]
+        if its:
+            sheets.append(dict(fx, kind="sheet", items=its))
+    # пропсы, которые ещё не сделаны (по биомам, хаб и финал): листами по 4/3
+    for k, chunk in enumerate(PROP_SHEETS):
+        chunk = [i for i in chunk if i in kind]
+        if len(chunk) < 2:
+            continue
+        rows, cols, w, h = {4: (2, 2, 1024, 1024), 3: (1, 3, 1536, 512), 2: (1, 2, 1024, 512)}[len(chunk)]
+        sheets.append(dict(id=f"sheet_props_{k + 1:02d}", kind="sheet", item_kind="prop", items=chunk,
+                           rows=rows, cols=cols, w=w, h=h))
     return sheets
 
 
+# фон листов: белый (по умолчанию для иконок) или хромакей — для листов с белыми предметами/существами
+BG_PHRASE = {"white": "a plain white background",
+             "green": "a plain flat solid bright green background (chroma key green)",
+             "magenta": "a plain flat solid bright magenta background (chroma key magenta)"}
+# первая попытка листа снарядов (4x2, слово «projectiles») дала 9 одинаковых кристаллов — описываем предметы явно
+PROJ_TEXTS = {
+    "proj_arrow": "a long thin wooden arrow with grey feather fletching and a steel arrowhead",
+    "proj_bolt": "a short thick wooden crossbow bolt with a heavy iron tip",
+    "proj_stone": "a small round grey pebble stone",
+    "proj_ice_arrow": "a long thin arrow made of translucent light blue ice",
+    "proj_snowball": "a round white snowball",
+    "proj_icicle": "a long sharp light blue icicle with its point to the right",
+    "proj_note": "a glowing light blue musical eighth note",
+    "proj_claw": "a curved copper claw blade like a long witch fingernail, its sharp point to the right",
+}
+
+SHEET_BG = {"sheet_icons_06": "magenta", "sheet_icons_07": "magenta", "sheet_icons_08": "green", "sheet_proj_01": "green"}
+
+
+def sheet_bg(sh):
+    if sh["id"] in SHEET_BG:
+        return SHEET_BG[sh["id"]]
+    return "green" if sh["item_kind"] in ("enemy", "prop") else "white"
+
+
+FIX_SHEETS = [
+    dict(id="sheet_icons_fix1", item_kind="icon", rows=4, cols=4, w=1024, h=1024,
+         items=["weapons_soyyl", "weapons_buzau_qamshy", "weapons_qanzhar", "weapons_quryq",
+                "weapons_mergen_sadaq", "weapons_ush_zhebe", "weapons_shapshan_sadaq", "weapons_arbalet",
+                "weapons_sapan", "weapons_laqtyru_nayza", "weapons_bumerang", "skills_berkut",
+                "skills_uly_tiken", "skills_qobyz_saryny", "bata_tuyaq", "skills_kun_tasy"],
+         texts={"weapons_soyyl": "a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip",
+                "weapons_buzau_qamshy": "a braided leather whip whose long tip is burning with bright orange fire",
+                "weapons_qanzhar": "one ornate curved dagger with a golden hilt, its blade dripping with bright green poison",
+                "weapons_quryq": "a long wooden pole with a rope lasso loop tied to its top end",
+                "weapons_mergen_sadaq": "a tall elegant wooden longbow with a taut string, decorated with small white feathers",
+                "weapons_ush_zhebe": "a wooden bow with three arrows nocked on its string at the same time",
+                "weapons_shapshan_sadaq": "a small short curved wooden bow with a string and no arrow",
+                "weapons_arbalet": "a wooden crossbow shown from the side with a loaded bolt",
+                "weapons_sapan": "a forked wooden slingshot with a leather pouch strap",
+                "weapons_laqtyru_nayza": "a short throwing javelin with a small steel tip",
+                "weapons_bumerang": "a curved wooden boomerang bent in the middle",
+                "skills_berkut": "a golden eagle with wide spread wings seen from the front",
+                "skills_uly_tiken": "a small pile of spiky green poisonous thorns",
+                "skills_qobyz_saryny": "a kobyz bowed string instrument with blue musical notes swirling around it",
+                "bata_tuyaq": "a horse hoof with an iron horseshoe",
+                "skills_kun_tasy": "a bright yellow glowing crystal shining like a small sun"}),
+]
+
+ENEMY_SHEET_GROUPS = {2: "tuz", 3: "diirmen", 4: "dala", 5: "shatqal", 6: "zhailau", 7: "saray"}  # биом -> имя листа
+PROP_SHEETS = [["prop_yurt", "prop_mill", "prop_haystack", "prop_frozen_tree"],
+               ["prop_balbal", "prop_petroglyph", "prop_kokzhal_ally", "prop_cloud_pillar"],
+               ["prop_ice_pillar", "prop_kazan", "prop_altybaqan"]]
+
+
 def sheet_prompt(sh, man):
-    items = [item_text(man[i]) for i in sh["items"]]
+    items = [sh.get("texts", {}).get(i) or item_text(man[i]) for i in sh["items"]]
     rows, cols = sh["rows"], sh["cols"]
     n = len(items)
-    if sh["item_kind"] == "proj":
-        head = (f"A sprite sheet of {n} different pixel art game projectiles arranged in a grid of {rows} rows and {cols} columns "
-                f"on a plain white background. Each projectile is shown from the side, lying horizontally and pointing to the right, "
-                f"a single separate object centered in its own cell with plenty of empty white space around it; nothing touches or overlaps.")
+    if sh["item_kind"] == "enemy":
+        grid = (f"arranged in a grid of {rows} rows and {cols} columns" if rows > 1 else f"standing side by side in one row")
+        head = (f"A sprite sheet of {n} different pixel art monster sprites for a 2D side-scrolling game, {grid}, "
+                f"on {BG_PHRASE[sheet_bg(sh)]}. Each monster is shown in side view facing right, full body, a single separate "
+                f"creature centered in its own cell with plenty of empty space around it; the monsters do not touch "
+                f"or overlap, no ground, no shadows.")
+    elif sh["item_kind"] == "prop":
+        grid = (f"arranged in a grid of {rows} rows and {cols} columns" if rows > 1 else f"standing side by side in one row")
+        head = (f"A sprite sheet of {n} different pixel art game props (objects) for a 2D side-scrolling game, {grid}, "
+                f"on {BG_PHRASE[sheet_bg(sh)]}. Each object is shown in side view, whole and complete, a single separate "
+                f"object centered in its own cell with plenty of empty space around it; the objects do not touch "
+                f"or overlap, no ground, no shadows.")
+    elif sh["item_kind"] == "proj":
+        head = (f"A sprite sheet of {n} different small pixel art game objects (ammunition and thrown things) arranged in "
+                f"{rows} rows of {cols} on {BG_PHRASE[sheet_bg(sh)]}. Every long object lies horizontally and points to the right. "
+                f"Each one is a single separate object centered in its own cell with plenty of empty space around it; "
+                f"nothing touches or overlaps.")
     else:
         head = (f"A sprite sheet of {n} different pixel art game item icons arranged in a {cols}x{rows} grid ({rows} rows of {cols}) "
-                f"on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty "
-                f"white space around it; the icons do not touch or overlap.")
+                f"on {BG_PHRASE[sheet_bg(sh)]}. Each icon is a single separate object centered in its own cell with plenty of empty "
+                f"space around it; the icons do not touch or overlap.")
     parts = []
+    if sh["item_kind"] == "enemy":
+        items = [x.replace(MONSTER_TAIL, "") for x in items]
+        head += " All of them are winter creatures made of snow and ice, menacing but stylized."
+    if sh["item_kind"] in ("enemy", "prop") and (rows, cols) in ((2, 2), (1, 3), (1, 2)):
+        names = {(2, 2): ["Top left", "Top right", "Bottom left", "Bottom right"],
+                 (1, 3): ["Left", "Center", "Right"], (1, 2): ["Left", "Right"]}[(rows, cols)]
+        for nm, it in zip(names, items):
+            parts.append(f"{nm}: {it}.")
+        rows = 0
+    elif rows == 1:
+        parts.append("Left to right: " + "; ".join(items) + ".")
+        rows = 0
     for r in range(rows):
         row = []
         for c in range(cols):
@@ -116,8 +239,12 @@ def sheet_prompt(sh, man):
         if len(row) < cols:
             txt += "; the rest of this row is empty white space"
         parts.append(txt + ".")
-    tail = ("Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. "
-            "No text, no numbers, no labels, no grid lines, no frames, no borders.")
+    if sh["item_kind"] in ("enemy", "prop", "proj"):
+        tail = ("Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. "
+                "No text, no numbers, no labels, no grid lines, no frames, no borders.")
+    else:
+        tail = ("Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. "
+                "No text, no numbers, no labels, no grid lines, no frames, no borders.")
     return head + " " + " ".join(parts) + " " + tail
 
 
@@ -136,7 +263,7 @@ PROP_FINAL = ["prop_kazan", "prop_altybaqan"]
 
 
 def priority_groups(manifest):
-    """Строгий порядок генерации (указание координатора, 2026-12-14):
+    """Порядок генерации (указания координатора, 2026-12-14; второе указание — с группы 10):
     tex/back биома 1 -> far/mid биома 1 -> героиня (+NPC, портреты) -> враги биома 1 -> босс aqqala ->
     пропсы биома 1 -> иконки (листами) -> хаб (юрта, аул, иконка приложения) -> биомы 2–7 по порядку
     (tex/back/bg -> враги -> босс -> пропсы) -> титул и сцены в самом конце.
@@ -168,34 +295,52 @@ def priority_groups(manifest):
     for i in ids:
         if kind[i] == "prop" and i not in PROP_BIOME and i not in PROP_HUB and i not in PROP_FINAL:
             put(i, "06")
-    for pref in ("weapons_", "skills_", "bata_", "food_", "ingr_", "rune_", "misc_", "proj_", "ornament"):
+    for pref in ("weapons_", "skills_", "bata_", "food_", "ingr_", "rune_", "misc_", "ornament"):
         for i in ids:
-            if i.startswith(pref) and kind[i] in ("icon", "proj"):
+            if i.startswith(pref) and kind[i] == "icon":
                 put(i, "07")
     for i in ids:
-        if kind[i] in ("icon", "proj"):
+        if kind[i] == "icon":
             put(i, "07")
-    for i in ["app_icon", "bg_yurt", "bg_aul", "bg_passage", "tex_felt"] + PROP_HUB:
+    for i in ["bg_yurt", "bg_aul", "bg_passage", "tex_felt"]:
         put(i, "08")
+    # --- порядок координатора (2026-12-14, 2-е указание): тайлы -> фоны -> боссы -> враги -> сцены ->
+    # пропсы -> снаряды -> иконка приложения
+    # 10: тайлы биомов 2–7 (dala первой — её стены использует и проход между биомами)
+    for n in [4, 2, 3, 5, 6, 7]:
+        b = biomes[n - 1]
+        put(f"tex_{b['id']}", "10")
+        put(f"back_{b['id']}", "10")
+    # 11: дальние фоны, затем средние слои
+    for n in range(2, 8):
+        put(f"far_{biomes[n - 1]['id']}", "11")
+    for n in range(2, 8):
+        put(f"mid_{biomes[n - 1]['id']}", "11")
+    # 12: боссы
     for n in range(2, 8):
         b = biomes[n - 1]
-        g = f"1{n}"
-        for i in [f"tex_{b['id']}", f"back_{b['id']}", f"far_{b['id']}", f"mid_{b['id']}"]:
-            put(i, g)
+        put(b["boss"], "12")
+        if b["boss"] == "zhalmauyz":
+            put("zhalmauyz_p2", "12")
+    # 13: враги биомов 2–7
+    for n in range(2, 8):
         for i, e in enemies.items():
             if e.get("biome") == n:
-                put(i, g)
-        put(b["boss"], g)
-        if b["boss"] == "zhalmauyz":
-            put("zhalmauyz_p2", g)
-        for i, bn in PROP_BIOME.items():
-            if bn == n:
-                put(i, g)
-    for i in PROP_FINAL + ["title"]:
-        put(i, "20")
+                put(i, "13")
+    # 14: титул и сцены
+    put("title", "14")
     for i in ids:
         if kind[i] == "scene":
-            put(i, "21")
+            put(i, "14")
+    # 15: пропсы (хаб, биомы, финал)
+    for i in PROP_HUB + list(PROP_BIOME) + PROP_FINAL:
+        put(i, "15")
+    # 16: снаряды
+    for i in ids:
+        if kind[i] == "proj":
+            put(i, "16")
+    # 17: иконка приложения
+    put("app_icon", "17")
     for i in ids:
         put(i, "99")
     return {i: (groups[i], n) for n, i in enumerate(seq)}
@@ -229,13 +374,13 @@ def build_prompt(e, model):
     p = e["prompt"]
     neg = e.get("negative", "")
     if kind in ("char", "enemy", "boss", "prop"):
-        p += ", single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges"
+        p += ", single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges"
         neg = f"{neg}, {NEG_EXTRA['sprite']}"
     elif kind == "portrait":
         p += ", single character only, head and shoulders, clean flat colors, crisp edges"
         neg = f"{neg}, {NEG_EXTRA['sprite']}"
     elif kind == "icon":
-        p += ", one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges"
+        p += ", one single item only, whole object visible with empty margin around it, clean flat colors, crisp edges"
         neg = f"{neg}, {NEG_EXTRA['icon']}"
     elif kind == "tex":
         p += ", seamless repeating pattern, uniform even lighting, fills the whole image"
@@ -255,6 +400,9 @@ def build_prompt(e, model):
             neg = f"{neg}, {NEG_EXTRA['bg']}, gradient sky, clouds, colorful sky"
     elif kind in ("scene", "appicon"):
         neg = f"{neg}, {NEG_EXTRA['scene']}"
+    # одиночные враги/боссы на Z-Image: зелёный хромакей (белые снежные существа на белом теряются)
+    if kind in ("enemy", "boss") and model == "Z-Image-Turbo":
+        p = p.replace("isolated on plain flat white background", "isolated on a plain flat solid bright green background")
     # у моделей с cfg=1 негатив не работает — переносим ключевые запреты в позитив
     if model in ("Z-Image-Turbo", "Flux.1-Schnell fp8 (Compact)"):
         p += ". No text, no letters, no watermark, no border."

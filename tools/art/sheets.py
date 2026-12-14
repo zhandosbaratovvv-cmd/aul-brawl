@@ -154,7 +154,7 @@ def build_sheet_review(sid, scale=4):
             other = ""
             if ch is not None and (ia is None or ch != ia["seed"]):
                 other = f" [chosen {ch}]"
-            cells.append((f"{k}:{it.split('_', 1)[1][:16]}{other}", ",".join(ia.get("flags", [])) if ia else "MISSING", im))
+            cells.append((f"{k}:{it.split('_', 1)[-1][:16]}{other}", ",".join(ia.get("flags", [])) if ia else "MISSING", im))
         cw, chh = 34 * scale + 40, 34 * scale + 36
         cols = sh["cols"]
         rows = (len(cells) + cols - 1) // cols

@@ -71,13 +71,128 @@
   "n_per_request": 2,
   "prompt_raw": "Pixel art character portrait bust of a cute 10-year-old Kazakh girl with a brave smile, wearing a round red embroidered taqiya cap topped with a plume of fluffy white feathers, a red vest with golden ornament over a white shirt, one long black braid over her shoulder. Head and shoulders, facing the viewer, warm lighting. Plain white background, retro 16-bit game portrait, clean dark outlines, flat colors. No text."
  },
+ "bata_amanat": {
+  "accept": true,
+  "choose": 88409307503
+ },
+ "bata_aqyl": {
+  "accept": true,
+  "choose": 76725482514
+ },
+ "bata_azhe_batasy": {
+  "accept": true,
+  "choose": 88409307507
+ },
+ "bata_batyr_zhurek": {
+  "accept": true,
+  "choose": 76725482501
+ },
+ "bata_bereket": {
+  "accept": true,
+  "choose": 88409307509
+ },
+ "bata_kek": {
+  "accept": true,
+  "choose": 76725482502
+ },
+ "bata_mergendik": {
+  "accept": true,
+  "choose": 76725482512
+ },
+ "bata_mol_dastarqan": {
+  "accept": true,
+  "choose": 88409307508
+ },
+ "bata_muz_zhurek": {
+  "accept": true,
+  "choose": 88409307510
+ },
+ "bata_qairat": {
+  "accept": true,
+  "choose": 76725482513
+ },
+ "bata_qaita_turu": {
+  "accept": true,
+  "choose": 88409307500
+ },
+ "bata_qyran_qanat": {
+  "accept": true,
+  "choose": 88409307506
+ },
+ "bata_sabyr": {
+  "accept": true,
+  "choose": 76725482507
+ },
+ "bata_saqtyq": {
+  "accept": true,
+  "choose": 76725482515
+ },
+ "bata_shapshan": {
+  "accept": true,
+  "choose": 76725482508
+ },
+ "bata_shydam": {
+  "accept": true,
+  "choose": 76725482506
+ },
+ "bata_tauekel": {
+  "accept": true,
+  "choose": 76725482503
+ },
+ "bata_toqtyq": {
+  "accept": true,
+  "choose": 76725482504
+ },
+ "bata_tynymsyz": {
+  "accept": true,
+  "choose": 88409307502
+ },
+ "bata_uki_kozi": {
+  "accept": true,
+  "choose": 88409307501
+ },
+ "bata_uzaq_dert": {
+  "accept": true,
+  "choose": 88409307504
+ },
+ "bata_yrys": {
+  "accept": true,
+  "choose": 76725482505
+ },
+ "bata_ystyq_qan": {
+  "accept": true,
+  "choose": 76725482510
+ },
+ "bata_zhenis_tugyry": {
+  "accept": true,
+  "choose": 88409307511
+ },
+ "bata_zhuirik_relli": {
+  "accept": true,
+  "choose": 88409307505
+ },
+ "bata_zhyly_qol": {
+  "accept": true,
+  "choose": 76725482511
+ },
  "bg_aul": {
+  "accept": true,
+  "choose": 333167245,
   "more": 2,
   "negative_raw": "log cabin, wooden house, chalet, cottage, church, castle, text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, characters, people",
   "note": "log cabins instead of yurts",
   "prompt": "pixel art game background, wide panorama of a kazakh nomad camp at winter night: several round white felt yurts with domed roofs covered in snow, thin smoke rising from the roof openings, wooden carts, a frozen river, snowy steppe and distant mountains under blue moonlight",
   "reject": [
    333167244
+  ]
+ },
+ "bg_passage": {
+  "more": 1,
+  "negative_raw": "christmas tree, star on top, ornaments, decorations, pine tree, text, letters, words, watermark, signature, logo, frame, border, blurry, characters, people",
+  "note": "christmas tree with star; sacred bare tree with ribbons",
+  "prompt": "pixel art game background, quiet snowy hilltop at night with a small campfire, a lone old bare sacred tree with many colorful cloth ribbons tied to its branches, starry sky, distant snowy mountains, wide panorama",
+  "reject": [
+   886432037
   ]
  },
  "bg_yurt": {
@@ -107,6 +222,26 @@
   "accept": true,
   "choose": 908356110
  },
+ "food_bauyrsaq": {
+  "accept": true,
+  "choose": 88409307512
+ },
+ "food_kespe": {
+  "accept": true,
+  "choose": 6219366900
+ },
+ "food_qazy": {
+  "accept": true,
+  "choose": 88409307514
+ },
+ "food_qurt": {
+  "accept": true,
+  "choose": 88409307513
+ },
+ "food_shuzhyq": {
+  "accept": true,
+  "choose": 88409307515
+ },
  "hero": {
   "accept": true,
   "choose": 298741403,
@@ -133,6 +268,34 @@
   ],
   "reprocess": 3
  },
+ "ingr_dan": {
+  "accept": true,
+  "choose": 6219366904
+ },
+ "ingr_et": {
+  "accept": true,
+  "choose": 6219366905
+ },
+ "ingr_mai": {
+  "accept": true,
+  "choose": 6219366907
+ },
+ "ingr_su": {
+  "accept": true,
+  "choose": 6219366901
+ },
+ "ingr_sut": {
+  "accept": true,
+  "choose": 6219366906
+ },
+ "ingr_tuz": {
+  "accept": true,
+  "choose": 6219366902
+ },
+ "ingr_un": {
+  "accept": true,
+  "choose": 6219366903
+ },
  "kydyr": {
   "accept": true,
   "choose": 836759300,
@@ -144,13 +307,44 @@
   "reprocess": 1
  },
  "mid_bulaq": {
+  "accept": true,
+  "choose": 597313174,
   "more": 4,
-  "note": "AlbedoBase full scenes again -> Z-Image",
+  "note": "Z-Image strips (ceiling bar + floor rocks/crystals), white-key processing",
   "reject": [
    597313170,
    597313171,
    597313172
-  ]
+  ],
+  "reprocess": 1
+ },
+ "misc_bag": {
+  "accept": true,
+  "choose": 31943003604
+ },
+ "misc_flask": {
+  "accept": true,
+  "choose": 31943003601
+ },
+ "misc_key": {
+  "accept": true,
+  "choose": 31943003603
+ },
+ "misc_nur": {
+  "accept": true,
+  "choose": 6219366915
+ },
+ "misc_ornek": {
+  "accept": true,
+  "choose": 31943003600
+ },
+ "misc_tenge": {
+  "accept": true,
+  "choose": 6219366914
+ },
+ "misc_tumar": {
+  "accept": true,
+  "choose": 31943003602
  },
  "muz_tasbaqa": {
   "accept": true,
@@ -163,6 +357,10 @@
   "choose": 41926194,
   "flip": true,
   "reprocess": 1
+ },
+ "ornament": {
+  "accept": true,
+  "choose": 31943003605
  },
  "prop_breakable": {
   "accept": true,
@@ -261,6 +459,30 @@
   "accept": true,
   "choose": 433496680
  },
+ "rune_baishesh": {
+  "accept": true,
+  "choose": 6219366908
+ },
+ "rune_barys": {
+  "accept": true,
+  "choose": 6219366910
+ },
+ "rune_samuryq": {
+  "accept": true,
+  "choose": 6219366911
+ },
+ "rune_shanyraq": {
+  "accept": true,
+  "choose": 6219366912
+ },
+ "rune_temirqazyq": {
+  "accept": true,
+  "choose": 6219366913
+ },
+ "rune_tulpar": {
+  "accept": true,
+  "choose": 6219366909
+ },
  "sheet_icons_01": {
   "map": {
    "718710064": [
@@ -307,6 +529,163 @@
   },
   "reprocess": 1
  },
+ "sheet_icons_03": {
+  "map": {
+   "81314844": [
+    "weapons_qobyz",
+    "weapons_sybyzgy",
+    "weapons_shanqobyz",
+    "weapons_dauylpaz",
+    "weapons_sham",
+    "weapons_asatayaq",
+    null,
+    "weapons_qalqan",
+    "weapons_temir_qalqan",
+    "weapons_qazan_qaqpagy",
+    "weapons_muyiz_qalqan",
+    "weapons_kun_qalqany",
+    null,
+    "skills_asyq",
+    "skills_qaqpan",
+    "skills_otty_tas"
+   ]
+  },
+  "reprocess": 1
+ },
+ "sheet_icons_04": {
+  "map": {
+   "448549311": [
+    "skills_qyzyl_burysh",
+    "skills_kun_tasy",
+    "skills_boytumar",
+    "skills_arqan",
+    "skills_qazan",
+    "skills_tobet",
+    null,
+    "skills_qoshqar",
+    "skills_shashu",
+    "skills_dauyl",
+    "skills_baiterek",
+    "skills_kun_shuagy",
+    null,
+    "skills_oshaq",
+    "skills_aspan_zhebesi",
+    "skills_qyran"
+   ]
+  },
+  "reprocess": 1
+ },
+ "sheet_icons_05": {
+  "map": {
+   "767254825": [
+    "skills_bal",
+    "bata_batyr_zhurek",
+    "bata_kek",
+    "bata_tauekel",
+    "bata_toqtyq",
+    "bata_yrys",
+    "bata_shydam",
+    "bata_sabyr",
+    "bata_shapshan",
+    null,
+    "bata_ystyq_qan",
+    "bata_zhyly_qol",
+    "bata_mergendik",
+    "bata_qairat",
+    "bata_aqyl",
+    "bata_saqtyq"
+   ]
+  },
+  "reprocess": 1
+ },
+ "sheet_proj_01": {
+  "map": {
+   "487792285": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "note": "9 одинаковых кристаллов вместо снарядов",
+  "reject": [
+   487792285
+  ],
+  "reprocess": 1
+ },
+ "skills_arqan": {
+  "accept": true,
+  "choose": 44854931103
+ },
+ "skills_aspan_zhebesi": {
+  "accept": true,
+  "choose": 44854931114
+ },
+ "skills_asyq": {
+  "accept": true,
+  "choose": 8131484413
+ },
+ "skills_baiterek": {
+  "accept": true,
+  "choose": 44854931110
+ },
+ "skills_bal": {
+  "accept": true,
+  "choose": 76725482500
+ },
+ "skills_boytumar": {
+  "accept": true,
+  "choose": 44854931102
+ },
+ "skills_dauyl": {
+  "accept": true,
+  "choose": 44854931109
+ },
+ "skills_kun_shuagy": {
+  "accept": true,
+  "choose": 44854931111
+ },
+ "skills_oshaq": {
+  "accept": true,
+  "choose": 44854931113
+ },
+ "skills_otty_tas": {
+  "accept": true,
+  "choose": 8131484415
+ },
+ "skills_qaqpan": {
+  "accept": true,
+  "choose": 8131484414
+ },
+ "skills_qazan": {
+  "accept": true,
+  "choose": 44854931104
+ },
+ "skills_qoshqar": {
+  "accept": true,
+  "choose": 44854931107
+ },
+ "skills_qyran": {
+  "accept": true,
+  "choose": 44854931115
+ },
+ "skills_qyzyl_burysh": {
+  "accept": true,
+  "choose": 44854931100
+ },
+ "skills_shashu": {
+  "accept": true,
+  "choose": 44854931108
+ },
+ "skills_tobet": {
+  "accept": true,
+  "choose": 44854931105
+ },
  "sumelek": {
   "accept": true,
   "choose": 897460226,
@@ -332,5 +711,149 @@
  "usta_portrait": {
   "accept": true,
   "choose": 372044059
+ },
+ "weapons_altyn_balta": {
+  "accept": true,
+  "choose": 87031514607
+ },
+ "weapons_asatayaq": {
+  "accept": true,
+  "choose": 8131484405
+ },
+ "weapons_ata_qylyshy": {
+  "accept": true,
+  "choose": 71871006400
+ },
+ "weapons_aybalta": {
+  "accept": true,
+  "choose": 71871006405
+ },
+ "weapons_ayyr": {
+  "accept": true,
+  "choose": 71871006410
+ },
+ "weapons_batyr_qylyshy": {
+  "accept": true,
+  "choose": 87031514614
+ },
+ "weapons_burkit_tyrnagy": {
+  "accept": true,
+  "choose": 87031514604
+ },
+ "weapons_dauylpaz": {
+  "accept": true,
+  "choose": 8131484403
+ },
+ "weapons_dombyra": {
+  "accept": true,
+  "choose": 918535446
+ },
+ "weapons_egiz_pyshaq": {
+  "accept": true,
+  "choose": 71871006415
+ },
+ "weapons_keli_tuigish": {
+  "accept": true,
+  "choose": 87031514601
+ },
+ "weapons_ketpen": {
+  "accept": true,
+  "choose": 87031514603
+ },
+ "weapons_kun_qalqany": {
+  "accept": true,
+  "choose": 8131484411
+ },
+ "weapons_muyiz_qalqan": {
+  "accept": true,
+  "choose": 8131484410
+ },
+ "weapons_nayza": {
+  "accept": true,
+  "choose": 71871006403
+ },
+ "weapons_ozhau": {
+  "accept": true,
+  "choose": 87031514600
+ },
+ "weapons_pyshaq": {
+  "accept": true,
+  "choose": 71871006414
+ },
+ "weapons_qalqan": {
+  "accept": true,
+  "choose": 8131484407
+ },
+ "weapons_qamshy": {
+  "accept": true,
+  "choose": 71871006411
+ },
+ "weapons_qazan_qaqpagy": {
+  "accept": true,
+  "choose": 8131484409
+ },
+ "weapons_qobyz": {
+  "accept": true,
+  "choose": 8131484400
+ },
+ "weapons_qylysh": {
+  "accept": true,
+  "choose": 71871006401
+ },
+ "weapons_sadaq": {
+  "accept": true,
+  "choose": 87031514612
+ },
+ "weapons_semser": {
+  "accept": true,
+  "choose": 71871006402
+ },
+ "weapons_shalgy": {
+  "accept": true,
+  "choose": 71871006408
+ },
+ "weapons_sham": {
+  "accept": true,
+  "choose": 8131484404
+ },
+ "weapons_shanqobyz": {
+  "accept": true,
+  "choose": 8131484402
+ },
+ "weapons_shapshan_sadaq": {
+  "note": "AlbedoBase drew a bow tie; -> fix sheet",
+  "reject": [
+   328711433
+  ]
+ },
+ "weapons_shoqpar": {
+  "accept": true,
+  "choose": 71871006406
+ },
+ "weapons_sungi": {
+  "accept": true,
+  "choose": 71871006404
+ },
+ "weapons_sybyzgy": {
+  "accept": true,
+  "choose": 8131484401
+ },
+ "weapons_temir_balga": {
+  "accept": true,
+  "choose": 71871006407
+ },
+ "weapons_temir_qalqan": {
+  "accept": true,
+  "choose": 8131484408
+ },
+ "weapons_toqpaq": {
+  "accept": true,
+  "choose": 87031514602
+ },
+ "weapons_ush_zhebe": {
+  "note": "AlbedoBase: odd pole; -> fix sheet",
+  "reject": [
+   751926755
+  ]
  }
 }
