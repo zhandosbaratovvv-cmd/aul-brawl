@@ -11127,8 +11127,8 @@
    }
   ],
   "chosen": 750523068,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen_by": "manual",
+  "status": "accepted",
   "size": [
    960,
    360
