@@ -28,6 +28,22 @@ func _stream(path: String) -> AudioStream:
 	_cache[path] = s
 	return s
 
+## Выравнивание громкости эффектов: замер самой громкой 100-мс RMS, половина отклонения от
+## −12 дБ, усиление не выше пика −1 дБFS (без клиппинга).
+const GAIN := {
+	"arrow_hit": 1.8, "asyk_throw": 2.4, "block": 1.4, "boss_telegraph": -1.3,
+	"bow_draw": 2.8, "bow_release": 2.1, "burn": 2.2, "chest_open": 3.7,
+	"climb": 2.4, "curse": 1.2, "dombra_wave": 1.3, "door_locked": 1.8,
+	"door_open": 1.9, "double_jump": 1.3, "drum_boom": -3.3, "enemy_death_snow": 1.5,
+	"explosion_fire": -1.2, "food_eat": 1.5, "heal_tea": 2.1, "hit_ice_shatter": 2.1,
+	"jump": 1.4, "ledge_grab": 2.5, "menu_back": -1.4, "menu_move": 1.6,
+	"menu_select": -1.5, "parry": 2.0, "pickup_coin": -1.9, "pickup_item": 1.5,
+	"player_hurt": 1.3, "poison": 2.2, "roll": 2.2, "shop_buy": -1.7,
+	"slash1": 3.6, "slash2": 3.2, "step1": 3.4, "step2": 1.7,
+	"stun": 2.4, "teleport": 1.2, "thrust": 1.9, "trap_snap": 1.7,
+	"ui_error": -3.7, "wall_break": -1.0, "whip_crack": 2.1,
+}
+
 func play(name: String, vol_db := 0.0, pitch := 1.0, pitch_rand := 0.06) -> void:
 	var now := Time.get_ticks_msec()
 	if _last_play.get(name, -1000) > now - 35:
@@ -40,7 +56,7 @@ func play(name: String, vol_db := 0.0, pitch := 1.0, pitch_rand := 0.06) -> void
 	p.stream = s
 	var v: float = G.settings.get("sfx", 0.85)
 	if v <= 0.001: return
-	p.volume_db = vol_db + linear_to_db(v)
+	p.volume_db = vol_db + float(GAIN.get(name, 0.0)) + linear_to_db(v)
 	p.pitch_scale = pitch * (1.0 + randf_range(-pitch_rand, pitch_rand))
 	p.play()
 

@@ -742,8 +742,8 @@ func on_boss_dead(b: Node) -> void:
 	# ингредиент, руна, тұмар
 	add_obj(Obj.make("ingredient", {"i": bi}), pos + Vector2(0, 0))
 	add_obj(Obj.make("tumar", {}), pos + Vector2(-40, 0))
-	var rune: String = bdata.get("rune", "")
-	if rune != "" and rune != null and not G.has_rune(rune):
+	var rune := str(bdata.get("rune", "")) if bdata.get("rune") != null else ""
+	if rune != "" and not G.has_rune(rune):
 		add_obj(Obj.make("rune", {"id": rune}), pos + Vector2(40, 0))
 	_drop_blueprint(pos + Vector2(0, -20))
 	Snd.music(bdata["music"])

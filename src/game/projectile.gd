@@ -51,6 +51,11 @@ static func make(k: String, owner_n: Node, item: Dictionary, base_dmg: float) ->
 	p._setup()
 	return p
 
+
+## Владелец, если он ещё жив (босс мог погибнуть, пока летел снаряд).
+func _own() -> Node:
+	return owner_node if is_instance_valid(owner_node) else null
+
 func _setup() -> void:
 	match kind:
 		"arrow": life = 1.2; radius = 3.0; col = Color("dfe6f5")
@@ -404,7 +409,7 @@ func _on_wall() -> void:
 			if ctx.get("shards", false):
 				for i in 5:
 					var a := -PI * 0.5 + (i - 2) * 0.45
-					var sh := Projectile.make("shard", owner_node, {}, dmg * 0.4)
+					var sh := Projectile.make("shard", _own(), {}, dmg * 0.4)
 					sh.position = position + Vector2(0, -6)
 					sh.vel = Vector2(cos(a), sin(a)) * randf_range(170.0, 230.0)
 					level.add_proj(sh)
@@ -416,7 +421,7 @@ func _on_wall() -> void:
 			Snd.play("block", -12.0, 1.5)
 		"brew":
 			Snd.play("poison", -4.0)
-			var pd := Projectile.make("puddle", owner_node, {}, dmg * 0.5)
+			var pd := Projectile.make("puddle", _own(), {}, dmg * 0.5)
 			pd.position = Vector2(position.x, floor(position.y / 16.0 + 0.5) * 16.0)
 			if not level.point_solid(pd.position + Vector2(0, 2)):
 				pd.position.y = floor(position.y / 16.0 + 1.0) * 16.0
@@ -434,7 +439,7 @@ func _hail_burst() -> void:
 	level.fx.burst(position, 14, Color("f4f6fb"), 110, 0.4, 200, 2.0, 0.3)
 	for i in 6:
 		var a := i * TAU / 6.0 + 0.3
-		var sh := Projectile.make("shard", owner_node, {}, dmg * 0.6)
+		var sh := Projectile.make("shard", _own(), {}, dmg * 0.6)
 		sh.position = position
 		sh.vel = Vector2(cos(a), sin(a)) * 150.0
 		sh.col = Color("dff4fa")
@@ -442,7 +447,7 @@ func _hail_burst() -> void:
 	removed = true
 
 func _pepper_cloud() -> void:
-	var c := Projectile.make("splash", owner_node, it, dmg)
+	var c := Projectile.make("splash", _own(), it, dmg)
 	c.ctx["status"] = [["burn", 3.0, 1.0 + 0.3 * level.bi], ["slow", 2.0]]
 	c.position = position
 	level.add_proj(c)

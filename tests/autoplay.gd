@@ -96,6 +96,9 @@ func _physics_process(dt: float) -> void:
 			_teleport_boss()
 	if level and is_instance_valid(level) and bot != "":
 		_bot(dt)
+	# --god=1: героиня не умирает (проверка всех фаз боссов без «смерти бота»)
+	if args.has("god") and level and is_instance_valid(level) and level.player and not level.player.dead:
+		level.player.hp = level.player.max_hp
 	if args.has("perf") and frame % 300 == 0 and level and is_instance_valid(level):
 		print("PERF F%d fps=%.0f proc_ms=%.2f phys_ms=%.2f nodes=%d objs=%d draw=%d enemies=%d projs=%d" % [frame,
 			Performance.get_monitor(Performance.TIME_FPS), Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
