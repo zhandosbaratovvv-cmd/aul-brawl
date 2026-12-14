@@ -226,6 +226,19 @@ func _run() -> void:
 	await _stage4()
 	# ---------------------------------------------------------------- руны (этап 3)
 	await _runes()
+	# ---------------------------------------------------------------- касания в сценах
+	G.goto("cutscene", {"scene": "intro", "then": "title"})
+	await frames(5)
+	for i in 2:
+		for pr in [true, false]:
+			var t := InputEventScreenTouch.new()
+			# координаты окна: в headless окно крошечное, переводим из координат вьюпорта
+			t.position = get_viewport().get_final_transform() * Vector2(320, 150)
+			t.pressed = pr
+			Input.parse_input_event(t)
+			await frames(2)
+	var cs: Node = G.current_scene
+	ok("cutscene_tap_advances", cs != null and cs.get("idx") == 1, str(cs.get("idx") if cs else "-"))
 	# ---------------------------------------------------------------- итог
 	G.meta = meta_backup
 	G.save_meta()

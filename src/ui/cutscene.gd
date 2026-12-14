@@ -86,7 +86,9 @@ func _next() -> void:
 	else: _finish()
 
 func _gui_input(ev: InputEvent) -> void:
-	if ev is InputEventMouseButton and ev.pressed:
+	# касание экрана (мышь из касаний не эмулируется) или клик мышью
+	if (ev is InputEventScreenTouch or ev is InputEventMouseButton) and ev.pressed:
+		accept_event()
 		_next()
 
 func _unhandled_input(ev: InputEvent) -> void:
