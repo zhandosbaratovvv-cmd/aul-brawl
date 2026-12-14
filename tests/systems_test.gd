@@ -224,6 +224,8 @@ func _run() -> void:
 	ok("new_run_gets_bank", int(G.run["tenge"]) == 200 and int(G.run["nur"]) == 0 and int(G.meta["bank_tenge"]) == 0)
 	# ---------------------------------------------------------------- этап 4: финал, Жұлдыз, костюмы, ежедневный
 	await _stage4()
+	# ---------------------------------------------------------------- руны (этап 3)
+	await _runes()
 	# ---------------------------------------------------------------- итог
 	G.meta = meta_backup
 	G.save_meta()
@@ -297,3 +299,164 @@ func _stage4() -> void:
 func _all_sprites(n: Node, out: Array) -> void:
 	if n is Sprite2D: out.append(n)
 	for c in n.get_children(): _all_sprites(c, out)
+
+func physics(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+func _release_all() -> void:
+	for a in ["left", "right", "up", "down", "jump"]:
+		Input.action_release(a)
+
+## Прыжок, затем второй нажим в воздухе. Возвращает скорость сразу после второго нажатия.
+func _double_jump_try(p: Player) -> float:
+	for i in 120:
+		if p.on_floor: break
+		await physics(1)
+	for a in Player.ACTIONS: p.buf[a] = 0.0
+	await physics(2)
+	# нажатия идут через Input (как у игрока): just_pressed ловится в ближайшем физическом кадре
+	Input.action_press("jump")
+	await physics(14)
+	ok("dj_first_jump_rises", p.vel.y < 0.0 and not p.double_used, "v=%.1f du=%s" % [p.vel.y, p.double_used])
+	Input.action_release("jump")
+	await physics(2)
+	Input.action_press("jump")
+	await physics(3)
+	var vy := p.vel.y
+	Input.action_release("jump")
+	return vy
+
+func _runes() -> void:
+	G.clear_run_save()
+	G.new_run()
+	G.meta["runes"] = []
+	await _goto_level("hub")
+	var l := lv()
+	var p: Player = l.player
+	await physics(30)
+	ok("rune_on_floor", p.on_floor)
+	var floor_y := p.position.y
+	var T := 16.0
+	var ptx := int(p.position.x / T)
+	var fty := int(floor_y / T)
+	# Самұрық қауырсыны — двойной прыжок
+	var vy0 := await _double_jump_try(p)
+	ok("no_double_jump_without_rune", not p.double_used and vy0 > -150.0, str(vy0))
+	await physics(60)
+	G.meta["runes"] = ["samuryq"]
+	var vy1 := await _double_jump_try(p)
+	ok("samuryq_double_jump", p.double_used and vy1 < -150.0, str(vy1))
+	await physics(70)
+	# Барыс тырнағы — лазание по стене (левая стена юрты, колонка 0)
+	G.meta["runes"] = []
+	var wx := ptx
+	while wx > 0 and not l.is_solid(wx, fty - 3): wx -= 1
+	for with_rune in [false, true]:
+		G.meta["runes"] = ["barys"] if with_rune else []
+		p.state = Player.S_NORMAL
+		p.vel = Vector2.ZERO
+		p.position = Vector2((wx + 1) * T + p.hw + 0.5, floor_y - 1.5 * T)
+		Input.action_press("left")
+		await physics(6)
+		var on_wall: bool = p.state == Player.S_WALL
+		var y0 := p.position.y
+		Input.action_press("up")
+		await physics(10)
+		var climbed := y0 - p.position.y
+		_release_all()
+		if with_rune:
+			ok("barys_wall_grab", on_wall, "state=%d" % p.state)
+			ok("barys_wall_climb", climbed > 8.0 and p.state == Player.S_WALL, "dy=%.1f state=%d" % [climbed, p.state])
+		else:
+			ok("no_wall_grab_without_rune", not on_wall, "state=%d" % p.state)
+		p.state = Player.S_NORMAL
+		await physics(60)
+	# Тұлпар тұяғы — удар сверху пробивает треснувший пол
+	for with_rune in [false, true]:
+		G.meta["runes"] = ["tulpar"] if with_rune else []
+		var tx := ptx + 6
+		var ty := fty
+		l.set_tile(tx, ty, LevelGen.T_CRACK)
+		p.state = Player.S_NORMAL
+		p.vel = Vector2.ZERO
+		p.position = Vector2(tx * T + T * 0.5, floor_y - 5.0 * T)
+		await physics(9)
+		Input.action_press("down")
+		p.buf["jump"] = Player.BUFFER
+		await physics(3)
+		var dived: bool = p.state == Player.S_DIVE
+		Input.action_release("down")
+		await physics(50)
+		if with_rune:
+			ok("tulpar_dive_started", dived, "state=%d" % p.state)
+			ok("tulpar_breaks_crack", l.tile(tx, ty) != LevelGen.T_CRACK and p.position.y > floor_y + 4.0, "tile=%d y=%.1f" % [l.tile(tx, ty), p.position.y - floor_y])
+		else:
+			ok("crack_holds_without_rune", l.tile(tx, ty) == LevelGen.T_CRACK, "tile=%d" % l.tile(tx, ty))
+		_release_all()
+		p.state = Player.S_NORMAL
+		p.vel = Vector2.ZERO
+		p.position = Vector2(ptx * T + T * 0.5, floor_y - 4.0)
+		await physics(40)
+	# Бәйшешек — росток вырастает в лозу
+	var sx := ptx + 14
+	var sprout: Obj = l.add_obj(Obj.make("sprout", {}), Vector2(sx * T + T * 0.5, floor_y)) as Obj
+	G.meta["runes"] = []
+	await physics(2)
+	ok("sprout_locked_without_rune", not sprout.can_interact())
+	G.meta["runes"] = ["baishesh"]
+	ok("sprout_usable_with_rune", sprout.can_interact())
+	sprout.interact(p)
+	var vy_t := fty - 1
+	ok("baishesh_vine_grows", l.tile(sx, vy_t) == LevelGen.T_VINE and l.tile(sx, vy_t - 4) == LevelGen.T_VINE, "%d %d" % [l.tile(sx, vy_t), l.tile(sx, vy_t - 4)])
+	# Шаңырақ — телепорт между чашами
+	var tp1: Obj = l.add_obj(Obj.make("teleport", {}), Vector2((ptx + 3) * T, floor_y)) as Obj
+	var tp2: Obj = l.add_obj(Obj.make("teleport", {}), Vector2((ptx + 28) * T, floor_y)) as Obj
+	G.meta["runes"] = []
+	await physics(2)
+	ok("teleport_locked_without_rune", not tp1.can_interact())
+	G.meta["runes"] = ["shanyraq"]
+	ok("teleport_usable_with_rune", tp1.can_interact())
+	tp1.interact(p)
+	await frames(2)
+	ok("teleport_menu", l.hud.modal_title() == "Шаңырақ", l.hud.modal_title())
+	press("Шаңырақ 1")
+	await frames(3)
+	ok("shanyraq_teleports", p.position.distance_to(tp2.position) < 2.0, str(p.position))
+	if l.hud.modal_open(): l.hud.close_modal()
+	# Темірқазық — карта биома открыта сразу
+	for with_rune in [false, true]:
+		G.meta["runes"] = ["temirqazyq"] if with_rune else []
+		G.run["biome"] = 1
+		G.run["seed"] = 4321
+		await _goto_level("biome")
+		var seen := lv().room_seen
+		var all_seen := seen.count(1) == seen.size()
+		if with_rune: ok("temirqazyq_map_revealed", all_seen, "%d/%d" % [seen.count(1), seen.size()])
+		else: ok("map_fogged_without_rune", not all_seen, "%d/%d" % [seen.count(1), seen.size()])
+	# второй выход: дверь в альтернативную зону ведёт на уровень «alt», оттуда — дальше по пути
+	G.meta["runes"] = G.RUNE_IDS.duplicate()
+	G.run["biome"] = 0
+	G.run["seed"] = 777
+	await _goto_level("biome")
+	var alt: Obj = null
+	for o in lv().objs:
+		if o.kind == "altexit": alt = o
+	ok("altexit_exists", alt != null)
+	if alt:
+		alt.interact(lv().player)
+		await frames(20)
+		ok("alt_level_loaded", lv() != null and lv().kind == "alt", str(lv().kind if lv() else "-"))
+		var ex: Obj = null
+		for o in lv().objs:
+			if o.kind == "exit": ex = o
+		ok("alt_has_exit", ex != null)
+		if ex:
+			lv().boss_done = true
+			ex.interact(lv().player)
+			await frames(20)
+			# после биома — сцена-переход, затем стоянка Қыдыр ата
+			var cs: Node = G.current_scene
+			var to_passage: bool = (lv() != null and lv().kind == "passage") or (cs != null and cs.get_script().resource_path.ends_with("cutscene.gd") and cs.params.get("then", "") == "passage")
+			ok("alt_exit_leads_on", to_passage, str(cs.get_script().resource_path if cs else "-"))
+	_release_all()
