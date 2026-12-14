@@ -143,7 +143,9 @@ func step(dt: float) -> void:
 		var tv := 0.0
 		if abs(dx) > 90.0 and not flying: tv = facing * speed * (1.3 if phase > 0 else 1.0)
 		if flying:
-			_hover(dt, 60.0 if id == "zhalmauyz" else 46.0)
+			# между атаками летающий страж снижается и подлетает ближе — окно для ближнего боя
+			if id == "zhalmauyz": _hover(dt, 60.0)
+			else: _hover(dt, 20.0, 46.0)
 		else:
 			_phys(dt, tv)
 		if idle_t <= 0.0: _pick_move()
@@ -183,6 +185,7 @@ func _pick_move() -> void:
 func _end_move(rest := 1.0) -> void:
 	move = ""
 	idle_t = rest * (0.75 if phase == phase_count - 1 else 1.0)
+	if flying and id != "zhalmauyz": idle_t += 0.6
 	if int(G.run.get("zhuldyz", 0)) >= 5 and phase == phase_count - 1: idle_t *= 0.8
 
 func _telegraph(t := 0.0) -> void:
@@ -434,10 +437,10 @@ func _slam_fx(x: float, power := 9.0) -> void:
 	level.fx.ring(Vector2(x, _floor_y() - 2.0), 8, 70, Color("f4f6fb"), 0.35, 3.0)
 
 ## Парение летающих боссов над героиней.
-func _hover(dt: float, lift := 46.0) -> void:
-	## lift — высота «ног» босса над полом: в прыжке героиня достаёт до него
+func _hover(dt: float, lift := 46.0, off := 90.0) -> void:
+	## lift — высота «ног» босса над полом: в прыжке героиня достаёт до него; off — дистанция до неё
 	var p: Player = level.player
-	var tgt := Vector2(clampf(p.position.x - facing * 90.0, arena.position.x + hw, arena.end.x - hw),
+	var tgt := Vector2(clampf(p.position.x - facing * off, arena.position.x + hw, arena.end.x - hw),
 		_floor_y() - lift + sin(anim_t * 1.5) * 12.0)
 	vel = vel.lerp((tgt - position).limit_length(130.0), clampf(2.5 * dt, 0.0, 1.0))
 	move_body(dt)
