@@ -1920,11 +1920,21 @@
     "err": null,
     "rejected": false,
     "worker": "Simebone"
+   },
+   {
+    "seed": 291933059,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
    }
   ],
   "chosen": 291933058,
   "chosen_by": "auto",
-  "status": "done",
+  "status": "done+generating",
   "src": "assets/_src/prop_lantern.png",
   "src_size": [
    261,

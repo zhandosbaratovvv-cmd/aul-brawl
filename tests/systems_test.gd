@@ -208,9 +208,78 @@ func _run() -> void:
 	ok("ended_run_not_resaved", not FileAccess.file_exists(G.SAVE_RUN))
 	G.new_run()
 	ok("new_run_gets_bank", int(G.run["tenge"]) == 200 and int(G.run["nur"]) == 0 and int(G.meta["bank_tenge"]) == 0)
+	# ---------------------------------------------------------------- этап 4: финал, Жұлдыз, костюмы, ежедневный
+	await _stage4()
 	# ---------------------------------------------------------------- итог
 	G.meta = meta_backup
 	G.save_meta()
 	G.clear_run_save()
 	print("SYS_DONE ok=%d fail=%d" % [oks, fails])
 	get_tree().quit()
+
+func _count_enemies(zh: int) -> int:
+	G.run = {}
+	G.new_run(false, zh)
+	G.run["seed"] = 777
+	G.run["biome"] = 1
+	await _goto_level("biome")
+	return lv().enemies.size()
+
+func _stage4() -> void:
+	# Жұлдыз: больше врагов, меньше лечения
+	var n0: int = await _count_enemies(0)
+	var fl0 := G.flask_max()
+	var n5: int = await _count_enemies(5)
+	var fl5 := G.flask_max()
+	ok("zhuldyz_more_enemies", n5 > n0, "z0=%d z5=%d" % [n0, n5])
+	ok("zhuldyz_less_flask", fl5 < fl0 or fl5 == 1, "z0=%d z5=%d" % [fl0, fl5])
+	var e5: Enemy = null
+	for e in lv().enemies:
+		if is_instance_valid(e): e5 = e
+	ok("zhuldyz_stronger_enemy", e5 != null and e5.max_hp > float(G.enemies[e5.id]["hp"]) * G.BIOME_HP[1] * 1.5, "hp=%.0f" % (e5.max_hp if e5 else -1.0))
+	# костюм на героине
+	G.meta["costumes"] = ["nauryz", "koktem"]
+	G.meta["costume"] = "koktem"
+	G.run = {}
+	G.new_run()
+	await _goto_level("hub")
+	var rig: Node = lv().player.rig
+	var has_mat := false
+	for c in rig.get_children():
+		if c is Sprite2D and (c as Sprite2D).material != null: has_mat = true
+	if not has_mat:
+		var all: Array = []
+		_all_sprites(rig, all)
+		for sp in all:
+			if (sp as Sprite2D).material != null: has_mat = true
+	ok("costume_applied", has_mat)
+	G.meta["costume"] = "nauryz"
+	# финал: победа над Жалмауыз → сцена финала → итоги
+	var wins0 := int(G.meta["wins"])
+	G.meta["zhuldyz_max"] = 0
+	G.run["biome"] = 6
+	G.run["seed"] = 99
+	await _goto_level("biome")
+	ok("saray_loaded", lv() != null and lv().biome_id == "saray")
+	lv().boss_done = true
+	lv().goto_next()
+	await frames(5)
+	ok("final_cutscene", G.current_scene != null and G.current_scene.get_script().resource_path.ends_with("cutscene.gd") and G.current_scene.params.get("scene", "") == "final")
+	ok("win_counted", int(G.meta["wins"]) == wins0 + 1 and int(G.meta["zhuldyz_max"]) == 1)
+	G.goto("summary", {"won": true})
+	await frames(5)
+	ok("costume_unlock_win", "aq_kiim" in G.meta["costumes"])
+	# ежедневный путь: сид — дата, рекорд записывается
+	G.run = {}
+	G.new_run(true, 0)
+	var d := Time.get_date_dict_from_system()
+	ok("daily_seed", int(G.run["seed"]) == int(d["year"]) * 10000 + int(d["month"]) * 100 + int(d["day"]))
+	G.run["biome"] = 2
+	G.end_run(false, "test")
+	ok("daily_record", G.meta["daily"].has(G.today_key()) and int(G.meta["daily"][G.today_key()]["best_biome"]) == 3)
+	# бестиарий пополняется
+	ok("bestiary_filled", (G.meta["bestiary"] as Dictionary).size() > 0)
+
+func _all_sprites(n: Node, out: Array) -> void:
+	if n is Sprite2D: out.append(n)
+	for c in n.get_children(): _all_sprites(c, out)
