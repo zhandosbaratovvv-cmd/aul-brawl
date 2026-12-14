@@ -217,6 +217,8 @@ func _save_layout() -> void:
 # ------------------------------------------------------------------ отрисовка
 func _draw() -> void:
 	if not enabled or (modal and not edit_mode): return
+	# на полной карте кнопки не нужны (касание закрывает карту)
+	if not edit_mode and level and is_instance_valid(level) and level.hud and level.hud.map_open: return
 	var a := float(G.settings.get("touch_alpha", 0.55))
 	var vs := get_viewport_rect().size
 	if edit_mode:

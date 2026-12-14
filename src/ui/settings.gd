@@ -8,23 +8,26 @@ static func build(vb: VBoxContainer, back: Callable) -> void:
 	_slider(vb, "Тряска экрана", "shake", 0.0, 1.5)
 	_slider(vb, "Прозрачность кнопок", "touch_alpha", 0.15, 1.0)
 	_slider(vb, "Размер кнопок", "touch_scale", 0.7, 1.5)
-	_toggle(vb, "Вибрация", "vibration")
-	_toggle(vb, "Цифры урона", "dmg_numbers")
-	_toggle(vb, "Автоприцел", "auto_aim")
-	_toggle(vb, "Таймер забега", "show_timer")
-	_toggle(vb, "Подсказки обучения", "hints")
-	_toggle(vb, "Режим помощи «Ақ жол» (−50% урона, +1 заряд)", "assist")
+	# переключатели — в две колонки, чтобы окно помещалось в 360 пикселей высоты
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 4)
+	vb.add_child(grid)
+	_toggle(grid, "Вибрация", "vibration")
+	_toggle(grid, "Цифры урона", "dmg_numbers")
+	_toggle(grid, "Автоприцел", "auto_aim")
+	_toggle(grid, "Таймер забега", "show_timer")
+	_toggle(grid, "Подсказки", "hints")
+	_toggle(grid, "Режим помощи", "assist")
+	vb.add_child(UI.label("Режим помощи «Ақ жол»: −50% урона, +1 заряд фляги.", UI.DIM))
 	var hb := HBoxContainer.new()
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_child(UI.button("Кнопки: расположение", func():
-		var tree := G.get_tree()
-		var lv = G.current_scene
-		if lv is Level:
+	var lv = G.current_scene
+	if lv is Level:
+		hb.add_child(UI.button("Кнопки: расположение", func():
 			lv.hud.close_modal()
-			lv.touch.start_edit()
-		else:
-			G.settings["force_touch"] = true
-			G.save_settings(), 200))
+			lv.touch.start_edit(), 200))
 	hb.add_child(UI.button("Назад", func():
 		G.save_settings()
 		back.call(), 120))
@@ -48,8 +51,9 @@ static func _slider(vb: VBoxContainer, title: String, key: String, mn: float, mx
 	hb.add_child(s)
 	vb.add_child(hb)
 
-static func _toggle(vb: VBoxContainer, title: String, key: String) -> void:
+static func _toggle(vb: Container, title: String, key: String) -> void:
 	var cb := CheckButton.new()
+	cb.custom_minimum_size = Vector2(196, 0)
 	cb.text = title
 	cb.button_pressed = bool(G.settings.get(key, false))
 	cb.toggled.connect(func(v: bool):

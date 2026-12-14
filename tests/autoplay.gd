@@ -84,6 +84,21 @@ func _physics_process(dt: float) -> void:
 			var info := ""
 			if last_scene is Level: info = "kind=%s biome=%d" % [(last_scene as Level).kind, int(G.run.get("biome", -1))]
 			print("SCENE F%d %s %s" % [frame, last_scene.get_script().resource_path.get_file(), info])
+	# --ui=pause|settings|map|<вид объекта>: открыть окно в уровне для скриншота
+	if frame == 30 and args.has("ui") and level and is_instance_valid(level):
+		match str(args["ui"]):
+			"pause": level.hud.open_pause()
+			"settings": level.hud.open_settings()
+			"map": level.hud.toggle_map()
+			_:
+				for o in level.objs:
+					if o.kind == str(args["ui"]):
+						level.player.position = o.position + Vector2(-20, 0)
+						o.interact(level.player)
+						break
+	# --open=settings|bestiary|costumes|daily: открыть окно титульного экрана для скриншота
+	if frame == 20 and args.has("open") and G.current_scene and G.current_scene.has_method("_" + str(args["open"])):
+		G.current_scene.call("_" + str(args["open"]))
 	if not (G.current_scene is Level) and frame % 90 == 0 and bot != "":
 		# пролистываем сцены/меню
 		var ev := InputEventAction.new()

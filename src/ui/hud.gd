@@ -416,12 +416,21 @@ func _draw_bigmap() -> void:
 		var col := Color(0, 0, 0, 0)
 		match ob.kind:
 			"exit": col = Color("74c96a")
+			"altexit": col = Color("b08ce0")
 			"aldar": col = Color("eebd47")
 			"tumar": col = Color("eebd47")
 			"teleport": col = Color("80c8ff")
 		if col.a > 0.0:
 			draw_rect(Rect2(o + ob.position / 16.0 * sc - Vector2(2, 2), Vector2(4, 4)), col)
 	_text_c(Vector2(vs.x * 0.5, 22), level.bdata["name"] if level.kind in ["biome", "alt"] else "Карта", Color("eebd47"))
+	# легенда карты
+	var leg := [[Color("6a5428"), "магазин"], [Color("5c5c1c"), "сокровища"], [Color("2c5c44"), "тұмар"],
+		[Color("5c2034"), "страж"], [Color("74c96a"), "выход"], [Color("b08ce0"), "тайный выход"], [Color("80c8ff"), "Шаңырақ"]]
+	var lx := 14.0
+	for it in leg:
+		draw_rect(Rect2(lx, vs.y - 21, 8, 8), it[0])
+		draw_string(G.font, Vector2(lx + 11, vs.y - 13), it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.78, 0.8, 0.9))
+		lx += 23.0 + G.font.get_string_size(it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 
 func _draw_slots(sr: Rect2) -> void:
 	if level.touch.visible_controls(): return
