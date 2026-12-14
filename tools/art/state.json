@@ -13197,7 +13197,7 @@
     }
    ],
    "chosen": 750523068,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 750523068,
    "exported_t": 1797218376.154
   },
@@ -16510,15 +16510,15 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797218323.9363751,
-   "t_check": 1797218430.4489639,
+   "t_check": 1797218472.7103279,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 2192,
-    "queue_position": 849,
+    "wait_time": 2059,
+    "queue_position": 807,
     "eligible_workers": 3
    }
   },
@@ -16529,16 +16529,16 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797218373.6899664,
-   "t_check": 1797218438.4453344,
+   "t_check": 1797218482.6443493,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 2271,
-    "queue_position": 895,
-    "eligible_workers": 5
+    "wait_time": 2124,
+    "queue_position": 848,
+    "eligible_workers": 4
    }
   },
   "fa09aa43-c57f-40db-bb8f-d1704148d35b": {
@@ -16549,9 +16549,17 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797218448.637318,
-   "t_check": 1797218448.637318,
+   "t_check": 1797218510.8261936,
    "impossible": 0,
-   "last": {}
+   "last": {
+    "waiting": 2,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1975,
+    "queue_position": 852,
+    "eligible_workers": 1
+   }
   },
   "4c6a31cc-d6f3-4f62-9f6e-4e606bd2743a": {
    "entry": "zheztyrnaq",
@@ -16561,9 +16569,17 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797218450.7512753,
-   "t_check": 1797218450.7512753,
+   "t_check": 1797218472.7103279,
    "impossible": 0,
-   "last": {}
+   "last": {
+    "waiting": 2,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 2352,
+    "queue_position": 907,
+    "eligible_workers": 1
+   }
   },
   "f6feb6ce-2cf0-4062-ac96-768b85db0376": {
    "entry": "aq_boran",
@@ -16573,9 +16589,17 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797218452.948902,
-   "t_check": 1797218452.948902,
+   "t_check": 1797218477.4021628,
    "impossible": 0,
-   "last": {}
+   "last": {
+    "waiting": 2,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 2345,
+    "queue_position": 905,
+    "eligible_workers": 1
+   }
   },
   "0925bc53-3952-4a4a-998a-0b4babd00a26": {
    "entry": "kokzhal",
@@ -16585,9 +16609,17 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797218455.1068158,
-   "t_check": 1797218455.1068158,
+   "t_check": 1797218477.4021628,
    "impossible": 0,
-   "last": {}
+   "last": {
+    "waiting": 2,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 2344,
+    "queue_position": 906,
+    "eligible_workers": 1
+   }
   }
  },
  "meta": {}
