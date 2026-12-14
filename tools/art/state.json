@@ -3459,11 +3459,47 @@
      "req": null,
      "tries": 1,
      "t_sub": 1797210399.7124553
+    },
+    {
+     "k": 1,
+     "seed": 39185245700,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: white kazakh yurt with red ornament door, snow on top. Top right: old wooden windmill. Bottom left: frosty haystack. Bottom right: small frozen tree covered in ice. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_props_01",
+     "sheet_key": "sheet_props_01:391852457",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_props_01__391852457.webp",
+     "gen_seed": "391852457",
+     "worker": "Neon_Nexus_5090",
+     "t_done": 1797216358.326578,
+     "status": "processed",
+     "proc": "tools/cache/proc/prop_yurt__39185245700.png",
+     "cut": "tools/cache/cut/prop_yurt__39185245700.png",
+     "cut_size": [
+      364,
+      247
+     ],
+     "size": [
+      105,
+      72
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     }
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 39185245700,
+   "chosen_by": "auto",
+   "exported": 39185245700
   },
   "prop_kazan": {
    "attempts": [
@@ -3788,11 +3824,47 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 39185245703,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: white kazakh yurt with red ornament door, snow on top. Top right: old wooden windmill. Bottom left: frosty haystack. Bottom right: small frozen tree covered in ice. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_props_01",
+     "sheet_key": "sheet_props_01:391852457",
+     "cell": 3,
+     "raw": "tools/cache/raw/sheet_props_01__391852457.webp",
+     "gen_seed": "391852457",
+     "worker": "Neon_Nexus_5090",
+     "t_done": 1797216358.326578,
+     "status": "processed",
+     "proc": "tools/cache/proc/prop_frozen_tree__39185245703.png",
+     "cut": "tools/cache/cut/prop_frozen_tree__39185245703.png",
+     "cut_size": [
+      314,
+      325
+     ],
+     "size": [
+      46,
+      48
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     }
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 39185245703,
+   "chosen_by": "auto",
+   "exported": 39185245703
   },
   "prop_mill": {
    "attempts": [
@@ -3808,11 +3880,47 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 39185245701,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: white kazakh yurt with red ornament door, snow on top. Top right: old wooden windmill. Bottom left: frosty haystack. Bottom right: small frozen tree covered in ice. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_props_01",
+     "sheet_key": "sheet_props_01:391852457",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_props_01__391852457.webp",
+     "gen_seed": "391852457",
+     "worker": "Neon_Nexus_5090",
+     "t_done": 1797216358.326578,
+     "status": "processed",
+     "proc": "tools/cache/proc/prop_mill__39185245701.png",
+     "cut": "tools/cache/cut/prop_mill__39185245701.png",
+     "cut_size": [
+      276,
+      340
+     ],
+     "size": [
+      78,
+      96
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     }
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 39185245701,
+   "chosen_by": "auto",
+   "exported": 39185245701
   },
   "prop_haystack": {
    "attempts": [
@@ -3828,11 +3936,47 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 39185245702,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: white kazakh yurt with red ornament door, snow on top. Top right: old wooden windmill. Bottom left: frosty haystack. Bottom right: small frozen tree covered in ice. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_props_01",
+     "sheet_key": "sheet_props_01:391852457",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_props_01__391852457.webp",
+     "gen_seed": "391852457",
+     "worker": "Neon_Nexus_5090",
+     "t_done": 1797216358.326578,
+     "status": "processed",
+     "proc": "tools/cache/proc/prop_haystack__39185245702.png",
+     "cut": "tools/cache/cut/prop_haystack__39185245702.png",
+     "cut_size": [
+      329,
+      237
+     ],
+     "size": [
+      33,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     }
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 39185245702,
+   "chosen_by": "auto",
+   "exported": 39185245702
   },
   "prop_cloud_pillar": {
    "attempts": [
@@ -11919,9 +12063,10 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "28dfa5d1-a8db-41e2-8be6-9fca28800450",
+     "tries": 0,
+     "t_sub": 1797216496.0319533
     }
    ],
    "chosen": null,
@@ -12036,9 +12181,10 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "d3a05b13-f1fb-43d8-8697-d8b5d0e66a91",
+     "tries": 0,
+     "t_sub": 1797216359.5784943
     }
    ],
    "chosen": null,
@@ -12058,15 +12204,32 @@
      "extra": {
       "tiling": true
      },
-     "status": "submitted",
+     "status": "processed",
      "req": "aedac3c0-85e1-4c1a-ae4b-75ae385a9a34",
      "tries": 0,
-     "t_sub": 1797215928.2532525
+     "t_sub": 1797215928.2532525,
+     "worker": "Simebone",
+     "gen_seed": "610228340",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797216493.601112,
+     "raw": "tools/cache/raw/back_dala__610228340.webp",
+     "proc": "tools/cache/proc/back_dala__610228340.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.29,
+      "seam_final": 1.87
+     },
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 610228340,
+   "chosen_by": "auto",
+   "exported": 610228340
   },
   "far_dala": {
    "attempts": [
@@ -15141,15 +15304,39 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "0a4e1c5b-3449-495b-a487-bc5e36075a10",
      "tries": 0,
-     "t_sub": 1797215129.565066
+     "t_sub": 1797215129.565066,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "391852457",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797216358.326578,
+     "raw": "tools/cache/raw/sheet_props_01__391852457.webp",
+     "proc": "tools/cache/proc/sheet_props_01__391852457.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "flags": [
+      "found:4/4"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.2302,
+      "found": 4,
+      "groups": 4,
+      "major": 4,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": null,
+   "reprocess": 1
   },
   "sheet_enemy_tuz_1": {
    "attempts": [
@@ -15534,25 +15721,6 @@
   }
  },
  "requests": {
-  "0a4e1c5b-3449-495b-a487-bc5e36075a10": {
-   "entry": "sheet_props_01",
-   "ks": [
-    0
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797215129.565066,
-   "t_check": 1797216291.2000225,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 78,
-    "queue_position": 59,
-    "eligible_workers": 5
-   }
-  },
   "a719b864-eeae-4446-8d16-bb733f18d687": {
    "entry": "sheet_icons_fix2",
    "ks": [
@@ -15560,16 +15728,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797215805.1022701,
-   "t_check": 1797216282.4060662,
+   "t_check": 1797216491.5060332,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1232,
-    "queue_position": 549,
-    "eligible_workers": 4
+    "wait_time": 823,
+    "queue_position": 354,
+    "eligible_workers": 2
    }
   },
   "5817ba8f-6670-42d7-8e50-6326f7fbfcbb": {
@@ -15579,35 +15747,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797215878.7363458,
-   "t_check": 1797216270.4961793,
+   "t_check": 1797216521.667981,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1532,
-    "queue_position": 668,
-    "eligible_workers": 4
-   }
-  },
-  "aedac3c0-85e1-4c1a-ae4b-75ae385a9a34": {
-   "entry": "back_dala",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797215928.2532525,
-   "t_check": 1797216282.4060662,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1524,
-    "queue_position": 673,
-    "eligible_workers": 5
+    "wait_time": 910,
+    "queue_position": 392,
+    "eligible_workers": 3
    }
   },
   "2e6cbf5f-188c-4534-bb27-627c01ce194e": {
@@ -15617,16 +15766,16 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797216085.9347935,
-   "t_check": 1797216275.3741615,
+   "t_check": 1797216491.5060332,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1880,
-    "queue_position": 795,
-    "eligible_workers": 4
+    "wait_time": 1407,
+    "queue_position": 579,
+    "eligible_workers": 5
    }
   },
   "03a081e6-2f8c-4aa0-bac8-b6954fc3178b": {
@@ -15636,15 +15785,53 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797216219.8474565,
-   "t_check": 1797216287.3506372,
+   "t_check": 1797216500.6743388,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 2087,
-    "queue_position": 920,
+    "wait_time": 1613,
+    "queue_position": 699,
+    "eligible_workers": 3
+   }
+  },
+  "d3a05b13-f1fb-43d8-8697-d8b5d0e66a91": {
+   "entry": "tex_dala",
+   "ks": [
+    1
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797216359.5784943,
+   "t_check": 1797216504.7225578,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1880,
+    "queue_position": 846,
+    "eligible_workers": 5
+   }
+  },
+  "28dfa5d1-a8db-41e2-8be6-9fca28800450": {
+   "entry": "tex_diirmen",
+   "ks": [
+    0
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797216496.0319533,
+   "t_check": 1797216517.6677437,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 2044,
+    "queue_position": 942,
     "eligible_workers": 4
    }
   }

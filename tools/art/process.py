@@ -88,12 +88,51 @@ def fill_mask_holes(fg, bgl, hole_max):
     return fg | np.isin(hl, keep), len(keep)
 
 
+def chroma_kind(c):
+    """Хромакей-фон: 'green' / 'magenta' / None."""
+    r, g, b = [float(x) for x in c]
+    if g > 150 and g > r + 60 and g > b + 60:
+        return "green"
+    if r > 150 and b > 150 and r > g + 60 and b > g + 60:
+        return "magenta"
+    return None
+
+
+def chroma_mask(a, bg, tol):
+    """Маска объекта на хромакее без rembg: фон — пиксели цвета ключа и «ключеподобные» (зелёные/пурпурные
+    с явным перевесом канала: ореол, нарисованная травка), связанные с краем листа; плюс замкнутые
+    области точного цвета ключа (просветы между ногами, у лука) — тоже фон."""
+    ck = chroma_kind(bg)
+    d = np.sqrt(((a - bg) ** 2).sum(2))
+    R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    if ck == "green":
+        keyish = (d < tol) | (((G - np.maximum(R, B)) > 60) & (G > 110))
+    else:
+        keyish = (d < tol) | (((np.minimum(R, B) - G) > 70) & (np.minimum(R, B) > 110))
+    lab, n = ndi.label(keyish)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    flood = np.isin(lab, list(edge))
+    return ~flood & ~(d < tol)
+
+
 def remove_bg(img, model="isnet-general-use", tol=42.0, hole_max=0.2):
-    """RGB -> (RGBA с бинарной альфой, info). rembg + ключ по цвету фона от краёв."""
+    """RGB -> (RGBA с бинарной альфой, info). rembg + ключ по цвету фона от краёв.
+    На хромакее (зелёный/пурпурный фон) — только ключ: rembg там теряет светлые части (снег, лёд, белые звери)."""
     rgb = img.convert("RGB")
     a = np.asarray(rgb, dtype=np.float32)
     H, W = a.shape[:2]
     info = {}
+    bg0, frac0 = border_stats(rgb)
+    if frac0 > 0.80 and chroma_kind(bg0):
+        info["bg"] = [int(x) for x in bg0]
+        info["border_uniform"] = round(frac0, 3)
+        fg = clean_mask(chroma_mask(a, bg0, tol))
+        info["method"] = "chroma"
+        arr = despill(np.asarray(rgb).copy(), fg, bg0)
+        rgba = Image.fromarray(arr, "RGB").convert("RGBA") if arr is not None else rgb.convert("RGBA")
+        rgba.putalpha(Image.fromarray((fg * 255).astype(np.uint8)))
+        info["fg_frac"] = round(float(fg.mean()), 4)
+        return rgba, info
     # 1) rembg
     m_rem = None
     try:

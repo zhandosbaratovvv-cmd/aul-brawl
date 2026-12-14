@@ -17,6 +17,12 @@ var last_pos := Vector2.ZERO
 var repath_t := 0.0
 var stats := {"kills0": 0, "deaths": 0}
 var goal := Vector2.ZERO
+var best_i := 0
+var idle_prog := 0.0
+var teleports := 0
+var camp_t := 0.0
+var camp_boss_tp := false
+var camp_exit_t := 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -109,9 +115,20 @@ func _physics_process(dt: float) -> void:
 		ev.action = "ui_accept"
 		ev.pressed = true
 		Input.parse_input_event(ev)
-	if level == null and G.current_scene is Level:
+	if G.current_scene is Level and G.current_scene != level:
+		# новый уровень (в том числе после перехода между биомами в режиме --bot=campaign)
+		var first := level == null
 		level = G.current_scene
-		if args.has("boss"):
+		path = []
+		path_i = 0
+		best_i = 0
+		idle_prog = 0.0
+		repath_t = 0.0
+		camp_t = 0.0
+		camp_boss_tp = false
+		camp_exit_t = 0.0
+		tour.clear()
+		if args.has("boss") and first:
 			_teleport_boss()
 	if level and is_instance_valid(level) and bot != "":
 		_bot(dt)
@@ -202,6 +219,31 @@ func _bot(dt: float) -> void:
 	if bot == "fight":
 		_fight(dt)
 		return
+	if bot == "campaign":
+		# сквозной прогон: исследуем уровень, у стража — бой; навигация бота несовершенна, поэтому
+		# через 60 с в биоме переносим героиню к стражу, после победы (или в «связке») — к выходу
+		camp_t += dt
+		if level.boss and is_instance_valid(level.boss) and not level.boss.dead:
+			_fight(dt)
+			return
+		var lim := 60.0 if level.kind == "biome" else 20.0
+		if camp_t > lim:
+			if level.kind == "biome" and level.boss_room >= 0 and not level.boss_done:
+				if not camp_boss_tp:
+					camp_boss_tp = true
+					_teleport_boss()
+					print("CAMPAIGN -> boss, biome=%d" % int(G.run.get("biome", -1)))
+			elif camp_exit_t <= 0.0:
+				camp_exit_t = 4.0
+				for o in level.objs:
+					if is_instance_valid(o) and o.kind == "exit":
+						p.position = o.position + Vector2(-6, 0)
+						p.vel = Vector2.ZERO
+						p.state = Player.S_NORMAL
+						print("CAMPAIGN -> exit, kind=%s biome=%d" % [level.kind, int(G.run.get("biome", -1))])
+						o.interact(p)
+						break
+			camp_exit_t -= dt
 	repath_t -= dt
 	if repath_t <= 0.0 or path.is_empty():
 		repath_t = 2.0
@@ -245,6 +287,31 @@ func _bot(dt: float) -> void:
 	elif d.y > 20.0:
 		Input.action_press("down")
 		if p.on_floor and frame % 20 == 0: Input.action_press("jump")
+	if bot == "campaign":
+		# сторож прогресса: если за 6 с бот не продвинулся по пути — переносим его вперёд по пути
+		var rem := path.size() - path_i
+		if rem < best_i or best_i <= 0:
+			best_i = rem
+			idle_prog = 0.0
+		else:
+			idle_prog += dt
+		if idle_prog > 6.0 and path.size() > 0:
+			idle_prog = 0.0
+			# дальняя клетка пути, где можно стоять (под ней пол или платформа)
+			var j: int = min(path_i + 6, path.size() - 1)
+			for jj in range(min(path_i + 16, path.size() - 1), path_i, -1):
+				var c: Vector2i = path[jj]
+				var below: int = level.tile(c.x, c.y + 1)
+				if level.is_solid(c.x, c.y + 1) or below == LevelGen.T_PLAT or below == LevelGen.T_LADDER:
+					j = jj
+					break
+			p.position = Vector2(path[j]) * 16.0 + Vector2(8, 15)
+			p.vel = Vector2.ZERO
+			p.state = Player.S_NORMAL
+			path_i = j
+			best_i = path.size() - j
+			teleports += 1
+			print("CAMPAIGN teleport #%d room=%d" % [teleports, level.cur_room])
 	if p.position.distance_to(last_pos) < 1.0:
 		stuck_t += dt
 		if stuck_t > 0.6:

@@ -66,6 +66,8 @@ var anim_t := 0.0
 var lean := 0.0
 var sq := Vector2.ONE
 var excl := 0.0
+var hpbar_t := 0.0       # полоска здоровья обычного врага видна несколько секунд после удара
+var hp_trail := -1.0     # «белый хвост» недавнего урона на полоске
 var aura_node: Sprite2D
 var home := Vector2.ZERO
 var summons := 0
@@ -178,6 +180,9 @@ func step(dt: float) -> void:
 	excl = max(0.0, excl - dt)
 	flash -= dt
 	stagger_t -= dt
+	if hpbar_t > 0.0:
+		hpbar_t -= dt
+		hp_trail = move_toward(hp_trail, hp, max_hp * 0.9 * dt) if hpbar_t < 2.6 else hp_trail
 	var p: Player = level.player
 	var to_p := p.center() - center()
 	var dist := to_p.length()
@@ -572,7 +577,9 @@ func take_hit(amount: float, crit: bool, kb: Vector2, ctx: Dictionary) -> float:
 		status.erase("freeze")
 		level.fx.ice_shards(center(), 10)
 		Snd.play("hit_ice_shatter", -4.0)
+	if hp_trail < hp or hpbar_t <= 0.0: hp_trail = hp
 	hp -= dmgv
+	hpbar_t = 3.0
 	flash = 0.1
 	level.fx.number(center() + Vector2(0, -hh * 0.5 - 4), dmgv, crit)
 	level.fx.burst(center(), 4 if not crit else 9, Color("f4f6fb"), 90, 0.35, 300, 1.0, 0.3)
@@ -694,7 +701,16 @@ func _draw() -> void:
 		# полоска здоровья элиты
 		var w := 24.0
 		draw_rect(Rect2(-w * 0.5, -hh - (vis_h - hh) - 4.0, w, 2), Color(0, 0, 0, 0.6))
+		if hp_trail > hp: draw_rect(Rect2(-w * 0.5, -hh - (vis_h - hh) - 4.0, w * hp_trail / max_hp, 2), Color(1, 1, 1, 0.8))
 		draw_rect(Rect2(-w * 0.5, -hh - (vis_h - hh) - 4.0, w * hp / max_hp, 2), AURA_COL[aura])
+	elif hpbar_t > 0.0 and not dead and not is_boss and hp > 0.0:
+		# полоска обычного врага: появляется после удара, через 3 с гаснет
+		var w2 := clampf(hw * 2.0 + 4.0, 14.0, 30.0)
+		var a := clampf(hpbar_t / 0.5, 0.0, 1.0)
+		var y2 := -hh - (vis_h - hh) - 4.0
+		draw_rect(Rect2(-w2 * 0.5 - 1.0, y2 - 1.0, w2 + 2.0, 4.0), Color(0.07, 0.07, 0.12, 0.75 * a))
+		if hp_trail > hp: draw_rect(Rect2(-w2 * 0.5, y2, w2 * hp_trail / max_hp, 2), Color(1, 1, 1, 0.85 * a))
+		draw_rect(Rect2(-w2 * 0.5, y2, w2 * hp / max_hp, 2), Color(0.91, 0.38, 0.29, a))
 	if estate == E_WIND and ai == "shooter":
 		var a := center()
 		draw_line(Vector2(0, -hh * 0.5), (target_pos - a).normalized() * 60.0 + Vector2(0, -hh * 0.5), Color(1, 0.5, 0.5, 0.35), 1.0)
