@@ -143,7 +143,11 @@ func _ready() -> void:
 			data["open"] = open
 			spr = _sprite("res://assets/props/tan_door.png" if open else "res://assets/props/tan_door_closed.png")
 			if not open: _make_barrier()
-			else: _add_glow(Color("ffc860"), 1.2); glow.position = Vector2(0, -24)
+			else:
+				_add_glow(Color("ffc860"), 1.2)
+				glow.position = Vector2(0, -24)
+				_price_label(G.fmt_time(float(data["limit"]) - float(G.run.get("time", 0.0))), Color("ffc860"))
+				label.position = Vector2(-30, -66)
 			iw = 30
 			ih = 48
 		"sprout":
@@ -233,6 +237,16 @@ func _deco_list(bid: String) -> Array:
 func _item_icon(it: Dictionary) -> String:
 	if it["kind"] == "w": return "res://assets/icons/weapons/%s.png" % it["id"]
 	return "res://assets/icons/skills/%s.png" % it["id"]
+
+func _close_tandoor() -> void:
+	data["open"] = false
+	if spr: spr.texture = G.tex("res://assets/props/tan_door_closed.png")
+	if glow: glow.visible = false
+	if label: label.visible = false
+	_make_barrier()
+	if level.player and level.player.center().distance_to(global_position) < 320.0:
+		Snd.play("door_locked")
+		level.hud.toast("Таң есігі закрылась: рассвет прошёл.", 2.5)
 
 func _make_barrier() -> void:
 	var tx := int(position.x / T) + 1
@@ -498,8 +512,32 @@ func step(dt: float) -> void:
 			if int(data["wave"]) >= 3:
 				data["done"] = true
 			_next_wave()
-	if kind == "tandoor" and not data["open"]:
-		pass
+	if kind == "tandoor" and data["open"]:
+		# Таң есігі закрывается вживую, когда время забега выходит за предел (но не запирает
+		# героиню внутри сокровищницы: ждём, пока она выйдет)
+		var left := float(data["limit"]) - float(G.run.get("time", 0.0))
+		if label: label.text = G.fmt_time(max(left, 0.0))
+		if left <= 0.0:
+			var bx := int(position.x / T) + 1
+			var by := int((position.y - 1.0) / T)
+			var inside := false
+			if bx >= 0 and by >= 0 and bx < level.W and by < level.H:
+				var ri: int = level.room_of[by * level.W + bx]
+				if ri >= 0 and ri == level.cur_room:
+					# сокровищница — сторона барьера, где стоят сундук/тұмар этой комнаты
+					var bxw := float(bx * T) + T * 0.5
+					var side := 0.0
+					for o in level.objs:
+						if o.kind in ["chest", "tumar"] and not o.removed:
+							var ox := int(o.position.x / T)
+							var oy := int((o.position.y - 1.0) / T)
+							if ox >= 0 and oy >= 0 and ox < level.W and oy < level.H and level.room_of[oy * level.W + ox] == ri:
+								side = sign(o.position.x - bxw)
+								break
+					if side == 0.0: inside = true
+					else: inside = sign(level.player.center().x - bxw) == side or absf(level.player.center().x - bxw) < 14.0
+			if not inside:
+				_close_tandoor()
 	var magnetized := false
 	if kind in PICKUPS:
 		var d := p.center().distance_to(global_position)

@@ -2309,9 +2309,9 @@
      "score": 1.0
     }
    ],
-   "chosen": 589693078,
-   "chosen_by": "auto",
-   "exported": 589693078,
+   "chosen": 589693080,
+   "chosen_by": "manual",
+   "exported": 589693080,
    "reprocess": 1
   },
   "bulaq_ruhy": {
@@ -3732,10 +3732,24 @@
       "second": 0.0
      },
      "score": 1.0
+    },
+    {
+     "k": 2,
+     "seed": 462859079,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game prop sprite, side view, a small cluster of three glowing light blue ice crystal shards growing up from a little snowy rock, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "submitted",
+     "req": "0c735c7b-ade2-4f7a-9cf2-0249c96b48ed",
+     "tries": 0,
+     "t_sub": 1797209782.1519363
     }
    ],
-   "chosen": 462859078,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 462859078
   },
   "prop_frozen_tree": {
@@ -3882,7 +3896,7 @@
     }
    ],
    "chosen": 748765754,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 748765754
   },
   "prop_vine": {
@@ -3929,7 +3943,7 @@
     }
    ],
    "chosen": 1001714768,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 1001714768
   },
   "prop_spikes": {
@@ -4034,7 +4048,7 @@
     }
    ],
    "chosen": 977292429,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 977292429
   },
   "prop_frozen_villager": {
@@ -4078,10 +4092,36 @@
       "second": 0.0
      },
      "score": 1.0
+    },
+    {
+     "k": 1,
+     "seed": 264596484,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game prop sprite, side view, an old kazakh villager man in a fur hat and long coat standing upright frozen inside a tall rectangular block of translucent blue ice, eyes closed as if asleep, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 2,
+     "seed": 264596485,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game prop sprite, side view, an old kazakh villager man in a fur hat and long coat standing upright frozen inside a tall rectangular block of translucent blue ice, eyes closed as if asleep, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 768,
+     "h": 768,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
-   "chosen": 264596483,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 264596483
   },
   "prop_ladder": {
@@ -4128,7 +4168,7 @@
     }
    ],
    "chosen": 460451207,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 460451207
   },
   "prop_breakable": {
@@ -4175,7 +4215,7 @@
     }
    ],
    "chosen": 435849080,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 435849080
   },
   "prop_kokzhal_ally": {
@@ -6051,15 +6091,29 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "30e01b45-3687-4cbb-953d-809a39659fd1",
      "tries": 0,
-     "t_sub": 1797209547.5169525
+     "t_sub": 1797209547.5169525,
+     "worker": "Simebone",
+     "gen_seed": "547032758",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797209781.0773811,
+     "raw": "tools/cache/raw/bg_yurt__547032758.webp",
+     "proc": "tools/cache/proc/bg_yurt__547032758.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 547032758,
+   "chosen_by": "auto",
+   "exported": 547032758
   },
   "bg_passage": {
    "attempts": [
@@ -6257,10 +6311,36 @@
       "bg_color": "1e6082"
      },
      "score": 1.0
+    },
+    {
+     "k": 3,
+     "seed": 549063806,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art mobile game app icon: the head and shoulders of a cute little 10-year-old Kazakh girl with a round friendly face, big dark eyes and rosy cheeks, smiling. She wears a small round red embroidered skullcap (taqiya) with golden ornament and a tall tuft of fluffy white feathers sticking up from its top, and two long dark braids. She wears a red vest with golden trim over a white shirt. Bright sky-blue plain background. Centered, bold shapes, clean dark outlines, retro 16-bit game art. No text.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
+    },
+    {
+     "k": 4,
+     "seed": 549063807,
+     "model": "Z-Image-Turbo",
+     "prompt": "Pixel art mobile game app icon: the head and shoulders of a cute little 10-year-old Kazakh girl with a round friendly face, big dark eyes and rosy cheeks, smiling. She wears a small round red embroidered skullcap (taqiya) with golden ornament and a tall tuft of fluffy white feathers sticking up from its top, and two long dark braids. She wears a red vest with golden trim over a white shirt. Bright sky-blue plain background. Centered, bold shapes, clean dark outlines, retro 16-bit game art. No text.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "new",
+     "req": null,
+     "tries": 0
     }
    ],
-   "chosen": 549063803,
-   "chosen_by": "auto",
+   "chosen": null,
+   "chosen_by": null,
    "exported": 549063803
   },
   "tuz_qurt": {
@@ -9113,16 +9193,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797209405.0796056,
-   "t_check": 1797209553.7787848,
+   "t_check": 1797209872.5261478,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 932,
-    "queue_position": 328,
-    "eligible_workers": 5
+    "wait_time": 464,
+    "queue_position": 175,
+    "eligible_workers": 3
    }
   },
   "c66e01da-ec3a-46db-b342-7c5c6ff681a8": {
@@ -9132,16 +9212,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797209415.5235677,
-   "t_check": 1797209570.156187,
+   "t_check": 1797209868.0874581,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 961,
-    "queue_position": 326,
-    "eligible_workers": 5
+    "wait_time": 508,
+    "queue_position": 183,
+    "eligible_workers": 4
    }
   },
   "d15d3ad4-62aa-4d73-8041-6e0c1dbf956a": {
@@ -9151,35 +9231,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797209486.022444,
-   "t_check": 1797209553.7787848,
+   "t_check": 1797209872.5261478,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1002,
-    "queue_position": 360,
-    "eligible_workers": 5
-   }
-  },
-  "30e01b45-3687-4cbb-953d-809a39659fd1": {
-   "entry": "bg_yurt",
-   "ks": [
-    0
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797209547.5169525,
-   "t_check": 1797209570.156187,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1077,
-    "queue_position": 378,
-    "eligible_workers": 5
+    "wait_time": 519,
+    "queue_position": 199,
+    "eligible_workers": 3
    }
   },
   "947d644b-4559-4811-aeb8-d272ff65b427": {
@@ -9189,16 +9250,16 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797209561.5955284,
-   "t_check": 1797209583.862998,
+   "t_check": 1797209835.1670728,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1086,
-    "queue_position": 377,
-    "eligible_workers": 4
+    "wait_time": 615,
+    "queue_position": 247,
+    "eligible_workers": 5
    }
   },
   "f021ee2b-3aa5-4d80-9d90-f52b16a6a00c": {
@@ -9208,9 +9269,36 @@
    ],
    "model": "AlbedoBase XL (SDXL)",
    "t_sub": 1797209574.3174028,
-   "t_check": 1797209574.3174028,
+   "t_check": 1797209855.0101924,
    "impossible": 0,
-   "last": {}
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 605,
+    "queue_position": 248,
+    "eligible_workers": 4
+   }
+  },
+  "0c735c7b-ade2-4f7a-9cf2-0249c96b48ed": {
+   "entry": "prop_ice_crystals",
+   "ks": [
+    2
+   ],
+   "model": "AlbedoBase XL (SDXL)",
+   "t_sub": 1797209782.1519363,
+   "t_check": 1797209845.3122015,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 987,
+    "queue_position": 394,
+    "eligible_workers": 5
+   }
   }
  },
  "meta": {}

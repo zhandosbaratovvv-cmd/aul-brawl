@@ -109,6 +109,20 @@ func _run() -> void:
 	G.current_scene._continue()
 	await frames(20)
 	ok("continue_restores_run", lv() != null and lv().kind == "biome" and int(G.run["seed"]) == 1234 and int(G.run["tenge"]) == entr_tenge)
+	# ---------------------------------------------------------------- Таң есігі
+	var td: Obj = null
+	for o in lv().objs:
+		if o.kind == "tandoor": td = o
+	ok("tan_door_exists", td != null)
+	if td:
+		ok("tan_door_open_early", td.data["open"])
+		var keep_pos: Vector2 = lv().player.position
+		var keep_time := float(G.run["time"])
+		G.run["time"] = float(td.data["limit"]) + 1.0
+		await frames(3)
+		ok("tan_door_closes_live", not td.data["open"] and td.barrier_cells.size() > 0)
+		G.run["time"] = keep_time
+		lv().player.position = keep_pos
 	# ---------------------------------------------------------------- магазин
 	var l := lv()
 	var p := l.player

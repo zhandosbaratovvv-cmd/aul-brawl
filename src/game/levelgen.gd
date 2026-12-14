@@ -314,12 +314,18 @@ static func _try_generate(opts: Dictionary, rng: RandomNumberGenerator) -> Dicti
 		var altr := _attach(placed, gate, "alt", biome_id, rng)
 		if altr.is_empty(): return {}
 	# ответвления
-	var specials: Array = opts.get("specials", ["shop", "treasure", "tumar", "tumar", "lore", "challenge", "tan", "secret", "secret", "cursed"])
+	var specials: Array = opts.get("specials", ["shop", "tumar", "tumar", "treasure", "tan", "secret", "challenge", "lore", "cursed", "secret"])
 	var mid_main := main.slice(1, main.size())
 	for sp in specials:
 		var done := false
+		# хозяева: сначала комнаты основного пути, затем любые обычные (ответвления-переходы)
 		var order := mid_main.duplicate()
 		_shuffle(order, rng)
+		var extra := []
+		for pr in placed:
+			if pr.get("type", "") == "normal" and not (pr in order): extra.append(pr)
+		_shuffle(extra, rng)
+		order.append_array(extra)
 		for host in order:
 			var r := {}
 			if sp == "secret":
@@ -327,9 +333,15 @@ static func _try_generate(opts: Dictionary, rng: RandomNumberGenerator) -> Dicti
 			else:
 				r = _attach(placed, host, sp, biome_id, rng)
 				if r.is_empty():
+					# переход из одной-двух обычных комнат
 					var conn := _attach(placed, host, "normal", biome_id, rng)
 					if not conn.is_empty():
 						r = _attach(placed, conn, sp, biome_id, rng)
+						if r.is_empty():
+							var conn2 := _attach(placed, conn, "normal", biome_id, rng)
+							if not conn2.is_empty():
+								r = _attach(placed, conn2, sp, biome_id, rng)
+								if r.is_empty(): _detach(placed, conn2)
 						if r.is_empty():
 							_detach(placed, conn)
 			if not r.is_empty():
@@ -367,10 +379,12 @@ static func _compose(placed: Array, opts: Dictionary, rng: RandomNumberGenerator
 		var links: Dictionary = p.get("links", {})
 		# какие столбцы имеют открытый вертикальный выход
 		var vcols := {}
+		var vall := {}
 		for i in t["exits"].size():
 			var e: Dictionary = t["exits"][i]
 			if used.has(i) and (e["dir"] == "U" or e["dir"] == "D"):
 				vcols[e["x"] + 1] = true   # лестница — только средний столбец выхода
+				for xx in range(e["x"], e["x"] + e["len"]): vall[xx] = true
 		var exit_open := {}
 		var exit_secret := {}
 		for i in t["exits"].size():
@@ -401,6 +415,10 @@ static func _compose(placed: Array, opts: Dictionary, rng: RandomNumberGenerator
 					"-": tt = T_PLAT
 					"H": tt = T_LADDER
 					"h": tt = T_LADDER if vcols.has(x) else T_EMPTY
+					"d":
+						# толща пола над нижним выходом: проём (с лестницей), если выход открыт
+						if vall.has(x): tt = T_LADDER if vcols.has(x) else T_EMPTY
+						else: tt = T_SOLID
 					"^": tt = T_SPIKE
 					"B": tt = T_BREAK
 					"b": tt = T_SECRET

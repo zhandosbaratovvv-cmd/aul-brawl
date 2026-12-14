@@ -1176,17 +1176,17 @@
   "kind": "enemy",
   "out": "assets/sprites/enemies/domalaq.png",
   "group": "04",
-  "prompt": "pixel art game sprite, 16-bit style, side view, rolling snowball monster: a big round ball of packed white snow with an angry face, small rocks and ice shards stuck in it, no arms, no legs, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+  "prompt": "Pixel art sprite of a small enemy monster for a 2D side-scrolling game: Domalaq, a rolling snowball monster - a perfectly round ball of packed white snow with an angry face (frowning eyes and a wide mouth with sharp icy teeth), small grey rocks and blue ice shards stuck in the snow. Side view facing right, floating in the air, no ground, no shadow, no snow pile underneath. Plain white background, retro 16-bit game sprite, clean dark outlines, flat colors. No text.",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-  "model": "AlbedoBase XL (SDXL)",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
    "width": 768,
    "height": 768,
-   "seed": "589693078",
+   "seed": "589693080",
    "n": 1
   },
   "base_seed": 589693077,
@@ -1243,16 +1243,16 @@
     "worker": "Wanabeelee 4090N"
    }
   ],
-  "chosen": 589693078,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen": 589693080,
+  "chosen_by": "manual",
+  "status": "accepted",
   "src": "assets/_src/domalaq.png",
   "src_size": [
    512,
-   472
+   485
   ],
   "size": [
-   35,
+   34,
    32
   ],
   "note": "AlbedoBase 078 ok but sits on a snow pile; Z-Image clean ball"
@@ -1967,7 +1967,7 @@
   "kind": "prop",
   "out": "assets/props/ice_crystals.png",
   "group": "06",
-  "prompt": "pixel art game prop sprite, cluster of blue ice crystals, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+  "prompt": "pixel art game prop sprite, side view, a small cluster of three glowing light blue ice crystal shards growing up from a little snowy rock, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
@@ -1977,7 +1977,7 @@
    "karras": true,
    "width": 768,
    "height": 768,
-   "seed": "462859078",
+   "seed": "462859079",
    "n": 1
   },
   "base_seed": 462859077,
@@ -1994,7 +1994,7 @@
      "busybg"
     ],
     "err": null,
-    "rejected": false,
+    "rejected": true,
     "worker": "Wanabeelee-N"
    },
    {
@@ -2004,22 +2004,24 @@
     "status": "processed",
     "flags": [],
     "err": null,
-    "rejected": false,
+    "rejected": true,
     "worker": "Wanabeelee-N"
+   },
+   {
+    "seed": 462859079,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "submitted",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
    }
   ],
-  "chosen": 462859078,
-  "chosen_by": "auto",
-  "status": "done",
-  "src": "assets/_src/prop_ice_crystals.png",
-  "src_size": [
-   463,
-   512
-  ],
-  "size": [
-   22,
-   24
-  ]
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating",
+  "note": "pattern / ring; cluster prompt"
  },
  {
   "id": "prop_shanyraq_tp",
@@ -2054,8 +2056,8 @@
    }
   ],
   "chosen": 748765754,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen_by": "manual",
+  "status": "accepted",
   "src": "assets/_src/prop_shanyraq_tp.png",
   "src_size": [
    512,
@@ -2099,8 +2101,8 @@
    }
   ],
   "chosen": 1001714768,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen_by": "manual",
+  "status": "accepted",
   "src": "assets/_src/prop_vine.png",
   "src_size": [
    210,
@@ -2168,8 +2170,8 @@
    }
   ],
   "chosen": 977292429,
-  "chosen_by": "auto",
-  "status": "done+generating",
+  "chosen_by": "manual",
+  "status": "accepted",
   "src": "assets/_src/prop_spikes.png",
   "src_size": [
    512,
@@ -2185,7 +2187,7 @@
   "kind": "prop",
   "out": "assets/props/frozen_villager.png",
   "group": "06",
-  "prompt": "pixel art game prop sprite, kazakh villager frozen inside block of ice, sleeping, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
+  "prompt": "pixel art game prop sprite, side view, an old kazakh villager man in a fur hat and long coat standing upright frozen inside a tall rectangular block of translucent blue ice, eyes closed as if asleep, isolated on plain flat white background, single subject only, entire figure visible with empty white margin around it, clean flat colors, crisp edges",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
@@ -2195,7 +2197,7 @@
    "karras": true,
    "width": 768,
    "height": 768,
-   "seed": "264596483",
+   "seed": "264596485",
    "n": 1
   },
   "base_seed": 264596483,
@@ -2208,22 +2210,34 @@
     "status": "processed",
     "flags": [],
     "err": null,
-    "rejected": false,
+    "rejected": true,
     "worker": "Wanabeelee-N"
+   },
+   {
+    "seed": 264596484,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   },
+   {
+    "seed": 264596485,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
    }
   ],
-  "chosen": 264596483,
-  "chosen_by": "auto",
-  "status": "done",
-  "src": "assets/_src/prop_frozen_villager.png",
-  "src_size": [
-   507,
-   512
-  ],
-  "size": [
-   44,
-   44
-  ]
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating",
+  "note": "isometric minecraft-like; side view prompt"
  },
  {
   "id": "prop_ladder",
@@ -2258,8 +2272,8 @@
    }
   ],
   "chosen": 460451207,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen_by": "manual",
+  "status": "accepted",
   "src": "assets/_src/prop_ladder.png",
   "src_size": [
    252,
@@ -2303,8 +2317,8 @@
    }
   ],
   "chosen": 435849080,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen_by": "manual",
+  "status": "accepted",
   "src": "assets/_src/prop_breakable.png",
   "src_size": [
    507,
@@ -7272,17 +7286,17 @@
   "kind": "appicon",
   "out": "assets/ui/icon.png",
   "group": "08",
-  "prompt": "pixel art app icon, cute kazakh girl face with red taqiya cap and white owl feathers, bright blue background, centered, bold",
+  "prompt": "Pixel art mobile game app icon: the head and shoulders of a cute little 10-year-old Kazakh girl with a round friendly face, big dark eyes and rosy cheeks, smiling. She wears a small round red embroidered skullcap (taqiya) with golden ornament and a tall tuft of fluffy white feathers sticking up from its top, and two long dark braids. She wears a red vest with golden trim over a white shirt. Bright sky-blue plain background. Centered, bold shapes, clean dark outlines, retro 16-bit game art. No text.",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-  "model": "AlbedoBase XL (SDXL)",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "549063803",
+   "seed": "549063807",
    "n": 1
   },
   "base_seed": 549063803,
@@ -7295,7 +7309,7 @@
     "status": "processed",
     "flags": [],
     "err": null,
-    "rejected": false,
+    "rejected": true,
     "worker": "Wanabeelee-N"
    },
    {
@@ -7305,7 +7319,7 @@
     "status": "processed",
     "flags": [],
     "err": null,
-    "rejected": false,
+    "rejected": true,
     "worker": "Wanabeelee-N"
    },
    {
@@ -7315,17 +7329,34 @@
     "status": "processed",
     "flags": [],
     "err": null,
-    "rejected": false,
+    "rejected": true,
     "worker": "Wanabeelee-N"
+   },
+   {
+    "seed": 549063806,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   },
+   {
+    "seed": 549063807,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
    }
   ],
-  "chosen": 549063803,
-  "chosen_by": "auto",
-  "status": "done",
-  "size": [
-   512,
-   512
-  ]
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating",
+  "note": "knitted beanie teen, not taqiya child -> Z-Image matching hero"
  },
  {
   "id": "bg_yurt",
@@ -7350,18 +7381,22 @@
   "seeds": [
    {
     "seed": 547032758,
-    "gen_seed": null,
+    "gen_seed": "547032758",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 547032758,
+  "chosen_by": "auto",
+  "status": "done",
+  "size": [
+   960,
+   360
+  ]
  },
  {
   "id": "bg_aul",

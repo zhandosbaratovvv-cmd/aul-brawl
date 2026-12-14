@@ -25,6 +25,18 @@
    18569765
   ]
  },
+ "app_icon": {
+  "model": "Z-Image-Turbo",
+  "more": 2,
+  "n_per_request": 2,
+  "note": "knitted beanie teen, not taqiya child -> Z-Image matching hero",
+  "prompt_raw": "Pixel art mobile game app icon: the head and shoulders of a cute little 10-year-old Kazakh girl with a round friendly face, big dark eyes and rosy cheeks, smiling. She wears a small round red embroidered skullcap (taqiya) with golden ornament and a tall tuft of fluffy white feathers sticking up from its top, and two long dark braids. She wears a red vest with golden trim over a white shirt. Bright sky-blue plain background. Centered, bold shapes, clean dark outlines, retro 16-bit game art. No text.",
+  "reject": [
+   549063803,
+   549063804,
+   549063805
+  ]
+ },
  "aqqala": {
   "accept": true,
   "choose": 531867562,
@@ -62,6 +74,8 @@
   "choose": 199599329
  },
  "domalaq": {
+  "accept": true,
+  "choose": 589693080,
   "hole_max": 1.0,
   "model": "Z-Image-Turbo",
   "more": 4,
@@ -135,6 +149,10 @@
   "flip": true,
   "reprocess": 1
  },
+ "prop_breakable": {
+  "accept": true,
+  "choose": 435849080
+ },
  "prop_chest": {
   "accept": true,
   "choose": 780900873
@@ -167,6 +185,27 @@
    650866578
   ]
  },
+ "prop_frozen_villager": {
+  "more": 2,
+  "note": "isometric minecraft-like; side view prompt",
+  "prompt": "pixel art game prop sprite, side view, an old kazakh villager man in a fur hat and long coat standing upright frozen inside a tall rectangular block of translucent blue ice, eyes closed as if asleep, isolated on plain flat white background",
+  "reject": [
+   264596483
+  ]
+ },
+ "prop_ice_crystals": {
+  "more": 2,
+  "note": "pattern / ring; cluster prompt",
+  "prompt": "pixel art game prop sprite, side view, a small cluster of three glowing light blue ice crystal shards growing up from a little snowy rock, isolated on plain flat white background",
+  "reject": [
+   462859077,
+   462859078
+  ]
+ },
+ "prop_ladder": {
+  "accept": true,
+  "choose": 460451207
+ },
  "prop_lantern": {
   "accept": true,
   "choose": 291933058
@@ -175,9 +214,17 @@
   "accept": true,
   "choose": 8827748
  },
+ "prop_shanyraq_tp": {
+  "accept": true,
+  "choose": 748765754
+ },
  "prop_shop": {
   "accept": true,
   "choose": 963558399
+ },
+ "prop_spikes": {
+  "accept": true,
+  "choose": 977292429
  },
  "prop_tan_door": {
   "accept": true,
@@ -190,6 +237,10 @@
  "prop_torch": {
   "accept": true,
   "choose": 641077961
+ },
+ "prop_vine": {
+  "accept": true,
+  "choose": 1001714768
  },
  "qarpyq": {
   "accept": true,
