@@ -20,9 +20,10 @@ func _init() -> void:
 	print("ИТОГ: ", "OK" if fails == 0 else "ОШИБОК %d" % fails)
 	quit(1 if fails > 0 else 0)
 
-func room_level(t: Dictionary) -> Dictionary:
+func room_level(t: Dictionary, only: Array = []) -> Dictionary:
 	var used := {}
-	for i in t["exits"].size(): used[i] = true
+	for i in t["exits"].size():
+		if only.is_empty() or i in only: used[i] = true
 	var placed := [{"tpl": t, "rect": Rect2i(0, 0, t["w"], t["h"]), "used": used, "type": "t", "idx": 0, "links": {}}]
 	var rng := RandomNumberGenerator.new()
 	return LevelGen._compose(placed, {}, rng)
@@ -61,9 +62,12 @@ func test_templates() -> int:
 				ab[RUNE_AB[(ty as String).substr(5)]] = true
 		for i in t["exits"].size():
 			var e: Dictionary = t["exits"][i]
-			var seen := LevelGen.reachable(L, start_of(t, e), ab)
 			for j in t["exits"].size():
 				if i == j: continue
+				# как в настоящем уровне: открыты только эти два выхода (лестницы под
+				# неиспользованными верхними выходами исчезают)
+				var Lij := room_level(t, [i, j])
+				var seen := LevelGen.reachable(Lij, start_of(t, e), ab)
 				var ok := false
 				for c in exit_cells(t, t["exits"][j]):
 					if seen.has(c) or seen.has(c + Vector2i(0, 0)): ok = true

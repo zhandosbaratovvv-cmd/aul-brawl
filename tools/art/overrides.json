@@ -261,6 +261,52 @@
   "accept": true,
   "choose": 433496680
  },
+ "sheet_icons_01": {
+  "map": {
+   "718710064": [
+    "weapons_ata_qylyshy",
+    "weapons_qylysh",
+    "weapons_semser",
+    "weapons_nayza",
+    "weapons_sungi",
+    "weapons_aybalta",
+    "weapons_shoqpar",
+    "weapons_temir_balga",
+    "weapons_shalgy",
+    null,
+    "weapons_ayyr",
+    "weapons_qamshy",
+    null,
+    null,
+    "weapons_pyshaq",
+    "weapons_egiz_pyshaq"
+   ]
+  },
+  "reprocess": 1
+ },
+ "sheet_icons_02": {
+  "map": {
+   "870315146": [
+    "weapons_ozhau",
+    "weapons_keli_tuigish",
+    "weapons_toqpaq",
+    "weapons_ketpen",
+    "weapons_burkit_tyrnagy",
+    null,
+    null,
+    "weapons_altyn_balta",
+    null,
+    null,
+    null,
+    null,
+    "weapons_sadaq",
+    null,
+    "weapons_batyr_qylyshy",
+    null
+   ]
+  },
+  "reprocess": 1
+ },
  "sumelek": {
   "accept": true,
   "choose": 897460226,

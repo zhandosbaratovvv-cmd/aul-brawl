@@ -628,8 +628,17 @@ class Pipeline:
         a["proc"] = rel(pp)
         a["size"] = list(img.size)
         key = f"{sid}:{a['seed']}"
+        # ручная раскладка после ревью: map[seed] = [id предмета или null для каждой ячейки по порядку чтения]
+        mp = (self.ov(sid).get("map") or {}).get(str(a["seed"]))
+        assigned = set()
         for idx, (cut, cinfo) in cuts.items():
-            it = items[idx]
+            if mp is not None:
+                it = mp[idx] if idx < len(mp) else None
+            else:
+                it = items[idx] if idx < len(items) else None
+            if not it or it not in self.man:
+                continue
+            assigned.add(it)
             ie = self.man[it]
             ient = self.state["entries"][it]
             ia = next((x for x in ient["attempts"] if x.get("sheet_key") == key), None)
@@ -639,6 +648,8 @@ class Pipeline:
                           sheet=sid, sheet_key=key, cell=idx, raw=a["raw"], gen_seed=a.get("gen_seed"), worker=a.get("worker"),
                           t_done=a.get("t_done"))
                 ient["attempts"].append(ia)
+            else:
+                ia.update(seed=a["seed"] * 100 + idx, cell=idx)
             if self.ov(it).get("flip"):
                 from PIL import Image
                 cut = cut.transpose(Image.FLIP_LEFT_RIGHT)
@@ -661,7 +672,16 @@ class Pipeline:
             ia.update(status="processed", proc=rel(op), cut=rel(cp), cut_size=list(src.size), size=list(out.size),
                       flags=fl, hard=False, score=round(1.0 - 0.15 * len(fl), 3), info={"parts": cinfo.get("parts")})
             self.choose(it)
-        found = info.get("found", 0)
+        # предметы листа, которым в этом варианте не досталось ячейки: их попытки из этого листа недействительны
+        for it in items:
+            if it in assigned:
+                continue
+            for x in self.state["entries"][it]["attempts"]:
+                if x.get("sheet_key") == key and x["status"] != "invalid":
+                    x["status"] = "invalid"
+                    x["err"] = "sheet: no cell"
+                    self.choose(it)
+        found = len(assigned) if mp is not None else info.get("found", 0)
         a["flags"] = [f"found:{found}/{len(items)}"] + ([f"extra:{info['extra']}"] if info.get("extra") else [])
         a["hard"] = found < len(items) / 2
         a["info"] = {k: v for k, v in info.items() if k in ("method", "found", "groups", "major", "extra", "fg_frac")}

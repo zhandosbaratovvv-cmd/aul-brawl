@@ -2378,7 +2378,7 @@
     "model": "Z-Image-Turbo",
     "status": "processed",
     "flags": [
-     "found:16/16"
+     "found:13/16"
     ],
     "err": null,
     "rejected": false,
@@ -2938,17 +2938,17 @@
   "kind": "icon",
   "out": "assets/icons/weapons/soyyl.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: old curved kazakh sabre with simple wooden hilt; curved steel kazakh sabre with golden ornamented hilt; straight double edged sword with ornate crossguard; long spear with steel tip and red horsehair tassel. Row 2, left to right: thin light lance with blue ribbon; crescent moon battle axe with long handle; wooden war club with iron studs; heavy blacksmith hammer. Row 3, left to right: long farming scythe with curved blade; long wooden shepherd fighting staff; three pronged pitchfork; braided leather kazakh whip with wooden handle. Row 4, left to right: whip with glowing orange fiery tip; small kazakh knife with bone handle; pair of twin curved daggers crossed; ornate dagger with green poison on blade. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
-  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
-  "model": "Z-Image-Turbo",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long wooden shepherd fighting staff, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
+  "model": "AlbedoBase XL (SDXL)",
   "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1024,
-   "height": 1024,
-   "seed": "71871006409",
+   "steps": 30,
+   "cfg_scale": 6.0,
+   "sampler_name": "k_dpmpp_2m",
+   "karras": true,
+   "width": 768,
+   "height": 768,
+   "seed": "85763609",
    "n": 1
   },
   "base_seed": 85763607,
@@ -2968,28 +2968,26 @@
     "seed": 71871006409,
     "gen_seed": "718710064",
     "model": "Z-Image-Turbo",
-    "status": "processed",
+    "status": "invalid",
+    "flags": [],
+    "err": "sheet: no cell",
+    "rejected": false,
+    "worker": "tazlin-larger-machine-2"
+   },
+   {
+    "seed": 85763609,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": "tazlin-larger-machine-2"
+    "worker": null
    }
   ],
-  "chosen": 71871006409,
-  "chosen_by": "auto",
-  "status": "done",
-  "from_sheet": "sheet_icons_01",
-  "sheet_seed": 718710064,
-  "cell": 9,
-  "src": "assets/_src/weapons_soyyl.png",
-  "src_size": [
-   168,
-   187
-  ],
-  "size": [
-   24,
-   24
-  ]
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
  },
  {
   "id": "weapons_ayyr",
@@ -3112,17 +3110,17 @@
   "kind": "icon",
   "out": "assets/icons/weapons/buzau_qamshy.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: old curved kazakh sabre with simple wooden hilt; curved steel kazakh sabre with golden ornamented hilt; straight double edged sword with ornate crossguard; long spear with steel tip and red horsehair tassel. Row 2, left to right: thin light lance with blue ribbon; crescent moon battle axe with long handle; wooden war club with iron studs; heavy blacksmith hammer. Row 3, left to right: long farming scythe with curved blade; long wooden shepherd fighting staff; three pronged pitchfork; braided leather kazakh whip with wooden handle. Row 4, left to right: whip with glowing orange fiery tip; small kazakh knife with bone handle; pair of twin curved daggers crossed; ornate dagger with green poison on blade. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
-  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
-  "model": "Z-Image-Turbo",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, whip with glowing orange fiery tip, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
+  "model": "AlbedoBase XL (SDXL)",
   "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1024,
-   "height": 1024,
-   "seed": "71871006412",
+   "steps": 30,
+   "cfg_scale": 6.0,
+   "sampler_name": "k_dpmpp_2m",
+   "karras": true,
+   "width": 768,
+   "height": 768,
+   "seed": "386062802",
    "n": 1
   },
   "base_seed": 386062800,
@@ -3142,28 +3140,26 @@
     "seed": 71871006412,
     "gen_seed": "718710064",
     "model": "Z-Image-Turbo",
-    "status": "processed",
+    "status": "invalid",
+    "flags": [],
+    "err": "sheet: no cell",
+    "rejected": false,
+    "worker": "tazlin-larger-machine-2"
+   },
+   {
+    "seed": 386062802,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": "tazlin-larger-machine-2"
+    "worker": null
    }
   ],
-  "chosen": 71871006412,
-  "chosen_by": "auto",
-  "status": "done",
-  "from_sheet": "sheet_icons_01",
-  "sheet_seed": 718710064,
-  "cell": 12,
-  "src": "assets/_src/weapons_buzau_qamshy.png",
-  "src_size": [
-   161,
-   179
-  ],
-  "size": [
-   24,
-   24
-  ]
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
  },
  {
   "id": "weapons_pyshaq",
@@ -3180,7 +3176,7 @@
    "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "71871006413",
+   "seed": "71871006414",
    "n": 1
   },
   "base_seed": 408252580,
@@ -3188,64 +3184,6 @@
   "seeds": [
    {
     "seed": 408252580,
-    "gen_seed": null,
-    "model": "AlbedoBase XL (SDXL)",
-    "status": "skipped",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": null
-   },
-   {
-    "seed": 71871006413,
-    "gen_seed": "718710064",
-    "model": "Z-Image-Turbo",
-    "status": "processed",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": "tazlin-larger-machine-2"
-   }
-  ],
-  "chosen": 71871006413,
-  "chosen_by": "auto",
-  "status": "done",
-  "from_sheet": "sheet_icons_01",
-  "sheet_seed": 718710064,
-  "cell": 13,
-  "src": "assets/_src/weapons_pyshaq.png",
-  "src_size": [
-   146,
-   182
-  ],
-  "size": [
-   24,
-   24
-  ]
- },
- {
-  "id": "weapons_egiz_pyshaq",
-  "kind": "icon",
-  "out": "assets/icons/weapons/egiz_pyshaq.png",
-  "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: old curved kazakh sabre with simple wooden hilt; curved steel kazakh sabre with golden ornamented hilt; straight double edged sword with ornate crossguard; long spear with steel tip and red horsehair tassel. Row 2, left to right: thin light lance with blue ribbon; crescent moon battle axe with long handle; wooden war club with iron studs; heavy blacksmith hammer. Row 3, left to right: long farming scythe with curved blade; long wooden shepherd fighting staff; three pronged pitchfork; braided leather kazakh whip with wooden handle. Row 4, left to right: whip with glowing orange fiery tip; small kazakh knife with bone handle; pair of twin curved daggers crossed; ornate dagger with green poison on blade. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
-  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
-  "model": "Z-Image-Turbo",
-  "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1024,
-   "height": 1024,
-   "seed": "71871006414",
-   "n": 1
-  },
-  "base_seed": 166914882,
-  "variants": 1,
-  "seeds": [
-   {
-    "seed": 166914882,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
     "status": "skipped",
@@ -3271,7 +3209,7 @@
   "from_sheet": "sheet_icons_01",
   "sheet_seed": 718710064,
   "cell": 14,
-  "src": "assets/_src/weapons_egiz_pyshaq.png",
+  "src": "assets/_src/weapons_pyshaq.png",
   "src_size": [
    168,
    181
@@ -3282,9 +3220,9 @@
   ]
  },
  {
-  "id": "weapons_qanzhar",
+  "id": "weapons_egiz_pyshaq",
   "kind": "icon",
-  "out": "assets/icons/weapons/qanzhar.png",
+  "out": "assets/icons/weapons/egiz_pyshaq.png",
   "group": "07",
   "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: old curved kazakh sabre with simple wooden hilt; curved steel kazakh sabre with golden ornamented hilt; straight double edged sword with ornate crossguard; long spear with steel tip and red horsehair tassel. Row 2, left to right: thin light lance with blue ribbon; crescent moon battle axe with long handle; wooden war club with iron studs; heavy blacksmith hammer. Row 3, left to right: long farming scythe with curved blade; long wooden shepherd fighting staff; three pronged pitchfork; braided leather kazakh whip with wooden handle. Row 4, left to right: whip with glowing orange fiery tip; small kazakh knife with bone handle; pair of twin curved daggers crossed; ornate dagger with green poison on blade. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
@@ -3299,11 +3237,11 @@
    "seed": "71871006415",
    "n": 1
   },
-  "base_seed": 334209959,
+  "base_seed": 166914882,
   "variants": 1,
   "seeds": [
    {
-    "seed": 334209959,
+    "seed": 166914882,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
     "status": "skipped",
@@ -3329,7 +3267,7 @@
   "from_sheet": "sheet_icons_01",
   "sheet_seed": 718710064,
   "cell": 15,
-  "src": "assets/_src/weapons_qanzhar.png",
+  "src": "assets/_src/weapons_egiz_pyshaq.png",
   "src_size": [
    157,
    183
@@ -3338,6 +3276,62 @@
    24,
    24
   ]
+ },
+ {
+  "id": "weapons_qanzhar",
+  "kind": "icon",
+  "out": "assets/icons/weapons/qanzhar.png",
+  "group": "07",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, ornate dagger with green poison on blade, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
+  "model": "AlbedoBase XL (SDXL)",
+  "params": {
+   "steps": 30,
+   "cfg_scale": 6.0,
+   "sampler_name": "k_dpmpp_2m",
+   "karras": true,
+   "width": 768,
+   "height": 768,
+   "seed": "334209961",
+   "n": 1
+  },
+  "base_seed": 334209959,
+  "variants": 1,
+  "seeds": [
+   {
+    "seed": 334209959,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "skipped",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   },
+   {
+    "seed": 71871006415,
+    "gen_seed": "718710064",
+    "model": "Z-Image-Turbo",
+    "status": "invalid",
+    "flags": [],
+    "err": "sheet: no cell",
+    "rejected": false,
+    "worker": "tazlin-larger-machine-2"
+   },
+   {
+    "seed": 334209961,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   }
+  ],
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
  },
  {
   "id": "sheet_icons_02",
@@ -3366,7 +3360,7 @@
     "model": "Z-Image-Turbo",
     "status": "processed",
     "flags": [
-     "found:13/16"
+     "found:8/16"
     ],
     "err": null,
     "rejected": false,
@@ -3694,17 +3688,17 @@
   "kind": "icon",
   "out": "assets/icons/weapons/quryq.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: big wooden ladle with carved handle; large wooden pestle; wooden mallet; farming hoe tool with wide iron blade. Row 2, left to right: golden eagle claw gauntlet glove; long wooden pole with rope lasso loop; golden battle axe with turquoise gems; legendary hero sword with blue gem and golden ornament. Row 3, left to right: recurve wooden bow; long elegant hunting bow with feathers; bow with three arrows nocked; small short bow. Row 4, left to right: wooden crossbow; wooden slingshot with leather strap; short throwing javelin; kazakh dombra two string instrument with long neck, ornamented. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
-  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
-  "model": "Z-Image-Turbo",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long wooden pole with rope lasso loop, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
+  "model": "AlbedoBase XL (SDXL)",
   "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1024,
-   "height": 1024,
-   "seed": "87031514605",
+   "steps": 30,
+   "cfg_scale": 6.0,
+   "sampler_name": "k_dpmpp_2m",
+   "karras": true,
+   "width": 768,
+   "height": 768,
+   "seed": "791396790",
    "n": 1
   },
   "base_seed": 791396788,
@@ -3724,28 +3718,26 @@
     "seed": 87031514605,
     "gen_seed": "870315146",
     "model": "Z-Image-Turbo",
-    "status": "processed",
+    "status": "invalid",
+    "flags": [],
+    "err": "sheet: no cell",
+    "rejected": false,
+    "worker": "NothingDark-RTX3090"
+   },
+   {
+    "seed": 791396790,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": "NothingDark-RTX3090"
+    "worker": null
    }
   ],
-  "chosen": 87031514605,
-  "chosen_by": "auto",
-  "status": "done",
-  "from_sheet": "sheet_icons_02",
-  "sheet_seed": 870315146,
-  "cell": 5,
-  "src": "assets/_src/weapons_quryq.png",
-  "src_size": [
-   183,
-   190
-  ],
-  "size": [
-   24,
-   24
-  ]
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
  },
  {
   "id": "weapons_altyn_balta",
@@ -3762,7 +3754,7 @@
    "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "87031514606",
+   "seed": "87031514607",
    "n": 1
   },
   "base_seed": 705609692,
@@ -3770,64 +3762,6 @@
   "seeds": [
    {
     "seed": 705609692,
-    "gen_seed": null,
-    "model": "AlbedoBase XL (SDXL)",
-    "status": "skipped",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": null
-   },
-   {
-    "seed": 87031514606,
-    "gen_seed": "870315146",
-    "model": "Z-Image-Turbo",
-    "status": "processed",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": "NothingDark-RTX3090"
-   }
-  ],
-  "chosen": 87031514606,
-  "chosen_by": "auto",
-  "status": "done",
-  "from_sheet": "sheet_icons_02",
-  "sheet_seed": 870315146,
-  "cell": 6,
-  "src": "assets/_src/weapons_altyn_balta.png",
-  "src_size": [
-   159,
-   186
-  ],
-  "size": [
-   24,
-   24
-  ]
- },
- {
-  "id": "weapons_batyr_qylyshy",
-  "kind": "icon",
-  "out": "assets/icons/weapons/batyr_qylyshy.png",
-  "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: big wooden ladle with carved handle; large wooden pestle; wooden mallet; farming hoe tool with wide iron blade. Row 2, left to right: golden eagle claw gauntlet glove; long wooden pole with rope lasso loop; golden battle axe with turquoise gems; legendary hero sword with blue gem and golden ornament. Row 3, left to right: recurve wooden bow; long elegant hunting bow with feathers; bow with three arrows nocked; small short bow. Row 4, left to right: wooden crossbow; wooden slingshot with leather strap; short throwing javelin; kazakh dombra two string instrument with long neck, ornamented. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
-  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
-  "model": "Z-Image-Turbo",
-  "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1024,
-   "height": 1024,
-   "seed": "87031514607",
-   "n": 1
-  },
-  "base_seed": 245203435,
-  "variants": 1,
-  "seeds": [
-   {
-    "seed": 245203435,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
     "status": "skipped",
@@ -3853,10 +3787,68 @@
   "from_sheet": "sheet_icons_02",
   "sheet_seed": 870315146,
   "cell": 7,
-  "src": "assets/_src/weapons_batyr_qylyshy.png",
+  "src": "assets/_src/weapons_altyn_balta.png",
   "src_size": [
    161,
    187
+  ],
+  "size": [
+   24,
+   24
+  ]
+ },
+ {
+  "id": "weapons_batyr_qylyshy",
+  "kind": "icon",
+  "out": "assets/icons/weapons/batyr_qylyshy.png",
+  "group": "07",
+  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: big wooden ladle with carved handle; large wooden pestle; wooden mallet; farming hoe tool with wide iron blade. Row 2, left to right: golden eagle claw gauntlet glove; long wooden pole with rope lasso loop; golden battle axe with turquoise gems; legendary hero sword with blue gem and golden ornament. Row 3, left to right: recurve wooden bow; long elegant hunting bow with feathers; bow with three arrows nocked; small short bow. Row 4, left to right: wooden crossbow; wooden slingshot with leather strap; short throwing javelin; kazakh dombra two string instrument with long neck, ornamented. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+  "model": "Z-Image-Turbo",
+  "params": {
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1024,
+   "height": 1024,
+   "seed": "87031514614",
+   "n": 1
+  },
+  "base_seed": 245203435,
+  "variants": 1,
+  "seeds": [
+   {
+    "seed": 245203435,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "skipped",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   },
+   {
+    "seed": 87031514614,
+    "gen_seed": "870315146",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "NothingDark-RTX3090"
+   }
+  ],
+  "chosen": 87031514614,
+  "chosen_by": "auto",
+  "status": "done",
+  "from_sheet": "sheet_icons_02",
+  "sheet_seed": 870315146,
+  "cell": 14,
+  "src": "assets/_src/weapons_batyr_qylyshy.png",
+  "src_size": [
+   169,
+   185
   ],
   "size": [
    24,
@@ -3878,7 +3870,7 @@
    "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "87031514608",
+   "seed": "87031514612",
    "n": 1
   },
   "base_seed": 270538119,
@@ -3895,7 +3887,7 @@
     "worker": null
    },
    {
-    "seed": 87031514608,
+    "seed": 87031514612,
     "gen_seed": "870315146",
     "model": "Z-Image-Turbo",
     "status": "processed",
@@ -3905,16 +3897,16 @@
     "worker": "NothingDark-RTX3090"
    }
   ],
-  "chosen": 87031514608,
+  "chosen": 87031514612,
   "chosen_by": "auto",
   "status": "done",
   "from_sheet": "sheet_icons_02",
   "sheet_seed": 870315146,
-  "cell": 8,
+  "cell": 12,
   "src": "assets/_src/weapons_sadaq.png",
   "src_size": [
-   185,
-   183
+   183,
+   190
   ],
   "size": [
    24,
@@ -3926,17 +3918,17 @@
   "kind": "icon",
   "out": "assets/icons/weapons/mergen_sadaq.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: big wooden ladle with carved handle; large wooden pestle; wooden mallet; farming hoe tool with wide iron blade. Row 2, left to right: golden eagle claw gauntlet glove; long wooden pole with rope lasso loop; golden battle axe with turquoise gems; legendary hero sword with blue gem and golden ornament. Row 3, left to right: recurve wooden bow; long elegant hunting bow with feathers; bow with three arrows nocked; small short bow. Row 4, left to right: wooden crossbow; wooden slingshot with leather strap; short throwing javelin; kazakh dombra two string instrument with long neck, ornamented. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
-  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
-  "model": "Z-Image-Turbo",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, long elegant hunting bow with feathers, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
+  "model": "AlbedoBase XL (SDXL)",
   "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1024,
-   "height": 1024,
-   "seed": "87031514609",
+   "steps": 30,
+   "cfg_scale": 6.0,
+   "sampler_name": "k_dpmpp_2m",
+   "karras": true,
+   "width": 768,
+   "height": 768,
+   "seed": "841137485",
    "n": 1
   },
   "base_seed": 841137483,
@@ -3956,28 +3948,26 @@
     "seed": 87031514609,
     "gen_seed": "870315146",
     "model": "Z-Image-Turbo",
-    "status": "processed",
+    "status": "invalid",
+    "flags": [],
+    "err": "sheet: no cell",
+    "rejected": false,
+    "worker": "NothingDark-RTX3090"
+   },
+   {
+    "seed": 841137485,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": "NothingDark-RTX3090"
+    "worker": null
    }
   ],
-  "chosen": 87031514609,
-  "chosen_by": "auto",
-  "status": "done",
-  "from_sheet": "sheet_icons_02",
-  "sheet_seed": 870315146,
-  "cell": 9,
-  "src": "assets/_src/weapons_mergen_sadaq.png",
-  "src_size": [
-   77,
-   187
-  ],
-  "size": [
-   24,
-   24
-  ]
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
  },
  {
   "id": "weapons_ush_zhebe",
@@ -4076,17 +4066,17 @@
   "kind": "icon",
   "out": "assets/icons/weapons/arbalet.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: big wooden ladle with carved handle; large wooden pestle; wooden mallet; farming hoe tool with wide iron blade. Row 2, left to right: golden eagle claw gauntlet glove; long wooden pole with rope lasso loop; golden battle axe with turquoise gems; legendary hero sword with blue gem and golden ornament. Row 3, left to right: recurve wooden bow; long elegant hunting bow with feathers; bow with three arrows nocked; small short bow. Row 4, left to right: wooden crossbow; wooden slingshot with leather strap; short throwing javelin; kazakh dombra two string instrument with long neck, ornamented. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
-  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
-  "model": "Z-Image-Turbo",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden crossbow, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
+  "model": "AlbedoBase XL (SDXL)",
   "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1024,
-   "height": 1024,
-   "seed": "87031514612",
+   "steps": 30,
+   "cfg_scale": 6.0,
+   "sampler_name": "k_dpmpp_2m",
+   "karras": true,
+   "width": 768,
+   "height": 768,
+   "seed": "966375984",
    "n": 1
   },
   "base_seed": 966375982,
@@ -4106,45 +4096,43 @@
     "seed": 87031514612,
     "gen_seed": "870315146",
     "model": "Z-Image-Turbo",
-    "status": "processed",
+    "status": "invalid",
+    "flags": [],
+    "err": "sheet: no cell",
+    "rejected": false,
+    "worker": "NothingDark-RTX3090"
+   },
+   {
+    "seed": 966375984,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": "NothingDark-RTX3090"
+    "worker": null
    }
   ],
-  "chosen": 87031514612,
-  "chosen_by": "auto",
-  "status": "done",
-  "from_sheet": "sheet_icons_02",
-  "sheet_seed": 870315146,
-  "cell": 12,
-  "src": "assets/_src/weapons_arbalet.png",
-  "src_size": [
-   183,
-   190
-  ],
-  "size": [
-   24,
-   24
-  ]
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
  },
  {
   "id": "weapons_sapan",
   "kind": "icon",
   "out": "assets/icons/weapons/sapan.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: big wooden ladle with carved handle; large wooden pestle; wooden mallet; farming hoe tool with wide iron blade. Row 2, left to right: golden eagle claw gauntlet glove; long wooden pole with rope lasso loop; golden battle axe with turquoise gems; legendary hero sword with blue gem and golden ornament. Row 3, left to right: recurve wooden bow; long elegant hunting bow with feathers; bow with three arrows nocked; small short bow. Row 4, left to right: wooden crossbow; wooden slingshot with leather strap; short throwing javelin; kazakh dombra two string instrument with long neck, ornamented. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
-  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
-  "model": "Z-Image-Turbo",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden slingshot with leather strap, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
+  "model": "AlbedoBase XL (SDXL)",
   "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1024,
-   "height": 1024,
-   "seed": "87031514613",
+   "steps": 30,
+   "cfg_scale": 6.0,
+   "sampler_name": "k_dpmpp_2m",
+   "karras": true,
+   "width": 768,
+   "height": 768,
+   "seed": "101127136",
    "n": 1
   },
   "base_seed": 101127134,
@@ -4164,45 +4152,43 @@
     "seed": 87031514613,
     "gen_seed": "870315146",
     "model": "Z-Image-Turbo",
-    "status": "processed",
+    "status": "invalid",
+    "flags": [],
+    "err": "sheet: no cell",
+    "rejected": false,
+    "worker": "NothingDark-RTX3090"
+   },
+   {
+    "seed": 101127136,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": "NothingDark-RTX3090"
+    "worker": null
    }
   ],
-  "chosen": 87031514613,
-  "chosen_by": "auto",
-  "status": "done",
-  "from_sheet": "sheet_icons_02",
-  "sheet_seed": 870315146,
-  "cell": 13,
-  "src": "assets/_src/weapons_sapan.png",
-  "src_size": [
-   138,
-   182
-  ],
-  "size": [
-   24,
-   24
-  ]
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
  },
  {
   "id": "weapons_laqtyru_nayza",
   "kind": "icon",
   "out": "assets/icons/weapons/laqtyru_nayza.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: big wooden ladle with carved handle; large wooden pestle; wooden mallet; farming hoe tool with wide iron blade. Row 2, left to right: golden eagle claw gauntlet glove; long wooden pole with rope lasso loop; golden battle axe with turquoise gems; legendary hero sword with blue gem and golden ornament. Row 3, left to right: recurve wooden bow; long elegant hunting bow with feathers; bow with three arrows nocked; small short bow. Row 4, left to right: wooden crossbow; wooden slingshot with leather strap; short throwing javelin; kazakh dombra two string instrument with long neck, ornamented. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
-  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
-  "model": "Z-Image-Turbo",
+  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, short throwing javelin, one single item only, whole object visible with empty white margin around it, clean flat colors, crisp edges",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
+  "model": "AlbedoBase XL (SDXL)",
   "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1024,
-   "height": 1024,
-   "seed": "87031514614",
+   "steps": 30,
+   "cfg_scale": 6.0,
+   "sampler_name": "k_dpmpp_2m",
+   "karras": true,
+   "width": 768,
+   "height": 768,
+   "seed": "1009565834",
    "n": 1
   },
   "base_seed": 1009565832,
@@ -4222,28 +4208,26 @@
     "seed": 87031514614,
     "gen_seed": "870315146",
     "model": "Z-Image-Turbo",
-    "status": "processed",
+    "status": "invalid",
+    "flags": [],
+    "err": "sheet: no cell",
+    "rejected": false,
+    "worker": "NothingDark-RTX3090"
+   },
+   {
+    "seed": 1009565834,
+    "gen_seed": null,
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "new",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": "NothingDark-RTX3090"
+    "worker": null
    }
   ],
-  "chosen": 87031514614,
-  "chosen_by": "auto",
-  "status": "done",
-  "from_sheet": "sheet_icons_02",
-  "sheet_seed": 870315146,
-  "cell": 14,
-  "src": "assets/_src/weapons_laqtyru_nayza.png",
-  "src_size": [
-   169,
-   185
-  ],
-  "size": [
-   24,
-   24
-  ]
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
  },
  {
   "id": "weapons_dombyra",
