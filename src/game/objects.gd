@@ -230,7 +230,7 @@ func _deco_list(bid: String) -> Array:
 		"shatqal": return ["res://assets/props/frozen_tree.png", "res://assets/props/yurt.png", "res://assets/props/frozen_villager.png"]
 		"zhailau": return ["res://assets/props/cloud_pillar.png", "res://assets/props/frozen_tree.png"]
 		"saray": return ["res://assets/props/ice_pillar.png", "res://assets/props/ice_crystals.png"]
-		"hub": return ["res://assets/props/kazan.png"]
+		"hub": return ["res://assets/props/frozen_villager.png"]
 		"passage": return ["res://assets/props/haystack.png", "res://assets/props/yurt.png"]
 	return []
 

@@ -43,6 +43,8 @@ var shake_amp := 0.0
 var slowmo_t := 0.0
 var boss: Node = null
 var boss_room := -1
+var deco_n := 0
+var hub_floor_y := 0.0
 var boss_done := false
 var room_seen := PackedByteArray()
 var cur_room := -1
@@ -187,6 +189,17 @@ func _build_bg() -> void:
 func _update_bg() -> void:
 	var vs := get_viewport_rect().size
 	var cx := cam.get_screen_center_position()
+	if biome_id == "hub" and not bg_far.is_empty():
+		# юрта — «диорама»: одна картинка интерьера во весь экран, лёгкий сдвиг за героиней
+		var hs: Sprite2D = bg_far[1]
+		var hsc: float = max(vs.y / hs.texture.get_height(), vs.x / hs.texture.get_width())
+		hs.scale = Vector2(hsc, hsc)
+		var room_cx := float(W * T) * 0.5
+		var sw: float = hs.texture.get_width() * hsc
+		hs.position = Vector2(clampf(vs.x * 0.5 - sw * 0.5 - (cx.x - room_cx) * 0.12, vs.x - sw, 0.0), vs.y - hs.texture.get_height() * hsc)
+		bg_far[0].visible = false
+		bg_far[2].visible = false
+		return
 	for arr_k in [[bg_far, 0.12, 0.03], [bg_mid, 0.35, 0.08]]:
 		var arr: Array = arr_k[0]
 		if arr.is_empty(): continue
@@ -251,6 +264,11 @@ func _paint(x: int, y: int) -> void:
 	var i := y * W + x
 	var t: int = cells[i]
 	var c := Vector2i(x, y)
+	if biome_id == "hub":
+		# юрта нарисована картинкой фона — тайлы только для столкновений
+		layer_back.erase_cell(c)
+		layer_tiles.erase_cell(c)
+		return
 	if back[i] == 1:
 		var m := 0
 		if not _back_at(x, y - 1): m |= 1
@@ -472,7 +490,11 @@ func _spawn_entities() -> void:
 			"lore": add_obj(Obj.make("lore", {"biome": bi}), pos)
 			"challenge": add_obj(Obj.make("challenge", {"room": e["room"]}), pos)
 			"light": add_obj(Obj.make("light", {}), pos)
-			"deco": add_obj(Obj.make("deco", {"biome": biome_id, "kind": kind, "i": rng.randi()}), pos)
+			"deco":
+				# в юрте декор по порядку (спящая әже, казан, спящий ата), в биомах — случайный
+				var di := deco_n if biome_id == "hub" else rng.randi()
+				deco_n += 1
+				add_obj(Obj.make("deco", {"biome": biome_id, "kind": kind, "i": di}), pos)
 			"ingredient": pass
 			"food_wall": food_cells[Vector2i(int(pos.x / T), int((pos.y - 1.0) / T))] = true
 			"lock":
@@ -632,6 +654,11 @@ func _update_camera(dt: float, instant := false) -> void:
 	var cp := cam_pos
 	cp.x = clampf(cp.x, vs.x * 0.5, max(vs.x * 0.5, lim_r))
 	cp.y = clampf(cp.y, vs.y * 0.5, max(vs.y * 0.5, lim_b))
+	if biome_id == "hub":
+		# пол юрты — на ковре картинки: ~82% высоты экрана
+		if hub_floor_y == 0.0: hub_floor_y = player.position.y
+		cp.y = hub_floor_y - vs.y * 0.32
+		cp.x = clampf(cam_pos.x, float(W * T) * 0.5 - 40.0, float(W * T) * 0.5 + 40.0)
 	cam.position = cp.round()
 	if shake_amp > 0.05:
 		var s: float = shake_amp * float(G.settings.get("shake", 1.0))
