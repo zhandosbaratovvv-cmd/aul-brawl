@@ -644,6 +644,8 @@
   "choose": 17702018200
  },
  "quzgyn": {
+  "accept": true,
+  "choose": 61787786803,
   "lift": {
    "mean_target": 85
   },

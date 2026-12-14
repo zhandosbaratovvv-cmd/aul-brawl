@@ -13312,8 +13312,8 @@
    }
   ],
   "chosen": 61787786803,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen_by": "manual",
+  "status": "accepted",
   "from_sheet": "sheet_enemy_shatqal_1",
   "sheet_seed": 617877868,
   "cell": 3,

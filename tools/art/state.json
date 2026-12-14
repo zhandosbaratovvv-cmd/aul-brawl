@@ -12619,7 +12619,7 @@
     }
    ],
    "chosen": 61787786803,
-   "chosen_by": "auto",
+   "chosen_by": "manual",
    "exported": 61787786803,
    "exported_t": 1797221397.4,
    "reprocess": 1
@@ -18308,16 +18308,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797221019.2638366,
-   "t_check": 1797221416.5003896,
+   "t_check": 1797221669.7964163,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1465,
-    "queue_position": 418,
-    "eligible_workers": 5
+    "wait_time": 625,
+    "queue_position": 214,
+    "eligible_workers": 4
    }
   },
   "777b7de1-89c3-47ac-a3a3-a92e5376a57d": {
@@ -18327,15 +18327,15 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797221047.7300363,
-   "t_check": 1797221416.5003896,
+   "t_check": 1797221669.7964163,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1491,
-    "queue_position": 438,
+    "wait_time": 650,
+    "queue_position": 235,
     "eligible_workers": 4
    }
   },
@@ -18346,16 +18346,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797221064.3813567,
-   "t_check": 1797221433.6113954,
+   "t_check": 1797221644.7868052,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1506,
-    "queue_position": 447,
-    "eligible_workers": 4
+    "wait_time": 730,
+    "queue_position": 270,
+    "eligible_workers": 3
    }
   },
   "bf423782-efde-4ee8-bec9-21a3f0a1091c": {
@@ -18365,16 +18365,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797221066.7962873,
-   "t_check": 1797221433.6113954,
+   "t_check": 1797221644.7868052,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1507,
-    "queue_position": 448,
-    "eligible_workers": 4
+    "wait_time": 730,
+    "queue_position": 271,
+    "eligible_workers": 3
    }
   },
   "cade5a1c-e158-4d6b-bd6a-768e0ee7e169": {
@@ -18384,16 +18384,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797221075.1483626,
-   "t_check": 1797221433.6113954,
+   "t_check": 1797221644.7868052,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1579,
-    "queue_position": 451,
-    "eligible_workers": 4
+    "wait_time": 794,
+    "queue_position": 275,
+    "eligible_workers": 3
    }
   },
   "53dd9dc7-c884-439a-ba4e-865c1eecc915": {
@@ -18403,16 +18403,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797221177.4379172,
-   "t_check": 1797221406.510819,
+   "t_check": 1797221659.5254924,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1787,
-    "queue_position": 533,
-    "eligible_workers": 5
+    "wait_time": 887,
+    "queue_position": 320,
+    "eligible_workers": 4
    }
   }
  },
