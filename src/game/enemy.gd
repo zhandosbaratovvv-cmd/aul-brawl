@@ -41,6 +41,7 @@ var room := -1
 var active := false
 var aggro := false
 var aggro_forced := false
+var summoned := false   # призван другим врагом: сам не призывает, монет и нұра не даёт
 var lost_t := 0.0
 var removed := false
 var estate := E_IDLE
@@ -404,19 +405,25 @@ func _explode() -> void:
 	die(false)
 
 func _summon() -> void:
-	if summons >= 4: return
-	var small := ""
-	for eid in G.enemies:
-		var d: Dictionary = G.enemies[eid]
-		if int(d["biome"]) == bi + 1 and d["size"] in ["xs", "s"] and d["ai"] != "flyer" and eid != id:
-			small = eid
-			break
-	if small == "": small = id
+	# призванные не призывают (иначе призыватель без мелких врагов в биоме звал копии себя,
+	# и копии звали новые — рост без предела)
+	if summons >= 4 or summoned: return
+	var small: String = str(G.enemies[id].get("summon", ""))
+	if small == "" or not G.enemies.has(small):
+		small = ""
+		for eid in G.enemies:
+			var d: Dictionary = G.enemies[eid]
+			if int(d["biome"]) == bi + 1 and d["size"] in ["xs", "s"] and d["ai"] != "flyer" \
+					and d["ai"] != "summoner" and eid != id:
+				small = eid
+				break
+	if small == "": return
 	for i in 2:
 		var e = level.add_enemy(small, position + Vector2((i * 2 - 1) * 16.0, 0))
 		e.max_hp *= 0.5
 		e.hp = e.max_hp
 		e.aggro_forced = true
+		e.summoned = true
 		level.fx.snow_puff(e.center(), 10)
 		summons += 1
 	Snd.play("kobyz_spirit", -6.0, 0.7)

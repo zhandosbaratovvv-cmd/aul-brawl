@@ -132,6 +132,8 @@ func _physics_process(dt: float) -> void:
 		camp_boss_tp = false
 		camp_exit_t = 0.0
 		tour.clear()
+		if args.has("killlog"):
+			level.enemy_killed.connect(func(e): print("KILL f=%d id=%s elite=%s pos=%s" % [frame, e.id, str(e.elite), str(e.position)]))
 		if args.has("boss") and first:
 			_teleport_boss()
 	if level and is_instance_valid(level) and bot != "":

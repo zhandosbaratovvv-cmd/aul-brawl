@@ -721,6 +721,10 @@ func on_enemy_killed(e: Enemy) -> void:
 			hud.toast("Проклятие (қарғыс) снято!")
 			Snd.play("level_up")
 	emit_signal("enemy_killed", e)
+	if e.summoned:
+		# призванные прислужники наград не дают — иначе призывателя можно «доить»
+		player.on_kill(e)
+		return
 	# награды
 	var n_coins := 1 + rng.randi() % 3
 	if e.elite: n_coins += 6

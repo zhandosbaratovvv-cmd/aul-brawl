@@ -46,7 +46,7 @@ if grep -q "FONT_OK" "$LOG/font.log" && ! grep -q "FONT_MISSING" "$LOG/font.log"
 if [ "$MODE" = "full" ]; then
   echo "== стражи: бот в режиме бессмертия, все фазы"
   for b in 0 1 2 3 4 5 6; do
-    "$GODOT" --headless --path . --fixed-fps 60 -- --scene=level --kind=biome --biome=$b --seed=7 \
+    timeout 900 "$GODOT" --headless --path . --fixed-fps 60 -- --scene=level --kind=biome --biome=$b --seed=7 \
       --boss=1 --bot=fight --god=1 --gear=auto --frames=15000 > "$LOG/boss_$b.log" 2>&1 &
     if (( b % 3 == 2 )); then wait; fi
   done
@@ -64,10 +64,14 @@ if [ "$MODE" = "full" ]; then
   if grep -q "⚠" docs/BALANCE.md || grep -q "SCRIPT ERROR" "$LOG/dps.log"; then fail "баланс" "docs/BALANCE.md";
   else pass "баланс: модель и замер ($(grep -c CONTENT_DPS "$LOG/dps.log") видов оружия)"; fi
   echo "== сквозной прогон: 7 биомов подряд, переходы, финал"
-  "$GODOT" --headless --path . --fixed-fps 60 -- --scene=level --kind=biome --biome=0 --seed=21 \
+  # зависание (например, бесконечный призыв врагов) — тоже ошибка: на прогон даётся 40 минут
+  timeout 2400 "$GODOT" --headless --path . --fixed-fps 60 -- --scene=level --kind=biome --biome=0 --seed=21 \
     --bot=campaign --god=1 --frames=200000 > "$LOG/campaign.log" 2>&1
-  if grep -q "SCRIPT ERROR" "$LOG/campaign.log"; then fail "сквозной прогон" "$LOG/campaign.log";
-  else pass "сквозной прогон ($(grep -c '^SCENE' "$LOG/campaign.log") сцен)"; fi
+  rc=$?
+  if [ $rc -eq 124 ]; then fail "сквозной прогон: не уложился в 40 минут (зависание?)" "$LOG/campaign.log";
+  elif grep -q "SCRIPT ERROR" "$LOG/campaign.log"; then fail "сквозной прогон" "$LOG/campaign.log";
+  elif ! grep -q "summary.gd" "$LOG/campaign.log"; then fail "сквозной прогон: финал не достигнут" "$LOG/campaign.log";
+  else pass "сквозной прогон ($(grep -c '^SCENE' "$LOG/campaign.log") сцен, финал достигнут)"; fi
 fi
 
 echo

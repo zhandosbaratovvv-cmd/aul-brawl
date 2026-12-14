@@ -88,6 +88,7 @@ func _run() -> void:
 	if only == "" or only == "s": await _skills()
 	if only == "" or only == "b": await _batas()
 	if only == "" or only == "e": await _enemies()
+	if only == "" or only == "e" or only == "summon": await _summoners()
 	if only == "dps": await _dps()
 	if only == "dpsdbg": await _dps_dbg()
 	if only == "gallery": await _gallery()
@@ -339,4 +340,31 @@ func _gallery() -> void:
 		for e in es:
 			if is_instance_valid(e): e.process_mode = Node.PROCESS_MODE_INHERIT
 		await physics(360)
+	await _clear_enemies()
+
+# ------------------------------------------------------------------ призыватели
+## Каждый призыватель в контексте своего биома 15 с зовёт прислужников рядом с неуязвимой
+## героиней: их не больше 4, они не призыватели и помечены summoned (без наград).
+## Регрессия: в биомах без мелких врагов кукла кемпір и заколдованный чабан звали копии себя,
+## копии звали новые — сотни врагов, игра «висла».
+func _summoners() -> void:
+	for eid in G.enemies.keys():
+		if str(G.enemies[eid].get("ai", "")) != "summoner": continue
+		print("CONTENT_ITEM e:", eid, " summon")
+		await _clear_enemies()
+		_reset_player()
+		var l := lv()
+		var e := l.add_enemy(eid, l.player.position + Vector2(140.0, -4.0), false)
+		e.bi = int(G.enemies[eid]["biome"]) - 1
+		e.max_hp = 1000000.0
+		e.hp = e.max_hp
+		await physics(900)
+		var minions := 0
+		var bad := 0
+		for x in l.enemies:
+			if not is_instance_valid(x) or x == e or x.dead: continue
+			minions += 1
+			if not x.summoned or str(G.enemies[x.id].get("ai", "")) == "summoner": bad += 1
+		ok("summoner_bounded_%s" % eid, minions >= 1 and minions <= 4 and bad == 0,
+			"minions=%d bad=%d" % [minions, bad])
 	await _clear_enemies()
