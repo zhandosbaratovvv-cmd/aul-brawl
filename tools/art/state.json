@@ -3495,13 +3495,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797216557.44
+     "t_proc": 1797219733.835
     }
    ],
    "chosen": 39185245700,
    "chosen_by": "manual",
    "exported": 39185245700,
-   "exported_t": 1797216557.44
+   "exported_t": 1797219733.835
   },
   "prop_kazan": {
    "attempts": [
@@ -3862,13 +3862,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797216557.634
+     "t_proc": 1797219734.026
     }
    ],
    "chosen": 39185245703,
    "chosen_by": "manual",
    "exported": 39185245703,
-   "exported_t": 1797216557.634
+   "exported_t": 1797219734.026
   },
   "prop_mill": {
    "attempts": [
@@ -3907,7 +3907,7 @@
      "proc": "tools/cache/proc/prop_mill__39185245701.png",
      "cut": "tools/cache/cut/prop_mill__39185245701.png",
      "cut_size": [
-      276,
+      274,
       340
      ],
      "size": [
@@ -3920,13 +3920,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797216557.532
+     "t_proc": 1797219733.917
     }
    ],
    "chosen": 39185245701,
    "chosen_by": "manual",
    "exported": 39185245701,
-   "exported_t": 1797216557.532
+   "exported_t": 1797219733.917
   },
   "prop_haystack": {
    "attempts": [
@@ -3965,8 +3965,8 @@
      "proc": "tools/cache/proc/prop_haystack__39185245702.png",
      "cut": "tools/cache/cut/prop_haystack__39185245702.png",
      "cut_size": [
-      329,
-      237
+      328,
+      236
      ],
      "size": [
       33,
@@ -3978,13 +3978,13 @@
      "info": {
       "parts": 1
      },
-     "t_proc": 1797216557.576
+     "t_proc": 1797219733.962
     }
    ],
    "chosen": 39185245702,
    "chosen_by": "manual",
    "exported": 39185245702,
-   "exported_t": 1797216557.576
+   "exported_t": 1797219733.962
   },
   "prop_cloud_pillar": {
    "attempts": [
@@ -11173,11 +11173,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 72570205300,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: giant pale salt worm creature with crystal teeth, emerging, white and pink. Top right: frozen undead miner covered in frost holding a pickaxe, icy blue skin, miner helmet. Bottom left: crab made of pink salt crystals with one huge claw like a shield. Bottom right: frost cave bat with icy wings, white and blue. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_tuz_1",
+     "sheet_key": "sheet_enemy_tuz_1:725702053",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_tuz_1__725702053.webp",
+     "gen_seed": "725702053",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797220331.203448,
+     "status": "processed",
+     "proc": "tools/cache/proc/tuz_qurt__72570205300.png",
+     "cut": "tools/cache/cut/tuz_qurt__72570205300.png",
+     "cut_size": [
+      372,
+      370
+     ],
+     "size": [
+      32,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797220339.078
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 72570205300,
+   "chosen_by": "manual",
+   "exported": 72570205300,
+   "exported_t": 1797220339.078
   },
   "muz_kenshi": {
    "attempts": [
@@ -11193,11 +11231,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 72570205301,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: giant pale salt worm creature with crystal teeth, emerging, white and pink. Top right: frozen undead miner covered in frost holding a pickaxe, icy blue skin, miner helmet. Bottom left: crab made of pink salt crystals with one huge claw like a shield. Bottom right: frost cave bat with icy wings, white and blue. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_tuz_1",
+     "sheet_key": "sheet_enemy_tuz_1:725702053",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_tuz_1__725702053.webp",
+     "gen_seed": "725702053",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797220331.203448,
+     "status": "processed",
+     "proc": "tools/cache/proc/muz_kenshi__72570205301.png",
+     "cut": "tools/cache/cut/muz_kenshi__72570205301.png",
+     "cut_size": [
+      395,
+      374
+     ],
+     "size": [
+      34,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797220339.144
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 72570205301,
+   "chosen_by": "manual",
+   "exported": 72570205301,
+   "exported_t": 1797220339.144
   },
   "tuz_shayan": {
    "attempts": [
@@ -11213,11 +11289,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 72570205302,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: giant pale salt worm creature with crystal teeth, emerging, white and pink. Top right: frozen undead miner covered in frost holding a pickaxe, icy blue skin, miner helmet. Bottom left: crab made of pink salt crystals with one huge claw like a shield. Bottom right: frost cave bat with icy wings, white and blue. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_tuz_1",
+     "sheet_key": "sheet_enemy_tuz_1:725702053",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_tuz_1__725702053.webp",
+     "gen_seed": "725702053",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797220331.203448,
+     "status": "processed",
+     "proc": "tools/cache/proc/tuz_shayan__72570205302.png",
+     "cut": "tools/cache/cut/tuz_shayan__72570205302.png",
+     "cut_size": [
+      363,
+      319
+     ],
+     "size": [
+      36,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797220339.201
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 72570205302,
+   "chosen_by": "manual",
+   "exported": 72570205302,
+   "exported_t": 1797220339.201
   },
   "zharqanat": {
    "attempts": [
@@ -11233,11 +11347,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 72570205303,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: giant pale salt worm creature with crystal teeth, emerging, white and pink. Top right: frozen undead miner covered in frost holding a pickaxe, icy blue skin, miner helmet. Bottom left: crab made of pink salt crystals with one huge claw like a shield. Bottom right: frost cave bat with icy wings, white and blue. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_tuz_1",
+     "sheet_key": "sheet_enemy_tuz_1:725702053",
+     "cell": 3,
+     "raw": "tools/cache/raw/sheet_enemy_tuz_1__725702053.webp",
+     "gen_seed": "725702053",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797220331.203448,
+     "status": "processed",
+     "proc": "tools/cache/proc/zharqanat__72570205303.png",
+     "cut": "tools/cache/cut/zharqanat__72570205303.png",
+     "cut_size": [
+      430,
+      316
+     ],
+     "size": [
+      29,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797220339.257
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 72570205303,
+   "chosen_by": "manual",
+   "exported": 72570205303,
+   "exported_t": 1797220339.257
   },
   "tuz_kristal": {
    "attempts": [
@@ -11253,11 +11405,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 84358044700,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: living salt crystal cluster with a single glowing eye in the middle, pink white crystals. Center: haunted mine cart full of salt rocks with angry icy face and spikes. Right: small fat salt toad creature with crystal warts that spits salt balls. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_tuz_2",
+     "sheet_key": "sheet_enemy_tuz_2:843580447",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_tuz_2__843580447.webp",
+     "gen_seed": "843580447",
+     "worker": "Neon_Nexus_5090",
+     "t_done": 1797220366.6657734,
+     "status": "processed",
+     "proc": "tools/cache/proc/tuz_kristal__84358044700.png",
+     "cut": "tools/cache/cut/tuz_kristal__84358044700.png",
+     "cut_size": [
+      258,
+      322
+     ],
+     "size": [
+      26,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797220370.771
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 84358044700,
+   "chosen_by": "manual",
+   "exported": 84358044700,
+   "exported_t": 1797220370.771
   },
   "arbakesh": {
    "attempts": [
@@ -11273,11 +11463,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 84358044701,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: living salt crystal cluster with a single glowing eye in the middle, pink white crystals. Center: haunted mine cart full of salt rocks with angry icy face and spikes. Right: small fat salt toad creature with crystal warts that spits salt balls. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_tuz_2",
+     "sheet_key": "sheet_enemy_tuz_2:843580447",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_tuz_2__843580447.webp",
+     "gen_seed": "843580447",
+     "worker": "Neon_Nexus_5090",
+     "t_done": 1797220366.6657734,
+     "status": "processed",
+     "proc": "tools/cache/proc/arbakesh__84358044701.png",
+     "cut": "tools/cache/cut/arbakesh__84358044701.png",
+     "cut_size": [
+      381,
+      307
+     ],
+     "size": [
+      39,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797220370.824
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 84358044701,
+   "chosen_by": "manual",
+   "exported": 84358044701,
+   "exported_t": 1797220370.824
   },
   "tuz_tukirgish": {
    "attempts": [
@@ -11293,11 +11521,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 84358044702,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 3 different pixel art monster sprites for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Left: living salt crystal cluster with a single glowing eye in the middle, pink white crystals. Center: haunted mine cart full of salt rocks with angry icy face and spikes. Right: small fat salt toad creature with crystal warts that spits salt balls. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1536,
+     "h": 512,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_tuz_2",
+     "sheet_key": "sheet_enemy_tuz_2:843580447",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_tuz_2__843580447.webp",
+     "gen_seed": "843580447",
+     "worker": "Neon_Nexus_5090",
+     "t_done": 1797220366.6657734,
+     "status": "processed",
+     "proc": "tools/cache/proc/tuz_tukirgish__84358044702.png",
+     "cut": "tools/cache/cut/tuz_tukirgish__84358044702.png",
+     "cut_size": [
+      284,
+      279
+     ],
+     "size": [
+      22,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797220370.86
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 84358044702,
+   "chosen_by": "manual",
+   "exported": 84358044702,
+   "exported_t": 1797220370.86
   },
   "qaskunem": {
    "attempts": [
@@ -11313,11 +11579,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 74866138600,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: creepy straw scarecrow covered in frost with sickle hands, old felt hat. Top right: floating ghost made of white flour dust with hollow dark eyes. Bottom left: black crow with frosty icy feathers and glowing blue eyes, flying. Bottom right: tall shadowy hag spirit with long white hair holding an ice spear, dark robe. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_diirmen_1",
+     "sheet_key": "sheet_enemy_diirmen_1:748661386",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_enemy_diirmen_1__748661386.webp",
+     "gen_seed": "748661386",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797220332.7062993,
+     "status": "processed",
+     "proc": "tools/cache/proc/qaskunem__74866138600.png",
+     "cut": "tools/cache/cut/qaskunem__74866138600.png",
+     "cut_size": [
+      379,
+      415
+     ],
+     "size": [
+      29,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797220581.526
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 74866138600,
+   "chosen_by": "manual",
+   "exported": 74866138600,
+   "exported_t": 1797220581.526
   },
   "un_ruhy": {
    "attempts": [
@@ -11333,11 +11637,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 74866138601,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: creepy straw scarecrow covered in frost with sickle hands, old felt hat. Top right: floating ghost made of white flour dust with hollow dark eyes. Bottom left: black crow with frosty icy feathers and glowing blue eyes, flying. Bottom right: tall shadowy hag spirit with long white hair holding an ice spear, dark robe. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_diirmen_1",
+     "sheet_key": "sheet_enemy_diirmen_1:748661386",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_enemy_diirmen_1__748661386.webp",
+     "gen_seed": "748661386",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797220332.7062993,
+     "status": "processed",
+     "proc": "tools/cache/proc/un_ruhy__74866138601.png",
+     "cut": "tools/cache/cut/un_ruhy__74866138601.png",
+     "cut_size": [
+      358,
+      389
+     ],
+     "size": [
+      30,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797220581.586
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 74866138601,
+   "chosen_by": "manual",
+   "exported": 74866138601,
+   "exported_t": 1797220581.586
   },
   "qara_qarga": {
    "attempts": [
@@ -11353,11 +11695,50 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 74866138602,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: creepy straw scarecrow covered in frost with sickle hands, old felt hat. Top right: floating ghost made of white flour dust with hollow dark eyes. Bottom left: black crow with frosty icy feathers and glowing blue eyes, flying. Bottom right: tall shadowy hag spirit with long white hair holding an ice spear, dark robe. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_diirmen_1",
+     "sheet_key": "sheet_enemy_diirmen_1:748661386",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_enemy_diirmen_1__748661386.webp",
+     "gen_seed": "748661386",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797220332.7062993,
+     "status": "processed",
+     "proc": "tools/cache/proc/qara_qarga__74866138602.png",
+     "cut": "tools/cache/cut/qara_qarga__74866138602.png",
+     "cut_size": [
+      406,
+      361
+     ],
+     "size": [
+      24,
+      22
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797220581.684
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 74866138602,
+   "chosen_by": "manual",
+   "exported": 74866138602,
+   "exported_t": 1797220581.684,
+   "reprocess": 1
   },
   "albasty": {
    "attempts": [
@@ -11373,11 +11754,49 @@
      "status": "skipped",
      "req": null,
      "tries": 0
+    },
+    {
+     "k": 1,
+     "seed": 74866138603,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art monster sprites for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each monster is shown in side view facing right, full body, a single separate creature centered in its own cell with plenty of empty space around it; the monsters do not touch or overlap, no ground, no shadows. All of them are winter creatures made of snow and ice, menacing but stylized. Top left: creepy straw scarecrow covered in frost with sickle hands, old felt hat. Top right: floating ghost made of white flour dust with hollow dark eyes. Bottom left: black crow with frosty icy feathers and glowing blue eyes, flying. Bottom right: tall shadowy hag spirit with long white hair holding an ice spear, dark robe. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_enemy_diirmen_1",
+     "sheet_key": "sheet_enemy_diirmen_1:748661386",
+     "cell": 3,
+     "raw": "tools/cache/raw/sheet_enemy_diirmen_1__748661386.webp",
+     "gen_seed": "748661386",
+     "worker": "NothingDark-RTX3090",
+     "t_done": 1797220332.7062993,
+     "status": "processed",
+     "proc": "tools/cache/proc/albasty__74866138603.png",
+     "cut": "tools/cache/cut/albasty__74866138603.png",
+     "cut_size": [
+      348,
+      414
+     ],
+     "size": [
+      27,
+      32
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797220581.736
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 74866138603,
+   "chosen_by": "manual",
+   "exported": 74866138603,
+   "exported_t": 1797220581.736
   },
   "diirmen_tasy": {
    "attempts": [
@@ -12010,10 +12429,36 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "fa09aa43-c57f-40db-bb8f-d1704148d35b",
      "tries": 0,
-     "t_sub": 1797218448.637318
+     "t_sub": 1797218448.637318,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "739665339",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797219639.1766858,
+     "raw": "tools/cache/raw/dau__739665339.webp",
+     "cut": "tools/cache/cut/dau__739665339.png",
+     "cut_size": [
+      454,
+      512
+     ],
+     "proc": "tools/cache/proc/dau__739665339.png",
+     "size": [
+      107,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.3723,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797219846.044
     },
     {
      "k": 1,
@@ -12024,15 +12469,43 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "fa09aa43-c57f-40db-bb8f-d1704148d35b",
      "tries": 0,
-     "t_sub": 1797218448.637318
+     "t_sub": 1797218448.637318,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "739665340",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797219638.464353,
+     "raw": "tools/cache/raw/dau__739665340.webp",
+     "cut": "tools/cache/cut/dau__739665340.png",
+     "cut_size": [
+      466,
+      512
+     ],
+     "proc": "tools/cache/proc/dau__739665340.png",
+     "size": [
+      109,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.2638,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797219846.509
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 739665340,
+   "chosen_by": "manual",
+   "exported": 739665340,
+   "exported_t": 1797219846.509,
+   "reprocess": 2
   },
   "zheztyrnaq": {
    "attempts": [
@@ -12045,10 +12518,43 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "4c6a31cc-d6f3-4f62-9f6e-4e606bd2743a",
      "tries": 0,
-     "t_sub": 1797218450.7512753
+     "t_sub": 1797218450.7512753,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "161687353",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797219651.7829099,
+     "raw": "tools/cache/raw/zheztyrnaq__161687353.webp",
+     "cut": "tools/cache/cut/zheztyrnaq__161687353.png",
+     "cut_size": [
+      505,
+      512
+     ],
+     "proc": "tools/cache/proc/zheztyrnaq__161687353.png",
+     "size": [
+      118,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.2593,
+      "lift": {
+       "lo": 0.7,
+       "hi": 145.4,
+       "gamma": 0.357,
+       "mean": 87.6,
+       "p90": 120.8
+      },
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797220580.348
     },
     {
      "k": 1,
@@ -12059,15 +12565,78 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "4c6a31cc-d6f3-4f62-9f6e-4e606bd2743a",
      "tries": 0,
-     "t_sub": 1797218450.7512753
+     "t_sub": 1797218450.7512753,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "161687354",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797219652.339002,
+     "raw": "tools/cache/raw/zheztyrnaq__161687354.webp",
+     "cut": "tools/cache/cut/zheztyrnaq__161687354.png",
+     "cut_size": [
+      452,
+      512
+     ],
+     "proc": "tools/cache/proc/zheztyrnaq__161687354.png",
+     "size": [
+      106,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.2746,
+      "lift": {
+       "lo": 5.6,
+       "hi": 154.6,
+       "gamma": 0.418,
+       "mean": 88.2,
+       "p90": 107.2
+      },
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797220581.009
+    },
+    {
+     "k": 2,
+     "seed": 161687355,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on a plain flat solid bright green background, huge boss monster: terrifying witch woman with very long shiny copper metal claws on her fingers, long wild black hair, pale grey-blue skin, tattered crimson red robe with copper ornaments, glowing yellow eyes, bright readable colors, epic, detailed, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "submitted",
+     "req": "db6d2d62-f3c8-4a67-8cd8-c034c4cfcebe",
+     "tries": 0,
+     "t_sub": 1797220101.4784346
+    },
+    {
+     "k": 3,
+     "seed": 161687356,
+     "model": "Z-Image-Turbo",
+     "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on a plain flat solid bright green background, huge boss monster: terrifying witch woman with very long shiny copper metal claws on her fingers, long wild black hair, pale grey-blue skin, tattered crimson red robe with copper ornaments, glowing yellow eyes, bright readable colors, epic, detailed, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges. No text, no letters, no watermark, no border.",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "status": "submitted",
+     "req": "db6d2d62-f3c8-4a67-8cd8-c034c4cfcebe",
+     "tries": 0,
+     "t_sub": 1797220101.4784346
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 161687353,
+   "chosen_by": "manual",
+   "exported": 161687353,
+   "exported_t": 1797220580.348,
+   "reprocess": 3
   },
   "aq_boran": {
    "attempts": [
@@ -12080,10 +12649,36 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "f6feb6ce-2cf0-4062-ac96-768b85db0376",
      "tries": 0,
-     "t_sub": 1797218452.948902
+     "t_sub": 1797218452.948902,
+     "worker": "Neon_Nexus_3090_5070ti",
+     "gen_seed": "260732686",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797219727.7349167,
+     "raw": "tools/cache/raw/aq_boran__260732686.webp",
+     "cut": "tools/cache/cut/aq_boran__260732686.png",
+     "cut_size": [
+      512,
+      492
+     ],
+     "proc": "tools/cache/proc/aq_boran__260732686.png",
+     "size": [
+      125,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.3287,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797219850.949
     },
     {
      "k": 1,
@@ -12094,15 +12689,43 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "f6feb6ce-2cf0-4062-ac96-768b85db0376",
      "tries": 0,
-     "t_sub": 1797218452.948902
+     "t_sub": 1797218452.948902,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "260732687",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797219727.1533182,
+     "raw": "tools/cache/raw/aq_boran__260732687.webp",
+     "cut": "tools/cache/cut/aq_boran__260732687.png",
+     "cut_size": [
+      512,
+      416
+     ],
+     "proc": "tools/cache/proc/aq_boran__260732687.png",
+     "size": [
+      147,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.3042,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797219851.413
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 260732687,
+   "chosen_by": "manual",
+   "exported": 260732687,
+   "exported_t": 1797219851.413,
+   "reprocess": 1
   },
   "kokzhal": {
    "attempts": [
@@ -12115,10 +12738,36 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "0925bc53-3952-4a4a-998a-0b4babd00a26",
      "tries": 0,
-     "t_sub": 1797218455.1068158
+     "t_sub": 1797218455.1068158,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "960074055",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797219662.0170798,
+     "raw": "tools/cache/raw/kokzhal__960074055.webp",
+     "cut": "tools/cache/cut/kokzhal__960074055.png",
+     "cut_size": [
+      512,
+      355
+     ],
+     "proc": "tools/cache/proc/kokzhal__960074055.png",
+     "size": [
+      172,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.233,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797220319.772
     },
     {
      "k": 1,
@@ -12129,15 +12778,43 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "0925bc53-3952-4a4a-998a-0b4babd00a26",
      "tries": 0,
-     "t_sub": 1797218455.1068158
+     "t_sub": 1797218455.1068158,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "960074056",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797219661.414216,
+     "raw": "tools/cache/raw/kokzhal__960074056.webp",
+     "cut": "tools/cache/cut/kokzhal__960074056.png",
+     "cut_size": [
+      512,
+      442
+     ],
+     "proc": "tools/cache/proc/kokzhal__960074056.png",
+     "size": [
+      139,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.2864,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797220320.211
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 960074055,
+   "chosen_by": "manual",
+   "exported": 960074055,
+   "exported_t": 1797220319.772,
+   "reprocess": 1
   },
   "aidahar": {
    "attempts": [
@@ -12150,9 +12827,36 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "a5526eea-530f-46a6-9aac-77f8132a05a5",
+     "tries": 0,
+     "t_sub": 1797218938.0585315,
+     "worker": "Neon_Nexus_3090_5070ti",
+     "gen_seed": "878139192",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797220099.7649474,
+     "raw": "tools/cache/raw/aidahar__878139192.webp",
+     "cut": "tools/cache/cut/aidahar__878139192.png",
+     "cut_size": [
+      512,
+      424
+     ],
+     "proc": "tools/cache/proc/aidahar__878139192.png",
+     "size": [
+      132,
+      110
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.1913,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797220154.97
     },
     {
      "k": 1,
@@ -12163,14 +12867,45 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "a5526eea-530f-46a6-9aac-77f8132a05a5",
+     "tries": 0,
+     "t_sub": 1797218938.0585315,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "878139193",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797220100.367013,
+     "raw": "tools/cache/raw/aidahar__878139193.webp",
+     "cut": "tools/cache/cut/aidahar__878139193.png",
+     "cut_size": [
+      512,
+      378
+     ],
+     "proc": "tools/cache/proc/aidahar__878139193.png",
+     "size": [
+      148,
+      110
+     ],
+     "flags": [
+      "edge:r"
+     ],
+     "hard": true,
+     "info": {
+      "border_uniform": 0.987,
+      "method": "chroma",
+      "fg_frac": 0.2245,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 0.4,
+     "t_proc": 1797220155.309
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 878139193,
+   "chosen_by": "manual",
+   "exported": 878139193,
+   "exported_t": 1797220155.309,
+   "reprocess": 1
   },
   "zhalmauyz": {
    "attempts": [
@@ -12183,9 +12918,36 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "69e758f1-237a-4d4a-95c6-9a89e753191f",
+     "tries": 0,
+     "t_sub": 1797219031.9695504,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "743619879",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797220259.314618,
+     "raw": "tools/cache/raw/zhalmauyz__743619879.webp",
+     "cut": "tools/cache/cut/zhalmauyz__743619879.png",
+     "cut_size": [
+      512,
+      510
+     ],
+     "proc": "tools/cache/proc/zhalmauyz__743619879.png",
+     "size": [
+      121,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.2308,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797220263.017
     },
     {
      "k": 1,
@@ -12196,14 +12958,42 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "69e758f1-237a-4d4a-95c6-9a89e753191f",
+     "tries": 0,
+     "t_sub": 1797219031.9695504,
+     "worker": "Wanabeelee 4090N",
+     "gen_seed": "743619880",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797220259.94501,
+     "raw": "tools/cache/raw/zhalmauyz__743619880.webp",
+     "cut": "tools/cache/cut/zhalmauyz__743619880.png",
+     "cut_size": [
+      464,
+      512
+     ],
+     "proc": "tools/cache/proc/zhalmauyz__743619880.png",
+     "size": [
+      109,
+      120
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.3001,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797220263.47
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 743619880,
+   "chosen_by": "manual",
+   "exported": 743619880,
+   "exported_t": 1797220263.47
   },
   "zhalmauyz_p2": {
    "attempts": [
@@ -12216,9 +13006,36 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "690db9f1-3187-4117-89b2-8e60a771c9aa",
+     "tries": 0,
+     "t_sub": 1797219641.2798564,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "373631117",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797220310.1616828,
+     "raw": "tools/cache/raw/zhalmauyz_p2__373631117.webp",
+     "cut": "tools/cache/cut/zhalmauyz_p2__373631117.png",
+     "cut_size": [
+      512,
+      488
+     ],
+     "proc": "tools/cache/proc/zhalmauyz_p2__373631117.png",
+     "size": [
+      147,
+      140
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.3092,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797220420.607
     },
     {
      "k": 1,
@@ -12229,14 +13046,43 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "690db9f1-3187-4117-89b2-8e60a771c9aa",
+     "tries": 0,
+     "t_sub": 1797219641.2798564,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "373631118",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797220310.7507317,
+     "raw": "tools/cache/raw/zhalmauyz_p2__373631118.webp",
+     "cut": "tools/cache/cut/zhalmauyz_p2__373631118.png",
+     "cut_size": [
+      512,
+      379
+     ],
+     "proc": "tools/cache/proc/zhalmauyz_p2__373631118.png",
+     "size": [
+      188,
+      140
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "border_uniform": 1.0,
+      "method": "chroma",
+      "fg_frac": 0.2283,
+      "ncomp": 1,
+      "second": 0.0
+     },
+     "score": 1.0,
+     "t_proc": 1797220421.097
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 373631118,
+   "chosen_by": "manual",
+   "exported": 373631118,
+   "exported_t": 1797220421.097,
+   "reprocess": 1
   },
   "tex_tuz": {
    "attempts": [
@@ -12748,16 +13594,31 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "d8f995c2-bb55-406f-be4f-bb143592fa0b",
      "tries": 0,
-     "t_sub": 1797218323.9363751
+     "t_sub": 1797218323.9363751,
+     "worker": "Simebone",
+     "gen_seed": "744649203",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797218936.0633159,
+     "raw": "tools/cache/raw/far_dala__744649203.webp",
+     "proc": "tools/cache/proc/far_dala__744649203.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797218940.842
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 744649202,
-   "exported_t": 1797218210.246
+   "chosen": 744649203,
+   "chosen_by": "manual",
+   "exported": 744649203,
+   "exported_t": 1797218940.842
   },
   "mid_dala": {
    "attempts": [
@@ -13049,16 +13910,31 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "7b0ce0a4-2b97-4fb2-9292-e02a270c1078",
      "tries": 0,
-     "t_sub": 1797218373.6899664
+     "t_sub": 1797218373.6899664,
+     "worker": "Simebone",
+     "gen_seed": "739738072",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797219028.845285,
+     "raw": "tools/cache/raw/far_zhailau__739738072.webp",
+     "proc": "tools/cache/proc/far_zhailau__739738072.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797219034.464
     }
    ],
-   "chosen": 739738071,
+   "chosen": 739738072,
    "chosen_by": "manual",
-   "exported": 739738071,
-   "exported_t": 1797218345.101
+   "exported": 739738072,
+   "exported_t": 1797219034.464
   },
   "mid_zhailau": {
    "attempts": [
@@ -16060,7 +16936,7 @@
      "hard": false,
      "info": {
       "method": "reading-order",
-      "fg_frac": 0.2302,
+      "fg_frac": 0.2283,
       "found": 4,
       "groups": 4,
       "major": 4,
@@ -16072,7 +16948,7 @@
    "chosen": null,
    "chosen_by": null,
    "exported": null,
-   "reprocess": 2
+   "reprocess": 3
   },
   "sheet_enemy_tuz_1": {
    "attempts": [
@@ -16085,9 +16961,33 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "e8025a83-cbe2-46e1-9c71-57da6493c268",
+     "tries": 0,
+     "t_sub": 1797219653.5782108,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "725702053",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797220331.203448,
+     "raw": "tools/cache/raw/sheet_enemy_tuz_1__725702053.webp",
+     "proc": "tools/cache/proc/sheet_enemy_tuz_1__725702053.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "flags": [
+      "found:4/4"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.3029,
+      "found": 4,
+      "groups": 4,
+      "major": 4,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -16105,9 +17005,33 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "8f3ec1f5-12e5-46ce-8584-5a5652a720e3",
+     "tries": 0,
+     "t_sub": 1797219664.2496495,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "843580447",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797220366.6657734,
+     "raw": "tools/cache/raw/sheet_enemy_tuz_2__843580447.webp",
+     "proc": "tools/cache/proc/sheet_enemy_tuz_2__843580447.png",
+     "size": [
+      1536,
+      512
+     ],
+     "flags": [
+      "found:3/3"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.2493,
+      "found": 3,
+      "groups": 3,
+      "major": 3,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -16125,9 +17049,33 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "b51d076b-4086-4f9a-90a4-10480cbdf3e7",
+     "tries": 0,
+     "t_sub": 1797219730.9022226,
+     "worker": "NothingDark-RTX3090",
+     "gen_seed": "748661386",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797220332.7062993,
+     "raw": "tools/cache/raw/sheet_enemy_diirmen_1__748661386.webp",
+     "proc": "tools/cache/proc/sheet_enemy_diirmen_1__748661386.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "flags": [
+      "found:4/4"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.2571,
+      "found": 4,
+      "groups": 4,
+      "major": 4,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -16145,9 +17093,10 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "918a855c-918f-455e-af56-3ecfc4b5c28e",
+     "tries": 0,
+     "t_sub": 1797220261.1089911
     }
    ],
    "chosen": null,
@@ -16165,9 +17114,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "bfc60659-fd0f-4e59-93fd-89e7d2400ce3",
+     "tries": 0,
+     "t_sub": 1797220312.915543
     }
    ],
    "chosen": null,
@@ -16185,9 +17135,10 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "269f6293-e154-472a-8e91-bcc8c10a19e2",
+     "tries": 0,
+     "t_sub": 1797220334.839058
     }
    ],
    "chosen": null,
@@ -16200,7 +17151,7 @@
      "k": 0,
      "seed": 240279571,
      "model": "Z-Image-Turbo",
-     "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: ancient turkic stone balbal statue with carved face. Top right: large flat rock with ancient petroglyph carvings of deer and hunters. Bottom left: ghostly blue spirit wolf running. Bottom right: white marble pillar with clouds. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: an ancient turkic stone balbal statue: an upright grey stone slab carved with a stern face and two hands holding a cup. Top right: a large flat brown rock with ancient petroglyph carvings of deer and hunters. Bottom left: a friendly ghostly blue spirit wolf with small ice crystals along its back, running. Bottom right: a white marble pillar wrapped in soft white clouds. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
      "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
      "w": 1024,
      "h": 1024,
@@ -16225,9 +17176,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "a2d8df7b-2b5d-4747-9b05-d525618deef9",
+     "tries": 0,
+     "t_sub": 1797220337.0905085
     }
    ],
    "chosen": null,
@@ -16245,9 +17197,10 @@
      "w": 1536,
      "h": 512,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "73b6ce4a-c230-41d8-9e36-7387059e3b6a",
+     "tries": 0,
+     "t_sub": 1797220368.9826496
     }
    ],
    "chosen": null,
@@ -16340,7 +17293,7 @@
      "k": 0,
      "seed": 961892485,
      "model": "Z-Image-Turbo",
-     "prompt": "A sprite sheet of 3 different pixel art game props (objects) for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Left: purple ice palace pillar. Center: big black cauldron kazan on fire. Right: kazakh swing altybakan wooden frame with ribbons. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "prompt": "A sprite sheet of 3 different pixel art game props (objects) for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Left: a tall purple ice palace pillar with a carved crystal top. Center: a big black iron cauldron kazan standing over a small campfire. Right: a kazakh altybakan swing: two tall wooden A-frame posts joined by a top beam, a rope swing seat hanging in the middle, decorated with colorful ribbons. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
      "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
      "w": 1536,
      "h": 512,
@@ -16503,122 +17456,119 @@
   }
  },
  "requests": {
-  "d8f995c2-bb55-406f-be4f-bb143592fa0b": {
-   "entry": "far_dala",
-   "ks": [
-    1
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797218323.9363751,
-   "t_check": 1797218640.5557394,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1386,
-    "queue_position": 623,
-    "eligible_workers": 5
-   }
-  },
-  "7b0ce0a4-2b97-4fb2-9292-e02a270c1078": {
-   "entry": "far_zhailau",
-   "ks": [
-    1
-   ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797218373.6899664,
-   "t_check": 1797218608.2690897,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1585,
-    "queue_position": 707,
-    "eligible_workers": 5
-   }
-  },
-  "fa09aa43-c57f-40db-bb8f-d1704148d35b": {
-   "entry": "dau",
-   "ks": [
-    0,
-    1
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797218448.637318,
-   "t_check": 1797218636.3347661,
-   "impossible": 0,
-   "last": {
-    "waiting": 2,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1669,
-    "queue_position": 727,
-    "eligible_workers": 3
-   }
-  },
-  "4c6a31cc-d6f3-4f62-9f6e-4e606bd2743a": {
+  "db6d2d62-f3c8-4a67-8cd8-c034c4cfcebe": {
    "entry": "zheztyrnaq",
    "ks": [
-    0,
-    1
+    2,
+    3
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797218450.7512753,
-   "t_check": 1797218640.5557394,
+   "t_sub": 1797220101.4784346,
+   "t_check": 1797220668.550927,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1659,
-    "queue_position": 724,
+    "wait_time": 716,
+    "queue_position": 221,
+    "eligible_workers": 2
+   }
+  },
+  "918a855c-918f-455e-af56-3ecfc4b5c28e": {
+   "entry": "sheet_enemy_diirmen_2",
+   "ks": [
+    0
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797220261.1089911,
+   "t_check": 1797220658.5737827,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1025,
+    "queue_position": 305,
+    "eligible_workers": 2
+   }
+  },
+  "bfc60659-fd0f-4e59-93fd-89e7d2400ce3": {
+   "entry": "sheet_enemy_dala_1",
+   "ks": [
+    0
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797220312.915543,
+   "t_check": 1797220675.4576838,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1122,
+    "queue_position": 330,
     "eligible_workers": 3
    }
   },
-  "f6feb6ce-2cf0-4062-ac96-768b85db0376": {
-   "entry": "aq_boran",
+  "269f6293-e154-472a-8e91-bcc8c10a19e2": {
+   "entry": "sheet_enemy_dala_2",
    "ks": [
-    0,
-    1
+    0
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797218452.948902,
-   "t_check": 1797218645.4439757,
+   "t_sub": 1797220334.839058,
+   "t_check": 1797220653.863191,
    "impossible": 0,
    "last": {
-    "waiting": 2,
+    "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1648,
-    "queue_position": 721,
-    "eligible_workers": 3
+    "wait_time": 1204,
+    "queue_position": 357,
+    "eligible_workers": 2
    }
   },
-  "0925bc53-3952-4a4a-998a-0b4babd00a26": {
-   "entry": "kokzhal",
+  "a2d8df7b-2b5d-4747-9b05-d525618deef9": {
+   "entry": "sheet_enemy_shatqal_1",
    "ks": [
-    0,
-    1
+    0
    ],
    "model": "Z-Image-Turbo",
-   "t_sub": 1797218455.1068158,
-   "t_check": 1797218645.4439757,
+   "t_sub": 1797220337.0905085,
+   "t_check": 1797220653.863191,
    "impossible": 0,
    "last": {
-    "waiting": 2,
+    "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1650,
-    "queue_position": 723,
-    "eligible_workers": 3
+    "wait_time": 1205,
+    "queue_position": 359,
+    "eligible_workers": 2
+   }
+  },
+  "73b6ce4a-c230-41d8-9e36-7387059e3b6a": {
+   "entry": "sheet_enemy_shatqal_2",
+   "ks": [
+    0
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797220368.9826496,
+   "t_check": 1797220682.4665778,
+   "impossible": 0,
+   "last": {
+    "waiting": 1,
+    "processing": 0,
+    "finished": 0,
+    "done": false,
+    "wait_time": 1258,
+    "queue_position": 366,
+    "eligible_workers": 1
    }
   }
  },

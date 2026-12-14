@@ -97,6 +97,7 @@ func _ready() -> void:
 			head.scale = Vector2(k, k)
 			head.position = Vector2(0, -(tex.get_height() - hgt) * k - hgt * k * 0.5)
 			body.add_child(head)
+		Enemy.use_tint_shader(body)
 	else:
 		var pg := Polygon2D.new()
 		pg.polygon = PackedVector2Array([Vector2(-hw, 0), Vector2(hw, 0), Vector2(hw, -hh), Vector2(-hw, -hh)])

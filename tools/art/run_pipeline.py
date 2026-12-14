@@ -564,6 +564,11 @@ class Pipeline:
                                      hole_max=float(self.ov(i).get("hole_max", HOLE_MAX.get(kind, 0.2))))
             edges = P.touches_edge(rgba, margin=3)
             cut = P.crop_alpha(rgba)
+            # слишком тёмный спрайт (вспышка попадания — умножение цвета): уровни + гамма
+            lf = self.ov(i).get("lift")
+            if lf:
+                cut, li = P.lift_levels(cut, **(lf if isinstance(lf, dict) else {}))
+                info.update(li)
             ncomp, second = P.components_info(cut)
             info.update(ncomp=ncomp, second=round(second, 3))
             fgf = info.get("fg_frac", 0)
@@ -629,7 +634,7 @@ class Pipeline:
         a["size"] = list(out.size)
         a["flags"] = flags
         a["hard"] = hard
-        a["info"] = {k: v for k, v in info.items() if k in ("method", "fg_frac", "border_uniform", "ncomp", "second", "seam_raw", "seam_fixed", "seam_final", "bg_color", "rembg")}
+        a["info"] = {k: v for k, v in info.items() if k in ("method", "fg_frac", "border_uniform", "ncomp", "second", "seam_raw", "seam_fixed", "seam_final", "bg_color", "rembg", "lift")}
         score = 1.0 - (0.6 if hard else 0) - 0.15 * len([f for f in flags if f in ("busybg", "wide", "seam", "edge:b")])
         a["score"] = round(score, 3)
         a["status"] = "processed"
@@ -682,6 +687,9 @@ class Pipeline:
             # дырки (белое на белом) — по правилам самого предмета
             hm = float(self.ov(it).get("hole_max", self.ov(sid).get("hole_max", HOLE_MAX.get(ie["kind"], 0.2))))
             cut, nfill = P.refill_cut(cut, sbg, hm)
+            lf = self.ov(it).get("lift")
+            if lf:
+                cut, _ = P.lift_levels(cut, **(lf if isinstance(lf, dict) else {}))
             if ie["kind"] == "proj":
                 out = P.sprite_fit(cut, int(ie["box_w"]), int(ie["box_h"]))
             elif ie.get("target_h"):

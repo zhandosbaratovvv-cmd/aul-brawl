@@ -98,21 +98,39 @@ def chroma_kind(c):
     return None
 
 
+def _hsv(a):
+    """float RGB (…,3) 0..255 -> (hue° 0..360, sat 0..1, val 0..1)."""
+    R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    mx = np.maximum(np.maximum(R, G), B)
+    mn = np.minimum(np.minimum(R, G), B)
+    df = mx - mn
+    safe = np.where(df == 0, 1.0, df)
+    h = np.where(mx == R, ((G - B) / safe) % 6.0, np.where(mx == G, (B - R) / safe + 2.0, (R - G) / safe + 4.0)) * 60.0
+    h = np.where(df == 0, 0.0, h)
+    sat = np.where(mx == 0, 0.0, df / np.where(mx == 0, 1.0, mx))
+    return h, sat, mx / 255.0
+
+
 def chroma_mask(a, bg, tol):
     """Маска объекта на хромакее без rembg: фон — пиксели цвета ключа и «ключеподобные» (зелёные/пурпурные
     с явным перевесом канала: ореол, нарисованная травка), связанные с краем листа; плюс замкнутые
     области точного цвета ключа (просветы между ногами, у лука) — тоже фон."""
     ck = chroma_kind(bg)
     d = np.sqrt(((a - bg) ** 2).sum(2))
-    R, G, B = a[..., 0], a[..., 1], a[..., 2]
-    if ck == "green":
-        keyish = (d < tol) | (((G - np.maximum(R, B)) > 60) & (G > 110))
-    else:
-        keyish = (d < tol) | (((np.minimum(R, B) - G) > 70) & (np.minimum(R, B) > 110))
+    # «ключеподобные»: тот же оттенок, что у фона (±25° для зелёного, ±18° для пурпурного), заметная
+    # насыщенность и не тёмные (обводка не в счёт) — тени и травка, которые модель рисует под ногами
+    hue, sat, val = _hsv(a)
+    bh, _, _ = _hsv(np.asarray(bg, dtype=np.float32).reshape(1, 1, 3))
+    dh = np.abs(((hue - bh[0, 0]) + 180.0) % 360.0 - 180.0)
+    win = 35.0 if ck == "green" else 18.0
+    keyish = (d < tol) | ((dh < win) & (sat > 0.3) & (val > 0.25))
     lab, n = ndi.label(keyish)
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     flood = np.isin(lab, list(edge))
-    return ~flood & ~(d < tol)
+    # замкнутые островки цвета ключа (тень между ногами, травинки) — тоже фон; у зимних существ такого
+    # насыщенного зелёного/пурпурного нет
+    inner = (d < tol) | ((dh < win) & (sat > 0.45) & (val > 0.3))
+    return ~flood & ~inner, inner
 
 
 def remove_bg(img, model="isnet-general-use", tol=42.0, hole_max=0.2):
@@ -126,7 +144,8 @@ def remove_bg(img, model="isnet-general-use", tol=42.0, hole_max=0.2):
     if frac0 > 0.80 and chroma_kind(bg0):
         info["bg"] = [int(x) for x in bg0]
         info["border_uniform"] = round(frac0, 3)
-        fg = clean_mask(chroma_mask(a, bg0, tol))
+        fg, inner = chroma_mask(a, bg0, tol)
+        fg = clean_mask(fg) & ~inner   # clean_mask закрывает мелкие дырки — дырки цвета ключа не закрываем
         info["method"] = "chroma"
         arr = despill(np.asarray(rgb).copy(), fg, bg0)
         rgba = Image.fromarray(arr, "RGB").convert("RGBA") if arr is not None else rgb.convert("RGBA")
@@ -197,6 +216,47 @@ def remove_bg(img, model="isnet-general-use", tol=42.0, hole_max=0.2):
     rgba.putalpha(Image.fromarray((fg * 255).astype(np.uint8)))
     info["fg_frac"] = round(float(fg.mean()), 4)
     return rgba, info
+
+
+def lift_levels(rgba, mean_target=70.0, p90_min=125.0, black=1.0, white=99.5):
+    """Осветление слишком тёмного спрайта (вспышка попадания в игре — умножение цвета, на чёрном не видна):
+    уровни по перцентилям непрозрачных пикселей (black..white -> 0..255, одинаково для всех каналов, оттенок
+    сохраняется) и гамма, подобранная так, чтобы средняя яркость стала mean_target, а 90-й перцентиль — не ниже
+    p90_min. Обводка спрайта добавляется позже и остаётся тёмной."""
+    arr = np.asarray(rgba.convert("RGBA")).astype(np.float32)
+    a = arr[..., 3] > 127
+    if not a.any():
+        return rgba, {}
+    rgb = arr[..., :3]
+    w = np.array([0.299, 0.587, 0.114], np.float32)
+    L = (rgb @ w)[a]
+    if L.mean() >= 0.85 * mean_target and np.percentile(L, 90) >= p90_min:
+        return rgba, {"lift": "skip"}   # и так достаточно светлый — только осветляем, не затемняем
+    lo, hi = float(np.percentile(L, black)), float(np.percentile(L, white))
+    x = np.clip((rgb - lo) / max(1.0, hi - lo), 0.0, 1.0)
+    xl = (x @ w)[a]
+
+    def stats(g):
+        y = xl ** g * 255.0
+        return float(y.mean()), float(np.percentile(y, 90))
+
+    g_lo, g_hi = 0.05, 1.0
+    for _ in range(40):
+        g = (g_lo + g_hi) / 2
+        m, p90 = stats(g)
+        if m > mean_target:
+            g_lo = g
+        else:
+            g_hi = g
+    g = (g_lo + g_hi) / 2
+    # если 90-й перцентиль всё ещё низкий — ещё немного светлее (но не выше mean_target + 15)
+    while stats(g)[1] < p90_min and stats(g)[0] < mean_target + 15 and g > 0.05:
+        g *= 0.95
+    m, p90 = stats(g)
+    out = arr.copy()
+    out[..., :3] = np.where(a[..., None], (x ** g) * 255.0, rgb)
+    res = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
+    return res, {"lift": dict(lo=round(lo, 1), hi=round(hi, 1), gamma=round(g, 3), mean=round(m, 1), p90=round(p90, 1))}
 
 
 def despill(arr, fg, bg, width=4):

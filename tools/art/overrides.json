@@ -1,4 +1,21 @@
 {
+ "aidahar": {
+  "accept": true,
+  "choose": 878139193,
+  "crop": {
+   "878139193": [
+    0,
+    0,
+    0.737,
+    1
+   ]
+  },
+  "reprocess": 1
+ },
+ "albasty": {
+  "accept": true,
+  "choose": 74866138603
+ },
  "aldar": {
   "accept": true,
   "choose": 515098709,
@@ -41,6 +58,11 @@
    549063805
   ]
  },
+ "aq_boran": {
+  "accept": true,
+  "choose": 260732687,
+  "reprocess": 1
+ },
  "aqqala": {
   "accept": true,
   "choose": 531867562,
@@ -55,6 +77,10 @@
    531867561
   ],
   "reprocess": 2
+ },
+ "arbakesh": {
+  "accept": true,
+  "choose": 84358044701
  },
  "ayazshy": {
   "accept": true,
@@ -239,6 +265,11 @@
   "accept": true,
   "choose": 199599329
  },
+ "dau": {
+  "accept": true,
+  "choose": 739665340,
+  "reprocess": 2
+ },
  "domalaq": {
   "accept": true,
   "choose": 589693080,
@@ -259,6 +290,8 @@
   "choose": 908356110
  },
  "far_dala": {
+  "accept": true,
+  "choose": 744649203,
   "more": 1,
   "negative_raw": "text, letters, watermark, signature, logo, frame, border, temple, pyramid, stupa, castle, tower, city, buildings, people, characters, blurry",
   "note": "в центре ледяной храм/ступа вместо курганов",
@@ -284,7 +317,8 @@
   "choose": 398328600
  },
  "far_zhailau": {
-  "choose": 739738071,
+  "accept": true,
+  "choose": 739738072,
   "more": 1,
   "prompt": "pixel art game background, wide landscape, high mountain plateau above a sea of fluffy clouds in winter, snow-covered pastures, a herd of white horses far away, soft pastel pink and lavender sky, floating cloud islands, atmospheric depth, no characters"
  },
@@ -362,6 +396,11 @@
   "accept": true,
   "choose": 6219366903
  },
+ "kokzhal": {
+  "accept": true,
+  "choose": 960074055,
+  "reprocess": 1
+ },
  "kydyr": {
   "accept": true,
   "choose": 836759300,
@@ -411,6 +450,10 @@
  "misc_tumar": {
   "accept": true,
   "choose": 31943003602
+ },
+ "muz_kenshi": {
+  "accept": true,
+  "choose": 72570205301
  },
  "muz_tasbaqa": {
   "accept": true,
@@ -541,9 +584,21 @@
   "accept": true,
   "choose": 39185245700
  },
+ "qara_qarga": {
+  "accept": true,
+  "choose": 74866138602,
+  "lift": {
+   "mean_target": 82
+  },
+  "reprocess": 1
+ },
  "qarpyq": {
   "accept": true,
   "choose": 433496680
+ },
+ "qaskunem": {
+  "accept": true,
+  "choose": 74866138600
  },
  "rune_baishesh": {
   "accept": true,
@@ -729,7 +784,7 @@
   "reprocess": 1
  },
  "sheet_props_01": {
-  "reprocess": 2
+  "reprocess": 3
  },
  "skills_arqan": {
   "accept": true,
@@ -875,6 +930,26 @@
   "accept": true,
   "choose": 105436729,
   "prompt": "seamless tileable texture, pixel art, solid white and light blue fluffy cloud stone with soft round puffs, top down flat, game tileset"
+ },
+ "tuz_kristal": {
+  "accept": true,
+  "choose": 84358044700
+ },
+ "tuz_qurt": {
+  "accept": true,
+  "choose": 72570205300
+ },
+ "tuz_shayan": {
+  "accept": true,
+  "choose": 72570205302
+ },
+ "tuz_tukirgish": {
+  "accept": true,
+  "choose": 84358044702
+ },
+ "un_ruhy": {
+  "accept": true,
+  "choose": 74866138601
  },
  "usta": {
   "accept": true,
@@ -1083,5 +1158,27 @@
   "reject": [
    751926755
   ]
+ },
+ "zhalmauyz": {
+  "accept": true,
+  "choose": 743619880
+ },
+ "zhalmauyz_p2": {
+  "accept": true,
+  "choose": 373631118,
+  "reprocess": 1
+ },
+ "zharqanat": {
+  "accept": true,
+  "choose": 72570205303
+ },
+ "zheztyrnaq": {
+  "choose": 161687353,
+  "lift": {
+   "mean_target": 70
+  },
+  "more": 2,
+  "prompt": "pixel art game sprite, 16-bit style, side view, full body, facing right, bold readable silhouette, vibrant colors, centered, isolated on plain flat white background, huge boss monster: terrifying witch woman with very long shiny copper metal claws on her fingers, long wild black hair, pale grey-blue skin, tattered crimson red robe with copper ornaments, glowing yellow eyes, bright readable colors, epic, detailed",
+  "reprocess": 3
  }
 }

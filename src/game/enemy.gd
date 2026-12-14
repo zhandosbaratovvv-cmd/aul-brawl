@@ -66,7 +66,8 @@ var anim_t := 0.0
 var lean := 0.0
 var sq := Vector2.ONE
 var excl := 0.0
-var hpbar_t := 0.0       # полоска здоровья обычного врага видна несколько секунд после удара
+var hpbar_t := 0.0
+var base_col := Color.WHITE   # оттенок биома у запасного спрайта (умножается на цвет статуса)       # полоска здоровья обычного врага видна несколько секунд после удара
 var hp_trail := -1.0     # «белый хвост» недавнего урона на полоске
 var aura_node: Sprite2D
 var home := Vector2.ZERO
@@ -145,7 +146,8 @@ func _ready() -> void:
 			bot.offset = Vector2(-w * 0.5, -(h - split))
 			bot.scale = Vector2(k, k)
 			body.add_child(bot)
-		if fallback_tint != Color.WHITE: body.modulate = fallback_tint
+		base_col = fallback_tint
+		Enemy.use_tint_shader(body)
 	else:
 		# заглушка для разработки до прихода картинок нейросети
 		var pg := Polygon2D.new()
@@ -170,6 +172,18 @@ func _ready() -> void:
 
 func center() -> Vector2:
 	return Vector2(position.x, position.y - hh * 0.5)
+
+static var _tint_mat: ShaderMaterial = null
+
+## Общий материал тела врага/стража: вспышка и телеграф подмешиваются, а не только умножаются
+## (видны и на тёмных спрайтах). Спрайты-части тела берут материал родителя.
+static func use_tint_shader(b: Node2D) -> void:
+	if _tint_mat == null:
+		_tint_mat = ShaderMaterial.new()
+		_tint_mat.shader = load("res://src/game/tint.gdshader")
+	b.material = _tint_mat
+	for ch in b.get_children():
+		if ch is CanvasItem: (ch as CanvasItem).use_parent_material = true
 
 # ------------------------------------------------------------------ шаг
 func step(dt: float) -> void:
@@ -682,7 +696,7 @@ func _animate(dt: float) -> void:
 	elif has_status("honey"): c = Color(1.2, 1.1, 0.6)
 	if estate == E_WIND and int(et * 16.0) % 2 == 0: c = Color(1.6, 0.8, 0.8)
 	if flash > 0.0: c = Color(4, 4, 4, 1)
-	body.modulate = c
+	body.modulate = c * base_col
 	if has_status("stun") and randf() < 0.3:
 		level.fx.particle(position + Vector2(randf_range(-hw, hw), -hh - 4), Vector2(randf_range(-20, 20), -10), Color("ffd84a"), 0.4, 1.0, 0)
 	if has_status("root") and randf() < 0.2:

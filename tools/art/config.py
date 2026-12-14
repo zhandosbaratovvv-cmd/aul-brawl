@@ -130,7 +130,7 @@ def build_sheets(manifest, order):
             continue
         rows, cols, w, h = {4: (2, 2, 1024, 1024), 3: (1, 3, 1536, 512), 2: (1, 2, 1024, 512)}[len(chunk)]
         sheets.append(dict(id=f"sheet_props_{k + 1:02d}", kind="sheet", item_kind="prop", items=chunk,
-                           rows=rows, cols=cols, w=w, h=h))
+                           rows=rows, cols=cols, w=w, h=h, texts={i: PROP_TEXTS[i] for i in chunk if i in PROP_TEXTS}))
     return sheets
 
 
@@ -197,6 +197,15 @@ FIX_SHEETS = [
 ]
 
 ENEMY_SHEET_GROUPS = {2: "tuz", 3: "diirmen", 4: "dala", 5: "shatqal", 6: "zhailau", 7: "saray"}  # биом -> имя листа
+PROP_TEXTS = {
+    "prop_balbal": "an ancient turkic stone balbal statue: an upright grey stone slab carved with a stern face and two hands holding a cup",
+    "prop_petroglyph": "a large flat brown rock with ancient petroglyph carvings of deer and hunters",
+    "prop_kokzhal_ally": "a friendly ghostly blue spirit wolf with small ice crystals along its back, running",
+    "prop_cloud_pillar": "a white marble pillar wrapped in soft white clouds",
+    "prop_ice_pillar": "a tall purple ice palace pillar with a carved crystal top",
+    "prop_kazan": "a big black iron cauldron kazan standing over a small campfire",
+    "prop_altybaqan": "a kazakh altybakan swing: two tall wooden A-frame posts joined by a top beam, a rope swing seat hanging in the middle, decorated with colorful ribbons",
+}
 PROP_SHEETS = [["prop_yurt", "prop_mill", "prop_haystack", "prop_frozen_tree"],
                ["prop_balbal", "prop_petroglyph", "prop_kokzhal_ally", "prop_cloud_pillar"],
                ["prop_ice_pillar", "prop_kazan", "prop_altybaqan"]]
