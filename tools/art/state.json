@@ -20759,15 +20759,15 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797232352.5230215,
-   "t_check": 1797233184.7923496,
+   "t_check": 1797233205.6373146,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 233,
-    "queue_position": 25,
+    "wait_time": 201,
+    "queue_position": 19,
     "eligible_workers": 2
    }
   },
@@ -20779,15 +20779,15 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797232363.9441414,
-   "t_check": 1797233184.7923496,
+   "t_check": 1797233205.6373146,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 239,
-    "queue_position": 28,
+    "wait_time": 204,
+    "queue_position": 21,
     "eligible_workers": 1
    }
   },
@@ -20799,15 +20799,15 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797232383.533825,
-   "t_check": 1797233189.9096441,
+   "t_check": 1797233210.3263612,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 232,
-    "queue_position": 32,
+    "wait_time": 206,
+    "queue_position": 26,
     "eligible_workers": 2
    }
   },
@@ -20819,16 +20819,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797232403.0962906,
-   "t_check": 1797233189.9096441,
+   "t_check": 1797233210.3263612,
    "impossible": 0,
    "last": {
     "waiting": 2,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 240,
-    "queue_position": 37,
-    "eligible_workers": 2
+    "wait_time": 210,
+    "queue_position": 31,
+    "eligible_workers": 3
    }
   },
   "31ab8233-0a93-4707-b2a5-76ea7e10d58d": {
@@ -20838,16 +20838,16 @@
    ],
    "model": "Z-Image-Turbo",
    "t_sub": 1797232613.3347058,
-   "t_check": 1797233189.9096441,
+   "t_check": 1797233210.3263612,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 476,
-    "queue_position": 105,
-    "eligible_workers": 2
+    "wait_time": 446,
+    "queue_position": 99,
+    "eligible_workers": 3
    }
   },
   "9e3b121b-0255-4491-9d8b-9cc23ebd7f45": {
