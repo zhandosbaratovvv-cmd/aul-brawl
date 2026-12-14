@@ -2,7 +2,10 @@ extends Node
 ## Проверка всего контента в бою (версия 2): каждое оружие, навык, бата и каждый враг (обычный и
 ## элитный) на ровной арене юрты; героиня неуязвима. Перед каждым случаем печатается
 ## CONTENT_ITEM <вид>:<id> — tools/content_check.py относит ошибки скриптов к предметам.
-## Запуск: godot --headless --path . --fixed-fps 60 -- --scene=content [--only=w|s|b|e]
+## Запуск: godot --headless --path . --fixed-fps 60 -- --scene=content [--only=w|s|b|e|dps|gallery]
+## Галерея спрайтов для проверки глазами: --only=gallery --gb=<биом 1..7> --shot=<префикс> --every=60
+## (с окном: xvfb-run … --rendering-driver opengl3): враги биома в ряд — стоят, потом атакуют,
+## затем элитные.
 ## Печатает CONTENT_OK/CONTENT_FAIL на каждую проверку и CONTENT_DONE ok=N fail=M в конце.
 
 var oks := 0
@@ -87,6 +90,7 @@ func _run() -> void:
 	if only == "" or only == "e": await _enemies()
 	if only == "dps": await _dps()
 	if only == "dpsdbg": await _dps_dbg()
+	if only == "gallery": await _gallery()
 	G.meta = meta_backup
 	G.save_meta()
 	G.clear_run_save()
@@ -300,3 +304,39 @@ func _dps_dbg() -> void:
 				print("HIT f=%d dmg=%.1f state=%d idx=%s dx=%.0f" % [f, last - e.hp, p.state, str(p.atk.get("idx", "-")), e.position.x - p.position.x])
 				last = e.hp
 		e.position.x = p.position.x + 30.0 * p.facing
+
+# ------------------------------------------------------------------ галерея спрайтов
+func _gallery() -> void:
+	var gb := 1
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--gb="): gb = int(a.substr(5))
+	var ids := []
+	for eid in G.enemies.keys():
+		if int(G.enemies[eid].get("biome", 0)) == gb: ids.append(eid)
+	for elite in [false, true]:
+		await _clear_enemies()
+		_reset_player()
+		var l := lv()
+		var p := l.player
+		p.position.x = float(l.W * 16) * 0.5
+		# только спрайты: без интерфейса, кнопок тача и пёстрого фона юрты
+		l.hud.visible = false
+		l.touch.visible = false
+		l.bg_layer.visible = false
+		var gap := 74.0
+		var x0 := p.position.x - (ids.size() - 1) * gap * 0.5
+		var es := []
+		for i in ids.size():
+			var e := l.add_enemy(ids[i], Vector2(x0 + i * gap, floor_y - 4.0), elite)
+			e.max_hp = 1000000.0
+			e.hp = e.max_hp
+			es.append(e)
+		print("GALLERY biome=%d elite=%s ids=%s" % [gb, str(elite), str(ids)])
+		# стоят на месте (покой), потом оживают и атакуют неуязвимую героиню (телеграфы)
+		await physics(3)
+		for e in es: e.process_mode = Node.PROCESS_MODE_DISABLED
+		await physics(120)
+		for e in es:
+			if is_instance_valid(e): e.process_mode = Node.PROCESS_MODE_INHERIT
+		await physics(360)
+	await _clear_enemies()
