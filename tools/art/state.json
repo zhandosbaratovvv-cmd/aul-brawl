@@ -5399,13 +5399,50 @@
       "parts": 1
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 4,
+     "seed": 46734251700,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long braided brown leather whip with a wooden handle, the end of the whip is burning with bright orange flames; a wooden crossbow seen from the side: a horizontal wooden stock with a short steel bow mounted across its front end and a loaded bolt. Row 2, left to right: a Y-shaped forked wooden slingshot with a red rubber band and a leather pouch; a V-shaped curved wooden boomerang with a painted red stripe. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_icons_fix2",
+     "sheet_key": "sheet_icons_fix2:467342517",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_icons_fix2__467342517.webp",
+     "gen_seed": "467342517",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797217047.164924,
+     "status": "processed",
+     "proc": "tools/cache/proc/weapons_buzau_qamshy__46734251700.png",
+     "cut": "tools/cache/cut/weapons_buzau_qamshy__46734251700.png",
+     "cut_size": [
+      293,
+      360
+     ],
+     "size": [
+      24,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797217091.195
     }
    ],
-   "chosen": 71871006412,
-   "chosen_by": "auto",
-   "exported": 71871006412,
+   "chosen": 46734251700,
+   "chosen_by": "manual",
+   "exported": 46734251700,
    "reprocess": 1,
-   "exported_t": 1797216554.566
+   "exported_t": 1797217091.195
   },
   "weapons_pyshaq": {
    "attempts": [
@@ -5707,12 +5744,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797217094.258
     }
    ],
    "chosen": 87031514600,
    "chosen_by": "manual",
-   "exported": 87031514600
+   "exported": 87031514600,
+   "exported_t": 1797217094.258
   },
   "weapons_keli_tuigish": {
    "attempts": [
@@ -5763,12 +5802,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797217094.277
     }
    ],
    "chosen": 87031514601,
    "chosen_by": "manual",
-   "exported": 87031514601
+   "exported": 87031514601,
+   "exported_t": 1797217094.277
   },
   "weapons_toqpaq": {
    "attempts": [
@@ -5819,12 +5860,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797217094.294
     }
    ],
    "chosen": 87031514602,
    "chosen_by": "manual",
-   "exported": 87031514602
+   "exported": 87031514602,
+   "exported_t": 1797217094.294
   },
   "weapons_ketpen": {
    "attempts": [
@@ -5875,12 +5918,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797217094.311
     }
    ],
    "chosen": 87031514603,
    "chosen_by": "manual",
-   "exported": 87031514603
+   "exported": 87031514603,
+   "exported_t": 1797217094.311
   },
   "weapons_burkit_tyrnagy": {
    "attempts": [
@@ -5931,12 +5976,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797217094.325
     }
    ],
    "chosen": 87031514604,
    "chosen_by": "manual",
-   "exported": 87031514604
+   "exported": 87031514604,
+   "exported_t": 1797217094.325
   },
   "weapons_quryq": {
    "attempts": [
@@ -6097,12 +6144,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797217094.342
     }
    ],
    "chosen": 87031514607,
    "chosen_by": "manual",
-   "exported": 87031514607
+   "exported": 87031514607,
+   "exported_t": 1797217094.342
   },
   "weapons_batyr_qylyshy": {
    "attempts": [
@@ -6153,12 +6202,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797217094.373
     }
    ],
    "chosen": 87031514614,
    "chosen_by": "manual",
-   "exported": 87031514614
+   "exported": 87031514614,
+   "exported_t": 1797217094.373
   },
   "weapons_sadaq": {
    "attempts": [
@@ -6209,12 +6260,14 @@
      "score": 1.0,
      "info": {
       "parts": 1
-     }
+     },
+     "t_proc": 1797217094.356
     }
    ],
    "chosen": 87031514612,
    "chosen_by": "manual",
-   "exported": 87031514612
+   "exported": 87031514612,
+   "exported_t": 1797217094.356
   },
   "weapons_mergen_sadaq": {
    "attempts": [
@@ -6629,11 +6682,49 @@
       "parts": 1
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 4,
+     "seed": 46734251701,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long braided brown leather whip with a wooden handle, the end of the whip is burning with bright orange flames; a wooden crossbow seen from the side: a horizontal wooden stock with a short steel bow mounted across its front end and a loaded bolt. Row 2, left to right: a Y-shaped forked wooden slingshot with a red rubber band and a leather pouch; a V-shaped curved wooden boomerang with a painted red stripe. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_icons_fix2",
+     "sheet_key": "sheet_icons_fix2:467342517",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_icons_fix2__467342517.webp",
+     "gen_seed": "467342517",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797217047.164924,
+     "status": "processed",
+     "proc": "tools/cache/proc/weapons_arbalet__46734251701.png",
+     "cut": "tools/cache/cut/weapons_arbalet__46734251701.png",
+     "cut_size": [
+      404,
+      194
+     ],
+     "size": [
+      24,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797217091.223
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 4733467107
+   "chosen": 46734251701,
+   "chosen_by": "manual",
+   "exported": 46734251701,
+   "exported_t": 1797217091.223
   },
   "weapons_sapan": {
    "attempts": [
@@ -6738,12 +6829,52 @@
       "ncomp": 1,
       "second": 0.0
      },
-     "score": 1.0
+     "score": 1.0,
+     "t_proc": 1797217097.095
+    },
+    {
+     "k": 4,
+     "seed": 46734251702,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long braided brown leather whip with a wooden handle, the end of the whip is burning with bright orange flames; a wooden crossbow seen from the side: a horizontal wooden stock with a short steel bow mounted across its front end and a loaded bolt. Row 2, left to right: a Y-shaped forked wooden slingshot with a red rubber band and a leather pouch; a V-shaped curved wooden boomerang with a painted red stripe. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_icons_fix2",
+     "sheet_key": "sheet_icons_fix2:467342517",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_icons_fix2__467342517.webp",
+     "gen_seed": "467342517",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797217047.164924,
+     "status": "processed",
+     "proc": "tools/cache/proc/weapons_sapan__46734251702.png",
+     "cut": "tools/cache/cut/weapons_sapan__46734251702.png",
+     "cut_size": [
+      266,
+      312
+     ],
+     "size": [
+      24,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797217091.254
     }
    ],
-   "chosen": 101127137,
-   "chosen_by": "auto",
-   "exported": 101127137
+   "chosen": 46734251702,
+   "chosen_by": "manual",
+   "exported": 46734251702,
+   "reprocess": 1,
+   "exported_t": 1797217091.254
   },
   "weapons_laqtyru_nayza": {
    "attempts": [
@@ -7339,11 +7470,49 @@
       "parts": 1
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 3,
+     "seed": 46734251703,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long braided brown leather whip with a wooden handle, the end of the whip is burning with bright orange flames; a wooden crossbow seen from the side: a horizontal wooden stock with a short steel bow mounted across its front end and a loaded bolt. Row 2, left to right: a Y-shaped forked wooden slingshot with a red rubber band and a leather pouch; a V-shaped curved wooden boomerang with a painted red stripe. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_icons_fix2",
+     "sheet_key": "sheet_icons_fix2:467342517",
+     "cell": 3,
+     "raw": "tools/cache/raw/sheet_icons_fix2__467342517.webp",
+     "gen_seed": "467342517",
+     "worker": "tazlin-larger-machine-2",
+     "t_done": 1797217047.164924,
+     "status": "processed",
+     "proc": "tools/cache/proc/weapons_bumerang__46734251703.png",
+     "cut": "tools/cache/cut/weapons_bumerang__46734251703.png",
+     "cut_size": [
+      258,
+      283
+     ],
+     "size": [
+      24,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797217091.278
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 4733467110
+   "chosen": 46734251703,
+   "chosen_by": "manual",
+   "exported": 46734251703,
+   "exported_t": 1797217091.278
   },
   "weapons_qalqan": {
    "attempts": [
@@ -7827,11 +7996,49 @@
       "parts": 1
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 3,
+     "seed": 75262467500,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a golden eagle with wide spread wings and sharp talons, seen from the front; a small cluster of sharp green thorny spikes (caltrops) dripping purple poison. Row 2, left to right: a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it; a brown horse hoof with a shiny iron horseshoe nailed to its bottom. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_icons_fix3",
+     "sheet_key": "sheet_icons_fix3:752624675",
+     "cell": 0,
+     "raw": "tools/cache/raw/sheet_icons_fix3__752624675.webp",
+     "gen_seed": "752624675",
+     "worker": "Neon_Nexus_5090",
+     "t_done": 1797217109.245071,
+     "status": "processed",
+     "proc": "tools/cache/proc/skills_berkut__75262467500.png",
+     "cut": "tools/cache/cut/skills_berkut__75262467500.png",
+     "cut_size": [
+      399,
+      361
+     ],
+     "size": [
+      24,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797217119.41
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 4733467111
+   "chosen": 75262467500,
+   "chosen_by": "manual",
+   "exported": 75262467500,
+   "exported_t": 1797217119.41
   },
   "skills_otty_tas": {
    "attempts": [
@@ -8408,11 +8615,49 @@
       "parts": 1
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 3,
+     "seed": 75262467502,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a golden eagle with wide spread wings and sharp talons, seen from the front; a small cluster of sharp green thorny spikes (caltrops) dripping purple poison. Row 2, left to right: a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it; a brown horse hoof with a shiny iron horseshoe nailed to its bottom. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_icons_fix3",
+     "sheet_key": "sheet_icons_fix3:752624675",
+     "cell": 2,
+     "raw": "tools/cache/raw/sheet_icons_fix3__752624675.webp",
+     "gen_seed": "752624675",
+     "worker": "Neon_Nexus_5090",
+     "t_done": 1797217109.245071,
+     "status": "processed",
+     "proc": "tools/cache/proc/skills_qobyz_saryny__75262467502.png",
+     "cut": "tools/cache/cut/skills_qobyz_saryny__75262467502.png",
+     "cut_size": [
+      285,
+      376
+     ],
+     "size": [
+      24,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797217119.519
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 4733467113
+   "chosen": 75262467502,
+   "chosen_by": "manual",
+   "exported": 75262467502,
+   "exported_t": 1797217119.519
   },
   "skills_shashu": {
    "attempts": [
@@ -8672,11 +8917,49 @@
       "parts": 1
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 3,
+     "seed": 75262467501,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a golden eagle with wide spread wings and sharp talons, seen from the front; a small cluster of sharp green thorny spikes (caltrops) dripping purple poison. Row 2, left to right: a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it; a brown horse hoof with a shiny iron horseshoe nailed to its bottom. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_icons_fix3",
+     "sheet_key": "sheet_icons_fix3:752624675",
+     "cell": 1,
+     "raw": "tools/cache/raw/sheet_icons_fix3__752624675.webp",
+     "gen_seed": "752624675",
+     "worker": "Neon_Nexus_5090",
+     "t_done": 1797217109.245071,
+     "status": "processed",
+     "proc": "tools/cache/proc/skills_uly_tiken__75262467501.png",
+     "cut": "tools/cache/cut/skills_uly_tiken__75262467501.png",
+     "cut_size": [
+      382,
+      368
+     ],
+     "size": [
+      24,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797217119.481
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 4733467112
+   "chosen": 75262467501,
+   "chosen_by": "manual",
+   "exported": 75262467501,
+   "exported_t": 1797217119.481
   },
   "skills_oshaq": {
    "attempts": [
@@ -11727,9 +12010,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "fa09aa43-c57f-40db-bb8f-d1704148d35b",
+     "tries": 0,
+     "t_sub": 1797218448.637318
     },
     {
      "k": 1,
@@ -11740,9 +12024,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "fa09aa43-c57f-40db-bb8f-d1704148d35b",
+     "tries": 0,
+     "t_sub": 1797218448.637318
     }
    ],
    "chosen": null,
@@ -11760,9 +12045,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "4c6a31cc-d6f3-4f62-9f6e-4e606bd2743a",
+     "tries": 0,
+     "t_sub": 1797218450.7512753
     },
     {
      "k": 1,
@@ -11773,9 +12059,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "4c6a31cc-d6f3-4f62-9f6e-4e606bd2743a",
+     "tries": 0,
+     "t_sub": 1797218450.7512753
     }
    ],
    "chosen": null,
@@ -11793,9 +12080,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "f6feb6ce-2cf0-4062-ac96-768b85db0376",
+     "tries": 0,
+     "t_sub": 1797218452.948902
     },
     {
      "k": 1,
@@ -11806,9 +12094,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "f6feb6ce-2cf0-4062-ac96-768b85db0376",
+     "tries": 0,
+     "t_sub": 1797218452.948902
     }
    ],
    "chosen": null,
@@ -11826,9 +12115,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "0925bc53-3952-4a4a-998a-0b4babd00a26",
+     "tries": 0,
+     "t_sub": 1797218455.1068158
     },
     {
      "k": 1,
@@ -11839,9 +12129,10 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "submitted",
+     "req": "0925bc53-3952-4a4a-998a-0b4babd00a26",
+     "tries": 0,
+     "t_sub": 1797218455.1068158
     }
    ],
    "chosen": null,
@@ -12093,9 +12384,10 @@
      "t_proc": 1797216778.269
     }
    ],
-   "chosen": 413257407,
+   "chosen": 413257408,
    "chosen_by": "manual",
-   "exported": 413257407
+   "exported": 413257408,
+   "exported_t": 1797216778.269
   },
   "far_tuz": {
    "attempts": [
@@ -12108,14 +12400,31 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "a7152066-e5d9-4995-be51-a8db073dd26f",
+     "tries": 0,
+     "t_sub": 1797217226.7126195,
+     "worker": "Simebone",
+     "gen_seed": "398328600",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797218049.3354816,
+     "raw": "tools/cache/raw/far_tuz__398328600.webp",
+     "proc": "tools/cache/proc/far_tuz__398328600.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797218053.109
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 398328600,
+   "chosen_by": "manual",
+   "exported": 398328600,
+   "exported_t": 1797218053.109
   },
   "mid_tuz": {
    "attempts": [
@@ -12130,7 +12439,8 @@
      "extra": {},
      "status": "new",
      "req": null,
-     "tries": 0
+     "tries": 0,
+     "t_sub": 1797218050.64592
     }
    ],
    "chosen": null,
@@ -12150,15 +12460,37 @@
      "extra": {
       "tiling": true
      },
-     "status": "submitted",
+     "status": "processed",
      "req": "28dfa5d1-a8db-41e2-8be6-9fca28800450",
      "tries": 0,
-     "t_sub": 1797216496.0319533
+     "t_sub": 1797216496.0319533,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "576069519",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797217110.9050891,
+     "raw": "tools/cache/raw/tex_diirmen__576069519.webp",
+     "proc": "tools/cache/proc/tex_diirmen__576069519.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [
+      "seam"
+     ],
+     "hard": false,
+     "info": {
+      "seam_raw": 6.66,
+      "seam_fixed": true,
+      "seam_final": 2.56
+     },
+     "score": 0.85,
+     "t_proc": 1797217119.701
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 576069519,
+   "chosen_by": "manual",
+   "exported": 576069519,
+   "exported_t": 1797217119.701
   },
   "back_diirmen": {
    "attempts": [
@@ -12173,15 +12505,34 @@
      "extra": {
       "tiling": true
      },
-     "status": "submitted",
+     "status": "processed",
      "req": "fd36c03f-c180-4b30-9904-00e8d9fccf08",
      "tries": 0,
-     "t_sub": 1797216575.0600243
+     "t_sub": 1797216575.0600243,
+     "worker": "Simebone",
+     "gen_seed": "832568545",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797217142.9969866,
+     "raw": "tools/cache/raw/back_diirmen__832568545.webp",
+     "proc": "tools/cache/proc/back_diirmen__832568545.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.06,
+      "seam_final": 1.02
+     },
+     "score": 1.0,
+     "t_proc": 1797217147.063
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 832568545,
+   "chosen_by": "manual",
+   "exported": 832568545,
+   "exported_t": 1797217147.063
   },
   "far_diirmen": {
    "attempts": [
@@ -12194,14 +12545,31 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "569b7b35-173c-4b37-b151-11fb043348f7",
+     "tries": 0,
+     "t_sub": 1797217583.730139,
+     "worker": "Simebone",
+     "gen_seed": "134826081",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797218195.8221378,
+     "raw": "tools/cache/raw/far_diirmen__134826081.webp",
+     "proc": "tools/cache/proc/far_diirmen__134826081.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797218200.489
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 134826081,
+   "chosen_by": "manual",
+   "exported": 134826081,
+   "exported_t": 1797218200.489
   },
   "mid_diirmen": {
    "attempts": [
@@ -12216,7 +12584,8 @@
      "extra": {},
      "status": "new",
      "req": null,
-     "tries": 0
+     "tries": 0,
+     "t_sub": 1797218197.9756474
     }
    ],
    "chosen": null,
@@ -12269,15 +12638,34 @@
      "extra": {
       "tiling": true
      },
-     "status": "submitted",
+     "status": "processed",
      "req": "d3a05b13-f1fb-43d8-8697-d8b5d0e66a91",
      "tries": 0,
-     "t_sub": 1797216359.5784943
+     "t_sub": 1797216359.5784943,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "120078546",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797217057.4190233,
+     "raw": "tools/cache/raw/tex_dala__120078546.webp",
+     "proc": "tools/cache/proc/tex_dala__120078546.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.04,
+      "seam_final": 1.14
+     },
+     "score": 1.0,
+     "t_proc": 1797217062.347
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 120078545
+   "chosen": 120078546,
+   "chosen_by": "manual",
+   "exported": 120078546,
+   "exported_t": 1797217062.347
   },
   "back_dala": {
    "attempts": [
@@ -12316,8 +12704,9 @@
     }
    ],
    "chosen": 610228340,
-   "chosen_by": "auto",
-   "exported": 610228340
+   "chosen_by": "manual",
+   "exported": 610228340,
+   "exported_t": null
   },
   "far_dala": {
    "attempts": [
@@ -12330,14 +12719,45 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "75d0ebfe-82bf-4d8a-a402-c7b9fd54f2aa",
+     "tries": 0,
+     "t_sub": 1797217634.1730342,
+     "worker": "Simebone",
+     "gen_seed": "744649202",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797218204.464261,
+     "raw": "tools/cache/raw/far_dala__744649202.webp",
+     "proc": "tools/cache/proc/far_dala__744649202.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797218210.246
+    },
+    {
+     "k": 1,
+     "seed": 744649203,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game background, wide landscape, vast flat snowy kazakh steppe under a cold pale blue sky, low round grassy burial mounds on the horizon, a few ancient carved stone balbal statues standing in the snow, distant blue mountains, drifting snow, atmospheric depth, no buildings, no characters, wide panoramic side-scrolling game background, rich colors, clear depth layers",
+     "negative": "text, letters, watermark, signature, logo, frame, border, temple, pyramid, stupa, castle, tower, city, buildings, people, characters, blurry",
+     "w": 1536,
+     "h": 576,
+     "extra": {},
+     "status": "submitted",
+     "req": "d8f995c2-bb55-406f-be4f-bb143592fa0b",
+     "tries": 0,
+     "t_sub": 1797218323.9363751
     }
    ],
    "chosen": null,
    "chosen_by": null,
-   "exported": null
+   "exported": 744649202,
+   "exported_t": 1797218210.246
   },
   "mid_dala": {
    "attempts": [
@@ -12352,7 +12772,8 @@
      "extra": {},
      "status": "new",
      "req": null,
-     "tries": 0
+     "tries": 0,
+     "t_sub": 1797218207.7715616
     }
    ],
    "chosen": null,
@@ -12372,15 +12793,34 @@
      "extra": {
       "tiling": true
      },
-     "status": "submitted",
+     "status": "processed",
      "req": "16113fd3-a1d5-4895-928b-fc99f093dddd",
      "tries": 0,
-     "t_sub": 1797216776.6782007
+     "t_sub": 1797216776.6782007,
+     "worker": "Wanabeelee-N",
+     "gen_seed": "20350027",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797217225.5236237,
+     "raw": "tools/cache/raw/tex_shatqal__20350027.webp",
+     "proc": "tools/cache/proc/tex_shatqal__20350027.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 0.93,
+      "seam_final": 0.92
+     },
+     "score": 1.0,
+     "t_proc": 1797217228.307
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 20350027,
+   "chosen_by": "manual",
+   "exported": 20350027,
+   "exported_t": 1797217228.307
   },
   "back_shatqal": {
    "attempts": [
@@ -12395,14 +12835,35 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "6b6fc0fc-24c8-4f51-8d9c-5505fa8a8676",
+     "tries": 0,
+     "t_sub": 1797217048.6449673,
+     "worker": "Simebone",
+     "gen_seed": "318727973",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797217582.5327215,
+     "raw": "tools/cache/raw/back_shatqal__318727973.webp",
+     "proc": "tools/cache/proc/back_shatqal__318727973.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.64,
+      "seam_fixed": true,
+      "seam_final": 1.26
+     },
+     "score": 1.0,
+     "t_proc": 1797217585.381
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 318727973,
+   "chosen_by": "manual",
+   "exported": 318727973,
+   "exported_t": 1797217585.381
   },
   "far_shatqal": {
    "attempts": [
@@ -12415,14 +12876,31 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "aced148e-af90-40d5-98ef-57a9fa66ae73",
+     "tries": 0,
+     "t_sub": 1797217789.7412024,
+     "worker": "Simebone",
+     "gen_seed": "728355749",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797218322.726079,
+     "raw": "tools/cache/raw/far_shatqal__728355749.webp",
+     "proc": "tools/cache/proc/far_shatqal__728355749.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797218326.358
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 728355749,
+   "chosen_by": "manual",
+   "exported": 728355749,
+   "exported_t": 1797218326.358
   },
   "mid_shatqal": {
    "attempts": [
@@ -12437,7 +12915,8 @@
      "extra": {},
      "status": "new",
      "req": null,
-     "tries": 0
+     "tries": 0,
+     "t_sub": 1797218342.5996232
     }
    ],
    "chosen": null,
@@ -12457,14 +12936,35 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "a03c495b-b66e-4476-aec3-3ccd37545665",
+     "tries": 0,
+     "t_sub": 1797217060.7462132,
+     "worker": "Simebone",
+     "gen_seed": "105436729",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797217631.1802347,
+     "raw": "tools/cache/raw/tex_zhailau__105436729.webp",
+     "proc": "tools/cache/proc/tex_zhailau__105436729.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.82,
+      "seam_fixed": true,
+      "seam_final": 1.21
+     },
+     "score": 1.0,
+     "t_proc": 1797217635.803
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 105436729,
+   "chosen_by": "manual",
+   "exported": 105436729,
+   "exported_t": 1797217635.803
   },
   "back_zhailau": {
    "attempts": [
@@ -12479,14 +12979,35 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "ce20d52e-0035-4b18-a95a-5aa721d9f206",
+     "tries": 0,
+     "t_sub": 1797217112.0743158,
+     "worker": "Simebone",
+     "gen_seed": "360789335",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797217788.6615272,
+     "raw": "tools/cache/raw/back_zhailau__360789335.webp",
+     "proc": "tools/cache/proc/back_zhailau__360789335.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.79,
+      "seam_fixed": true,
+      "seam_final": 1.21
+     },
+     "score": 1.0,
+     "t_proc": 1797217791.365
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 360789335,
+   "chosen_by": "manual",
+   "exported": 360789335,
+   "exported_t": 1797217791.365
   },
   "far_zhailau": {
    "attempts": [
@@ -12499,14 +13020,45 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "a746973e-56ce-4185-bc63-ba2b2fd01321",
+     "tries": 0,
+     "t_sub": 1797217810.7528977,
+     "worker": "Simebone",
+     "gen_seed": "739738071",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797218341.3569734,
+     "raw": "tools/cache/raw/far_zhailau__739738071.webp",
+     "proc": "tools/cache/proc/far_zhailau__739738071.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797218345.101
+    },
+    {
+     "k": 1,
+     "seed": 739738072,
+     "model": "AlbedoBase XL (SDXL)",
+     "prompt": "pixel art game background, wide landscape, high mountain plateau above a sea of fluffy clouds in winter, snow-covered pastures, a herd of white horses far away, soft pastel pink and lavender sky, floating cloud islands, atmospheric depth, no characters, wide panoramic side-scrolling game background, rich colors, clear depth layers",
+     "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud",
+     "w": 1536,
+     "h": 576,
+     "extra": {},
+     "status": "submitted",
+     "req": "7b0ce0a4-2b97-4fb2-9292-e02a270c1078",
+     "tries": 0,
+     "t_sub": 1797218373.6899664
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 739738071,
+   "chosen_by": "manual",
+   "exported": 739738071,
+   "exported_t": 1797218345.101
   },
   "mid_zhailau": {
    "attempts": [
@@ -12541,14 +13093,34 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "014bd7a9-e1dd-477f-b18e-902de06d09a5",
+     "tries": 0,
+     "t_sub": 1797217114.5370958,
+     "worker": "Simebone",
+     "gen_seed": "246426111",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797217809.4381402,
+     "raw": "tools/cache/raw/tex_saray__246426111.webp",
+     "proc": "tools/cache/proc/tex_saray__246426111.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 0.5,
+      "seam_final": 0.72
+     },
+     "score": 1.0,
+     "t_proc": 1797217812.345
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 246426111,
+   "chosen_by": "manual",
+   "exported": 246426111,
+   "exported_t": 1797217812.345
   },
   "back_saray": {
    "attempts": [
@@ -12563,14 +13135,34 @@
      "extra": {
       "tiling": true
      },
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "ed75c130-b3ff-4a75-95b9-40dc38eb9539",
+     "tries": 0,
+     "t_sub": 1797217145.4859715,
+     "worker": "Simebone",
+     "gen_seed": "674171264",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797217922.6617837,
+     "raw": "tools/cache/raw/back_saray__674171264.webp",
+     "proc": "tools/cache/proc/back_saray__674171264.png",
+     "size": [
+      64,
+      64
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {
+      "seam_raw": 1.07,
+      "seam_final": 0.88
+     },
+     "score": 1.0,
+     "t_proc": 1797217926.497
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 674171264,
+   "chosen_by": "manual",
+   "exported": 674171264,
+   "exported_t": 1797217926.497
   },
   "far_saray": {
    "attempts": [
@@ -12583,14 +13175,31 @@
      "w": 1536,
      "h": 576,
      "extra": {},
-     "status": "new",
-     "req": null,
-     "tries": 0
+     "status": "processed",
+     "req": "5343a22c-91dd-46c0-afe5-c87a39360de5",
+     "tries": 0,
+     "t_sub": 1797217924.9075603,
+     "worker": "Simebone",
+     "gen_seed": "750523068",
+     "model_used": "AlbedoBase XL (SDXL)",
+     "t_done": 1797218371.4810667,
+     "raw": "tools/cache/raw/far_saray__750523068.webp",
+     "proc": "tools/cache/proc/far_saray__750523068.png",
+     "size": [
+      960,
+      360
+     ],
+     "flags": [],
+     "hard": false,
+     "info": {},
+     "score": 1.0,
+     "t_proc": 1797218376.154
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": null
+   "chosen": 750523068,
+   "chosen_by": "auto",
+   "exported": 750523068,
+   "exported_t": 1797218376.154
   },
   "mid_saray": {
    "attempts": [
@@ -13148,11 +13757,49 @@
       "parts": 1
      },
      "err": "sheet: no cell"
+    },
+    {
+     "k": 3,
+     "seed": 75262467503,
+     "model": "Z-Image-Turbo",
+     "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a golden eagle with wide spread wings and sharp talons, seen from the front; a small cluster of sharp green thorny spikes (caltrops) dripping purple poison. Row 2, left to right: a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it; a brown horse hoof with a shiny iron horseshoe nailed to its bottom. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+     "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+     "w": 1024,
+     "h": 1024,
+     "extra": {},
+     "req": null,
+     "tries": 0,
+     "sheet": "sheet_icons_fix3",
+     "sheet_key": "sheet_icons_fix3:752624675",
+     "cell": 3,
+     "raw": "tools/cache/raw/sheet_icons_fix3__752624675.webp",
+     "gen_seed": "752624675",
+     "worker": "Neon_Nexus_5090",
+     "t_done": 1797217109.245071,
+     "status": "processed",
+     "proc": "tools/cache/proc/bata_tuyaq__75262467503.png",
+     "cut": "tools/cache/cut/bata_tuyaq__75262467503.png",
+     "cut_size": [
+      400,
+      362
+     ],
+     "size": [
+      24,
+      24
+     ],
+     "flags": [],
+     "hard": false,
+     "score": 1.0,
+     "info": {
+      "parts": 1
+     },
+     "t_proc": 1797217119.567
     }
    ],
-   "chosen": null,
-   "chosen_by": null,
-   "exported": 4733467114
+   "chosen": 75262467503,
+   "chosen_by": "manual",
+   "exported": 75262467503,
+   "exported_t": 1797217119.567
   },
   "bata_ystyq_qan": {
    "attempts": [
@@ -15777,10 +16424,33 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "a719b864-eeae-4446-8d16-bb733f18d687",
      "tries": 0,
-     "t_sub": 1797215805.1022701
+     "t_sub": 1797215805.1022701,
+     "worker": "tazlin-larger-machine-2",
+     "gen_seed": "467342517",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797217047.164924,
+     "raw": "tools/cache/raw/sheet_icons_fix2__467342517.webp",
+     "proc": "tools/cache/proc/sheet_icons_fix2__467342517.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "flags": [
+      "found:4/4"
+     ],
+     "hard": false,
+     "info": {
+      "method": "grid",
+      "fg_frac": 0.1305,
+      "extra": 0,
+      "found": 4,
+      "groups": 5,
+      "major": 5
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -15798,10 +16468,33 @@
      "w": 1024,
      "h": 1024,
      "extra": {},
-     "status": "submitted",
+     "status": "processed",
      "req": "5817ba8f-6670-42d7-8e50-6326f7fbfcbb",
      "tries": 0,
-     "t_sub": 1797215878.7363458
+     "t_sub": 1797215878.7363458,
+     "worker": "Neon_Nexus_5090",
+     "gen_seed": "752624675",
+     "model_used": "Z-Image-Turbo",
+     "t_done": 1797217109.245071,
+     "raw": "tools/cache/raw/sheet_icons_fix3__752624675.webp",
+     "proc": "tools/cache/proc/sheet_icons_fix3__752624675.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "flags": [
+      "found:4/4"
+     ],
+     "hard": false,
+     "info": {
+      "method": "reading-order",
+      "fg_frac": 0.2585,
+      "found": 4,
+      "groups": 4,
+      "major": 4,
+      "extra": 0
+     },
+     "score": 1.0
     }
    ],
    "chosen": null,
@@ -15810,109 +16503,89 @@
   }
  },
  "requests": {
-  "a719b864-eeae-4446-8d16-bb733f18d687": {
-   "entry": "sheet_icons_fix2",
-   "ks": [
-    0
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797215805.1022701,
-   "t_check": 1797216762.4426522,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 379,
-    "queue_position": 146,
-    "eligible_workers": 3
-   }
-  },
-  "5817ba8f-6670-42d7-8e50-6326f7fbfcbb": {
-   "entry": "sheet_icons_fix3",
-   "ks": [
-    0
-   ],
-   "model": "Z-Image-Turbo",
-   "t_sub": 1797215878.7363458,
-   "t_check": 1797216781.2874312,
-   "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 513,
-    "queue_position": 196,
-    "eligible_workers": 1
-   }
-  },
-  "d3a05b13-f1fb-43d8-8697-d8b5d0e66a91": {
-   "entry": "tex_dala",
+  "d8f995c2-bb55-406f-be4f-bb143592fa0b": {
+   "entry": "far_dala",
    "ks": [
     1
    ],
    "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797216359.5784943,
-   "t_check": 1797216754.6454089,
+   "t_sub": 1797218323.9363751,
+   "t_check": 1797218430.4489639,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1380,
-    "queue_position": 614,
-    "eligible_workers": 4
+    "wait_time": 2192,
+    "queue_position": 849,
+    "eligible_workers": 3
    }
   },
-  "28dfa5d1-a8db-41e2-8be6-9fca28800450": {
-   "entry": "tex_diirmen",
+  "7b0ce0a4-2b97-4fb2-9292-e02a270c1078": {
+   "entry": "far_zhailau",
    "ks": [
-    0
+    1
    ],
    "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797216496.0319533,
-   "t_check": 1797216770.429238,
+   "t_sub": 1797218373.6899664,
+   "t_check": 1797218438.4453344,
    "impossible": 0,
    "last": {
     "waiting": 1,
     "processing": 0,
     "finished": 0,
     "done": false,
-    "wait_time": 1531,
-    "queue_position": 687,
-    "eligible_workers": 4
+    "wait_time": 2271,
+    "queue_position": 895,
+    "eligible_workers": 5
    }
   },
-  "fd36c03f-c180-4b30-9904-00e8d9fccf08": {
-   "entry": "back_diirmen",
+  "fa09aa43-c57f-40db-bb8f-d1704148d35b": {
+   "entry": "dau",
    "ks": [
-    0
+    0,
+    1
    ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797216575.0600243,
-   "t_check": 1797216766.3765657,
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797218448.637318,
+   "t_check": 1797218448.637318,
    "impossible": 0,
-   "last": {
-    "waiting": 1,
-    "processing": 0,
-    "finished": 0,
-    "done": false,
-    "wait_time": 1776,
-    "queue_position": 770,
-    "eligible_workers": 4
-   }
+   "last": {}
   },
-  "16113fd3-a1d5-4895-928b-fc99f093dddd": {
-   "entry": "tex_shatqal",
+  "4c6a31cc-d6f3-4f62-9f6e-4e606bd2743a": {
+   "entry": "zheztyrnaq",
    "ks": [
-    0
+    0,
+    1
    ],
-   "model": "AlbedoBase XL (SDXL)",
-   "t_sub": 1797216776.6782007,
-   "t_check": 1797216776.6782007,
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797218450.7512753,
+   "t_check": 1797218450.7512753,
+   "impossible": 0,
+   "last": {}
+  },
+  "f6feb6ce-2cf0-4062-ac96-768b85db0376": {
+   "entry": "aq_boran",
+   "ks": [
+    0,
+    1
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797218452.948902,
+   "t_check": 1797218452.948902,
+   "impossible": 0,
+   "last": {}
+  },
+  "0925bc53-3952-4a4a-998a-0b4babd00a26": {
+   "entry": "kokzhal",
+   "ks": [
+    0,
+    1
+   ],
+   "model": "Z-Image-Turbo",
+   "t_sub": 1797218455.1068158,
+   "t_check": 1797218455.1068158,
    "impossible": 0,
    "last": {}
   }

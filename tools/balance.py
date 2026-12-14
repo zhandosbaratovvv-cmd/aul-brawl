@@ -82,6 +82,11 @@ def weapon_dps(wid, n):
         return dmg * mult / sum(times)
     if arch == "charge_bow":
         return dm[-1] * 2.0 * mult / RANGED[arch]
+    if arch in RANGED and w.get("effect") == "return":
+        # возвратный снаряд (копьё, бумеранг) бьёт дважды: туда и обратно; «returning» — крит на обратном пути
+        out = dm[0] * (1.0 if crit == "returning" else crit_factor(w))
+        back = dm[0] * (2.0 if crit == "returning" else crit_factor(w))
+        return (out + back) * mult / RANGED[arch]
     if arch in RANGED:
         return dm[0] * crit_factor(w) * MULTI.get(w.get("effect", ""), 1.0) * mult / RANGED[arch]
     if arch == "shield":
@@ -96,6 +101,62 @@ def mismatched():
         if a in ARCH and len(w["dmg"]) != len(ARCH[a]):
             bad.append(f"{w['name']} ({a}: ударов {len(ARCH[a])}, значений урона {len(w['dmg'])})")
     return bad
+
+
+def model_dummy(wid):
+    """Модель в условиях замера: уровень 1, обычное качество, цвета 0, условные криты не выполняются."""
+    w = W[wid]
+    th = weapon_dps(wid, 1) / (power(1) * (1 + 0.15 * stat_best(1)))
+    crit = w.get("crit", "none")
+    # у лука с зарядом крит — полный заряд, он в модели уже учтён (×2)
+    if crit not in ("finisher", "second", "returning") and crit_factor(w) == 1.35 \
+            and w.get("arch") != "charge_bow":
+        th /= 1.35
+    return th
+
+
+def measured_section():
+    """Раздел с замером DPS в самой игре (лог `--scene=content --only=dps`), если он есть."""
+    arg = [a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--measured=")]
+    path = pathlib.Path(arg[0]) if arg else ROOT / "builds/test-logs/dps.log"
+    if not path.exists():
+        return []
+    meas = {}
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = re.match(r"CONTENT_DPS (\S+) (\S+) ([\d.]+)", line)
+        if m and m.group(1) in W:
+            meas[m.group(1)] = float(m.group(3))
+    if not meas:
+        return []
+    out = ["", "## Замер в игре", "",
+           "Бот 10 с бьёт неподвижный манекен (`--scene=content --only=dps`): оружие уровня 1 обычного "
+           "качества, цвета 0; условные криты не выполняются (кроме финального удара и статусов, которые "
+           "оружие накладывает само — их урон со временем тоже входит в замер). «Модель» — расчёт выше в "
+           "тех же условиях. Ближний бой в игре быстрее модели примерно на 15–20%: следующий удар серии "
+           "можно начать до конца восстановления.", "",
+           "| Оружие | Архетип | Замер | Модель | Замер/модель |", "|---|---|---|---|---|"]
+    for wid in sorted(meas, key=lambda k: -meas[k]):
+        th = model_dummy(wid)
+        out.append(f"| {W[wid]['name']} | {W[wid].get('arch')} | {meas[wid]:.0f} | {th:.0f} | {meas[wid] / th:.2f} |")
+    # ближний и дальний бой сравниваем внутри своей группы: дальнее оружие безопаснее и слабее
+    multi = {"spread3", "chain", "spirits"}
+    strong, weak, meds = [], [], []
+    for grp, title in (("melee", "ближний бой"), ("ranged", "дальний бой")):
+        ks = [k for k in meas if W[k].get("arch") != "shield"
+              and ((W[k].get("arch") in ARCH) == (grp == "melee"))]
+        if not ks:
+            continue
+        med = statistics.median(meas[k] for k in ks)
+        meds.append(f"{title} — {med:.0f}")
+        strong += [W[k]["name"] for k in ks if meas[k] > med * 1.7]
+        weak += [W[k]["name"] for k in ks if meas[k] < med / 1.6 and W[k].get("effect") not in multi]
+    out += ["", "Медианы замера: " + ", ".join(meds) + " (щиты — только парирование)."]
+    if strong: out.append("- ⚠ В игре слишком сильные (> медиана группы ×1,7): " + ", ".join(strong))
+    if weak: out.append("- ⚠ В игре слишком слабые (< медиана группы /1,6): " + ", ".join(weak))
+    if not strong and not weak:
+        out.append("- ✓ Замеры в пределах медиана группы /1,6 … ×1,7 (оружие по нескольким целям — "
+                   "тройная стрела, цепной посох — на одиночном манекене слабее, это ожидаемо).")
+    return out
 
 
 def main():
@@ -158,9 +219,10 @@ def main():
     if strong: out.append("- ⚠ Слишком сильные (DPS > медиана×1,6): " + ", ".join(strong))
     if report_ok: out.append("- ✓ Все показатели в целевых диапазонах.")
     out.append("")
-    out.append("Щиты считаются по удару краем (их сила — парирование и блок, а не DPS); "
+    out.append("Щиты наносят урон только парированием (×1,5 базового урона + оглушение 1,5 с; в таблице — условная оценка «урон/0,55 с ÷ 2»): их сила — парирование и блок, а не DPS; "
                "оружие с особым поведением (кнут — крит кончиком, лук с зарядом — крит заряженным "
                "выстрелом) в игре сильнее, если условие выполнено.")
+    out += measured_section()
     (ROOT / "docs/BALANCE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out[-12:]))
     return 0 if report_ok else 1

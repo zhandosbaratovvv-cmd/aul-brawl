@@ -66,12 +66,31 @@
   "accept": true,
   "choose": 850882866
  },
+ "back_dala": {
+  "accept": true,
+  "choose": 610228340
+ },
+ "back_diirmen": {
+  "accept": true,
+  "choose": 832568545
+ },
+ "back_saray": {
+  "accept": true,
+  "choose": 674171264
+ },
+ "back_shatqal": {
+  "accept": true,
+  "choose": 318727973
+ },
  "back_tuz": {
-  "choose": 413257407,
+  "accept": true,
+  "choose": 413257408,
   "more": 1,
   "prompt": "seamless tileable texture, pixel art, dark dim cave wall of rough pinkish grey rock salt with faint pale crystal veins, dark, low contrast, game background tileset"
  },
  "back_zhailau": {
+  "accept": true,
+  "choose": 360789335,
   "prompt": "seamless tileable texture, pixel art, soft dim lavender grey cloud wall with gentle swirls, low contrast, game background tileset"
  },
  "balausa_portrait": {
@@ -153,6 +172,11 @@
   "accept": true,
   "choose": 76725482504
  },
+ "bata_tuyaq": {
+  "accept": true,
+  "choose": 75262467503,
+  "note": "лист fix3 дал целого коня вместо копыта; принято временно, переделать в конце, если останется время"
+ },
  "bata_tynymsyz": {
   "accept": true,
   "choose": 88409307502
@@ -233,6 +257,32 @@
  "far_bulaq": {
   "accept": true,
   "choose": 908356110
+ },
+ "far_dala": {
+  "more": 1,
+  "negative_raw": "text, letters, watermark, signature, logo, frame, border, temple, pyramid, stupa, castle, tower, city, buildings, people, characters, blurry",
+  "note": "в центре ледяной храм/ступа вместо курганов",
+  "prompt": "pixel art game background, wide landscape, vast flat snowy kazakh steppe under a cold pale blue sky, low round grassy burial mounds on the horizon, a few ancient carved stone balbal statues standing in the snow, distant blue mountains, drifting snow, atmospheric depth, no buildings, no characters",
+  "reject": [
+   744649202
+  ]
+ },
+ "far_diirmen": {
+  "accept": true,
+  "choose": 134826081
+ },
+ "far_shatqal": {
+  "accept": true,
+  "choose": 728355749
+ },
+ "far_tuz": {
+  "accept": true,
+  "choose": 398328600
+ },
+ "far_zhailau": {
+  "choose": 739738071,
+  "more": 1,
+  "prompt": "pixel art game background, wide landscape, high mountain plateau above a sea of fluffy clouds in winter, snow-covered pastures, a herd of white horses far away, soft pastel pink and lavender sky, floating cloud islands, atmospheric depth, no characters"
  },
  "food_bauyrsaq": {
   "accept": true,
@@ -697,6 +747,10 @@
   "accept": true,
   "choose": 76725482500
  },
+ "skills_berkut": {
+  "accept": true,
+  "choose": 75262467500
+ },
  "skills_boytumar": {
   "accept": true,
   "choose": 44854931102
@@ -729,6 +783,10 @@
   "accept": true,
   "choose": 44854931104
  },
+ "skills_qobyz_saryny": {
+  "accept": true,
+  "choose": 75262467502
+ },
  "skills_qoshqar": {
   "accept": true,
   "choose": 44854931107
@@ -749,6 +807,10 @@
   "accept": true,
   "choose": 44854931105
  },
+ "skills_uly_tiken": {
+  "accept": true,
+  "choose": 75262467501
+ },
  "sumelek": {
   "accept": true,
   "choose": 897460226,
@@ -764,6 +826,8 @@
   "choose": 338186573
  },
  "tex_dala": {
+  "accept": true,
+  "choose": 120078546,
   "more": 1,
   "note": "ледяные шестиугольники вместо мёрзлой земли степи",
   "prompt": "seamless tileable texture, pixel art, dark brown frozen steppe soil with embedded grey pebbles, dry grass roots and thin white frost, earth ground cross section, top down flat, game tileset",
@@ -772,13 +836,21 @@
   ]
  },
  "tex_diirmen": {
+  "accept": true,
+  "choose": 576069519,
   "prompt": "seamless tileable texture, pixel art, old weathered clay adobe brick wall, warm brown and ochre mud bricks with straw, a little white frost in the cracks, top down flat, game tileset"
  },
  "tex_felt": {
   "accept": true,
   "choose": 133547117
  },
+ "tex_saray": {
+  "accept": true,
+  "choose": 246426111
+ },
  "tex_shatqal": {
+  "accept": true,
+  "choose": 20350027,
   "prompt": "seamless tileable texture, pixel art, rough grey granite mountain rock with cracks and a thin white frost, chunky stone blocks, top down flat, game tileset"
  },
  "tex_tuz": {
@@ -796,6 +868,8 @@
   "choose": 341652198
  },
  "tex_zhailau": {
+  "accept": true,
+  "choose": 105436729,
   "prompt": "seamless tileable texture, pixel art, solid white and light blue fluffy cloud stone with soft round puffs, top down flat, game tileset"
  },
  "usta": {
@@ -809,6 +883,10 @@
  "weapons_altyn_balta": {
   "accept": true,
   "choose": 87031514607
+ },
+ "weapons_arbalet": {
+  "accept": true,
+  "choose": 46734251701
  },
  "weapons_asatayaq": {
   "accept": true,
@@ -830,11 +908,17 @@
   "accept": true,
   "choose": 87031514614
  },
+ "weapons_bumerang": {
+  "accept": true,
+  "choose": 46734251703
+ },
  "weapons_burkit_tyrnagy": {
   "accept": true,
   "choose": 87031514604
  },
  "weapons_buzau_qamshy": {
+  "accept": true,
+  "choose": 46734251700,
   "hole_max": 0,
   "note": "золотой половник вместо камчи",
   "reject": [
@@ -923,6 +1007,12 @@
  "weapons_sadaq": {
   "accept": true,
   "choose": 87031514612
+ },
+ "weapons_sapan": {
+  "accept": true,
+  "choose": 46734251702,
+  "hole_max": 0,
+  "reprocess": 1
  },
  "weapons_semser": {
   "accept": true,

@@ -3219,18 +3219,20 @@
   "seeds": [
    {
     "seed": 467342517,
-    "gen_seed": null,
+    "gen_seed": "467342517",
     "model": "Z-Image-Turbo",
-    "status": "submitted",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "found:4/4"
+    ],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "tazlin-larger-machine-2"
    }
   ],
   "chosen": null,
   "chosen_by": null,
-  "status": "generating",
+  "status": "pending",
   "items": [
    "weapons_buzau_qamshy",
    "weapons_arbalet",
@@ -3247,7 +3249,7 @@
   "kind": "icon",
   "out": "assets/icons/weapons/buzau_qamshy.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty white space around it; the icons do not touch or overlap. Row 1, left to right: old curved kazakh sabre with simple wooden hilt; curved steel kazakh sabre with golden ornamented hilt; straight double edged sword with ornate crossguard; long spear with steel tip and red horsehair tassel. Row 2, left to right: thin light lance with blue ribbon; crescent moon battle axe with long handle; wooden war club with iron studs; heavy blacksmith hammer. Row 3, left to right: long farming scythe with curved blade; long wooden shepherd fighting staff; three pronged pitchfork; braided leather kazakh whip with wooden handle. Row 4, left to right: whip with glowing orange fiery tip; small kazakh knife with bone handle; pair of twin curved daggers crossed; ornate dagger with green poison on blade. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long braided brown leather whip with a wooden handle, the end of the whip is burning with bright orange flames; a wooden crossbow seen from the side: a horizontal wooden stock with a short steel bow mounted across its front end and a loaded bolt. Row 2, left to right: a Y-shaped forked wooden slingshot with a red rubber band and a leather pouch; a V-shaped curved wooden boomerang with a painted red stripe. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
   "model": "Z-Image-Turbo",
   "params": {
@@ -3257,7 +3259,7 @@
    "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "71871006412",
+   "seed": "46734251700",
    "n": 1
   },
   "base_seed": 386062800,
@@ -3302,18 +3304,28 @@
     "err": "sheet: no cell",
     "rejected": false,
     "worker": "tazlin-larger-machine-2"
+   },
+   {
+    "seed": 46734251700,
+    "gen_seed": "467342517",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "tazlin-larger-machine-2"
    }
   ],
-  "chosen": 71871006412,
-  "chosen_by": "auto",
-  "status": "done",
-  "from_sheet": "sheet_icons_01",
-  "sheet_seed": 718710064,
-  "cell": 12,
+  "chosen": 46734251700,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_icons_fix2",
+  "sheet_seed": 467342517,
+  "cell": 0,
   "src": "assets/_src/weapons_buzau_qamshy.png",
   "src_size": [
-   161,
-   179
+   293,
+   360
   ],
   "size": [
    24,
@@ -4342,7 +4354,7 @@
   "kind": "icon",
   "out": "assets/icons/weapons/arbalet.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long braided brown leather whip with a wooden handle, the end of the whip is burning with bright orange flames; a wooden crossbow seen from the side: a horizontal wooden stock with a short steel bow mounted across its front end and a loaded bolt. Row 2, left to right: a Y-shaped forked wooden slingshot with a red rubber band and a leather pouch; a V-shaped curved wooden boomerang with a painted red stripe. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
   "model": "Z-Image-Turbo",
   "params": {
@@ -4352,7 +4364,7 @@
    "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "4733467107",
+   "seed": "46734251701",
    "n": 1
   },
   "base_seed": 966375982,
@@ -4397,28 +4409,50 @@
     "err": "sheet: no cell",
     "rejected": false,
     "worker": "tazlin-larger-machine-2"
+   },
+   {
+    "seed": 46734251701,
+    "gen_seed": "467342517",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "tazlin-larger-machine-2"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "pending"
+  "chosen": 46734251701,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_icons_fix2",
+  "sheet_seed": 467342517,
+  "cell": 1,
+  "src": "assets/_src/weapons_arbalet.png",
+  "src_size": [
+   404,
+   194
+  ],
+  "size": [
+   24,
+   24
+  ]
  },
  {
   "id": "weapons_sapan",
   "kind": "icon",
   "out": "assets/icons/weapons/sapan.png",
   "group": "07",
-  "prompt": "pixel art game item icon, single object centered, bold simple shape, vibrant colors, isolated on plain flat white background, wooden slingshot with leather strap, one single item only, whole object visible with empty margin around it, clean flat colors, crisp edges",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple objects, duplicate, sheet, cut off, scenery, background details, gradient background, hand",
-  "model": "AlbedoBase XL (SDXL)",
+  "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long braided brown leather whip with a wooden handle, the end of the whip is burning with bright orange flames; a wooden crossbow seen from the side: a horizontal wooden stock with a short steel bow mounted across its front end and a loaded bolt. Row 2, left to right: a Y-shaped forked wooden slingshot with a red rubber band and a leather pouch; a V-shaped curved wooden boomerang with a painted red stripe. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
-   "width": 768,
-   "height": 768,
-   "seed": "101127137",
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1024,
+   "height": 1024,
+   "seed": "46734251702",
    "n": 1
   },
   "base_seed": 101127134,
@@ -4463,15 +4497,28 @@
     "err": null,
     "rejected": false,
     "worker": "Simebone"
+   },
+   {
+    "seed": 46734251702,
+    "gen_seed": "467342517",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "tazlin-larger-machine-2"
    }
   ],
-  "chosen": 101127137,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen": 46734251702,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_icons_fix2",
+  "sheet_seed": 467342517,
+  "cell": 2,
   "src": "assets/_src/weapons_sapan.png",
   "src_size": [
-   460,
-   376
+   266,
+   312
   ],
   "size": [
    24,
@@ -5021,7 +5068,7 @@
   "kind": "icon",
   "out": "assets/icons/weapons/bumerang.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long braided brown leather whip with a wooden handle, the end of the whip is burning with bright orange flames; a wooden crossbow seen from the side: a horizontal wooden stock with a short steel bow mounted across its front end and a loaded bolt. Row 2, left to right: a Y-shaped forked wooden slingshot with a red rubber band and a leather pouch; a V-shaped curved wooden boomerang with a painted red stripe. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
   "model": "Z-Image-Turbo",
   "params": {
@@ -5031,7 +5078,7 @@
    "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "4733467110",
+   "seed": "46734251703",
    "n": 1
   },
   "base_seed": 367513808,
@@ -5066,11 +5113,33 @@
     "err": "sheet: no cell",
     "rejected": false,
     "worker": "tazlin-larger-machine-2"
+   },
+   {
+    "seed": 46734251703,
+    "gen_seed": "467342517",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "tazlin-larger-machine-2"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "pending"
+  "chosen": 46734251703,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_icons_fix2",
+  "sheet_seed": 467342517,
+  "cell": 3,
+  "src": "assets/_src/weapons_bumerang.png",
+  "src_size": [
+   258,
+   283
+  ],
+  "size": [
+   24,
+   24
+  ]
  },
  {
   "id": "weapons_qalqan",
@@ -5503,18 +5572,20 @@
   "seeds": [
    {
     "seed": 752624675,
-    "gen_seed": null,
+    "gen_seed": "752624675",
     "model": "Z-Image-Turbo",
-    "status": "submitted",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "found:4/4"
+    ],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Neon_Nexus_5090"
    }
   ],
   "chosen": null,
   "chosen_by": null,
-  "status": "generating",
+  "status": "pending",
   "items": [
    "skills_berkut",
    "skills_uly_tiken",
@@ -5531,7 +5602,7 @@
   "kind": "icon",
   "out": "assets/icons/skills/berkut.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a golden eagle with wide spread wings and sharp talons, seen from the front; a small cluster of sharp green thorny spikes (caltrops) dripping purple poison. Row 2, left to right: a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it; a brown horse hoof with a shiny iron horseshoe nailed to its bottom. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
   "model": "Z-Image-Turbo",
   "params": {
@@ -5541,7 +5612,7 @@
    "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "4733467111",
+   "seed": "75262467500",
    "n": 1
   },
   "base_seed": 682069308,
@@ -5576,11 +5647,33 @@
     "err": "sheet: no cell",
     "rejected": false,
     "worker": "tazlin-larger-machine-2"
+   },
+   {
+    "seed": 75262467500,
+    "gen_seed": "752624675",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Neon_Nexus_5090"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "pending"
+  "chosen": 75262467500,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_icons_fix3",
+  "sheet_seed": 752624675,
+  "cell": 0,
+  "src": "assets/_src/skills_berkut.png",
+  "src_size": [
+   399,
+   361
+  ],
+  "size": [
+   24,
+   24
+  ]
  },
  {
   "id": "skills_otty_tas",
@@ -6121,7 +6214,7 @@
   "kind": "icon",
   "out": "assets/icons/skills/qobyz_saryny.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a golden eagle with wide spread wings and sharp talons, seen from the front; a small cluster of sharp green thorny spikes (caltrops) dripping purple poison. Row 2, left to right: a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it; a brown horse hoof with a shiny iron horseshoe nailed to its bottom. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
   "model": "Z-Image-Turbo",
   "params": {
@@ -6131,7 +6224,7 @@
    "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "4733467113",
+   "seed": "75262467502",
    "n": 1
   },
   "base_seed": 336252868,
@@ -6168,11 +6261,33 @@
     "err": "sheet: no cell",
     "rejected": false,
     "worker": "tazlin-larger-machine-2"
+   },
+   {
+    "seed": 75262467502,
+    "gen_seed": "752624675",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Neon_Nexus_5090"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "pending"
+  "chosen": 75262467502,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_icons_fix3",
+  "sheet_seed": 752624675,
+  "cell": 2,
+  "src": "assets/_src/skills_qobyz_saryny.png",
+  "src_size": [
+   285,
+   376
+  ],
+  "size": [
+   24,
+   24
+  ]
  },
  {
   "id": "skills_shashu",
@@ -6353,7 +6468,7 @@
   "kind": "icon",
   "out": "assets/icons/skills/uly_tiken.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a golden eagle with wide spread wings and sharp talons, seen from the front; a small cluster of sharp green thorny spikes (caltrops) dripping purple poison. Row 2, left to right: a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it; a brown horse hoof with a shiny iron horseshoe nailed to its bottom. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
   "model": "Z-Image-Turbo",
   "params": {
@@ -6363,7 +6478,7 @@
    "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "4733467112",
+   "seed": "75262467501",
    "n": 1
   },
   "base_seed": 935092639,
@@ -6400,11 +6515,33 @@
     "err": "sheet: no cell",
     "rejected": false,
     "worker": "tazlin-larger-machine-2"
+   },
+   {
+    "seed": 75262467501,
+    "gen_seed": "752624675",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Neon_Nexus_5090"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "pending"
+  "chosen": 75262467501,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_icons_fix3",
+  "sheet_seed": 752624675,
+  "cell": 1,
+  "src": "assets/_src/skills_uly_tiken.png",
+  "src_size": [
+   382,
+   368
+  ],
+  "size": [
+   24,
+   24
+  ]
  },
  {
   "id": "skills_oshaq",
@@ -7225,7 +7362,7 @@
   "kind": "icon",
   "out": "assets/icons/bata/tuyaq.png",
   "group": "07",
-  "prompt": "A sprite sheet of 16 different pixel art game item icons arranged in a 4x4 grid (4 rows of 4) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a long straight wooden shepherd's fighting staff with a dark leather-wrapped grip; a braided leather whip whose long tip is burning with bright orange fire; one ornate curved dagger with a golden hilt, its blade dripping with bright green poison; a long wooden pole with a rope lasso loop tied to its top end. Row 2, left to right: a tall elegant wooden longbow with a taut string, decorated with small white feathers; a wooden bow with three arrows nocked on its string at the same time; a small short curved wooden bow with a string and no arrow; a wooden crossbow shown from the side with a loaded bolt. Row 3, left to right: a forked wooden slingshot with a leather pouch strap; a short throwing javelin with a small steel tip; a curved wooden boomerang bent in the middle; a golden eagle with wide spread wings seen from the front. Row 4, left to right: a small pile of spiky green poisonous thorns; a kobyz bowed string instrument with blue musical notes swirling around it; a horse hoof with an iron horseshoe; a bright yellow glowing crystal shining like a small sun. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "prompt": "A sprite sheet of 4 different pixel art game item icons arranged in a 2x2 grid (2 rows of 2) on a plain white background. Each icon is a single separate object centered in its own cell with plenty of empty space around it; the icons do not touch or overlap. Row 1, left to right: a golden eagle with wide spread wings and sharp talons, seen from the front; a small cluster of sharp green thorny spikes (caltrops) dripping purple poison. Row 2, left to right: a kobyz, a Kazakh two-stringed bowed wooden instrument with a round body and a long neck, with blue musical notes floating around it; a brown horse hoof with a shiny iron horseshoe nailed to its bottom. Retro 16-bit game icon style, bold simple shapes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
   "model": "Z-Image-Turbo",
   "params": {
@@ -7235,7 +7372,7 @@
    "scheduler": "simple",
    "width": 1024,
    "height": 1024,
-   "seed": "4733467114",
+   "seed": "75262467503",
    "n": 1
   },
   "base_seed": 368317943,
@@ -7270,11 +7407,34 @@
     "err": "sheet: no cell",
     "rejected": false,
     "worker": "tazlin-larger-machine-2"
+   },
+   {
+    "seed": 75262467503,
+    "gen_seed": "752624675",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Neon_Nexus_5090"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "pending"
+  "chosen": 75262467503,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_icons_fix3",
+  "sheet_seed": 752624675,
+  "cell": 3,
+  "src": "assets/_src/bata_tuyaq.png",
+  "src_size": [
+   400,
+   362
+  ],
+  "size": [
+   24,
+   24
+  ],
+  "note": "лист fix3 дал целого коня вместо копыта; принято временно, переделать в конце, если останется время"
  },
  {
   "id": "bata_ystyq_qan",
@@ -10225,18 +10385,22 @@
    },
    {
     "seed": 120078546,
-    "gen_seed": null,
+    "gen_seed": "120078546",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating",
+  "chosen": 120078546,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ],
   "note": "ледяные шестиугольники вместо мёрзлой земли степи"
  },
  {
@@ -10263,18 +10427,22 @@
   "seeds": [
    {
     "seed": 610228340,
-    "gen_seed": null,
+    "gen_seed": "610228340",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 610228340,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "tex_tuz",
@@ -10310,18 +10478,22 @@
    },
    {
     "seed": 920573001,
-    "gen_seed": null,
+    "gen_seed": "920573001",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating",
+  "chosen": 920573001,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ],
   "note": "слишком блёклый, после палитры плоский бежевый"
  },
  {
@@ -10329,7 +10501,7 @@
   "kind": "tex",
   "out": "assets/tiles/tuz_back.png",
   "group": "10",
-  "prompt": "seamless tileable texture, pixel art, dark salt mine tunnel wall with wooden beams, dark, low contrast, game background tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
+  "prompt": "seamless tileable texture, pixel art, dark dim cave wall of rough pinkish grey rock salt with faint pale crystal veins, dark, low contrast, game background tileset, seamless repeating pattern, uniform even lighting, fills the whole image",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, vignette, perspective, objects, characters, seam",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
@@ -10339,7 +10511,7 @@
    "karras": true,
    "width": 1024,
    "height": 1024,
-   "seed": "413257407",
+   "seed": "413257408",
    "n": 1,
    "tiling": true
   },
@@ -10358,18 +10530,18 @@
    },
    {
     "seed": 413257408,
-    "gen_seed": null,
+    "gen_seed": "413257408",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": 413257407,
+  "chosen": 413257408,
   "chosen_by": "manual",
-  "status": "done+generating",
+  "status": "accepted",
   "size": [
    64,
    64
@@ -10399,18 +10571,24 @@
   "seeds": [
    {
     "seed": 576069519,
-    "gen_seed": null,
+    "gen_seed": "576069519",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "seam"
+    ],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 576069519,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "back_diirmen",
@@ -10436,18 +10614,22 @@
   "seeds": [
    {
     "seed": 832568545,
-    "gen_seed": null,
+    "gen_seed": "832568545",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 832568545,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "tex_shatqal",
@@ -10473,18 +10655,22 @@
   "seeds": [
    {
     "seed": 20350027,
-    "gen_seed": null,
+    "gen_seed": "20350027",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 20350027,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "back_shatqal",
@@ -10510,18 +10696,22 @@
   "seeds": [
    {
     "seed": 318727973,
-    "gen_seed": null,
+    "gen_seed": "318727973",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 318727973,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "tex_zhailau",
@@ -10547,18 +10737,22 @@
   "seeds": [
    {
     "seed": 105436729,
-    "gen_seed": null,
+    "gen_seed": "105436729",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 105436729,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "back_zhailau",
@@ -10584,18 +10778,22 @@
   "seeds": [
    {
     "seed": 360789335,
-    "gen_seed": null,
+    "gen_seed": "360789335",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 360789335,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "tex_saray",
@@ -10621,18 +10819,22 @@
   "seeds": [
    {
     "seed": 246426111,
-    "gen_seed": null,
+    "gen_seed": "246426111",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 246426111,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "back_saray",
@@ -10658,18 +10860,22 @@
   "seeds": [
    {
     "seed": 674171264,
-    "gen_seed": null,
+    "gen_seed": "674171264",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 674171264,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   64,
+   64
+  ]
  },
  {
   "id": "far_tuz",
@@ -10694,18 +10900,22 @@
   "seeds": [
    {
     "seed": 398328600,
-    "gen_seed": null,
+    "gen_seed": "398328600",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 398328600,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   960,
+   360
+  ]
  },
  {
   "id": "far_diirmen",
@@ -10730,26 +10940,30 @@
   "seeds": [
    {
     "seed": 134826081,
-    "gen_seed": null,
+    "gen_seed": "134826081",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 134826081,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   960,
+   360
+  ]
  },
  {
   "id": "far_dala",
   "kind": "bg",
   "out": "assets/bg/dala_far.png",
   "group": "11",
-  "prompt": "pixel art game background, wide landscape, vast snowy kazakh steppe with burial mounds kurgans and ancient stone balbal statues, blizzard sky, atmospheric depth, no characters, wide panoramic side-scrolling game background, rich colors, clear depth layers",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud",
+  "prompt": "pixel art game background, wide landscape, vast flat snowy kazakh steppe under a cold pale blue sky, low round grassy burial mounds on the horizon, a few ancient carved stone balbal statues standing in the snow, distant blue mountains, drifting snow, atmospheric depth, no buildings, no characters, wide panoramic side-scrolling game background, rich colors, clear depth layers",
+  "negative": "text, letters, watermark, signature, logo, frame, border, temple, pyramid, stupa, castle, tower, city, buildings, people, characters, blurry",
   "model": "AlbedoBase XL (SDXL)",
   "params": {
    "steps": 30,
@@ -10758,7 +10972,7 @@
    "karras": true,
    "width": 1536,
    "height": 576,
-   "seed": "744649202",
+   "seed": "744649203",
    "n": 1
   },
   "base_seed": 744649202,
@@ -10766,9 +10980,19 @@
   "seeds": [
    {
     "seed": 744649202,
+    "gen_seed": "744649202",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": true,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 744649203,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -10777,7 +11001,8 @@
   ],
   "chosen": null,
   "chosen_by": null,
-  "status": "generating"
+  "status": "generating",
+  "note": "в центре ледяной храм/ступа вместо курганов"
  },
  {
   "id": "far_shatqal",
@@ -10802,18 +11027,22 @@
   "seeds": [
    {
     "seed": 728355749,
-    "gen_seed": null,
+    "gen_seed": "728355749",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 728355749,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "size": [
+   960,
+   360
+  ]
  },
  {
   "id": "far_zhailau",
@@ -10838,18 +11067,32 @@
   "seeds": [
    {
     "seed": 739738071,
+    "gen_seed": "739738071",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Simebone"
+   },
+   {
+    "seed": 739738072,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
     "worker": null
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 739738071,
+  "chosen_by": "manual",
+  "status": "done+generating",
+  "size": [
+   960,
+   360
+  ]
  },
  {
   "id": "far_saray",
@@ -10874,234 +11117,22 @@
   "seeds": [
    {
     "seed": 750523068,
-    "gen_seed": null,
+    "gen_seed": "750523068",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
- },
- {
-  "id": "mid_tuz",
-  "kind": "bg_mid",
-  "out": "assets/bg/tuz_mid.png",
-  "group": "11",
-  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark plum-purple salt cave rocks along the bottom edge with wooden mine support beams, a mine cart on rails and clusters of pale pink salt crystals, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
-  "model": "Z-Image-Turbo",
-  "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1536,
-   "height": 576,
-   "seed": "373995437",
-   "n": 1
-  },
-  "base_seed": 373995437,
-  "variants": 1,
-  "seeds": [
-   {
-    "seed": 373995437,
-    "gen_seed": null,
-    "model": "Z-Image-Turbo",
-    "status": "new",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": null
-   }
-  ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
- },
- {
-  "id": "mid_diirmen",
-  "kind": "bg_mid",
-  "out": "assets/bg/diirmen_mid.png",
-  "group": "11",
-  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark indigo silhouettes along the bottom edge: ruined adobe village houses with snowy roofs, broken wooden fences, a bare leafless tree and an old wooden windmill, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
-  "model": "Z-Image-Turbo",
-  "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1536,
-   "height": 576,
-   "seed": "656782378",
-   "n": 1
-  },
-  "base_seed": 656782378,
-  "variants": 1,
-  "seeds": [
-   {
-    "seed": 656782378,
-    "gen_seed": null,
-    "model": "Z-Image-Turbo",
-    "status": "new",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": null
-   }
-  ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
- },
- {
-  "id": "mid_dala",
-  "kind": "bg_mid",
-  "out": "assets/bg/dala_mid.png",
-  "group": "11",
-  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark slate-blue silhouettes along the bottom edge: low snowy burial mounds, ancient stone statues standing on the steppe and tufts of dry steppe grass, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
-  "model": "Z-Image-Turbo",
-  "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1536,
-   "height": 576,
-   "seed": "392741445",
-   "n": 1
-  },
-  "base_seed": 392741445,
-  "variants": 1,
-  "seeds": [
-   {
-    "seed": 392741445,
-    "gen_seed": null,
-    "model": "Z-Image-Turbo",
-    "status": "new",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": null
-   }
-  ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
- },
- {
-  "id": "mid_shatqal",
-  "kind": "bg_mid",
-  "out": "assets/bg/shatqal_mid.png",
-  "group": "11",
-  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark blue-green silhouettes along the bottom edge: snowy pine trees, jagged rocks and a small wooden shepherd hut, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
-  "model": "Z-Image-Turbo",
-  "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1536,
-   "height": 576,
-   "seed": "71643118",
-   "n": 1
-  },
-  "base_seed": 71643118,
-  "variants": 1,
-  "seeds": [
-   {
-    "seed": 71643118,
-    "gen_seed": null,
-    "model": "Z-Image-Turbo",
-    "status": "new",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": null
-   }
-  ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
- },
- {
-  "id": "mid_zhailau",
-  "kind": "bg_mid",
-  "out": "assets/bg/zhailau_mid.png",
-  "group": "11",
-  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark lilac silhouettes along the bottom edge: soft rounded cloud banks, small floating grassy islands and grazing horses, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
-  "model": "Z-Image-Turbo",
-  "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1536,
-   "height": 576,
-   "seed": "54230428",
-   "n": 1
-  },
-  "base_seed": 54230428,
-  "variants": 1,
-  "seeds": [
-   {
-    "seed": 54230428,
-    "gen_seed": null,
-    "model": "Z-Image-Turbo",
-    "status": "new",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": null
-   }
-  ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
- },
- {
-  "id": "mid_saray",
-  "kind": "bg_mid",
-  "out": "assets/bg/saray_mid.png",
-  "group": "11",
-  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A row of tall dark purple ice palace pillars and crystal spires along the bottom edge, frozen chandeliers hanging down from the top edge, the middle of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
-  "model": "Z-Image-Turbo",
-  "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1536,
-   "height": 576,
-   "seed": "956448288",
-   "n": 1
-  },
-  "base_seed": 956448288,
-  "variants": 1,
-  "seeds": [
-   {
-    "seed": 956448288,
-    "gen_seed": null,
-    "model": "Z-Image-Turbo",
-    "status": "new",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": null
-   }
-  ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 750523068,
+  "chosen_by": "auto",
+  "status": "done",
+  "size": [
+   960,
+   360
+  ]
  },
  {
   "id": "dau",
@@ -11128,7 +11159,7 @@
     "seed": 739665339,
     "gen_seed": null,
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -11138,7 +11169,7 @@
     "seed": 739665340,
     "gen_seed": null,
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -11174,7 +11205,7 @@
     "seed": 161687353,
     "gen_seed": null,
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -11184,7 +11215,7 @@
     "seed": 161687354,
     "gen_seed": null,
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -11220,7 +11251,7 @@
     "seed": 260732686,
     "gen_seed": null,
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -11230,7 +11261,7 @@
     "seed": 260732687,
     "gen_seed": null,
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -11266,7 +11297,7 @@
     "seed": 960074055,
     "gen_seed": null,
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -11276,7 +11307,7 @@
     "seed": 960074056,
     "gen_seed": null,
     "model": "Z-Image-Turbo",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -13484,62 +13515,6 @@
   "status": "pending"
  },
  {
-  "id": "title",
-  "kind": "scene",
-  "out": "assets/ui/title.png",
-  "group": "14",
-  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, little kazakh girl with owl feather taqiya and red vest standing on a snowy hill looking at a distant ice palace, steppe, aurora, spring flowers breaking through the snow. No text, no letters, no watermark, no border.",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
-  "model": "Z-Image-Turbo",
-  "params": {
-   "steps": 9,
-   "cfg_scale": 1.0,
-   "sampler_name": "k_euler",
-   "scheduler": "simple",
-   "width": 1280,
-   "height": 720,
-   "seed": "724990061",
-   "n": 1
-  },
-  "base_seed": 724990059,
-  "variants": 3,
-  "seeds": [
-   {
-    "seed": 724990059,
-    "gen_seed": null,
-    "model": "Z-Image-Turbo",
-    "status": "new",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": null
-   },
-   {
-    "seed": 724990060,
-    "gen_seed": null,
-    "model": "Z-Image-Turbo",
-    "status": "new",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": null
-   },
-   {
-    "seed": 724990061,
-    "gen_seed": null,
-    "model": "Z-Image-Turbo",
-    "status": "new",
-    "flags": [],
-    "err": null,
-    "rejected": false,
-    "worker": null
-   }
-  ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
- },
- {
   "id": "scene_intro1",
   "kind": "scene",
   "out": "assets/scenes/intro1.png",
@@ -14230,10 +14205,226 @@
   "status": "generating"
  },
  {
+  "id": "mid_tuz",
+  "kind": "bg_mid",
+  "out": "assets/bg/tuz_mid.png",
+  "group": "15",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark plum-purple salt cave rocks along the bottom edge with wooden mine support beams, a mine cart on rails and clusters of pale pink salt crystals, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
+  "params": {
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1536,
+   "height": 576,
+   "seed": "373995437",
+   "n": 1
+  },
+  "base_seed": 373995437,
+  "variants": 1,
+  "seeds": [
+   {
+    "seed": 373995437,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   }
+  ],
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
+ },
+ {
+  "id": "mid_diirmen",
+  "kind": "bg_mid",
+  "out": "assets/bg/diirmen_mid.png",
+  "group": "15",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark indigo silhouettes along the bottom edge: ruined adobe village houses with snowy roofs, broken wooden fences, a bare leafless tree and an old wooden windmill, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
+  "params": {
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1536,
+   "height": 576,
+   "seed": "656782378",
+   "n": 1
+  },
+  "base_seed": 656782378,
+  "variants": 1,
+  "seeds": [
+   {
+    "seed": 656782378,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   }
+  ],
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
+ },
+ {
+  "id": "mid_dala",
+  "kind": "bg_mid",
+  "out": "assets/bg/dala_mid.png",
+  "group": "15",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark slate-blue silhouettes along the bottom edge: low snowy burial mounds, ancient stone statues standing on the steppe and tufts of dry steppe grass, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
+  "params": {
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1536,
+   "height": 576,
+   "seed": "392741445",
+   "n": 1
+  },
+  "base_seed": 392741445,
+  "variants": 1,
+  "seeds": [
+   {
+    "seed": 392741445,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   }
+  ],
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
+ },
+ {
+  "id": "mid_shatqal",
+  "kind": "bg_mid",
+  "out": "assets/bg/shatqal_mid.png",
+  "group": "15",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark blue-green silhouettes along the bottom edge: snowy pine trees, jagged rocks and a small wooden shepherd hut, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
+  "params": {
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1536,
+   "height": 576,
+   "seed": "71643118",
+   "n": 1
+  },
+  "base_seed": 71643118,
+  "variants": 1,
+  "seeds": [
+   {
+    "seed": 71643118,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   }
+  ],
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
+ },
+ {
+  "id": "mid_zhailau",
+  "kind": "bg_mid",
+  "out": "assets/bg/zhailau_mid.png",
+  "group": "15",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A continuous row of dark lilac silhouettes along the bottom edge: soft rounded cloud banks, small floating grassy islands and grazing horses, the top half of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
+  "params": {
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1536,
+   "height": 576,
+   "seed": "54230428",
+   "n": 1
+  },
+  "base_seed": 54230428,
+  "variants": 1,
+  "seeds": [
+   {
+    "seed": 54230428,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   }
+  ],
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
+ },
+ {
+  "id": "mid_saray",
+  "kind": "bg_mid",
+  "out": "assets/bg/saray_mid.png",
+  "group": "15",
+  "prompt": "Pixel art parallax foreground layer for a 2D side-scrolling game, a wide panorama strip. A row of tall dark purple ice palace pillars and crystal spires along the bottom edge, frozen chandeliers hanging down from the top edge, the middle of the image is pure white. Flat shapes with a few small highlights and clean dark outlines; everything else is empty plain white background. Retro 16-bit game art, no characters. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, characters, people, person, ui, hud, gradient sky, colorful sky, dark background, filled background, full scene",
+  "model": "Z-Image-Turbo",
+  "params": {
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1536,
+   "height": 576,
+   "seed": "956448288",
+   "n": 1
+  },
+  "base_seed": 956448288,
+  "variants": 1,
+  "seeds": [
+   {
+    "seed": 956448288,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   }
+  ],
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
+ },
+ {
   "id": "sheet_props_01",
   "kind": "sheet",
   "out": null,
-  "group": "15",
+  "group": "16",
   "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: white kazakh yurt with red ornament door, snow on top. Top right: old wooden windmill. Bottom left: frosty haystack. Bottom right: small frozen tree covered in ice. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
   "model": "Z-Image-Turbo",
@@ -14252,18 +14443,20 @@
   "seeds": [
    {
     "seed": 391852457,
-    "gen_seed": null,
+    "gen_seed": "391852457",
     "model": "Z-Image-Turbo",
-    "status": "submitted",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "found:4/4"
+    ],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Neon_Nexus_5090"
    }
   ],
   "chosen": null,
   "chosen_by": null,
-  "status": "generating",
+  "status": "pending",
   "items": [
    "prop_yurt",
    "prop_mill",
@@ -14279,18 +14472,18 @@
   "id": "prop_yurt",
   "kind": "prop",
   "out": "assets/props/yurt.png",
-  "group": "15",
-  "prompt": "pixel art game prop sprite, white kazakh yurt with red ornament door, snow on top, isolated on plain flat white background, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-  "model": "AlbedoBase XL (SDXL)",
+  "group": "16",
+  "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: white kazakh yurt with red ornament door, snow on top. Top right: old wooden windmill. Bottom left: frosty haystack. Bottom right: small frozen tree covered in ice. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
-   "width": 768,
-   "height": 768,
-   "seed": "976012221",
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1024,
+   "height": 1024,
+   "seed": "39185245700",
    "n": 1
   },
   "base_seed": 976012221,
@@ -14305,28 +14498,50 @@
     "err": null,
     "rejected": false,
     "worker": null
+   },
+   {
+    "seed": 39185245700,
+    "gen_seed": "391852457",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Neon_Nexus_5090"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "pending"
+  "chosen": 39185245700,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_props_01",
+  "sheet_seed": 391852457,
+  "cell": 0,
+  "src": "assets/_src/prop_yurt.png",
+  "src_size": [
+   364,
+   247
+  ],
+  "size": [
+   105,
+   72
+  ]
  },
  {
   "id": "prop_mill",
   "kind": "prop",
   "out": "assets/props/mill.png",
-  "group": "15",
-  "prompt": "pixel art game prop sprite, old wooden windmill, isolated on plain flat white background, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-  "model": "AlbedoBase XL (SDXL)",
+  "group": "16",
+  "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: white kazakh yurt with red ornament door, snow on top. Top right: old wooden windmill. Bottom left: frosty haystack. Bottom right: small frozen tree covered in ice. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
-   "width": 768,
-   "height": 768,
-   "seed": "927399656",
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1024,
+   "height": 1024,
+   "seed": "39185245701",
    "n": 1
   },
   "base_seed": 927399656,
@@ -14341,28 +14556,50 @@
     "err": null,
     "rejected": false,
     "worker": null
+   },
+   {
+    "seed": 39185245701,
+    "gen_seed": "391852457",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Neon_Nexus_5090"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "pending"
+  "chosen": 39185245701,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_props_01",
+  "sheet_seed": 391852457,
+  "cell": 1,
+  "src": "assets/_src/prop_mill.png",
+  "src_size": [
+   276,
+   340
+  ],
+  "size": [
+   78,
+   96
+  ]
  },
  {
   "id": "prop_haystack",
   "kind": "prop",
   "out": "assets/props/haystack.png",
-  "group": "15",
-  "prompt": "pixel art game prop sprite, frosty haystack, isolated on plain flat white background, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-  "model": "AlbedoBase XL (SDXL)",
+  "group": "16",
+  "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: white kazakh yurt with red ornament door, snow on top. Top right: old wooden windmill. Bottom left: frosty haystack. Bottom right: small frozen tree covered in ice. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
-   "width": 768,
-   "height": 768,
-   "seed": "538402957",
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1024,
+   "height": 1024,
+   "seed": "39185245702",
    "n": 1
   },
   "base_seed": 538402957,
@@ -14377,28 +14614,50 @@
     "err": null,
     "rejected": false,
     "worker": null
+   },
+   {
+    "seed": 39185245702,
+    "gen_seed": "391852457",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Neon_Nexus_5090"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "pending"
+  "chosen": 39185245702,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_props_01",
+  "sheet_seed": 391852457,
+  "cell": 2,
+  "src": "assets/_src/prop_haystack.png",
+  "src_size": [
+   329,
+   237
+  ],
+  "size": [
+   33,
+   24
+  ]
  },
  {
   "id": "prop_frozen_tree",
   "kind": "prop",
   "out": "assets/props/frozen_tree.png",
-  "group": "15",
-  "prompt": "pixel art game prop sprite, small frozen tree covered in ice, isolated on plain flat white background, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges",
-  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
-  "model": "AlbedoBase XL (SDXL)",
+  "group": "16",
+  "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: white kazakh yurt with red ornament door, snow on top. Top right: old wooden windmill. Bottom left: frosty haystack. Bottom right: small frozen tree covered in ice. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
+  "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
+  "model": "Z-Image-Turbo",
   "params": {
-   "steps": 30,
-   "cfg_scale": 6.0,
-   "sampler_name": "k_dpmpp_2m",
-   "karras": true,
-   "width": 768,
-   "height": 768,
-   "seed": "9113366",
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1024,
+   "height": 1024,
+   "seed": "39185245703",
    "n": 1
   },
   "base_seed": 9113366,
@@ -14413,17 +14672,39 @@
     "err": null,
     "rejected": false,
     "worker": null
+   },
+   {
+    "seed": 39185245703,
+    "gen_seed": "391852457",
+    "model": "Z-Image-Turbo",
+    "status": "processed",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": "Neon_Nexus_5090"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "pending"
+  "chosen": 39185245703,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "from_sheet": "sheet_props_01",
+  "sheet_seed": 391852457,
+  "cell": 3,
+  "src": "assets/_src/prop_frozen_tree.png",
+  "src_size": [
+   314,
+   325
+  ],
+  "size": [
+   46,
+   48
+  ]
  },
  {
   "id": "sheet_props_02",
   "kind": "sheet",
   "out": null,
-  "group": "15",
+  "group": "16",
   "prompt": "A sprite sheet of 4 different pixel art game props (objects) for a 2D side-scrolling game, arranged in a grid of 2 rows and 2 columns, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Top left: ancient turkic stone balbal statue with carved face. Top right: large flat rock with ancient petroglyph carvings of deer and hunters. Bottom left: ghostly blue spirit wolf running. Bottom right: white marble pillar with clouds. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
   "model": "Z-Image-Turbo",
@@ -14469,7 +14750,7 @@
   "id": "prop_balbal",
   "kind": "prop",
   "out": "assets/props/balbal.png",
-  "group": "15",
+  "group": "16",
   "prompt": "pixel art game prop sprite, ancient turkic stone balbal statue with carved face, isolated on plain flat white background, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
   "model": "AlbedoBase XL (SDXL)",
@@ -14505,7 +14786,7 @@
   "id": "prop_petroglyph",
   "kind": "prop",
   "out": "assets/props/petroglyph.png",
-  "group": "15",
+  "group": "16",
   "prompt": "pixel art game prop sprite, large flat rock with ancient petroglyph carvings of deer and hunters, isolated on plain flat white background, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
   "model": "AlbedoBase XL (SDXL)",
@@ -14541,7 +14822,7 @@
   "id": "prop_kokzhal_ally",
   "kind": "prop",
   "out": "assets/props/kokzhal_ally.png",
-  "group": "15",
+  "group": "16",
   "prompt": "pixel art game prop sprite, ghostly blue spirit wolf running, isolated on plain flat white background, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
   "model": "AlbedoBase XL (SDXL)",
@@ -14577,7 +14858,7 @@
   "id": "prop_cloud_pillar",
   "kind": "prop",
   "out": "assets/props/cloud_pillar.png",
-  "group": "15",
+  "group": "16",
   "prompt": "pixel art game prop sprite, white marble pillar with clouds, isolated on plain flat white background, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
   "model": "AlbedoBase XL (SDXL)",
@@ -14613,7 +14894,7 @@
   "id": "sheet_props_03",
   "kind": "sheet",
   "out": null,
-  "group": "15",
+  "group": "16",
   "prompt": "A sprite sheet of 3 different pixel art game props (objects) for a 2D side-scrolling game, standing side by side in one row, on a plain flat solid bright green background (chroma key green). Each object is shown in side view, whole and complete, a single separate object centered in its own cell with plenty of empty space around it; the objects do not touch or overlap, no ground, no shadows. Left: purple ice palace pillar. Center: big black cauldron kazan on fire. Right: kazakh swing altybakan wooden frame with ribbons. Retro 16-bit game sprite style, bold readable silhouettes, vibrant colors, clean dark outlines, flat shading. No text, no numbers, no labels, no grid lines, no frames, no borders.",
   "negative": "text, letters, numbers, labels, watermark, signature, grid lines, frame, border, photo, realistic, 3d render, overlapping items, cropped",
   "model": "Z-Image-Turbo",
@@ -14658,7 +14939,7 @@
   "id": "prop_ice_pillar",
   "kind": "prop",
   "out": "assets/props/ice_pillar.png",
-  "group": "15",
+  "group": "16",
   "prompt": "pixel art game prop sprite, purple ice palace pillar, isolated on plain flat white background, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
   "model": "AlbedoBase XL (SDXL)",
@@ -14694,7 +14975,7 @@
   "id": "prop_kazan",
   "kind": "prop",
   "out": "assets/props/kazan.png",
-  "group": "15",
+  "group": "16",
   "prompt": "pixel art game prop sprite, big black cauldron kazan on fire, isolated on plain flat white background, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
   "model": "AlbedoBase XL (SDXL)",
@@ -14730,7 +15011,7 @@
   "id": "prop_altybaqan",
   "kind": "prop",
   "out": "assets/props/altybaqan.png",
-  "group": "15",
+  "group": "16",
   "prompt": "pixel art game prop sprite, kazakh swing altybakan wooden frame with ribbons, isolated on plain flat white background, single subject only, entire figure visible with empty margin around it, clean flat colors, crisp edges",
   "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, photo, realistic, 3d render, multiple characters, two characters, duplicate, character sheet, turnaround, cut off, out of frame, cropped feet, scenery, landscape, detailed background, ground, shadow, gradient background, caption",
   "model": "AlbedoBase XL (SDXL)",
@@ -15118,6 +15399,62 @@
   "chosen": null,
   "chosen_by": null,
   "status": "pending"
+ },
+ {
+  "id": "title",
+  "kind": "scene",
+  "out": "assets/ui/title.png",
+  "group": "17",
+  "prompt": "pixel art illustration, cinematic, storybook, kazakh folklore fairy tale, no text, epic key art, little kazakh girl with owl feather taqiya and red vest standing on a snowy hill looking at a distant ice palace, steppe, aurora, spring flowers breaking through the snow. No text, no letters, no watermark, no border.",
+  "negative": "text, letters, words, watermark, signature, logo, frame, border, blurry, jpeg artifacts, cropped, multiple views, collage, grid, nsfw, gore, blood, speech bubble, ui, multiple panels, comic panels, deformed, extra limbs",
+  "model": "Z-Image-Turbo",
+  "params": {
+   "steps": 9,
+   "cfg_scale": 1.0,
+   "sampler_name": "k_euler",
+   "scheduler": "simple",
+   "width": 1280,
+   "height": 720,
+   "seed": "724990061",
+   "n": 1
+  },
+  "base_seed": 724990059,
+  "variants": 3,
+  "seeds": [
+   {
+    "seed": 724990059,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   },
+   {
+    "seed": 724990060,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   },
+   {
+    "seed": 724990061,
+    "gen_seed": null,
+    "model": "Z-Image-Turbo",
+    "status": "new",
+    "flags": [],
+    "err": null,
+    "rejected": false,
+    "worker": null
+   }
+  ],
+  "chosen": null,
+  "chosen_by": null,
+  "status": "generating"
  },
  {
   "id": "app_icon",

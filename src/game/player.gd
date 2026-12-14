@@ -877,10 +877,12 @@ func _apply_hits() -> void:
 	var hitd: Dictionary = atk["hit"]
 	var count = hitd.size() + targets.size()
 	var any_crit := false
+	var any_new := false
 	var eff = G.item_data(it).get("effect")
 	for e in targets:
 		if hitd.has(e): continue
 		hitd[e] = true
+		any_new = true
 		var kbv: float = h["kb"]
 		if eff == "knock2": kbv *= 2.0
 		var kb := Vector2(facing * kbv, -min(kbv * 0.3, 80.0))
@@ -896,6 +898,9 @@ func _apply_hits() -> void:
 		if before_crit: any_crit = true
 		if eff == "gold_kill" and e.dead:
 			for i in 5: level.add_obj(Obj.make("coin", {"v": 6 + level.bi * 3}), e.center())
+	# стоп-кадр, тряска и вибрация — только на новом попадании (раньше повторялись каждый
+	# активный кадр, пока враг в зоне удара: серия замедлялась вдвое, телефон вибрировал без остановки)
+	if not any_new: return
 	var hs: float = h["hs"]
 	if any_crit:
 		hs *= 1.6

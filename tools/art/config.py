@@ -317,18 +317,16 @@ def priority_groups(manifest):
             put(i, "07")
     for i in ["bg_yurt", "bg_aul", "bg_passage", "tex_felt"]:
         put(i, "08")
-    # --- порядок координатора (2026-12-14, 2-е указание): тайлы -> фоны -> боссы -> враги -> сцены ->
-    # пропсы -> снаряды -> иконка приложения
+    # --- порядок координатора (2026-12-14, 3-е указание): тайлы -> дальние фоны -> боссы -> враги ->
+    # сцены -> средние слои -> пропсы и снаряды -> титул
     # 10: тайлы биомов 2–7 (dala первой — её стены использует и проход между биомами)
     for n in [4, 2, 3, 5, 6, 7]:
         b = biomes[n - 1]
         put(f"tex_{b['id']}", "10")
         put(f"back_{b['id']}", "10")
-    # 11: дальние фоны, затем средние слои
+    # 11: дальние фоны
     for n in range(2, 8):
         put(f"far_{biomes[n - 1]['id']}", "11")
-    for n in range(2, 8):
-        put(f"mid_{biomes[n - 1]['id']}", "11")
     # 12: боссы
     for n in range(2, 8):
         b = biomes[n - 1]
@@ -340,19 +338,21 @@ def priority_groups(manifest):
         for i, e in enemies.items():
             if e.get("biome") == n:
                 put(i, "13")
-    # 14: титул и сцены
-    put("title", "14")
+    # 14: сцены (у них есть запасной коллаж в игре, поэтому после врагов)
     for i in ids:
-        if kind[i] == "scene":
+        if kind[i] == "scene" and i != "title":
             put(i, "14")
-    # 15: пропсы (хаб, биомы, финал)
+    # 15: средние слои параллакса
+    for n in range(2, 8):
+        put(f"mid_{biomes[n - 1]['id']}", "15")
+    # 16: пропсы (хаб, биомы, финал) и снаряды
     for i in PROP_HUB + list(PROP_BIOME) + PROP_FINAL:
-        put(i, "15")
-    # 16: снаряды
+        put(i, "16")
     for i in ids:
         if kind[i] == "proj":
             put(i, "16")
-    # 17: иконка приложения
+    # 17: титул; иконка приложения (уже готова)
+    put("title", "17")
     put("app_icon", "17")
     for i in ids:
         put(i, "99")

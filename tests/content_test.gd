@@ -85,6 +85,8 @@ func _run() -> void:
 	if only == "" or only == "s": await _skills()
 	if only == "" or only == "b": await _batas()
 	if only == "" or only == "e": await _enemies()
+	if only == "dps": await _dps()
+	if only == "dpsdbg": await _dps_dbg()
 	G.meta = meta_backup
 	G.save_meta()
 	G.clear_run_save()
@@ -223,3 +225,78 @@ func _enemies() -> void:
 				await physics(20)
 			ok("enemy_dies_%s%s" % [eid, "_elite" if elite else ""], not is_instance_valid(e) or e.dead, "hp=%.0f" % (e.hp if is_instance_valid(e) else -1.0))
 	await _clear_enemies()
+
+# ------------------------------------------------------------------ замер DPS (анализ баланса)
+## Каждое оружие уровня 1 без качества и аффиксов, характеристики 0: 10 с частых нажатий атаки
+## по оглушённому манекену. Печатает CONTENT_DPS <id> <архетип> <урон/с>.
+func _dps() -> void:
+	G.run["stats"] = {"k": 0, "a": 0, "t": 0}
+	G.run["batas"] = []
+	for wid in G.weapons.keys():
+		await _clear_enemies()
+		_reset_player()
+		var p := lv().player
+		var it := G.make_item(wid, 1, 0)
+		G.run["weapons"][0] = it
+		G.run["weapons"][1] = null
+		p._refresh_weapon_sprite()
+		var arch: String = G.item_data(it)["arch"]
+		var near := Combat.is_melee(arch) or arch in ["shield", "ring", "drum"]
+		# манекен без статусов (оглушение/корни дают криты части оружия), не двигается
+		var e := _dummy("qarpyq", 30.0 if near else 110.0, 1000000.0, false)
+		e.knock_res = 1.0
+		e.speed = 0.0
+		var hp0 := e.hp
+		var hold: bool = arch in ["charge_bow"]     # натянуть до полного заряда (0,9 с) и отпустить
+		var cont: bool = arch in ["rapid_bow"]      # скорострельный лук стреляет, пока кнопка зажата
+		if cont: Input.action_press("atk1")
+		for k in 120:
+			if hold:
+				if k % 14 == 0: Input.action_press("atk1")
+				if k % 14 == 12: Input.action_release("atk1")
+				await physics(5)
+			elif cont:
+				await physics(5)
+			else:
+				await tap("atk1", 2)
+				await physics(3)
+			# манекен не уезжает: возвращаем на место
+			if is_instance_valid(e): e.position.x = p.position.x + (30.0 if near else 110.0) * p.facing
+		Input.action_release("atk1")
+		await physics(40)
+		print("CONTENT_DPS %s %s %.1f" % [wid, arch, (hp0 - e.hp) / 10.0])
+	await _clear_enemies()
+
+func _dps_dbg() -> void:
+	var wid := "ata_qylyshy"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--w="): wid = a.substr(4)
+	G.run["stats"] = {"k": 0, "a": 0, "t": 0}
+	await _clear_enemies()
+	_reset_player()
+	var p := lv().player
+	G.run["weapons"][0] = G.make_item(wid, 1, 0)
+	G.run["weapons"][1] = null
+	p._refresh_weapon_sprite()
+	var e := _dummy("qarpyq", 30.0, 1000000.0, false)
+	e.knock_res = 1.0
+	e.speed = 0.0
+	var last := e.hp
+	var f := 0
+	for k in 60:
+		Input.action_press("atk1")
+		for j in 2:
+			await physics(1)
+			f += 1
+			if e.hp != last:
+				print("HIT f=%d dmg=%.1f state=%d idx=%s dx=%.0f" % [f, last - e.hp, p.state, str(p.atk.get("idx", "-")), e.position.x - p.position.x])
+				last = e.hp
+			if f < 90: print("TR f=%d st=%d ph=%s t=%.3f buf=%.3f hs=%.3f" % [f, p.state, str(p.atk.get("phase", "-")), float(p.atk.get("t", -1.0)), float(p.buf.get("atk1", 0.0)), lv().hitstop])
+		Input.action_release("atk1")
+		for j in 3:
+			await physics(1)
+			f += 1
+			if e.hp != last:
+				print("HIT f=%d dmg=%.1f state=%d idx=%s dx=%.0f" % [f, last - e.hp, p.state, str(p.atk.get("idx", "-")), e.position.x - p.position.x])
+				last = e.hp
+		e.position.x = p.position.x + 30.0 * p.facing

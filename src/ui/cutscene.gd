@@ -23,7 +23,31 @@ const SCENES := {
 	],
 }
 
+## Пока у кадра нет своей иллюстрации — компоновка из готовых картинок нейросети: фон (первый
+## существующий из списка), портрет, реквизит, иконки ингредиентов. Только раскладка и
+## анимация готовых изображений; как только появится assets/scenes/<кадр>.png — берётся он.
+const ING := ["su", "tuz", "un", "dan", "et", "sut", "mai"]
+const COLLAGE := {
+	"intro1": {"bg": ["aul"], "tint": Color(0.55, 0.6, 0.95), "icons": 7, "mode": "fly"},
+	"intro2": {"bg": ["yurt_in", "aul"], "tint": Color(0.7, 0.82, 1.0), "props": ["frozen_villager"]},
+	"intro3": {"bg": ["yurt_in", "aul"], "portrait": "balausa"},
+	"intro4": {"bg": ["bulaq_far", "aul"], "portrait": "balausa", "icons": 7, "mode": "dim"},
+	"trans1": {"bg": ["tuz_far", "passage"], "icons": 1},
+	"trans2": {"bg": ["diirmen_far", "passage"], "icons": 2},
+	"trans3": {"bg": ["dala_far", "passage"], "icons": 3},
+	"trans4": {"bg": ["shatqal_far", "passage"], "icons": 4},
+	"trans5": {"bg": ["zhailau_far", "passage"], "icons": 5, "props": ["kokzhal_ally"]},
+	"trans6": {"bg": ["saray_far", "passage"], "icons": 6},
+	"final1": {"bg": ["aul"], "tint": Color(1.0, 0.92, 0.85), "portrait": "balausa"},
+	"final2": {"bg": ["yurt_in", "aul"], "props": ["kazan"], "icons": 7, "mode": "ring"},
+	"final3": {"bg": ["aul"], "props": ["altybaqan"], "portrait": "balausa"},
+	"final4": {"bg": ["aul"], "portrait": "kydyr", "weapon": "dombyra"},
+	"final5": {"bg": ["aul"], "portrait": "balausa", "icons": 7},
+}
+
 var frames: Array = []
+var collage: Control
+var cdef: Dictionary = {}
 var idx := 0
 var shown := 0.0
 var t := 0.0
@@ -50,6 +74,11 @@ func _ready() -> void:
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(img)
+	collage = Control.new()
+	collage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	collage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	collage.draw.connect(_draw_collage)
+	add_child(collage)
 	# подпись рисуется поверх картинки: дочерние узлы идут после _draw() родителя
 	cap = Control.new()
 	cap.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -65,8 +94,17 @@ func _show(i: int) -> void:
 	idx = i
 	shown = 0.0
 	t = 0.0
-	img.texture = G.tex("res://assets/scenes/%s.png" % frames[i][0])
-	img.modulate.a = 0.0
+	var id: String = frames[i][0]
+	img.texture = G.tex("res://assets/scenes/%s.png" % id)
+	img.modulate = Color(1, 1, 1, 0)
+	cdef = {}
+	if img.texture == null and COLLAGE.has(id):
+		cdef = COLLAGE[id]
+		for b in cdef.get("bg", []):
+			img.texture = G.tex("res://assets/bg/%s.png" % b)
+			if img.texture != null: break
+		var tint: Color = cdef.get("tint", Color.WHITE)
+		img.modulate = Color(tint.r, tint.g, tint.b, 0.0)
 	img.pivot_offset = get_viewport_rect().size * 0.5
 
 func _process(dt: float) -> void:
@@ -75,6 +113,7 @@ func _process(dt: float) -> void:
 	img.scale = Vector2.ONE * (1.0 + t * 0.006)
 	shown += dt * 40.0
 	cap.queue_redraw()
+	if not cdef.is_empty(): collage.queue_redraw()
 
 func _next() -> void:
 	var txt: String = frames[idx][1]
@@ -122,6 +161,67 @@ func _draw_caption() -> void:
 		y += 18
 	if shown >= txt.length() and int(t * 2.0) % 2 == 0:
 		cap.draw_string(G.font, Vector2(vs.x - 28, vs.y - 10), "▼", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("eebd47"))
+
+func _draw_collage() -> void:
+	if cdef.is_empty(): return
+	var vs := get_viewport_rect().size
+	var a := clampf(t * 2.0, 0.0, 1.0)
+	var floor_y := vs.y - 72.0          # над полосой подписи
+	# реквизит — слева, на «полу» кадра
+	var px := 40.0
+	for pid in cdef.get("props", []):
+		var pt: Texture2D = G.tex("res://assets/props/%s.png" % pid)
+		if pt == null: continue
+		var k := floorf(clampf(150.0 / pt.get_height(), 1.0, 4.0))
+		var sz := pt.get_size() * k
+		collage.draw_texture_rect(pt, Rect2(px, floor_y - sz.y, sz.x, sz.y), false, Color(1, 1, 1, a))
+		px += sz.x + 16.0
+	# портрет — справа, с лёгким «дыханием»
+	var por: String = cdef.get("portrait", "")
+	if por != "":
+		var ptx: Texture2D = G.tex("res://assets/portraits/%s.png" % por)
+		if ptx != null:
+			var k2 := floorf(clampf(220.0 / ptx.get_height(), 1.0, 3.0))
+			var sz2 := ptx.get_size() * k2
+			var bob := sin(t * 1.6) * 2.0
+			var r := Rect2(vs.x - sz2.x - 36.0, floor_y - sz2.y + bob, sz2.x, sz2.y)
+			collage.draw_rect(r.grow(4.0), Color(0.03, 0.02, 0.08, 0.55 * a))
+			collage.draw_texture_rect(ptx, r, false, Color(1, 1, 1, a))
+			collage.draw_rect(r.grow(4.0), Color(0.93, 0.74, 0.28, a), false, 2.0)
+	# ингредиенты: собранные — в ряд по центру; «fly» — улетают вверх (похищены),
+	# «dim» — ещё не собраны, «ring» — по кругу над казаном
+	var n: int = int(cdef.get("icons", 0))
+	var mode: String = cdef.get("mode", "")
+	var wid: String = cdef.get("weapon", "")
+	var list := []
+	for i in n: list.append(G.tex("res://assets/icons/ingredients/%s.png" % ING[i]))
+	if wid != "": list.append(G.icon_for("w", wid))
+	# ряд помещается слева от портрета: крупно (×3), если влезает, иначе ×2
+	var right := vs.x - 20.0
+	if por != "": right = vs.x - 36.0 - 96.0 * 2.0 - 28.0
+	var avail := right - 20.0
+	var k3 := 3.0 if list.size() * (24.0 * 3.0 + 14.0) <= avail else 2.0
+	var step := minf(24.0 * k3 + 14.0, avail / maxf(1.0, list.size()))
+	var cx := 20.0 + avail * 0.5 - (list.size() - 1) * step * 0.5
+	for i in list.size():
+		var it: Texture2D = list[i]
+		if it == null: continue
+		var c := Vector2(cx + i * step, vs.y * 0.36 + sin(t * 2.0 + i * 0.9) * 3.0)
+		var col := Color(1, 1, 1, a)
+		match mode:
+			"fly":
+				var u := clampf((t - 0.8) * 0.17 - i * 0.03, 0.0, 1.0)
+				c.y -= u * vs.y * 0.45
+				col.a = a * (1.0 - u)
+			"dim":
+				col = Color(0.45, 0.5, 0.6, a * 0.85)
+			"ring":
+				var ang := TAU * float(i) / list.size() + t * 0.4
+				c = Vector2(vs.x * 0.5, vs.y * 0.34) + Vector2(cos(ang) * 120.0, sin(ang) * 46.0)
+		var sz3 := Vector2(24, 24) * k3
+		if mode != "dim":
+			collage.draw_circle(c, sz3.x * 0.62, Color(1.0, 0.86, 0.45, 0.18 * col.a))
+		collage.draw_texture_rect(it, Rect2(c - sz3 * 0.5, sz3), false, col)
 
 func _wrap(s: String, w: float) -> Array:
 	var out := []

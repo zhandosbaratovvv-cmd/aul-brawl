@@ -205,18 +205,23 @@ func _update_bg() -> void:
 		bg_far[0].visible = false
 		bg_far[2].visible = false
 		return
-	for arr_k in [[bg_far, 0.12, 0.03], [bg_mid, 0.35, 0.08]]:
+	for arr_k in [[bg_far, 0.12, 0.03, 1.0], [bg_mid, 0.35, 0.08, 1.08]]:
 		var arr: Array = arr_k[0]
 		if arr.is_empty(): continue
 		var tw: float = (arr[0] as Sprite2D).texture.get_width()
 		var th: float = (arr[0] as Sprite2D).texture.get_height()
 		var sc := vs.y / th
-		var off: float = fposmod(-cx.x * float(arr_k[1]), tw * sc)
+		var scl: float = sc * float(arr_k[3])
+		var w: float = tw * scl
+		# картинки нейросети не бесшовные: соседние копии чередуются с зеркальной, поэтому край
+		# переходит сам в себя. Период — две ширины, чтобы чётность копии не прыгала при сдвиге.
+		var off: float = fposmod(-cx.x * float(arr_k[1]), 2.0 * w)
 		var oy: float = clampf(-(cx.y - H * T * 0.5) * float(arr_k[2]), -30.0, 30.0)
 		for i in arr.size():
 			var s: Sprite2D = arr[i]
-			s.scale = Vector2(sc, sc) * (1.08 if arr_k[1] != 0.12 else 1.0)
-			s.position = Vector2(off + (i - 1) * tw * sc, oy - (s.scale.y - sc) * th * 0.5)
+			s.scale = Vector2(scl, scl)
+			s.flip_h = i != 1
+			s.position = Vector2(off + (i - 2) * w, oy - (scl - sc) * th * 0.5)
 
 func _build_tiles() -> void:
 	var p := _wall_paths()

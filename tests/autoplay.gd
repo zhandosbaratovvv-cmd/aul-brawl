@@ -145,6 +145,25 @@ func _physics_process(dt: float) -> void:
 			Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
 			Performance.get_monitor(Performance.OBJECT_COUNT), Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 			level.enemies.size(), level.projs.size() if "projs" in level else -1])
+
+	if frame == 5 and args.has("noenemies") and level and is_instance_valid(level):
+		for e in level.enemies: e.removed = true
+	if frame == 5 and args.has("nohud") and level and is_instance_valid(level):
+		level.hud.visible = false
+		level.touch.visible = false
+	if frame == 5 and args.has("noobjs") and level and is_instance_valid(level):
+		for o in level.objs:
+			if o.kind != "exit": o.removed = true
+	if args.has("perf") and frame % 300 == 0:
+		print("PERF2 res=%d orphans=%d objs=%d nodes=%d" % [Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT),
+			Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_COUNT),
+			Performance.get_monitor(Performance.OBJECT_NODE_COUNT)])
+	# --cs_step=N: листать сцену — текст целиком перед снимком, следующий кадр сразу после
+	if args.has("cs_step") and G.current_scene != null and is_instance_valid(G.current_scene) \
+			and G.current_scene.has_method("_next"):
+		var n := int(args["cs_step"])
+		if frame % n == n - 5: G.current_scene.set("shown", 99999.0)
+		if frame % n == 1 and frame > 1: G.current_scene.call("_next")
 	if shot != "" and every > 0 and frame % every == 0:
 		_shot("%s_%05d.png" % [shot, frame])
 	if frame >= frames:

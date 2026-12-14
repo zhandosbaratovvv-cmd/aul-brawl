@@ -2,7 +2,8 @@
 # Все автотесты «Наурыз: Жеті дәм» одной командой.
 #   tools/run_tests.sh [quick|full]
 #   quick (по умолчанию): 60 сидов генератора на биом, системы, контент, шрифт, запуск без ошибок
-#   full: 1000 сидов на биом + бои со всеми 7 стражами (бот, режим бессмертия) + сквозной прогон
+#   full: 1000 сидов на биом + бои со всеми 7 стражами (бот, режим бессмертия) + замер DPS
+#         оружия (обновляет docs/BALANCE.md) + сквозной прогон
 # Логи — в builds/test-logs/, итог — в конце вывода. Код возврата 0, только если всё прошло.
 set -u
 cd "$(dirname "$0")/.."
@@ -56,6 +57,11 @@ if [ "$MODE" = "full" ]; then
     elif grep -q "boss_done=true" "$LOG/boss_$b.log"; then pass "страж $b побеждён";
     else pass "страж $b: ошибок нет, не добит за 15000 кадров ($last)"; fi
   done
+  echo "== DPS оружия на манекене (замер в игре) → docs/BALANCE.md"
+  "$GODOT" --headless --path . --fixed-fps 60 -- --scene=content --only=dps > "$LOG/dps.log" 2>&1
+  python3 tools/balance.py --measured="$LOG/dps.log" > "$LOG/balance.txt" 2>&1
+  if grep -q "⚠" docs/BALANCE.md || grep -q "SCRIPT ERROR" "$LOG/dps.log"; then fail "баланс" "docs/BALANCE.md";
+  else pass "баланс: модель и замер ($(grep -c CONTENT_DPS "$LOG/dps.log") видов оружия)"; fi
   echo "== сквозной прогон: 7 биомов подряд, переходы, финал"
   "$GODOT" --headless --path . --fixed-fps 60 -- --scene=level --kind=biome --biome=0 --seed=21 \
     --bot=campaign --god=1 --frames=200000 > "$LOG/campaign.log" 2>&1
