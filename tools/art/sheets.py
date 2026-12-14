@@ -130,7 +130,62 @@ def build(key, raw=False, only_chosen=False, cols=None, per_sheet=24, tag=None):
     return paths
 
 
+def build_sheet_review(sid, scale=4):
+    """Лист-предварительный просмотр: исходный лист (768 px) + нарезанные предметы (×scale) с подписями."""
+    st, man, ovr = load()
+    order = C.priority_groups(list(man.values()))
+    sheets = {s["id"]: s for s in C.build_sheets(list(man.values()), order)}
+    sh = sheets[sid]
+    ent = st["entries"].get(sid, {})
+    paths = []
+    for a in ent.get("attempts", []):
+        if a.get("status") != "processed" or not a.get("proc"):
+            continue
+        prev = Image.open(f"{R}/{a['proc']}").convert("RGB")
+        key = f"{sid}:{a['seed']}"
+        cells = []
+        for k, it in enumerate(sh["items"]):
+            ia = next((x for x in st["entries"].get(it, {}).get("attempts", []) if x.get("sheet_key") == key), None)
+            ch = st["entries"].get(it, {}).get("chosen")
+            im = None
+            if ia and ia.get("proc") and os.path.exists(f"{R}/{ia['proc']}"):
+                im = Image.open(f"{R}/{ia['proc']}").convert("RGBA")
+                im = im.resize((im.width * scale, im.height * scale), Image.NEAREST)
+            other = ""
+            if ch is not None and (ia is None or ch != ia["seed"]):
+                other = f" [chosen {ch}]"
+            cells.append((f"{k}:{it.split('_', 1)[1][:16]}{other}", ",".join(ia.get("flags", [])) if ia else "MISSING", im))
+        cw, chh = 34 * scale + 40, 34 * scale + 36
+        cols = sh["cols"]
+        rows = (len(cells) + cols - 1) // cols
+        W = prev.width + 20 + cols * cw
+        H = max(prev.height, rows * chh) + 10
+        out = Image.new("RGB", (W, H), (58, 60, 78))
+        out.paste(prev, (5, 5))
+        d = ImageDraw.Draw(out)
+        for k, (label, fl, im) in enumerate(cells):
+            x = prev.width + 15 + (k % cols) * cw
+            y = 5 + (k // cols) * chh
+            if im is not None:
+                bgc = Image.new("RGBA", im.size, (150, 150, 165, 255))
+                bgc.alpha_composite(im)
+                out.paste(bgc.convert("RGB"), (x, y))
+            d.text((x, y + 34 * scale + 2), label[:30], fill=(255, 255, 255))
+            if fl:
+                d.text((x, y + 34 * scale + 16), fl[:30], fill=(255, 170, 120))
+        os.makedirs(OUT, exist_ok=True)
+        pth = f"{OUT}/{sid}_{a['seed']}.png"
+        out.save(pth)
+        paths.append(pth)
+        print(pth, out.size, a.get("flags"))
+    return paths
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "--sheet":
+        for sid_ in sys.argv[2:]:
+            build_sheet_review(sid_)
+        sys.exit(0)
     ap = argparse.ArgumentParser()
     ap.add_argument("key")
     ap.add_argument("--raw", action="store_true")

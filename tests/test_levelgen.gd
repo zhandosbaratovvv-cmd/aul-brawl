@@ -10,9 +10,13 @@ func _init() -> void:
 	var args := OS.get_cmdline_user_args()
 	var seeds := 1000
 	if args.size() > 0: seeds = int(args[0])
+	# второй аргумент (необязательно): номера биомов через запятую, например 2,3
+	var only: Array = []
+	if args.size() > 1:
+		for x in args[1].split(","): only.append(int(x))
 	var fails := 0
 	fails += test_templates()
-	fails += test_biomes(seeds)
+	fails += test_biomes(seeds, only)
 	print("ИТОГ: ", "OK" if fails == 0 else "ОШИБОК %d" % fails)
 	quit(1 if fails > 0 else 0)
 
@@ -86,9 +90,10 @@ func test_templates() -> int:
 						break
 	return fails
 
-func test_biomes(seeds: int) -> int:
+func test_biomes(seeds: int, only: Array = []) -> int:
 	var fails := 0
 	for bi in BIOMES.size():
+		if not only.is_empty() and not ((bi + 1) in only): continue
 		var b: String = BIOMES[bi]
 		var t0 := Time.get_ticks_msec()
 		var bad := 0
