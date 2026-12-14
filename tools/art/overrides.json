@@ -141,7 +141,7 @@
  },
  "prop_chest_cursed": {
   "accept": true,
-  "choose": 730077096,
+  "choose": 730077097,
   "crop": {
    "730077096": [
     0.0,
@@ -158,12 +158,22 @@
   "choose": 158820543
  },
  "prop_forge": {
+  "accept": true,
+  "choose": 650866579,
   "more": 2,
   "note": "weird T-shaped pole; anvil on stump prompt",
   "prompt": "pixel art game prop sprite, heavy black iron blacksmith anvil standing on a thick wooden tree stump, a hammer resting on top, a few glowing orange sparks, side view, isolated on plain flat white background",
   "reject": [
    650866578
   ]
+ },
+ "prop_lantern": {
+  "accept": true,
+  "choose": 291933058
+ },
+ "prop_pedestal": {
+  "accept": true,
+  "choose": 8827748
  },
  "prop_shop": {
   "accept": true,
@@ -172,6 +182,14 @@
  "prop_tan_door": {
   "accept": true,
   "choose": 62400918
+ },
+ "prop_tan_door_closed": {
+  "accept": true,
+  "choose": 352370594
+ },
+ "prop_torch": {
+  "accept": true,
+  "choose": 641077961
  },
  "qarpyq": {
   "accept": true,

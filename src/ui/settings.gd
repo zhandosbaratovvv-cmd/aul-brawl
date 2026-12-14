@@ -12,6 +12,7 @@ static func build(vb: VBoxContainer, back: Callable) -> void:
 	_toggle(vb, "Цифры урона", "dmg_numbers")
 	_toggle(vb, "Автоприцел", "auto_aim")
 	_toggle(vb, "Таймер забега", "show_timer")
+	_toggle(vb, "Подсказки обучения", "hints")
 	_toggle(vb, "Режим помощи «Ақ жол» (−50% урона, +1 заряд)", "assist")
 	var hb := HBoxContainer.new()
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER

@@ -136,7 +136,7 @@
    "scheduler": "simple",
    "width": 1536,
    "height": 576,
-   "seed": "597313174",
+   "seed": "597313173",
    "n": 1
   },
   "base_seed": 597313170,
@@ -176,28 +176,34 @@
    },
    {
     "seed": 597313173,
-    "gen_seed": null,
+    "gen_seed": "597313173",
     "model": "Z-Image-Turbo",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee 4090N"
    },
    {
     "seed": 597313174,
-    "gen_seed": null,
+    "gen_seed": "597313174",
     "model": "Z-Image-Turbo",
-    "status": "submitted",
-    "flags": [],
+    "status": "processed",
+    "flags": [
+     "mask"
+    ],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee 4090N"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating",
+  "chosen": 597313173,
+  "chosen_by": "auto",
+  "status": "done",
+  "size": [
+   960,
+   360
+  ],
   "note": "AlbedoBase full scenes again -> Z-Image"
  },
  {
@@ -1218,28 +1224,28 @@
    },
    {
     "seed": 589693080,
-    "gen_seed": null,
+    "gen_seed": "589693080",
     "model": "Z-Image-Turbo",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee 4090N"
    },
    {
     "seed": 589693081,
-    "gen_seed": null,
+    "gen_seed": "589693081",
     "model": "Z-Image-Turbo",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee 4090N"
    }
   ],
   "chosen": 589693078,
   "chosen_by": "auto",
-  "status": "done+generating",
+  "status": "done",
   "src": "assets/_src/domalaq.png",
   "src_size": [
    512,
@@ -1518,7 +1524,7 @@
    "karras": true,
    "width": 768,
    "height": 768,
-   "seed": "730077096",
+   "seed": "730077097",
    "n": 1
   },
   "base_seed": 730077096,
@@ -1545,16 +1551,16 @@
     "worker": "Simebone"
    }
   ],
-  "chosen": 730077096,
+  "chosen": 730077097,
   "chosen_by": "manual",
   "status": "accepted",
   "src": "assets/_src/prop_chest_cursed.png",
   "src_size": [
-   241,
-   284
+   512,
+   455
   ],
   "size": [
-   17,
+   22,
    20
   ],
   "note": "raw had 4 chests; cropped top-left one"
@@ -1619,7 +1625,7 @@
    "karras": true,
    "width": 768,
    "height": 768,
-   "seed": "650866580",
+   "seed": "650866579",
    "n": 1
   },
   "base_seed": 650866578,
@@ -1637,28 +1643,37 @@
    },
    {
     "seed": 650866579,
-    "gen_seed": null,
+    "gen_seed": "650866579",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    },
    {
     "seed": 650866580,
-    "gen_seed": null,
+    "gen_seed": "650866580",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Simebone"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating",
+  "chosen": 650866579,
+  "chosen_by": "manual",
+  "status": "accepted",
+  "src": "assets/_src/prop_forge.png",
+  "src_size": [
+   460,
+   512
+  ],
+  "size": [
+   29,
+   32
+  ],
   "note": "weird T-shaped pole; anvil on stump prompt"
  },
  {
@@ -1786,8 +1801,8 @@
    }
   ],
   "chosen": 352370594,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen_by": "manual",
+  "status": "accepted",
   "src": "assets/_src/prop_tan_door_closed.png",
   "src_size": [
    478,
@@ -1831,8 +1846,8 @@
    }
   ],
   "chosen": 8827748,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen_by": "manual",
+  "status": "accepted",
   "src": "assets/_src/prop_pedestal.png",
   "src_size": [
    380,
@@ -1876,8 +1891,8 @@
    }
   ],
   "chosen": 641077961,
-  "chosen_by": "auto",
-  "status": "done",
+  "chosen_by": "manual",
+  "status": "accepted",
   "src": "assets/_src/prop_torch.png",
   "src_size": [
    326,
@@ -1925,7 +1940,7 @@
     "seed": 291933059,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -1933,8 +1948,8 @@
    }
   ],
   "chosen": 291933058,
-  "chosen_by": "auto",
-  "status": "done+generating",
+  "chosen_by": "manual",
+  "status": "accepted",
   "src": "assets/_src/prop_lantern.png",
   "src_size": [
    261,
@@ -1968,6 +1983,20 @@
   "seeds": [
    {
     "seed": 462859077,
+    "gen_seed": "462859077",
+    "model": "AlbedoBase XL (SDXL)",
+    "status": "processed",
+    "flags": [
+     "edge:tblr",
+     "multi",
+     "busybg"
+    ],
+    "err": null,
+    "rejected": false,
+    "worker": "Wanabeelee-N"
+   },
+   {
+    "seed": 462859078,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
     "status": "submitted",
@@ -1977,9 +2006,18 @@
     "worker": null
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 462859077,
+  "chosen_by": "auto",
+  "status": "done+generating",
+  "src": "assets/_src/prop_ice_crystals.png",
+  "src_size": [
+   512,
+   512
+  ],
+  "size": [
+   24,
+   24
+  ]
  },
  {
   "id": "prop_shanyraq_tp",
@@ -2004,18 +2042,27 @@
   "seeds": [
    {
     "seed": 748765754,
-    "gen_seed": null,
+    "gen_seed": "748765754",
     "model": "AlbedoBase XL (SDXL)",
-    "status": "submitted",
+    "status": "processed",
     "flags": [],
     "err": null,
     "rejected": false,
-    "worker": null
+    "worker": "Wanabeelee-N"
    }
   ],
-  "chosen": null,
-  "chosen_by": null,
-  "status": "generating"
+  "chosen": 748765754,
+  "chosen_by": "auto",
+  "status": "done",
+  "src": "assets/_src/prop_shanyraq_tp.png",
+  "src_size": [
+   512,
+   508
+  ],
+  "size": [
+   20,
+   20
+  ]
  },
  {
   "id": "prop_vine",
@@ -2078,7 +2125,7 @@
     "seed": 977292429,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -2114,7 +2161,7 @@
     "seed": 264596483,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,
@@ -2150,7 +2197,7 @@
     "seed": 460451207,
     "gen_seed": null,
     "model": "AlbedoBase XL (SDXL)",
-    "status": "new",
+    "status": "submitted",
     "flags": [],
     "err": null,
     "rejected": false,

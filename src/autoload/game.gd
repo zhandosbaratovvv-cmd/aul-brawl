@@ -155,7 +155,7 @@ func vibrate(ms: int) -> void:
 func default_settings() -> Dictionary:
 	return {"music": 0.7, "sfx": 0.85, "vibration": true, "shake": 1.0, "assist": false,
 		"touch_scale": 1.0, "touch_alpha": 0.55, "touch_layout": {}, "show_timer": true,
-		"auto_aim": true, "dmg_numbers": true}
+		"auto_aim": true, "dmg_numbers": true, "hints": true}
 
 func load_settings() -> void:
 	settings = default_settings()

@@ -19,6 +19,32 @@ var _wo_k := 0.0
 var spring_timer := -1.0      # финальный бой: обратный отсчёт до весны
 static var _fog_tex: GradientTexture2D = null
 
+# ------------------------------------------------------------------ подсказки (обучение)
+## Каждая подсказка показывается один раз за всю игру; текст — под устройство:
+## [сенсор, клавиатура, геймпад].
+const HINTS := {
+	"move": ["Джойстик слева — бег, ▲ — прыжок.", "A/D или ←/→ — бег, Пробел — прыжок.", "Стик — бег, A — прыжок."],
+	"interact": ["✋ — действие: двери, сундуки, предметы, разговор.", "E — действие: двери, сундуки, предметы, разговор.", "Нажатие правого стика или RT — действие."],
+	"map": ["☰ — пауза и карта уровня. Карта открывается по ходу пути.", "M или Tab — карта уровня. Она открывается по ходу пути.", "Back — карта уровня. Она открывается по ходу пути."],
+	"attack": ["Кнопки с оружием — удар. Третий удар серии — мощный финал!", "J — оружие 1, K — оружие 2. Третий удар серии — мощный финал!", "X — оружие 1, Y — оружие 2. Третий удар серии — мощный финал!"],
+	"roll": ["» — перекат: неуязвимость. Катись сквозь врагов, отменяй замах.", "Shift — перекат: неуязвимость. Катись сквозь врагов, отменяй замах.", "B — перекат: неуязвимость. Катись сквозь врагов, отменяй замах."],
+	"rally": ["Тёмная часть полоски здоровья вернётся, если сразу ударить в ответ!", "Тёмная часть полоски здоровья вернётся, если сразу ударить в ответ!", "Тёмная часть полоски здоровья вернётся, если сразу ударить в ответ!"],
+	"heal": ["Чашка — «Әженің шайы»: лечит. Заряды пополняются между биомами.", "H — «Әженің шайы»: лечит. Заряды пополняются между биомами.", "LT — «Әженің шайы»: лечит. Заряды пополняются между биомами."],
+	"drop": ["Вниз + ▲ — спрыгнуть с доски.", "S (↓) + Пробел — спрыгнуть с доски.", "Вниз + A — спрыгнуть с доски."],
+	"ledge": ["Балауса держится за уступ: ▲ — забраться, вниз — отпустить.", "Пробел — забраться на уступ, S — отпустить.", "A — забраться на уступ, вниз — отпустить."],
+	"dive": ["В прыжке: вниз + удар — удар сверху, оглушает врагов.", "В прыжке: S + J — удар сверху, оглушает врагов.", "В прыжке: вниз + X — удар сверху, оглушает врагов."],
+	"nur": ["Нұр — свет весны. Трать его у Қыдыр ата между биомами: при падении он пропадёт.", "Нұр — свет весны. Трать его у Қыдыр ата между биомами: при падении он пропадёт.", "Нұр — свет весны. Трать его у Қыдыр ата между биомами: при падении он пропадёт."],
+	"tenge": ["Теңге — для лавки Алдар Көсе и кузнеца-ұсты.", "Теңге — для лавки Алдар Көсе и кузнеца-ұсты.", "Теңге — для лавки Алдар Көсе и кузнеца-ұсты."],
+	"skill": ["Кнопки навыков — над кнопками оружия. После применения нужна перезарядка.", "U и I — навыки. После применения нужна перезарядка.", "LB и RB — навыки. После применения нужна перезарядка."],
+	"boss": ["Страж! Вспышка и замах — предупреждение об атаке: успей откатиться.", "Страж! Вспышка и замах — предупреждение об атаке: успей откатиться.", "Страж! Вспышка и замах — предупреждение об атаке: успей откатиться."],
+	"food": ["Трещины в стене скрывают еду: разбей их ударом.", "Трещины в стене скрывают еду: разбей их ударом.", "Трещины в стене скрывают еду: разбей их ударом."],
+}
+var hint_q: Array = []
+var hint_txt := ""
+var hint_t := 0.0
+var _hint_poll := 0.0
+var _air_t := 0.0
+
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -37,7 +63,98 @@ func step(dt: float) -> void:
 	whiteout = max(0.0, whiteout - dt)
 	_wo_k = move_toward(_wo_k, 1.0 if whiteout > 0.0 else 0.0, dt * 1.5)
 	shown_hp = lerp(shown_hp, level.player.hp, clampf(8.0 * dt, 0.0, 1.0))
+	_hint_step(dt)
 	queue_redraw()
+
+func hint(id: String) -> void:
+	if not G.settings.get("hints", true) or not HINTS.has(id): return
+	var seen: Array = G.meta.get("hints_seen", [])
+	if id in seen or id in hint_q: return
+	hint_q.append(id)
+
+func _hint_step(dt: float) -> void:
+	_hint_poll -= dt
+	if _hint_poll <= 0.0:
+		_hint_poll = 0.25
+		_hint_check()
+	var p: Player = level.player
+	if p and not p.on_floor and p.state == Player.S_NORMAL: _air_t += dt
+	else: _air_t = 0.0
+	if hint_t > 0.0:
+		hint_t -= dt
+		return
+	if hint_q.is_empty() or modal_root != null or float(card[2]) > 0.5: return
+	var id: String = hint_q.pop_front()
+	var seen: Array = G.meta.get("hints_seen", [])
+	if id in seen: return
+	seen.append(id)
+	G.meta["hints_seen"] = seen
+	if not G.meta.get("tutorial_done", false) and "move" in seen and "attack" in seen and "roll" in seen and "heal" in seen:
+		G.meta["tutorial_done"] = true
+	var dev := 1
+	if level.touch and level.touch.enabled: dev = 0
+	elif Input.get_connected_joypads().size() > 0: dev = 2
+	hint_txt = HINTS[id][dev]
+	hint_t = 6.5
+	Snd.play("menu_move")
+
+func _hint_check() -> void:
+	var p: Player = level.player
+	if p == null or p.dead: return
+	if level.kind == "hub":
+		hint("move")
+		if prompt_text != "": hint("interact")
+		return
+	if level.kind == "passage":
+		if prompt_text != "": hint("interact")
+		return
+	if level.level_time > 6.0: hint("map")
+	for e in level.enemies:
+		if is_instance_valid(e) and not e.dead and e.aggro and p.center().distance_to(e.center()) < 170.0:
+			hint("attack")
+			break
+	if p.hp < p.max_hp - 1.0:
+		hint("roll")
+		hint("rally")
+	if p.hp < p.max_hp * 0.55: hint("heal")
+	if p.on_floor and p._on_platform(): hint("drop")
+	if p.state == Player.S_HANG: hint("ledge")
+	if _air_t > 0.7: hint("dive")
+	if int(G.run.get("nur", 0)) > 0: hint("nur")
+	if int(G.run.get("tenge", 0)) > 0: hint("tenge")
+	if level.level_time > 25.0 and G.run["skills"][0] != null: hint("skill")
+	if boss != null: hint("boss")
+	for c in level.food_cells:
+		if p.center().distance_to(Vector2(c.x * 16 + 8, c.y * 16 + 8)) < 90.0:
+			hint("food")
+			break
+
+func _draw_hint() -> void:
+	if hint_t <= 0.0 or hint_txt == "": return
+	var a: float = clampf(hint_t * 2.0, 0.0, 1.0) * clampf((6.5 - hint_t) * 4.0, 0.0, 1.0)
+	var sr := _safe()
+	var w := 300.0
+	var lines := _wrap(hint_txt, w - 16.0)
+	var h := 10.0 + 16.0 * lines.size()
+	var x := (_vs().x - w) * 0.5
+	var y := sr.position.y + 38.0
+	draw_rect(Rect2(x, y, w, h), Color(0.07, 0.06, 0.14, 0.82 * a))
+	draw_rect(Rect2(x, y, w, h), Color(0.93, 0.74, 0.28, 0.9 * a), false, 1.0)
+	for i in lines.size():
+		_text_c(Vector2(_vs().x * 0.5, y + 16.0 + 16.0 * i), lines[i], Color(1.0, 0.95, 0.75, a))
+
+func _wrap(txt: String, w: float) -> Array:
+	var res: Array = []
+	var cur := ""
+	for word in txt.split(" "):
+		var t2 := word if cur == "" else cur + " " + word
+		if G.font.get_string_size(t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x > w and cur != "":
+			res.append(cur)
+			cur = word
+		else:
+			cur = t2
+	if cur != "": res.append(cur)
+	return res
 
 func _process(_dt: float) -> void:
 	if get_tree().paused: queue_redraw()
@@ -180,6 +297,7 @@ func _draw() -> void:
 	if prompt_text != "" and modal_root == null:
 		var key := "" if level.touch.visible_controls() else "[E] "
 		_text_c(Vector2(_vs().x * 0.5, sr.end.y - 46.0), key + prompt_text, Color("fff0a0"))
+	_draw_hint()
 	# тосты
 	var ty := y0 + 70.0
 	for tt2 in toasts:
